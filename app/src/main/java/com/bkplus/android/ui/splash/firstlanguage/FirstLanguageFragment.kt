@@ -34,7 +34,8 @@ import javax.inject.Inject
 import timber.log.Timber
 
 @AndroidEntryPoint
-class FirstLanguageFragment : BaseFragment<FragmentFirstLanguageBinding>(), LanguageItem.OnLanguageListener {
+class FirstLanguageFragment : BaseFragment<FragmentFirstLanguageBinding>(),
+    LanguageItem.OnLanguageListener {
     override val layoutId: Int
         get() = R.layout.fragment_first_language
 
@@ -135,12 +136,12 @@ class FirstLanguageFragment : BaseFragment<FragmentFirstLanguageBinding>(), Lang
                 object : BkPlusNativeAdCallback() {
                     override fun onNativeAdLoaded(nativeAd: BkNativeAd) {
                         super.onNativeAdLoaded(nativeAd)
-                        adsContainer.nativeFirstLanguage.postValue(nativeAd)
+                        adsContainer.nativeFirstLanguage.postValue(Pair(true, nativeAd))
                     }
 
                     override fun onAdFailedToLoad(error: LoadAdError) {
                         super.onAdFailedToLoad(error)
-                        adsContainer.nativeFirstLanguage.postValue(error)
+                        adsContainer.nativeFirstLanguage.postValue(Pair(false, null))
                     }
 
                     override fun onAdClicked() {
@@ -154,9 +155,10 @@ class FirstLanguageFragment : BaseFragment<FragmentFirstLanguageBinding>(), Lang
     private fun showNativeAdIfReady() {
         if (BasePrefers.getPrefsInstance().native_language) {
             adsContainer.nativeFirstLanguage.observe(viewLifecycleOwner) {
-                when (it) {
-                    is LoadAdError -> removeNativeAd()
-                    is BkNativeAd -> populateNativeAd(it)
+                if (it.first) {
+                    populateNativeAd(it.second)
+                } else {
+                    removeNativeAd()
                 }
             }
         } else {
@@ -164,7 +166,7 @@ class FirstLanguageFragment : BaseFragment<FragmentFirstLanguageBinding>(), Lang
         }
     }
 
-    private fun populateNativeAd(nativeAd: BkNativeAd) {
+    private fun populateNativeAd(nativeAd: BkNativeAd?) {
         binding.shimmerContainerNative1.gone()
         binding.shimmerContainerNative1.stopShimmer()
         binding.flAdplaceholderActivity.visible()
