@@ -67,7 +67,7 @@
             app:layout_constraintStart_toStartOf="parent"
             android:layout_gravity="center"
             android:background="@drawable/bg_radius_30"
-            android:backgroundTint="@color/Primary100"
+            android:backgroundTint="@color/primaryBlue10"
             android:gravity="center"
             android:orientation="horizontal"
             android:paddingVertical="14dp"

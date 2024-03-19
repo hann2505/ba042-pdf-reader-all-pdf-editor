@@ -20,41 +20,39 @@
     <color name="transparent">#00000000</color>
 
     <!-- Primary-->
-    <color name="Primary5">#FFECE5</color>
-    <color name="Primary10">#FBDBD0</color>
-    <color name="Primary20">#FAC8B6</color>
-    <color name="Primary30">#F8B59D</color>
-    <color name="Primary40">#F6A183</color>
-    <color name="Primary50">#F48E6A</color>
-    <color name="Primary60">#F27B50</color>
-    <color name="Primary100">#F11A7B</color>
+    <color name="primaryBlue60">#6366F1</color>
+    <color name="primaryBlue50">#7F82F4</color>
+    <color name="primaryBlue40">#9B9DF6</color>
+    <color name="primaryBlue30">#B8B9F9</color>
+    <color name="primaryBlue20">#D4D5FB</color>
+    <color name="primaryBlue10">#F0F0FE</color>
 
     <color name="yellow1">#FDC700</color>
 
     <!-- neutral-->
-    <color name="neutral10">#E7E7EB</color>
-    <color name="neutral20">#CFCFD7</color>
+    <color name="neutral10">#F8F8FF</color>
+    <color name="neutral20">#F2F2FF</color>
     <color name="neutral30">#B7B6C2</color>
     <color name="neutral40">#9F9EAE</color>
-    <color name="neutral50">#87869A</color>
-    <color name="neutral60">#6E6E86</color>
-    <color name="neutral70">#565672</color>
-    <color name="neutral80">#3E3D5D</color>
-    <color name="neutral90">#262549</color>
-    <color name="neutral100">#020043</color>
+    <color name="neutral50">#A4A4C8</color>
+    <color name="neutral60">#7D7DAC</color>
+    <color name="neutral70">#55559B</color>
+    <color name="neutral80">#3D3D88</color>
+    <color name="neutral90">#212163</color>
+    <color name="neutral100">#020056</color>
 
     <!-- gray-->
     <color name="gray1">#F4F4F6</color>
     <color name="gray2">#F0F0F3</color>
 
     <!-- secondary-->
-    <color name="secondaryDangerC">#E10303</color>
     <color name="secondaryInforC">#0286FF</color>
-    <color name="secondarySuccessC">#51CC56</color>
-    <color name="secondaryWarningC">#FBCB23</color>
-    <color name="secondaryDangerP">#FFEEEC</color>
     <color name="secondaryInforP">#E8F8FF</color>
+    <color name="secondaryDangerC">#EA3535</color>
+    <color name="secondaryDangerP">#FFEEEC</color>
+    <color name="secondarySuccessC">#05BF52</color>
     <color name="secondarySuccessP">#E2FCE3</color>
+    <color name="secondaryWarningC">#FFB800</color>
     <color name="secondaryWarningP">#FFF8E0</color>
 
     <!-- dark-->
