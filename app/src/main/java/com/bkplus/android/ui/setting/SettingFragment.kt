@@ -53,16 +53,31 @@ class SettingFragment : BaseFragment<FragmentSettingBinding>() {
             }
             btnPolicy.setOnSingleClickListener {
                 BkPlusAppOpenAdManager.disableAdResume()
-                val intent = Intent(Intent.ACTION_VIEW)
-                intent.data = Uri.parse(Constants.PRIVACY_POLICY_LINK)
-                startActivity(intent)
+                openWebView(Constants.PRIVACY_POLICY_LINK)
             }
             btnTerm.setOnSingleClickListener {
                 BkPlusAppOpenAdManager.disableAdResume()
-                val intent = Intent(Intent.ACTION_VIEW)
-                intent.data = Uri.parse(Constants.TERMS_OF_USE_LINK)
-                startActivity(intent)
+                openWebView(Constants.TERMS_OF_USE_LINK)
             }
+        }
+    }
+
+
+    private fun openWebView(url: String) {
+        try {
+            var webpage = Uri.parse(url)
+            if (!url.startsWith("http://") && !url.startsWith("https://")) {
+                webpage = Uri.parse("http://$url")
+            }
+            val intent = Intent(Intent.ACTION_VIEW, webpage)
+            activity?.let {
+                if (intent.resolveActivity(it.packageManager) != null) {
+                    startActivity(intent)
+                }
+            }
+        } catch (e: Exception) {
+            //User does not have browser
+            e.printStackTrace()
         }
     }
 }
