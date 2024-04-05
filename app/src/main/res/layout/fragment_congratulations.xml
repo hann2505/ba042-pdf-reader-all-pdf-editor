@@ -115,7 +115,7 @@
                 app:shimmer_auto_start="true"
                 app:shimmer_base_color="#333333">
 
-                <include layout="@layout/layout_native_congratulation" />
+                <include layout="@layout/native_large_3" />
 
             </com.facebook.shimmer.ShimmerFrameLayout>
 

@@ -132,7 +132,7 @@ class FirstLanguageFragment : BaseFragment<FragmentFirstLanguageBinding>(),
             BkPlusNativeAd.loadNativeAd(
                 activity,
                 BuildConfig.native_language,
-                R.layout.native_first_language,
+                R.layout.native_large_1,
                 object : BkPlusNativeAdCallback() {
                     override fun onNativeAdLoaded(nativeAd: BkNativeAd) {
                         super.onNativeAdLoaded(nativeAd)

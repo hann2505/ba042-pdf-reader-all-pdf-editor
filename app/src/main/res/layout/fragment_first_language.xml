@@ -67,7 +67,7 @@
                 app:shimmer_auto_start="true"
                 app:shimmer_base_color="#333333">
 
-                <include layout="@layout/native_first_language" />
+                <include layout="@layout/native_large_1" />
 
             </com.facebook.shimmer.ShimmerFrameLayout>
         </LinearLayout>

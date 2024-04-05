@@ -119,7 +119,7 @@ class OnboardChildFragment : BaseFragment<FragmentOnboardChildBinding>() {
             BkPlusNativeAd.loadNativeAd(
                 this,
                 BuildConfig.native_onbroading,
-                R.layout.native_onboarding,
+                R.layout.native_large_2,
                 object : BkPlusNativeAdCallback() {
                     override fun onNativeAdLoaded(nativeAd: BkNativeAd) {
                         super.onNativeAdLoaded(nativeAd)

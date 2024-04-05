@@ -36,6 +36,22 @@
     <color name="pinkInGradient">#F04AF6</color>
     <color name="blueInGradient">#358DDF</color>
     <color name="primaryPurple1">#AB60F5</color>
+    <color name="primaryTeal60">#07BB85</color>
+    <color name="primaryTeal50">#36C79C</color>
+    <color name="primaryTeal40">#65D5B3</color>
+    <color name="primaryTeal30">#94E1CA</color>
+    <color name="primaryTeal20">#C4EFE2</color>
+    <color name="primaryTeal10">#F2FBF9</color>
+    <color name="primaryYellow90">#FF8F6B</color>
+    <color name="primaryYellow80">#FF9C7D</color>
+    <color name="primaryYellow70">#FFA98E</color>
+    <color name="primaryYellow60">#FFB7A1</color>
+    <color name="primaryYellow50">#FFC4B2</color>
+    <color name="primaryYellow40">#FFD3C4</color>
+    <color name="primaryYellow30">#FFE0D6</color>
+    <color name="primaryYellow20">#FFEEE8</color>
+    <color name="primaryYellow10">#FFFAF9</color>
+
 
     <color name="yellow1">#FDC700</color>
 

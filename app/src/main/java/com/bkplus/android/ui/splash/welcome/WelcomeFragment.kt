@@ -88,7 +88,7 @@ class WelcomeFragment : BaseFragment<FragmentWelcomeBinding>() {
             BkPlusNativeAd.showNativeAdReload(
                 this,
                 BuildConfig.native_welcome,
-                R.layout.native_onboarding,
+                R.layout.native_large_2,
                 binding.flAdplaceholderActivity,
                 object : BkPlusNativeAdCallback() {
                     override fun onNativeAdLoaded(nativeAd: BkNativeAd) {

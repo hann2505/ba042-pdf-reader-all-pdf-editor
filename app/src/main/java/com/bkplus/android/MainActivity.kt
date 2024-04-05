@@ -23,8 +23,6 @@ import com.ads.bkplus_ads.core.callforward.BkPlusAdmob
 import com.ads.bkplus_ads.core.callforward.BkPlusNativeAd
 import com.ads.bkplus_ads.core.model.BkNativeAd
 import com.bkplus.android.ads.AdsContainer
-import com.bkplus.android.ads.EventTracking
-import com.bkplus.android.ads.TrackingManager
 import com.bkplus.android.common.BaseActivity
 import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.common.FirebaseRemoteConfig
@@ -242,7 +240,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
         BkPlusNativeAd.loadNativeAd(
             this,
             BuildConfig.native_language,
-            R.layout.native_first_language,
+            R.layout.native_large_1,
             object : BkPlusNativeAdCallback() {
                 override fun onNativeAdLoaded(nativeAd: BkNativeAd) {
                     super.onNativeAdLoaded(nativeAd)
@@ -267,7 +265,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
             BkPlusNativeAd.loadNativeAd(
                 this,
                 BuildConfig.native_onbroading,
-                R.layout.native_onboarding,
+                R.layout.native_large_2,
                 object : BkPlusNativeAdCallback() {
                     override fun onNativeAdLoaded(nativeAd: BkNativeAd) {
                         super.onNativeAdLoaded(nativeAd)

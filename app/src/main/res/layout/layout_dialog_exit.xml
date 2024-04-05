@@ -57,7 +57,7 @@
                     app:shimmer_auto_start="true"
                     app:shimmer_base_color="#333333">
 
-                    <include layout="@layout/native_popup_exit" />
+                    <include layout="@layout/native_large_4" />
                 </com.facebook.shimmer.ShimmerFrameLayout>
 
             </FrameLayout>

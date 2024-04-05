@@ -49,7 +49,7 @@ class PopupExitDialogFragment : BaseDialogFragment<LayoutDialogExitBinding>() {
                 BkPlusNativeAd.loadNativeAd(
                     this,
                     it,
-                    R.layout.native_popup_exit,
+                    R.layout.native_large_4,
                     object : BkPlusNativeAdCallback() {
                         override fun onNativeAdLoaded(nativeAd: BkNativeAd) {
                             super.onNativeAdLoaded(nativeAd)
