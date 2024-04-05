@@ -145,6 +145,8 @@
         <item name="cornerSize">8dp</item>
     </style>
 
+    //SubTextCaptions
+
     <style name="SubtextCaption1Regular">
         <item name="android:textSize">12sp</item>
         <item name="lineHeight">14sp</item>
@@ -157,6 +159,21 @@
     </style>
 
     <style name="SubtextCaption1SemiBold" parent="SubtextCaption1Regular">
+        <item name="fontFamily">@font/roboto_bold</item>
+    </style>
+
+    <style name="SubtextCaption2Regular">
+        <item name="android:textSize">10sp</item>
+        <item name="lineHeight">12sp</item>
+        <item name="fontFamily">@font/roboto_regular</item>
+        <item name="fontStyle">normal</item>
+    </style>
+
+    <style name="SubtextCaption2Medium" parent="SubtextCaption2Regular">
+        <item name="fontFamily">@font/roboto_medium</item>
+    </style>
+
+    <style name="SubtextCaption2SemiBold" parent="SubtextCaption2Regular">
         <item name="fontFamily">@font/roboto_bold</item>
     </style>
 
