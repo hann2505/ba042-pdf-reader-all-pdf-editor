@@ -38,7 +38,6 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
 
     override fun setupUI() {
         super.setupUI()
-        TrackingManager.tracking(EventTracking.fb011_home_view)
         setupShowForceUpdate()
     }
 
@@ -48,6 +47,9 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
 
     override fun setupListener() {
         super.setupListener()
+        binding.apply {
+
+        }
     }
 
     private fun setupShowForceUpdate() {
