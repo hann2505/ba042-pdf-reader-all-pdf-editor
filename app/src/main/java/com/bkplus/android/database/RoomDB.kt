@@ -23,9 +23,6 @@ abstract class RoomDB : RoomDatabase() {
                 RoomDB::class.java,
                 "WallpaperDB"
             ).fallbackToDestructiveMigration().allowMainThreadQueries().build()
-//                .apply {
-//                openHelper.writableDatabase
-//            }
         }
     }
 

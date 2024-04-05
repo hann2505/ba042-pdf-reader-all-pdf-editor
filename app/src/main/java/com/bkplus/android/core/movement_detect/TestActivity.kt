@@ -1,4 +1,4 @@
-package com.bkplus.android.ui.main.home
+package com.bkplus.android.core.movement_detect
 
 import android.content.Context
 import android.hardware.SensorEvent
@@ -11,8 +11,6 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
-import com.bkplus.android.ultis.GlobalData
-import com.bkplus.android.ultis.MovementDetector
 import com.harrison.myapplication.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job

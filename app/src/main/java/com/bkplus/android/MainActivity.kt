@@ -1,6 +1,7 @@
 package com.bkplus.android
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.os.Build
 import android.util.Log
@@ -120,6 +121,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
         }
     }
 
+    @SuppressLint("MissingSuperCall")
     override fun onBackPressed() {
         Adjust.getGoogleAdId(this) {
             Log.d("Adjust", "Google Ad Id: $it")

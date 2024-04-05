@@ -5,10 +5,13 @@ import androidx.databinding.BindingAdapter
 import java.util.concurrent.atomic.AtomicBoolean
 
 class OnSingleClickListener(
-    private val clickListener: View.OnClickListener,
-    private var millisecond: Long = 1000
+    private var millisecond: Long = 1000,
+    private val clickListener: View.OnClickListener
 ) : View.OnClickListener {
-    constructor(clickListener: View.OnClickListener, time: Long?) : this(clickListener) {
+    constructor(time: Long?, clickListener: View.OnClickListener) : this(
+        time ?: 1000,
+        clickListener
+    ) {
         if (time != null) {
             millisecond = time
         }
@@ -25,9 +28,10 @@ class OnSingleClickListener(
         }
     }
 }
-@BindingAdapter("onSingleClick")
-fun View.setOnSingleClickListener(clickListener: View.OnClickListener?) {
+
+@BindingAdapter("timeSingleClick", "onSingleClick", requireAll = false)
+fun View.setOnSingleClickListener(millisecond: Long = 1000L, clickListener: View.OnClickListener?) {
     clickListener?.also {
-        setOnClickListener(OnSingleClickListener(it))
+        setOnClickListener(OnSingleClickListener(millisecond, it))
     } ?: setOnClickListener(null)
 }

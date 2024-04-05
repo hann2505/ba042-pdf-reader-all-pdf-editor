@@ -23,7 +23,7 @@ class NoInternetDialogFragment : BaseFullScreenDialogFragment<FragmentNoInternet
     override fun setupListener() {
         super.setupListener()
         binding.btnConnect.setOnSingleClickListener {
-            context.openPickWifiSetting()
+            activity.openPickWifiSetting()
         }
     }
 }

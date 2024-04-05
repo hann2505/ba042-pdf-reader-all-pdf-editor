@@ -1,4 +1,4 @@
-package com.bkplus.android.ultis
+package com.bkplus.android.core.movement_detect
 
 import android.content.Context
 

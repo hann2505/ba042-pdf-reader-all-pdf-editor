@@ -24,6 +24,14 @@
     <string name="setting_pt">Portuguese</string>
     <string name="setting_de">German</string>
     <string name="setting_fr">French</string>
+    <string name="setting_in">Indonesia</string>
+    <string name="setting_th">Thai</string>
+    <string name="setting_ms">Malaysia</string>
+    <string name="setting_ar">Arabic</string>
+    <string name="setting_zh_tw">Taiwanese</string>
+    <string name="setting_my">Myanmar</string>
+    <string name="setting_tr">Turkish</string>
+    <string name="setting_ur">Pakistan</string>
     <string name="view">View</string>
     <string name="your_friend">\"Your friend \"</string>
     <string name="visit_app">\" wants you to check out our app!. Visit us at: \"</string>
@@ -51,6 +59,18 @@
     <string name="ob4_description">Let\'s explore 4k wallpapers with our hot themes now.</string>
     <string name="next">Next</string>
     <string name="get_started_btn">Get Started</string>
+
+    <!-- Core -->
+    <string name="unspecified_failure">"Unspecified Failure"</string>
+    <string name="normal">Normal</string>
+    <string name="danger">Danger</string>
+    <string name="is_plugged">Plugged</string>
+    <string name="strong">Strong</string>
+    <string name="weak">Weak</string>
+    <string name="health">Health</string>
+    <string name="capacity">Capacity</string>
+    <string name="good">Good</string>
+    <string name="unplugged">Unplugged</string>
 
     <!-- App-->
     <string name="congratulations">Congratulations</string>

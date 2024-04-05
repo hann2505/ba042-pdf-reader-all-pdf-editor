@@ -2,12 +2,12 @@ package com.bkplus.android.api
 
 import android.content.Context
 import android.util.Log
+import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
 import java.io.InputStream
 import javax.inject.Inject
-import javax.inject.Named
 import javax.inject.Singleton
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -16,25 +16,30 @@ import retrofit2.Response
 
 @Singleton
 class FileDownloader @Inject constructor(
-    @Named("App context") private val context: Context,
+    @ApplicationContext private val context: Context,
     private val apiService: ApiService
 ) {
+    private val outputFolder = File(context.filesDir, "downloads")
     suspend fun downloadFile(
         fileUrl: String,
         onStart: () -> Unit,
-        onSuccess: () -> Unit,
+        onSuccess: (String) -> Unit,
         onError: (String) -> Unit
     ) {
         try {
             val response: Response<ResponseBody> = apiService.downloadFile(fileUrl)
             onStart()
+            val fileName = fileUrl.substring(fileUrl.lastIndexOf('/') + 1)
+            if (File(outputFolder, fileName).exists()) {
+                onSuccess(fileName)
+                return
+            }
             if (response.isSuccessful) {
                 val responseBody = response.body()
-                val fileName = fileUrl.substring(fileUrl.lastIndexOf('/') + 1)
                 Log.e("----", "file name: $fileName")
                 if (responseBody != null) {
                     saveFile(responseBody.byteStream(), fileName)
-                    onSuccess()
+                    onSuccess(fileName)
                 } else {
                     onError("Response body is empty.")
                 }
@@ -48,7 +53,6 @@ class FileDownloader @Inject constructor(
 
     private suspend fun saveFile(inputStream: InputStream, fileName: String) {
         withContext(Dispatchers.IO) {
-            val outputFolder = File(context.filesDir, "downloads")
             Log.e("----", "output folder: ${outputFolder.absolutePath}")
             if (!outputFolder.exists()) {
                 outputFolder.mkdirs()

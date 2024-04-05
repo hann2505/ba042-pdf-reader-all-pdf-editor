@@ -2,14 +2,15 @@ package com.bkplus.android.ultis
 
 import android.app.Activity
 import android.content.ActivityNotFoundException
-import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.net.wifi.WifiManager
+import android.provider.Settings
 import com.harrison.myapplication.R
 
-fun Context?.openPickWifiSetting() {
-    this?.startActivity(Intent(WifiManager.ACTION_PICK_WIFI_NETWORK))
+fun Activity?.openPickWifiSetting() {
+    if (this == null) return
+    safeStartActivity(Intent(WifiManager.ACTION_PICK_WIFI_NETWORK))
 }
 
 fun Activity?.goToFeedback(email: String? = null) {
@@ -23,7 +24,8 @@ fun Activity?.goToFeedback(email: String? = null) {
             })
             putExtra(Intent.EXTRA_TEXT, "Feedback")
         }
-        startActivity(Intent.createChooser(intent, "Feedback"))
+        val intentCreateChooser = Intent.createChooser(intent, "Feedback")
+        safeStartActivity(intentCreateChooser)
     }
 }
 
@@ -57,8 +59,29 @@ fun Activity?.openShare() {
         val intent = Intent(Intent.ACTION_SEND)
         intent.putExtra(Intent.EXTRA_TEXT, text)
         intent.type = "plain/text"
-        startActivity(
-            Intent.createChooser(intent, getString(R.string.choose_way_share))
-        )
+        safeStartActivity(intent)
+    }
+}
+
+fun Activity?.safeStartActivity(intent: Intent) {
+    this?.let {
+        try {
+            if (intent.resolveActivity(it.packageManager) != null) {
+                it.startActivity(intent)
+            } else {
+                openSettings()
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+            openSettings()
+        }
+    }
+}
+
+fun Activity?.openSettings() {
+    try {
+        this?.startActivity(Intent(Settings.ACTION_SETTINGS))
+    } catch (e: Exception) {
+        e.printStackTrace()
     }
 }
