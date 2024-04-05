@@ -10,22 +10,31 @@
     <color name="white">#FFFFFFFF</color>
     <color name="white20">#33FFFFFF</color>
     <color name="white24">#3DFFFFFF</color>
+    <color name="white_40">#40FFFFFF</color>
+    <color name="white50">#80FFFFFF</color>
+    <color name="white_80">#80FFFFFF</color>
     <color name="white_opacity0.2">#33FFFFFF</color>
     <color name="white_opacity0.1">#1A9F9EAE</color>
     <color name="home_gradient_1">#7BFF74</color>
     <color name="home_gradient_2">#05B9FE</color>
-    <color name="white_40">#40FFFFFF</color>
-    <color name="white_80">#80FFFFFF</color>
 
     <color name="transparent">#00000000</color>
 
     <!-- Primary-->
-    <color name="primaryBlue60">#6366F1</color>
-    <color name="primaryBlue50">#7F82F4</color>
-    <color name="primaryBlue40">#9B9DF6</color>
-    <color name="primaryBlue30">#B8B9F9</color>
-    <color name="primaryBlue20">#D4D5FB</color>
-    <color name="primaryBlue10">#F0F0FE</color>
+    <color name="Primary5">#FFECE5</color>
+    <color name="Primary10">#FBDBD0</color>
+    <color name="Primary20">#FAC8B6</color>
+    <color name="Primary30">#F8B59D</color>
+    <color name="Primary40">#F6A183</color>
+    <color name="Primary50">#F48E6A</color>
+    <color name="Primary60">#F27B50</color>
+    <color name="Primary100">#F11A7B</color>
+    <color name="primaryPink20">#FAADFB</color>
+    <color name="primaryPink50C">#F349F6</color>
+    <color name="primaryBlue50C">#358DDF</color>
+    <color name="pinkInGradient">#F04AF6</color>
+    <color name="blueInGradient">#358DDF</color>
+    <color name="primaryPurple1">#AB60F5</color>
 
     <color name="yellow1">#FDC700</color>
 

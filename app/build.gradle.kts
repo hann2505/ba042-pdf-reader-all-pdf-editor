@@ -241,7 +241,7 @@ dependencies {
     ksp("androidx.room:room-compiler:$room_version")
     implementation("androidx.room:room-ktx:$room_version")
     //BK Ads Lib
-    implementation("com.bkplus.ads:library:1.0.5-alpha09")
+    implementation("com.bkplus.ads:library:1.0.6-alpha06")
 
     //Appsflyer
     implementation("com.appsflyer:adrevenue:6.9.0")
@@ -252,7 +252,7 @@ dependencies {
     implementation("com.appsflyer:adrevenue:6.9.0")
 
     //Adjust
-    implementation(files("libs/adjust-lib.aar"))
+    implementation(files("libs/adjust-android-signature-3.10.0.aar"))
     implementation("com.adjust.sdk:adjust-android:4.35.0")
     implementation ("com.android.installreferrer:installreferrer:2.2")
     // Add the following if you are using the Adjust SDK inside web views on your app
