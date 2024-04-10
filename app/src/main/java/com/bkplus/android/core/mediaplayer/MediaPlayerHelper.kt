@@ -13,6 +13,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.LifecycleOwner
 import com.bkplus.android.api.FileDownloader
+import com.bkplus.android.ultis.Constants.it
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.File
 import javax.inject.Inject
@@ -78,9 +79,9 @@ class MediaPlayerHelper @Inject constructor(
                     Log.d(tag, "start downloading")
                     onStart.invoke()
                 },
-                onSuccess = {
+                onSuccess = { _, file ->
                     Log.d(tag, "download success")
-                    onSuccess.invoke(it)
+                    onSuccess.invoke(file)
                     playAudio(
                         it,
                         isLooping = isLooping,
@@ -100,26 +101,29 @@ class MediaPlayerHelper @Inject constructor(
     fun playAudio(
         url: String, isLooping: Boolean = false,
         duration: Int? = null,
-        volume: Int? = null
+        volume: Int? = null,
+        onPlayComplete: () -> Unit = {}
     ) {
-        playAudio<String>(url, isLooping, duration, volume)
+        playAudio<String>(url, isLooping, duration, volume, onPlayComplete)
     }
 
     fun playAudio(
         file: File,
         isLooping: Boolean = false,
         duration: Int? = null,
-        volume: Int? = null
+        volume: Int? = null,
+        onPlayComplete: () -> Unit = {}
     ) {
-        playAudio<File>(file, isLooping, duration, volume)
+        playAudio<File>(file, isLooping, duration, volume, onPlayComplete)
     }
 
     fun playAudio(
         uri: Uri, isLooping: Boolean = false,
         duration: Int? = null,
-        volume: Int? = null
+        volume: Int? = null,
+        onPlayComplete: () -> Unit = {}
     ) {
-        playAudio<Uri>(uri, isLooping, duration, volume)
+        playAudio<Uri>(uri, isLooping, duration, volume, onPlayComplete)
     }
 
     /**
@@ -128,11 +132,12 @@ class MediaPlayerHelper @Inject constructor(
         data: T?,
         isLooping: Boolean = false,
         duration: Int? = null,
-        volume: Int? = null
+        volume: Int? = null,
+        onPlayComplete: () -> Unit = {}
     ) {
         data ?: return
         lifecycle ?: kotlin.run {
-            Toast.makeText(context, "You must set a lifecycle", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, "You must call bindLifecycle first", Toast.LENGTH_SHORT).show()
             return
         }
         killMediaPlayer()
@@ -163,6 +168,9 @@ class MediaPlayerHelper @Inject constructor(
                 mediaPlayer.setDataSource(data.absolutePath)
                 Log.d(tag, "playAudio File:= ${data.absolutePath}")
             }
+        }
+        mediaPlayer.setOnCompletionListener {
+            onPlayComplete.invoke()
         }
         mediaPlayer.prepareAsync()
     }
