@@ -79,7 +79,7 @@ class MediaPlayerHelper @Inject constructor(
                     Log.d(tag, "start downloading")
                     onStart.invoke()
                 },
-                onSuccess = { _, file ->
+                onSuccess = {file ->
                     Log.d(tag, "download success")
                     onSuccess.invoke(file)
                     playAudio(
