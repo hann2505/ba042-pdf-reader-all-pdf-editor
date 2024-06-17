@@ -133,9 +133,4 @@ class OnboardChildFragment : BaseFragment<FragmentOnboardChildBinding>() {
                 })
         }
     }
-
-    override fun onDestroy() {
-        isReloadAds = false
-        super.onDestroy()
-    }
 }

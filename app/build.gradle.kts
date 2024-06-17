@@ -22,7 +22,7 @@ android {
 
     defaultConfig {
         applicationId = "com.base.bkplus.math"
-        minSdk = 26
+        minSdk = 24
         targetSdk = 34
         versionCode = 4
         versionName = "1.0.3"
@@ -184,8 +184,8 @@ android {
 dependencies {
     implementation("com.google.android.flexbox:flexbox:3.0.0")
     implementation("androidx.core:core-ktx:1.12.0")
-    implementation("androidx.appcompat:appcompat:1.6.1")
-    implementation("com.google.android.material:material:1.11.0")
+    implementation("androidx.appcompat:appcompat:1.7.0")
+    implementation("com.google.android.material:material:1.12.0")
     implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.1.0")
 
     testImplementation("junit:junit:4.13.2")
@@ -197,17 +197,17 @@ dependencies {
     //AndroidX
     implementation("androidx.preference:preference-ktx:1.2.1")
     //Hilt
-    implementation("com.google.dagger:hilt-android:2.46.1")
-    kapt("com.google.dagger:hilt-android-compiler:2.46.1")
+    implementation("com.google.dagger:hilt-android:2.48")
+    kapt("com.google.dagger:hilt-android-compiler:2.48")
     //lifecycle
-    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.7.0")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.1")
-    implementation("androidx.lifecycle:lifecycle-common-java8:2.7.0")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.1")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
+    implementation("androidx.lifecycle:lifecycle-common-java8:2.8.1")
     implementation("androidx.lifecycle:lifecycle-extensions:2.2.0")
     //UI
     implementation("com.github.bumptech.glide:glide:4.16.0")
     ksp("com.github.bumptech.glide:ksp:4.16.0")
-    implementation("com.airbnb.android:lottie:6.1.0")
+    implementation("com.airbnb.android:lottie:6.4.0")
     //GroupieAdapter
     implementation("com.xwray:groupie:2.8.1")
     implementation("com.xwray:groupie-viewbinding:2.8.1")
@@ -219,15 +219,15 @@ dependencies {
     implementation("com.jakewharton.timber:timber:5.0.1")
     //Ads
     implementation("com.facebook.shimmer:shimmer:0.5.0")
-    implementation("com.google.android.gms:play-services-ads-identifier:18.0.1")
-    implementation("com.google.android.gms:play-services-ads:22.6.0")
+    implementation("com.google.android.gms:play-services-ads-identifier:18.1.0")
+    implementation("com.google.android.gms:play-services-ads:23.1.0")
     //firebase
-    implementation(platform("com.google.firebase:firebase-bom:31.1.1"))
+    implementation(platform("com.google.firebase:firebase-bom:33.1.0"))
     implementation("com.google.firebase:firebase-config-ktx")
     implementation("com.google.firebase:firebase-analytics-ktx")
-    implementation("com.google.firebase:firebase-messaging-ktx:23.4.1")
-    implementation("com.google.firebase:firebase-crashlytics-ktx:18.6.2")
-    implementation("com.google.gms:google-services:4.4.1")
+    implementation("com.google.firebase:firebase-messaging-ktx:24.0.0")
+    implementation("com.google.firebase:firebase-crashlytics-ktx:19.0.1")
+    implementation("com.google.gms:google-services:4.4.2")
     //Api
     implementation("com.google.code.gson:gson:2.10.1")
     implementation("com.squareup.retrofit2:retrofit:2.9.0")
@@ -241,7 +241,7 @@ dependencies {
     ksp("androidx.room:room-compiler:$room_version")
     implementation("androidx.room:room-ktx:$room_version")
     //BK Ads Lib
-    implementation("com.bkplus.ads:library:1.0.6-alpha06")
+    implementation("com.bkplus.ads:library:1.0.6-alpha11")
 
     //Appsflyer
     implementation("com.appsflyer:adrevenue:6.9.0")
@@ -253,20 +253,20 @@ dependencies {
 
     //Adjust
     implementation(files("libs/adjust-android-signature-3.10.0.aar"))
-    implementation("com.adjust.sdk:adjust-android:4.35.0")
+    implementation("com.adjust.sdk:adjust-android:4.38.3")
     implementation ("com.android.installreferrer:installreferrer:2.2")
     // Add the following if you are using the Adjust SDK inside web views on your app
-    implementation("com.adjust.sdk:adjust-android-webbridge:4.33.5")
-    implementation("com.google.android.gms:play-services-appset:16.0.2")
+    implementation("com.adjust.sdk:adjust-android-webbridge:4.38.3")
+    implementation("com.google.android.gms:play-services-appset:16.1.0")
 
     //Mediation Ads
-    implementation("com.google.ads.mediation:applovin:12.1.0.1")
-    implementation("com.google.ads.mediation:inmobi:10.6.6.0")
+    implementation("com.google.ads.mediation:applovin:12.5.0.0")
+    implementation("com.google.ads.mediation:inmobi:10.7.3.0")
     implementation("com.google.ads.mediation:vungle:7.1.0.0") {
         exclude(group = "com.google.protobuf")
     }
-    implementation("com.google.ads.mediation:facebook:6.16.0.0")
-    implementation("com.google.ads.mediation:mintegral:16.6.34.0")
-    implementation("com.google.ads.mediation:pangle:5.7.0.3.0")
+    implementation("com.google.ads.mediation:facebook:6.17.0.0")
+    implementation("com.google.ads.mediation:mintegral:16.7.51.0")
+    implementation("com.google.ads.mediation:pangle:6.0.0.5.0")
     implementation("com.facebook.fresco:fresco:2.3.0")
 }
