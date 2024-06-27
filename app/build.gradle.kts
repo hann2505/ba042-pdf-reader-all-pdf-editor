@@ -22,10 +22,10 @@ android {
 
     defaultConfig {
         applicationId = "com.base.bkplus.math"
-        minSdk = 24
+        minSdk = 21
         targetSdk = 34
-        versionCode = 4
-        versionName = "1.0.3"
+        versionCode = 1
+        versionName = "1.0.0"
 
         archivesName.set(
             "Base_App_v${versionName}(${versionCode})_${
@@ -200,9 +200,9 @@ dependencies {
     implementation("com.google.dagger:hilt-android:2.48")
     kapt("com.google.dagger:hilt-android-compiler:2.48")
     //lifecycle
-    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.1")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.2")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
-    implementation("androidx.lifecycle:lifecycle-common-java8:2.8.1")
+    implementation("androidx.lifecycle:lifecycle-common-java8:2.8.2")
     implementation("androidx.lifecycle:lifecycle-extensions:2.2.0")
     //UI
     implementation("com.github.bumptech.glide:glide:4.16.0")
@@ -222,11 +222,11 @@ dependencies {
     implementation("com.google.android.gms:play-services-ads-identifier:18.1.0")
     implementation("com.google.android.gms:play-services-ads:23.1.0")
     //firebase
-    implementation(platform("com.google.firebase:firebase-bom:33.1.0"))
+    implementation(platform("com.google.firebase:firebase-bom:33.1.1"))
     implementation("com.google.firebase:firebase-config-ktx")
     implementation("com.google.firebase:firebase-analytics-ktx")
     implementation("com.google.firebase:firebase-messaging-ktx:24.0.0")
-    implementation("com.google.firebase:firebase-crashlytics-ktx:19.0.1")
+    implementation("com.google.firebase:firebase-crashlytics-ktx:19.0.2")
     implementation("com.google.gms:google-services:4.4.2")
     //Api
     implementation("com.google.code.gson:gson:2.10.1")
@@ -241,7 +241,7 @@ dependencies {
     ksp("androidx.room:room-compiler:$room_version")
     implementation("androidx.room:room-ktx:$room_version")
     //BK Ads Lib
-    implementation("com.bkplus.ads:library:1.0.6-alpha11")
+    implementation("com.bkplus.ads:library:1.0.9-alpha01")
 
     //Appsflyer
     implementation("com.appsflyer:adrevenue:6.9.0")
@@ -260,13 +260,13 @@ dependencies {
     implementation("com.google.android.gms:play-services-appset:16.1.0")
 
     //Mediation Ads
-    implementation("com.google.ads.mediation:applovin:12.5.0.0")
-    implementation("com.google.ads.mediation:inmobi:10.7.3.0")
+    implementation("com.google.ads.mediation:applovin:12.5.0.1")
+    implementation("com.google.ads.mediation:inmobi:10.7.4.0")
     implementation("com.google.ads.mediation:vungle:7.1.0.0") {
         exclude(group = "com.google.protobuf")
     }
     implementation("com.google.ads.mediation:facebook:6.17.0.0")
-    implementation("com.google.ads.mediation:mintegral:16.7.51.0")
-    implementation("com.google.ads.mediation:pangle:6.0.0.5.0")
+    implementation("com.google.ads.mediation:mintegral:16.7.61.0")
+    implementation("com.google.ads.mediation:pangle:6.0.0.7.0")
     implementation("com.facebook.fresco:fresco:2.3.0")
 }

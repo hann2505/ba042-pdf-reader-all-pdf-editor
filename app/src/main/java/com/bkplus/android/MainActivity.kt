@@ -16,10 +16,11 @@ import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
 import com.adjust.sdk.Adjust
 import com.ads.bkplus_ads.core.callback.BkPlusAdConsentCallback
-import com.ads.bkplus_ads.core.callback.BkPlusAdmobInterstitialCallback
+import com.ads.bkplus_ads.core.callback.BkPlusAdmobInterstitialSplashCallback
 import com.ads.bkplus_ads.core.callback.BkPlusNativeAdCallback
 import com.ads.bkplus_ads.core.callforward.BkPlusAdConsent
 import com.ads.bkplus_ads.core.callforward.BkPlusAdmob
+import com.ads.bkplus_ads.core.callforward.BkPlusInterstitialAd
 import com.ads.bkplus_ads.core.callforward.BkPlusNativeAd
 import com.ads.bkplus_ads.core.model.BkNativeAd
 import com.bkplus.android.ads.AdsContainer
@@ -35,8 +36,8 @@ import com.harrison.myapplication.BuildConfig
 import com.harrison.myapplication.R
 import com.harrison.myapplication.databinding.ActivityMainBinding
 import dagger.hilt.android.AndroidEntryPoint
-import javax.inject.Inject
 import timber.log.Timber
+import javax.inject.Inject
 import kotlin.system.exitProcess
 
 @AndroidEntryPoint
@@ -212,12 +213,22 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
     private fun checkInterSplash() {
         preloadNativeAds()
         if (BasePrefers.getPrefsInstance().inter_splash) {
-            BkPlusAdmob.showAdInterstitialSplash(
+            BkPlusInterstitialAd.showAdInterstitialSplash(
                 this,
                 BuildConfig.inter_splash,
-                object : BkPlusAdmobInterstitialCallback() {
+                object : BkPlusAdmobInterstitialSplashCallback() {
                     override fun onNextAction(tag: String, message: String) {
                         super.onNextAction(tag, message)
+                        navigateNextScreen()
+                    }
+
+                    override fun onInterstitialSplashLoaded(tag: String, message: String) {
+                        super.onInterstitialSplashLoaded(tag, message)
+                        navigateNextScreen()
+                    }
+
+                    override fun onInterstitialSplashShowed(tag: String, message: String) {
+                        super.onInterstitialSplashShowed(tag, message)
                         navigateNextScreen()
                     }
                 })
