@@ -27,10 +27,6 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent" />
 
-        <com.bkplus.android.core.zipperlock.ZipperScreenLockView
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"/>
-
         <FrameLayout
             android:id="@+id/loading_main"
             android:layout_width="match_parent"

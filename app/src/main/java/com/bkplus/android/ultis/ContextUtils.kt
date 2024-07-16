@@ -3,6 +3,7 @@ package com.bkplus.android.ultis
 import android.content.Context
 import android.content.ContextWrapper
 import android.content.res.Resources
+import android.os.Build
 import android.os.LocaleList
 import com.harrison.myapplication.R
 import java.util.Locale
@@ -89,10 +90,15 @@ class ContextUtils(base: Context) : ContextWrapper(base) {
             var context = ctx
             val resources = context.resources
             val configuration = resources.configuration
-            val localeList = LocaleList(localeToSwitchTo)
-            LocaleList.setDefault(localeList)
-            configuration.setLocales(localeList)
-            context = context.createConfigurationContext(configuration)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                val localeList = LocaleList(localeToSwitchTo)
+                LocaleList.setDefault(localeList)
+                configuration.setLocales(localeList)
+                context = context.createConfigurationContext(configuration)
+            } else {
+                configuration.locale = localeToSwitchTo
+                resources.updateConfiguration(configuration, resources.displayMetrics)
+            }
             return ContextUtils(context)
         }
     }
