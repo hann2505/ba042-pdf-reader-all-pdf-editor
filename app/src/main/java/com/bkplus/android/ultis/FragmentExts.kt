@@ -29,3 +29,9 @@ fun Fragment.findNavControllerSafely(): NavController? {
         null
     }
 }
+
+fun NavController?.safeNavigate(direction: NavDirections) {
+    this?.currentDestination?.getAction(direction.actionId)?.run {
+        navigate(direction)
+    }
+}

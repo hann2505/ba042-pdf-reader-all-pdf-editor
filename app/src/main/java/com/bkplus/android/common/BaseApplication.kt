@@ -1,5 +1,7 @@
 package com.bkplus.android.common
 
+import android.content.Intent
+import android.os.Process
 import com.ads.bkplus_ads.core.BkPlusAdmobApplication
 import com.ads.bkplus_ads.core.adjust_sdk.AdjustTracking
 import com.bkplus.android.MainActivity
@@ -12,6 +14,7 @@ import com.harrison.myapplication.BuildConfig
 import dagger.hilt.android.HiltAndroidApp
 import timber.log.Timber
 import javax.inject.Inject
+import kotlin.system.exitProcess
 
 @HiltAndroidApp
 class BaseApplication : BkPlusAdmobApplication() {
@@ -28,6 +31,7 @@ class BaseApplication : BkPlusAdmobApplication() {
         TrackingManager.init(this)
         initAdjust(BuildConfig.DEBUG, Constants.adjust_token)
         AdjustTracking.setRevenueToken(Constants.ads_revenue)
+        if (BuildConfig.DEBUG.not()) handleException()
     }
 
     private fun fetchRemoteConfig() {
@@ -51,6 +55,17 @@ class BaseApplication : BkPlusAdmobApplication() {
             Timber.plant(logDebugTree)
         } else {
             Timber.plant(CrashlyticsTree())
+        }
+    }
+
+    private fun handleException() {
+        Thread.setDefaultUncaughtExceptionHandler { _, throwable ->
+            Timber.tag("MyApp").e(throwable, "Uncaught exception: %s", throwable.message)
+            val intent = Intent(this, MainActivity::class.java)
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+            startActivity(intent)
+            Process.killProcess(Process.myPid())
+            exitProcess(0)
         }
     }
 }

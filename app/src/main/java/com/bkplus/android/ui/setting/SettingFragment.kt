@@ -3,6 +3,7 @@ package com.bkplus.android.ui.setting
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Bundle
 import androidx.navigation.fragment.findNavController
@@ -14,6 +15,7 @@ import com.bkplus.android.ultis.Constants
 import com.bkplus.android.ultis.openAppInPlayStore
 import com.bkplus.android.ultis.openShare
 import com.bkplus.android.ultis.setOnSingleClickListener
+import com.bkplus.android.ultis.showInAppReview
 import com.harrison.myapplication.BuildConfig
 import com.harrison.myapplication.R
 import com.harrison.myapplication.databinding.FragmentSettingBinding
@@ -35,7 +37,18 @@ class SettingFragment : BaseFragment<FragmentSettingBinding>() {
     override fun setupUI() {
         super.setupUI()
         TrackingManager.tracking(EventTracking.fb011_settings_view)
-        binding.tvVersion.text = "Ver " + BuildConfig.VERSION_NAME
+        activity?.let {
+            val applicationInfo = it.packageManager.getApplicationInfo(
+                it.packageName,
+                PackageManager.GET_META_DATA
+            )
+            val admobAppId =
+                applicationInfo.metaData.getString("com.google.android.gms.ads.APPLICATION_ID")
+                    ?: ""
+            binding.tvVersion.text = BuildConfig.VERSION_NAME+ "-" + admobAppId.takeLast(4)
+        } ?: run {
+            binding.tvVersion.text = BuildConfig.VERSION_NAME
+        }
     }
 
     override fun setupListener() {
@@ -46,7 +59,7 @@ class SettingFragment : BaseFragment<FragmentSettingBinding>() {
             }
             btnRate.setOnSingleClickListener {
                 BkPlusAppOpenAdManager.disableAdResume()
-                activity.openAppInPlayStore()
+                activity.showInAppReview()
             }
 
             btnShare.setOnSingleClickListener {

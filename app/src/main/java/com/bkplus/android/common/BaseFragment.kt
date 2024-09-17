@@ -1,46 +1,42 @@
 package com.bkplus.android.common
 
-import android.app.Dialog
 import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.annotation.LayoutRes
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
-import androidx.navigation.NavController
-import androidx.navigation.NavDirections
 import androidx.viewbinding.ViewBinding
-import com.bkplus.android.MainActivity
 import timber.log.Timber
 
 abstract class BaseFragment<T : ViewBinding> : Fragment() {
-    private var nameScreen = ""
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        binding = DataBindingUtil.inflate(inflater, layoutId, container, false)
+        _binding = DataBindingUtil.inflate(inflater, layoutId, container, false)
         return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        nameScreen = getNameScreen()
         Timber.tag("----onCreate:").d(this.javaClass.simpleName)
         setupData()
         setupUI()
         setupListener()
     }
 
+    @get:LayoutRes
     protected abstract val layoutId: Int
-    protected lateinit var binding: T
-    private var dialog: Dialog? = null
+    private var _binding: T? = null
+    protected val binding get() = _binding!!
 
     override fun onResume() {
-        Timber.tag("Resume:").d(this.javaClass.simpleName)
+        Timber.tag("----onResume:").d(this.javaClass.simpleName)
         super.onResume()
     }
 
@@ -62,22 +58,9 @@ abstract class BaseFragment<T : ViewBinding> : Fragment() {
         }
     }
 
-    private fun getNameScreen(): String {
-        val input = this.javaClass.simpleName.replace("Fragment", "Screen", ignoreCase = true)
-        val result = StringBuilder()
-        for (char in input) {
-            if (char.isUpperCase()) {
-                result.append('_').append(char.lowercaseChar())
-            } else {
-                result.append(char)
-            }
-        }
-        return if (result.isNotEmpty() && result[0] == '_') result.substring(1) else result.toString()
-    }
-
-    fun NavController.safeNavigateWithArgs(direction: NavDirections, bundle: Bundle? = Bundle()) {
-        currentDestination?.getAction(direction.actionId)?.run {
-            navigate(direction.actionId, bundle)
-        }
+    override fun onDestroy() {
+        super.onDestroy()
+        _binding = null
+        Timber.tag("----onDestroy:").d(this.javaClass.simpleName)
     }
 }

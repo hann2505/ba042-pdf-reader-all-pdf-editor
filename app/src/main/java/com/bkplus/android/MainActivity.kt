@@ -19,7 +19,6 @@ import com.ads.bkplus_ads.core.callback.BkPlusAdConsentCallback
 import com.ads.bkplus_ads.core.callback.BkPlusAdmobInterstitialSplashCallback
 import com.ads.bkplus_ads.core.callback.BkPlusNativeAdCallback
 import com.ads.bkplus_ads.core.callforward.BkPlusAdConsent
-import com.ads.bkplus_ads.core.callforward.BkPlusAdmob
 import com.ads.bkplus_ads.core.callforward.BkPlusInterstitialAd
 import com.ads.bkplus_ads.core.callforward.BkPlusNativeAd
 import com.ads.bkplus_ads.core.model.BkNativeAd
@@ -55,11 +54,6 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
     @Inject
     lateinit var networkState: NetworkState
 
-    companion object {
-        var isShowPopupRate = true
-        var isShowOptionUpdate = true
-    }
-
     private var navController: NavController? = null
     override val layoutId: Int
         get() = R.layout.activity_main
@@ -87,11 +81,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
         requestPermissionAndroid13()
         remoteConfig.initAdsComplete.observe(this) {
             if (it) {
-                //remove logic check CMP
-//                if (BasePrefers.getPrefsInstance().cmpEnable) {
                 loadAndShowCMP()
-//                } else {
-//                    checkInterSplash()
             }
         }
     }

@@ -31,21 +31,4 @@ class PermissionFragment : BaseFragment<FragmentPermissionsBinding>() {
 
     private val listPermissions = arrayListOf<Permission>()
     private lateinit var adapter: PermissionAdapter
-//    private val args: PermissionFragmentArgs by navArgs()
-
-    companion object {
-        var flowSplash = true
-    }
-    private fun populateNativeAd(nativeAd: BkNativeAd) {
-        binding.shimmerContainerNative1.visibility = View.GONE
-        binding.shimmerContainerNative1.stopShimmer()
-        binding.flAdplaceholderActivity.visibility = View.VISIBLE
-        BkPlusNativeAd.populateNativeAd(this, nativeAd, binding.flAdplaceholderActivity)
-    }
-
-    private fun removeNativeAd() {
-        binding.shimmerContainerNative1.stopShimmer()
-        binding.shimmerContainerNative1.visibility = View.GONE
-        binding.frNativeAdsActivity.visibility = View.GONE
-    }
 }

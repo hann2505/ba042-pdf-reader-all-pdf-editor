@@ -1,5 +1,4 @@
-
-import org.jetbrains.kotlin.gradle.plugin.mpp.pm20.util.archivesName
+import com.android.build.gradle.internal.api.BaseVariantOutputImpl
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -27,15 +26,6 @@ android {
         versionCode = 1
         versionName = "1.0.0"
 
-        archivesName.set(
-            "Base_App_v${versionName}(${versionCode})_${
-                SimpleDateFormat(
-                    "dd.MM.yyyy",
-                    Locale.US
-                ).format(Date())
-            }"
-        )
-
         vectorDrawables {
             useSupportLibrary = true
         }
@@ -43,6 +33,18 @@ android {
             abiFilters.addAll(arrayOf("armeabi", "armeabi-v7a", "arm64-v8a", "x86", "x86_64"))
         }
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    applicationVariants.all {
+        outputs.all {
+            (this as BaseVariantOutputImpl).outputFileName =
+                "Base_App_v${versionName}(${versionCode})_${
+                    SimpleDateFormat(
+                        "dd.MM.yyyy",
+                        Locale.US
+                    ).format(Date())
+                }"
+        }
     }
 
     signingConfigs {
@@ -183,27 +185,30 @@ android {
 
 dependencies {
     implementation("com.google.android.flexbox:flexbox:3.0.0")
-    implementation("androidx.core:core-ktx:1.12.0")
+    implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("com.google.android.material:material:1.12.0")
     implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.1.0")
 
     testImplementation("junit:junit:4.13.2")
-    androidTestImplementation("androidx.test.ext:junit:1.1.5")
-    androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
+    androidTestImplementation("androidx.test.ext:junit:1.2.1")
+    androidTestImplementation("androidx.test.espresso:espresso-core:3.6.1")
     //Navigation
-    implementation("androidx.navigation:navigation-fragment-ktx:2.7.7")
-    implementation("androidx.navigation:navigation-ui-ktx:2.7.7")
+    implementation("androidx.navigation:navigation-fragment-ktx:2.8.0")
+    implementation("androidx.navigation:navigation-ui-ktx:2.8.0")
     //AndroidX
     implementation("androidx.preference:preference-ktx:1.2.1")
     //Hilt
-    implementation("com.google.dagger:hilt-android:2.48")
-    kapt("com.google.dagger:hilt-android-compiler:2.48")
+    implementation("com.google.dagger:hilt-android:2.52")
+    ksp("com.google.dagger:hilt-android-compiler:2.52")
     //lifecycle
-    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.2")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.5")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
-    implementation("androidx.lifecycle:lifecycle-common-java8:2.8.2")
+    implementation("androidx.lifecycle:lifecycle-common-java8:2.8.5")
     implementation("androidx.lifecycle:lifecycle-extensions:2.2.0")
+    // In-App Review
+    implementation("com.google.android.play:review:2.0.1")
+    implementation("com.google.android.play:review-ktx:2.0.1")
     //UI
     implementation("com.github.bumptech.glide:glide:4.16.0")
     ksp("com.github.bumptech.glide:ksp:4.16.0")
@@ -220,13 +225,13 @@ dependencies {
     //Ads
     implementation("com.facebook.shimmer:shimmer:0.5.0")
     implementation("com.google.android.gms:play-services-ads-identifier:18.1.0")
-    implementation("com.google.android.gms:play-services-ads:23.1.0")
+    implementation("com.google.android.gms:play-services-ads:23.3.0")
     //firebase
-    implementation(platform("com.google.firebase:firebase-bom:33.1.1"))
+    implementation(platform("com.google.firebase:firebase-bom:33.2.0"))
     implementation("com.google.firebase:firebase-config-ktx")
     implementation("com.google.firebase:firebase-analytics-ktx")
-    implementation("com.google.firebase:firebase-messaging-ktx:24.0.0")
-    implementation("com.google.firebase:firebase-crashlytics-ktx:19.0.2")
+    implementation("com.google.firebase:firebase-messaging-ktx:24.0.1")
+    implementation("com.google.firebase:firebase-crashlytics-ktx:19.0.3")
     implementation("com.google.gms:google-services:4.4.2")
     //Api
     implementation("com.google.code.gson:gson:2.10.1")
@@ -240,8 +245,9 @@ dependencies {
     annotationProcessor("androidx.room:room-compiler:$room_version")
     ksp("androidx.room:room-compiler:$room_version")
     implementation("androidx.room:room-ktx:$room_version")
+
     //BK Ads Lib
-    implementation("com.bkplus.ads:library:1.0.9-alpha01")
+    implementation("com.bkplus.ads:library:1.1.8")
 
     //Appsflyer
     implementation("com.appsflyer:adrevenue:6.9.0")
@@ -256,17 +262,15 @@ dependencies {
     implementation("com.adjust.sdk:adjust-android:4.38.3")
     implementation ("com.android.installreferrer:installreferrer:2.2")
     // Add the following if you are using the Adjust SDK inside web views on your app
-    implementation("com.adjust.sdk:adjust-android-webbridge:4.38.3")
+    implementation("com.adjust.sdk:adjust-android-webbridge:4.38.5")
     implementation("com.google.android.gms:play-services-appset:16.1.0")
 
     //Mediation Ads
-    implementation("com.google.ads.mediation:applovin:12.5.0.1")
-    implementation("com.google.ads.mediation:inmobi:10.7.4.0")
-    implementation("com.google.ads.mediation:vungle:7.1.0.0") {
-        exclude(group = "com.google.protobuf")
-    }
+    implementation("com.google.ads.mediation:applovin:12.6.1.0")
+    implementation("com.google.ads.mediation:inmobi:10.7.5.0")
+    implementation("com.google.ads.mediation:vungle:7.4.1.0")
     implementation("com.google.ads.mediation:facebook:6.17.0.0")
-    implementation("com.google.ads.mediation:mintegral:16.7.61.0")
-    implementation("com.google.ads.mediation:pangle:6.0.0.7.0")
+    implementation("com.google.ads.mediation:mintegral:16.8.41.0")
+    implementation("com.google.ads.mediation:pangle:6.2.0.5.0")
     implementation("com.facebook.fresco:fresco:2.3.0")
 }
