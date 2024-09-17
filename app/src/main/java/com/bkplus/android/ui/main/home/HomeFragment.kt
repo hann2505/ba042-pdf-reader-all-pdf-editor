@@ -8,6 +8,9 @@ import com.bkplus.android.ads.TrackingManager
 import com.bkplus.android.common.BaseFragment
 import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.ui.widget.ForceUpdateDialog
+import com.bkplus.android.ultis.findNavControllerSafely
+import com.bkplus.android.ultis.safeNavigate
+import com.bkplus.android.ultis.setOnSingleClickListener
 import com.harrison.myapplication.BuildConfig
 import com.harrison.myapplication.R
 import com.harrison.myapplication.databinding.FragmentHomeBinding
@@ -48,7 +51,9 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
     override fun setupListener() {
         super.setupListener()
         binding.apply {
-
+        buttonSetting.setOnSingleClickListener {
+            findNavControllerSafely()?.navigate(R.id.languageFragment)
+        }
         }
     }
 

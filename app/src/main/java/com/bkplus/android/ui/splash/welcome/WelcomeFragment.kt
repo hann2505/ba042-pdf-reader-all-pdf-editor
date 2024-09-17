@@ -28,7 +28,7 @@ class WelcomeFragment : BaseFragment<FragmentWelcomeBinding>() {
 
     override fun setupUI() {
         super.setupUI()
-        TrackingManager.tracking(EventTracking.fb011_welcome)
+        TrackingManager.tracking(EventTracking.welcome)
         context?.let {
             binding.continueButton.apply {
                 backgroundTintList =
@@ -70,7 +70,7 @@ class WelcomeFragment : BaseFragment<FragmentWelcomeBinding>() {
         super.setupListener()
         binding.apply {
             continueButton.setOnSingleClickListener {
-                TrackingManager.tracking(EventTracking.fb011_welcome_next)
+                TrackingManager.tracking(EventTracking.welcome_next)
                 if (adapter.hasSelectedItem()) {
                     goToHome()
                 }

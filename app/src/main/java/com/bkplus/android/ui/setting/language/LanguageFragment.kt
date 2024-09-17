@@ -70,9 +70,8 @@ class LanguageFragment : BaseFragment<FragmentLanguageBinding>(), LanguageItem.O
         locales = ContextUtils.getLocalesListFirt(resources)
         languageViewModel.chosenLanguage =
             locales.firstOrNull { language: Language -> language.code == BasePrefers.getPrefsInstance().locale }
-        locales.forEach {
-            groupLanguage.add(LanguageItem(it, this, languageViewModel))
-        }
+        locales.forEach { languageViewModel.groupLocales.add(LanguageItem(it, this)) }
+        groupLanguage.addAll(languageViewModel.groupLocales)
     }
 
     @SuppressLint("NotifyDataSetChanged")

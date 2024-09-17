@@ -1,7 +1,6 @@
 package com.bkplus.android.ui.setting
 
 import android.annotation.SuppressLint
-import android.app.Activity
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -12,7 +11,6 @@ import com.bkplus.android.ads.EventTracking
 import com.bkplus.android.ads.TrackingManager
 import com.bkplus.android.common.BaseFragment
 import com.bkplus.android.ultis.Constants
-import com.bkplus.android.ultis.openAppInPlayStore
 import com.bkplus.android.ultis.openShare
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.showInAppReview
@@ -36,7 +34,7 @@ class SettingFragment : BaseFragment<FragmentSettingBinding>() {
     @SuppressLint("SetTextI18n")
     override fun setupUI() {
         super.setupUI()
-        TrackingManager.tracking(EventTracking.fb011_settings_view)
+        TrackingManager.tracking(EventTracking.settings_view)
         activity?.let {
             val applicationInfo = it.packageManager.getApplicationInfo(
                 it.packageName,

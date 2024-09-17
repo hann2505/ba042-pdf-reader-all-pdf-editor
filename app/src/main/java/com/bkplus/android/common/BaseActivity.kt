@@ -16,6 +16,7 @@ abstract class BaseActivity<T : ViewDataBinding> : BkPlusActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        setupLanguage()
         initBinding()
         setupData()
         setupUI()
@@ -36,17 +37,14 @@ abstract class BaseActivity<T : ViewDataBinding> : BkPlusActivity() {
         return DataBindingUtil.setContentView(this, layoutId)
     }
 
-    override fun attachBaseContext(newBase: Context?) {
-        newBase?.let { ctx ->
-            val preferences = BasePrefers.initPrefs(ctx)
-            val locale = preferences.locale ?: Constants.en
-
-            locale.let {
-                val locale1 = Locale.forLanguageTag(it)
-                val localeUpdatedContext = ContextUtils.updateLocale(ctx, locale1)
-                super.attachBaseContext(localeUpdatedContext)
-            }
-        }
+    private fun setupLanguage() {
+        val preferences = BasePrefers.initPrefs(this)
+        val locale = Locale.forLanguageTag(preferences.locale ?: Constants.en)
+        val config = resources.configuration
+        Locale.setDefault(locale)
+        config.setLocale(locale)
+        createConfigurationContext(config)
+        resources.updateConfiguration(config, resources.displayMetrics)
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {

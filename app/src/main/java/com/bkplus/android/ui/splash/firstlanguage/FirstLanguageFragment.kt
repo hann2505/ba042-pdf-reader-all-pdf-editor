@@ -54,6 +54,7 @@ class FirstLanguageFragment : BaseFragment<FragmentFirstLanguageBinding>(),
         super.setupData()
         groupLanguage = GroupAdapter()
         groupLanguage.clear()
+        languageViewModel.groupLocales.clear()
         initLanguage()
         showNativeAdIfReady()
     }
@@ -68,7 +69,7 @@ class FirstLanguageFragment : BaseFragment<FragmentFirstLanguageBinding>(),
 
     override fun setupUI() {
         super.setupUI()
-        TrackingManager.tracking(EventTracking.fb011_LFO_view)
+        TrackingManager.tracking(EventTracking.LFO_view)
         binding.apply {
             languageSettingRcv.apply {
                 setHasFixedSize(false)
@@ -84,7 +85,7 @@ class FirstLanguageFragment : BaseFragment<FragmentFirstLanguageBinding>(),
         super.setupListener()
 
         binding.confirmLanguage.setOnSingleClickListener {
-            TrackingManager.tracking(EventTracking.fb011_language_choose_language_v_click)
+            TrackingManager.tracking(EventTracking.language_choose_language_v_click)
             newLocale =
                 languageViewModel.chosenLanguage?.code ?: Locale.getDefault().displayLanguage
             if (newLocale != null) {
@@ -105,11 +106,10 @@ class FirstLanguageFragment : BaseFragment<FragmentFirstLanguageBinding>(),
 
     private fun initLanguage() {
         locales = ContextUtils.getLocalesListFirt(resources)
-        languageViewModel.chosenLanguage =
-            locales.firstOrNull { language: Language -> language.code == BasePrefers.getPrefsInstance().locale }
         locales.forEach {
-            groupLanguage.add(LanguageItem(it, this, languageViewModel))
+            languageViewModel.groupLocales.add(LanguageItem(it, this))
         }
+        groupLanguage.addAll(languageViewModel.groupLocales)
     }
 
     @SuppressLint("NotifyDataSetChanged")
@@ -146,7 +146,7 @@ class FirstLanguageFragment : BaseFragment<FragmentFirstLanguageBinding>(),
 
                     override fun onAdClicked() {
                         super.onAdClicked()
-                        TrackingManager.tracking(EventTracking.fb011_click_ads_native_language)
+                        TrackingManager.tracking(EventTracking.click_ads_native_language)
                     }
                 })
         }
