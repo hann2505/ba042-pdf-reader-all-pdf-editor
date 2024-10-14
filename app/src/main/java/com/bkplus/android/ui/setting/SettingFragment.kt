@@ -9,7 +9,7 @@ import androidx.navigation.fragment.findNavController
 import com.ads.bkplus_ads.core.callforward.BkPlusAppOpenAdManager
 import com.bkplus.android.ads.EventTracking
 import com.bkplus.android.ads.TrackingManager
-import com.bkplus.android.common.BaseFragment
+import com.bkplus.android.common.fragment.BaseFragmentNotRequireVM
 import com.bkplus.android.ultis.Constants
 import com.bkplus.android.ultis.openShare
 import com.bkplus.android.ultis.setOnSingleClickListener
@@ -18,7 +18,7 @@ import com.harrison.myapplication.BuildConfig
 import com.harrison.myapplication.R
 import com.harrison.myapplication.databinding.FragmentSettingBinding
 
-class SettingFragment : BaseFragment<FragmentSettingBinding>() {
+class SettingFragment : BaseFragmentNotRequireVM<FragmentSettingBinding>() {
     override val layoutId: Int
         get() = R.layout.fragment_setting
 
@@ -43,15 +43,15 @@ class SettingFragment : BaseFragment<FragmentSettingBinding>() {
             val admobAppId =
                 applicationInfo.metaData.getString("com.google.android.gms.ads.APPLICATION_ID")
                     ?: ""
-            binding.tvVersion.text = BuildConfig.VERSION_NAME+ "-" + admobAppId.takeLast(4)
+            binding?.tvVersion?.text = BuildConfig.VERSION_NAME+ "-" + admobAppId.takeLast(4)
         } ?: run {
-            binding.tvVersion.text = BuildConfig.VERSION_NAME
+            binding?.tvVersion?.text = BuildConfig.VERSION_NAME
         }
     }
 
     override fun setupListener() {
         super.setupListener()
-        binding.apply {
+        binding?.apply {
             btnLanguage.setOnSingleClickListener {
                 findNavController().navigate(R.id.languageFragment)
             }

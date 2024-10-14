@@ -24,7 +24,7 @@ object Constants {
     const val appopen_resume = "appopen_resume"
     const val inter_splash = "inter_splash"
     const val native_language = "native_language"
-    const val native_onbroading = "native_onbroading"
+    const val native_onboarding = "native_onboarding"
     const val native_welcome = "native_welcome"
     const val Banner_all = "Banner_all"
     const val Banner_home_collapsible = "Banner_home_collapsible"

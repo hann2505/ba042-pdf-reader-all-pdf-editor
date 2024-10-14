@@ -23,7 +23,7 @@ import com.ads.bkplus_ads.core.callforward.BkPlusInterstitialAd
 import com.ads.bkplus_ads.core.callforward.BkPlusNativeAd
 import com.ads.bkplus_ads.core.model.BkNativeAd
 import com.bkplus.android.ads.AdsContainer
-import com.bkplus.android.common.BaseActivity
+import com.bkplus.android.common.activity.BaseActivityNotRequireVM
 import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.common.FirebaseRemoteConfig
 import com.bkplus.android.ui.widget.NoInternetDialogFragment
@@ -40,7 +40,7 @@ import javax.inject.Inject
 import kotlin.system.exitProcess
 
 @AndroidEntryPoint
-class MainActivity : BaseActivity<ActivityMainBinding>() {
+class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
 
     @Inject
     lateinit var appManager: AppManager
@@ -232,7 +232,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
         if (BasePrefers.getPrefsInstance().native_language && BasePrefers.getPrefsInstance().newUser) {
             preloadNativeLanguage()
         }
-        if (!BasePrefers.getPrefsInstance().doneOnboard && BasePrefers.getPrefsInstance().native_onbroading) {
+        if (!BasePrefers.getPrefsInstance().doneOnboard && BasePrefers.getPrefsInstance().native_onboarding) {
             preloadNativeOnboarding()
         }
     }
@@ -265,7 +265,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
         for (i in 0 until 4) {
             BkPlusNativeAd.loadNativeAd(
                 this,
-                BuildConfig.native_onbroading,
+                BuildConfig.native_onboarding,
                 R.layout.native_large_2,
                 object : BkPlusNativeAdCallback() {
                     override fun onNativeAdLoaded(nativeAd: BkNativeAd) {

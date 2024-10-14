@@ -53,7 +53,7 @@ class FirebaseRemoteConfig @Inject constructor() {
         val appopen_resume = config.getBoolean(Constants.appopen_resume)
         val inter_splash = config.getBoolean(Constants.inter_splash)
         val native_language = config.getBoolean(Constants.native_language)
-        val native_onbroading = config.getBoolean(Constants.native_onbroading)
+        val native_onboarding = config.getBoolean(Constants.native_onboarding)
         val native_welcome = config.getBoolean(Constants.native_welcome)
         val Banner_all = config.getBoolean(Constants.Banner_all)
         val Native_home = config.getBoolean(Constants.Native_home)
@@ -71,7 +71,7 @@ class FirebaseRemoteConfig @Inject constructor() {
         BasePrefers.getPrefsInstance().appopen_resume = appopen_resume
         BasePrefers.getPrefsInstance().inter_splash = inter_splash
         BasePrefers.getPrefsInstance().native_language = native_language
-        BasePrefers.getPrefsInstance().native_onbroading = native_onbroading
+        BasePrefers.getPrefsInstance().native_onboarding = native_onboarding
         BasePrefers.getPrefsInstance().native_welcome = native_welcome
         BasePrefers.getPrefsInstance().Banner_all = Banner_all
         BasePrefers.getPrefsInstance().Native_home = Native_home

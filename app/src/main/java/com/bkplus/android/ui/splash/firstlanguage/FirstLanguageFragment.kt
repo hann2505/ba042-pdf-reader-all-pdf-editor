@@ -12,8 +12,8 @@ import com.ads.bkplus_ads.core.model.BkNativeAd
 import com.bkplus.android.ads.AdsContainer
 import com.bkplus.android.ads.EventTracking
 import com.bkplus.android.ads.TrackingManager
-import com.bkplus.android.common.BaseFragment
 import com.bkplus.android.common.BasePrefers
+import com.bkplus.android.common.fragment.BaseFragment
 import com.bkplus.android.ui.setting.language.LanguageItem
 import com.bkplus.android.ui.setting.language.LanguageViewModel
 import com.bkplus.android.ultis.ContextUtils
@@ -34,7 +34,7 @@ import javax.inject.Inject
 import timber.log.Timber
 
 @AndroidEntryPoint
-class FirstLanguageFragment : BaseFragment<FragmentFirstLanguageBinding>(),
+class FirstLanguageFragment : BaseFragment<FragmentFirstLanguageBinding,LanguageViewModel>(),
     LanguageItem.OnLanguageListener {
     override val layoutId: Int
         get() = R.layout.fragment_first_language
@@ -45,7 +45,7 @@ class FirstLanguageFragment : BaseFragment<FragmentFirstLanguageBinding>(),
     private lateinit var groupLanguage: GroupAdapter<GroupieViewHolder>
     private lateinit var locales: ArrayList<Language>
 
-    private val languageViewModel: LanguageViewModel by viewModels()
+    override val viewModel: LanguageViewModel by viewModels()
     private var newLocale: String? = null
 
     private var canReloadAd = false
@@ -54,7 +54,7 @@ class FirstLanguageFragment : BaseFragment<FragmentFirstLanguageBinding>(),
         super.setupData()
         groupLanguage = GroupAdapter()
         groupLanguage.clear()
-        languageViewModel.groupLocales.clear()
+        viewModel.groupLocales.clear()
         initLanguage()
         showNativeAdIfReady()
     }
@@ -70,7 +70,7 @@ class FirstLanguageFragment : BaseFragment<FragmentFirstLanguageBinding>(),
     override fun setupUI() {
         super.setupUI()
         TrackingManager.tracking(EventTracking.LFO_view)
-        binding.apply {
+        binding?.apply {
             languageSettingRcv.apply {
                 setHasFixedSize(false)
                 requireContext {
@@ -84,10 +84,10 @@ class FirstLanguageFragment : BaseFragment<FragmentFirstLanguageBinding>(),
     override fun setupListener() {
         super.setupListener()
 
-        binding.confirmLanguage.setOnSingleClickListener {
+        binding?.confirmLanguage.setOnSingleClickListener {
             TrackingManager.tracking(EventTracking.language_choose_language_v_click)
             newLocale =
-                languageViewModel.chosenLanguage?.code ?: Locale.getDefault().displayLanguage
+                viewModel.chosenLanguage?.code ?: Locale.getDefault().displayLanguage
             if (newLocale != null) {
                 BasePrefers.getPrefsInstance().locale =
                     newLocale ?: Locale.getDefault().displayLanguage
@@ -107,14 +107,14 @@ class FirstLanguageFragment : BaseFragment<FragmentFirstLanguageBinding>(),
     private fun initLanguage() {
         locales = ContextUtils.getLocalesListFirt(resources)
         locales.forEach {
-            languageViewModel.groupLocales.add(LanguageItem(it, this))
+            viewModel.groupLocales.add(LanguageItem(it, this))
         }
-        groupLanguage.addAll(languageViewModel.groupLocales)
+        groupLanguage.addAll(viewModel.groupLocales)
     }
 
     @SuppressLint("NotifyDataSetChanged")
     override fun onChooseLanguage(language: Language, position: Int) {
-        languageViewModel.chosenLanguage = language
+        viewModel.chosenLanguage = language
         groupLanguage.notifyDataSetChanged()
     }
 
@@ -126,9 +126,9 @@ class FirstLanguageFragment : BaseFragment<FragmentFirstLanguageBinding>(),
     private fun reloadNativeAd() {
         if (BasePrefers.getPrefsInstance().native_language) {
             Timber.d("reload native ad")
-            binding.flAdplaceholderActivity.removeAllViews()
-            binding.shimmerContainerNative1.startShimmer()
-            binding.shimmerContainerNative1.visibility = View.VISIBLE
+            binding?.flAdplaceholderActivity?.removeAllViews()
+            binding?.shimmerContainerNative1?.startShimmer()
+            binding?.shimmerContainerNative1?.visibility = View.VISIBLE
             BkPlusNativeAd.loadNativeAd(
                 activity,
                 BuildConfig.native_language,
@@ -167,15 +167,19 @@ class FirstLanguageFragment : BaseFragment<FragmentFirstLanguageBinding>(),
     }
 
     private fun populateNativeAd(nativeAd: BkNativeAd?) {
-        binding.shimmerContainerNative1.gone()
-        binding.shimmerContainerNative1.stopShimmer()
-        binding.flAdplaceholderActivity.visible()
-        BkPlusNativeAd.populateNativeAd(this, nativeAd, binding.flAdplaceholderActivity)
+        binding?.apply {
+            shimmerContainerNative1.gone()
+            shimmerContainerNative1.stopShimmer()
+            flAdplaceholderActivity.visible()
+            BkPlusNativeAd.populateNativeAd(this@FirstLanguageFragment, nativeAd, flAdplaceholderActivity)
+        }
     }
 
     private fun removeNativeAd() {
-        binding.shimmerContainerNative1.stopShimmer()
-        binding.shimmerContainerNative1.gone()
-        binding.frNativeAds.gone()
+        binding?.apply {
+            shimmerContainerNative1.stopShimmer()
+            shimmerContainerNative1.gone()
+            frNativeAds.gone()
+        }
     }
 }

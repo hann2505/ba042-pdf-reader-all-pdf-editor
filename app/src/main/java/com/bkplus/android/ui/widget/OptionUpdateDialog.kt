@@ -7,7 +7,7 @@ import androidx.core.view.isVisible
 import com.bkplus.android.ultis.Constants
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bumptech.glide.Glide
-import com.harison.core.app.platform.BaseDialogFragment
+import com.bkplus.android.common.dialog.BaseDialogFragment
 import com.harrison.myapplication.R
 import com.harrison.myapplication.databinding.DialogForceUpdateBinding
 

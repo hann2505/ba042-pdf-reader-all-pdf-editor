@@ -1,4 +1,4 @@
-package com.bkplus.android.common
+package com.bkplus.android.common.fragment
 
 import android.content.Context
 import android.os.Bundle
@@ -8,41 +8,46 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.annotation.LayoutRes
 import androidx.databinding.DataBindingUtil
+import androidx.databinding.ViewDataBinding
 import androidx.fragment.app.Fragment
-import androidx.viewbinding.ViewBinding
+import com.bkplus.android.common.activity.BaseActivityNotRequireVM
 import timber.log.Timber
 
-abstract class BaseFragment<T : ViewBinding> : Fragment() {
+@Deprecated(
+    message = "BaseFragmentNotRequireVM is deprecated, use BaseFragment instead.",
+    replaceWith = ReplaceWith("BaseFragment"),
+    level = DeprecationLevel.WARNING
+)
+abstract class BaseFragmentNotRequireVM<T : ViewDataBinding> : Fragment() {
+    @get:LayoutRes
+    protected abstract val layoutId: Int
+    protected var binding: T? = null
+
+    protected open fun setupUI() {}
+    protected open fun setupData() {}
+    protected open fun setupListener() {}
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        _binding = DataBindingUtil.inflate(inflater, layoutId, container, false)
-        return binding.root
+        binding = DataBindingUtil.inflate(inflater, layoutId, container, false)
+        return binding?.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        Timber.tag("----onCreate:").d(this.javaClass.simpleName)
+        Timber.tag("----onCreated:").d(this.javaClass.simpleName)
         setupData()
         setupUI()
         setupListener()
     }
 
-    @get:LayoutRes
-    protected abstract val layoutId: Int
-    private var _binding: T? = null
-    protected val binding get() = _binding!!
-
     override fun onResume() {
         Timber.tag("----onResume:").d(this.javaClass.simpleName)
         super.onResume()
     }
-
-    protected open fun setupUI() {}
-    protected open fun setupData() {}
-    protected open fun setupListener() {}
     fun requireContext(action: (nonNullContext: Context) -> Unit) {
         context?.let(action)
     }
@@ -58,9 +63,20 @@ abstract class BaseFragment<T : ViewBinding> : Fragment() {
         }
     }
 
+    fun showHideLoading(isShow: Boolean) {
+        if (activity != null && activity is BaseActivityNotRequireVM<*>) {
+            if (isShow) {
+                (activity as BaseActivityNotRequireVM<*>?)!!.showLoading()
+            } else {
+                (activity as BaseActivityNotRequireVM<*>?)!!.hiddenLoading()
+            }
+        }
+    }
+
     override fun onDestroy() {
         super.onDestroy()
-        _binding = null
+        binding?.unbind()
+        binding = null
         Timber.tag("----onDestroy:").d(this.javaClass.simpleName)
     }
 }

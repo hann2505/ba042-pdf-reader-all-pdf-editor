@@ -6,27 +6,32 @@ import android.widget.ImageView
 import com.bumptech.glide.Glide
 import java.io.File
 
-fun ImageView.loadImage(uri: Uri?) {
-    if (uri == null) return
+fun ImageView?.loadImage(uri: Uri?) {
+    if (uri == null || this == null) return
     Glide.with(this).load(uri).into(this)
 }
 
-fun ImageView.loadImage(string: String?) {
+fun ImageView?.loadImage(string: String?) {
+    if (string == null || this == null) return
     Glide.with(this).load(string).into(this)
 }
 
-fun ImageView.loadImage(file: File) {
+fun ImageView?.loadImage(file: File?) {
+    if (file == null || this == null) return
     Glide.with(this).load(file).into(this)
 }
-fun View.gone() {
+fun View?.gone() {
+    if (this == null) return
     if (visibility != View.GONE) visibility = View.GONE
 }
 
-fun View.visible() {
+fun View?.visible() {
+    if (this == null) return
     if (visibility != View.VISIBLE) visibility = View.VISIBLE
 }
 
-fun View.invisible() {
+fun View?.invisible() {
+    if (this == null) return
     if (visibility != View.INVISIBLE) visibility = View.INVISIBLE
 }
 

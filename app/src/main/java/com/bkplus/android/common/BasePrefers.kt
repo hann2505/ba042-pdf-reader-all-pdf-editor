@@ -62,9 +62,9 @@ class BasePrefers(private val context: Context) {
     var native_language
         get() = mPrefs.getBoolean(getPrefName(Constants.native_language), true) && BkPlusAdConsent.isCMPConsented(context)
         set(value) = mPrefs.edit { putBoolean(getPrefName(Constants.native_language), value) }
-    var native_onbroading
-        get() = mPrefs.getBoolean(getPrefName(Constants.native_onbroading), true) && BkPlusAdConsent.isCMPConsented(context)
-        set(value) = mPrefs.edit { putBoolean(getPrefName(Constants.native_onbroading), value) }
+    var native_onboarding
+        get() = mPrefs.getBoolean(getPrefName(Constants.native_onboarding), true) && BkPlusAdConsent.isCMPConsented(context)
+        set(value) = mPrefs.edit { putBoolean(getPrefName(Constants.native_onboarding), value) }
     var native_welcome
         get() = mPrefs.getBoolean(getPrefName(Constants.native_welcome), true) && BkPlusAdConsent.isCMPConsented(context)
         set(value) = mPrefs.edit { putBoolean(getPrefName(Constants.native_welcome), value) }

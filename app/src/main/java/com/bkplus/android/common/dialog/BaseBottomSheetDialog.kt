@@ -1,7 +1,6 @@
-package com.harison.core.app.platform
+package com.bkplus.android.common.dialog
 
 import android.os.Bundle
-import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -10,13 +9,12 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.databinding.DataBindingUtil
 import androidx.databinding.ViewDataBinding
-import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.FragmentManager
+import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import timber.log.Timber
 
-abstract class BaseDialogFragment<T : ViewDataBinding> : DialogFragment() {
+abstract class BaseBottomSheetDialog<T : ViewDataBinding> : BottomSheetDialogFragment() {
     val mTag: String = this.javaClass.simpleName
-    var isFullWidth = true
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -36,22 +34,10 @@ abstract class BaseDialogFragment<T : ViewDataBinding> : DialogFragment() {
                 controller.systemBarsBehavior =
                     WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
             }
-            if (isFullWidth) {
-                val width = ViewGroup.LayoutParams.MATCH_PARENT
-                val height = ViewGroup.LayoutParams.WRAP_CONTENT
-                it.setGravity(Gravity.CENTER_VERTICAL)
-                it.setLayout(width, height)
-            }
-
         }
         setupData()
         setupUI()
         setupListener()
-    }
-
-    override fun onResume() {
-        super.onResume()
-        Timber.tag("----screen:").d(this.javaClass.simpleName)
     }
 
     protected abstract val layoutId: Int
@@ -60,10 +46,18 @@ abstract class BaseDialogFragment<T : ViewDataBinding> : DialogFragment() {
     protected open fun setupUI() {}
     protected open fun setupData() {}
     protected open fun setupListener() {}
+
+    override fun show(manager: FragmentManager, tag: String?) {
+        try {
+            val fragmentTransaction = manager.beginTransaction()
+            fragmentTransaction.add(this, mTag)
+            fragmentTransaction.commit()
+        } catch (e: Exception) {
+            Timber.d("Show Dialog Error: $mTag")
+        }
+    }
+
     fun show(manager: FragmentManager) {
-        if (this.isAdded) {
-            return
-        } else Timber.e("$mTag isAdded")
         try {
             val fragmentTransaction = manager.beginTransaction()
             fragmentTransaction.add(this, mTag)

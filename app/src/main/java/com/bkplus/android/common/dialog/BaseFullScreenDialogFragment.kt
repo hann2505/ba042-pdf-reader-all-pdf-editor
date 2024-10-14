@@ -1,4 +1,4 @@
-package com.bkplus.android.common
+package com.bkplus.android.common.dialog
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -9,12 +9,19 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.databinding.DataBindingUtil
 import androidx.databinding.ViewDataBinding
+import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.FragmentManager
-import com.google.android.material.bottomsheet.BottomSheetDialogFragment
+import com.harrison.myapplication.R
 import timber.log.Timber
 
-abstract class BaseBottomSheetDialog<T : ViewDataBinding> : BottomSheetDialogFragment() {
-    val mTag: String = this.javaClass.simpleName
+abstract class BaseFullScreenDialogFragment<T : ViewDataBinding> : DialogFragment() {
+    open val mTag: String = this.javaClass.simpleName
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setStyle(STYLE_NORMAL, R.style.FullscreenDialogTheme)
+    }
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -40,24 +47,21 @@ abstract class BaseBottomSheetDialog<T : ViewDataBinding> : BottomSheetDialogFra
         setupListener()
     }
 
+    override fun onResume() {
+        super.onResume()
+        Timber.tag("----screen:").d(this.javaClass.simpleName)
+    }
+
     protected abstract val layoutId: Int
     protected lateinit var binding: T
 
     protected open fun setupUI() {}
     protected open fun setupData() {}
     protected open fun setupListener() {}
-
-    override fun show(manager: FragmentManager, tag: String?) {
-        try {
-            val fragmentTransaction = manager.beginTransaction()
-            fragmentTransaction.add(this, mTag)
-            fragmentTransaction.commit()
-        } catch (e: Exception) {
-            Timber.d("Show Dialog Error: $mTag")
-        }
-    }
-
     fun show(manager: FragmentManager) {
+        if (this.isAdded) {
+            return
+        } else Timber.e("$mTag isAdded")
         try {
             val fragmentTransaction = manager.beginTransaction()
             fragmentTransaction.add(this, mTag)

@@ -28,7 +28,7 @@ class WelcomeAdapter : RecyclerView.Adapter<WelcomeAdapter.WelcomeViewHolder>() 
 
     inner class WelcomeViewHolder(private val binding: ItemRecyclerWelcomeBinding) : RecyclerView.ViewHolder(binding.root) {
         fun bind(item: Category) {
-            binding.apply {
+            binding?.apply {
                 Glide.with(root.context).load(item.icon).into(binding.image)
                 name.text = item.name
                 selectedView.isVisible = item.isSelected

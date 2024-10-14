@@ -1,4 +1,4 @@
-package com.harison.core.app.platform
+package com.bkplus.android.common.adapter
 
 import androidx.databinding.ViewDataBinding
 import androidx.recyclerview.widget.RecyclerView

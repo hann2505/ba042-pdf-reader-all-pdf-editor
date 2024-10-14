@@ -1,15 +1,13 @@
 package com.bkplus.android.ui.main.home
 
 import android.os.Bundle
+import android.util.Log
 import androidx.fragment.app.activityViewModels
 import com.bkplus.android.ads.AdsContainer
-import com.bkplus.android.ads.EventTracking
-import com.bkplus.android.ads.TrackingManager
-import com.bkplus.android.common.BaseFragment
+import com.bkplus.android.common.fragment.BaseFragmentNotRequireVM
 import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.ui.widget.ForceUpdateDialog
 import com.bkplus.android.ultis.findNavControllerSafely
-import com.bkplus.android.ultis.safeNavigate
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.harrison.myapplication.BuildConfig
 import com.harrison.myapplication.R
@@ -20,7 +18,7 @@ import javax.inject.Inject
 import kotlin.math.max
 
 @AndroidEntryPoint
-class HomeFragment : BaseFragment<FragmentHomeBinding>() {
+class HomeFragment : BaseFragmentNotRequireVM<FragmentHomeBinding>() {
 
     @Inject
     lateinit var adsContainer: AdsContainer
@@ -50,10 +48,13 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
 
     override fun setupListener() {
         super.setupListener()
-        binding.apply {
+        binding?.apply {
         buttonSetting.setOnSingleClickListener {
             findNavControllerSafely()?.navigate(R.id.languageFragment)
         }
+            btnPetTrans.setOnSingleClickListener {
+                Log.d("------","btnPetTrans")
+            }
         }
     }
 

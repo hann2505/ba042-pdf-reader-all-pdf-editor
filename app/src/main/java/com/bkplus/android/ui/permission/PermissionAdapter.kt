@@ -34,7 +34,7 @@ class PermissionAdapter : RecyclerView.Adapter<PermissionAdapter.PermissionViewH
     inner class PermissionViewHolder(private val binding: ItemPermissionBinding) :
         RecyclerView.ViewHolder(binding.root) {
         fun bind(item: Permission) {
-            binding.apply {
+            binding?.apply {
                 icPermission.setImageResource(item.iconRes)
                 tvDescription.setText(item.descriptionRes)
                 tvTitle.setText(item.titleRes)
@@ -52,7 +52,7 @@ class PermissionAdapter : RecyclerView.Adapter<PermissionAdapter.PermissionViewH
         }
 
         fun updateAllowedState(item: Permission) {
-            binding.apply {
+            binding?.apply {
                 btnAllow.isVisible = !item.isPermissionGranted(root.context)
             }
         }

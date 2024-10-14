@@ -1,4 +1,4 @@
-package com.harison.core.app.platform
+package com.bkplus.android.common.adapter
 
 import android.view.LayoutInflater
 import android.view.View
@@ -9,7 +9,7 @@ import androidx.recyclerview.widget.RecyclerView
 import androidx.viewbinding.ViewBinding
 
 abstract class BaseRecyclerViewAdapter<T, VB : ViewBinding> :
-    RecyclerView.Adapter<BaseRecyclerViewAdapter.BaseViewHolder<VB,T>>() {
+    RecyclerView.Adapter<BaseRecyclerViewAdapter.BaseViewHolder<VB, T>>() {
 
     var items = arrayListOf<T>()
     var listener: ((view: View, item: T, position: Int) -> Unit)? = null

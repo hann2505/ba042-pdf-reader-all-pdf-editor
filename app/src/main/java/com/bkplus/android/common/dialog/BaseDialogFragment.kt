@@ -1,6 +1,7 @@
-package com.bkplus.android.common
+package com.bkplus.android.common.dialog
 
 import android.os.Bundle
+import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -11,17 +12,11 @@ import androidx.databinding.DataBindingUtil
 import androidx.databinding.ViewDataBinding
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.FragmentManager
-import com.harrison.myapplication.R
 import timber.log.Timber
 
-abstract class BaseFullScreenDialogFragment<T : ViewDataBinding> : DialogFragment() {
-    open val mTag: String = this.javaClass.simpleName
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        setStyle(STYLE_NORMAL, R.style.FullscreenDialogTheme)
-    }
-
+abstract class BaseDialogFragment<T : ViewDataBinding> : DialogFragment() {
+    val mTag: String = this.javaClass.simpleName
+    var isFullWidth = true
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -41,6 +36,13 @@ abstract class BaseFullScreenDialogFragment<T : ViewDataBinding> : DialogFragmen
                 controller.systemBarsBehavior =
                     WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
             }
+            if (isFullWidth) {
+                val width = ViewGroup.LayoutParams.MATCH_PARENT
+                val height = ViewGroup.LayoutParams.WRAP_CONTENT
+                it.setGravity(Gravity.CENTER_VERTICAL)
+                it.setLayout(width, height)
+            }
+
         }
         setupData()
         setupUI()

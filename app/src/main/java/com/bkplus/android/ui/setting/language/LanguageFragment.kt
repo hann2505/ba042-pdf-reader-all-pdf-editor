@@ -6,7 +6,7 @@ import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.bkplus.android.common.BaseFragment
+import com.bkplus.android.common.fragment.BaseFragmentNotRequireVM
 import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.ultis.Constants.en
 import com.bkplus.android.ultis.ContextUtils
@@ -18,7 +18,7 @@ import com.xwray.groupie.GroupAdapter
 import com.xwray.groupie.GroupieViewHolder
 import java.util.Locale
 
-class LanguageFragment : BaseFragment<FragmentLanguageBinding>(), LanguageItem.OnLanguageListener {
+class LanguageFragment : BaseFragmentNotRequireVM<FragmentLanguageBinding>(), LanguageItem.OnLanguageListener {
 
     override val layoutId: Int
         get() = R.layout.fragment_language
@@ -38,7 +38,7 @@ class LanguageFragment : BaseFragment<FragmentLanguageBinding>(), LanguageItem.O
 
     override fun setupUI() {
         super.setupUI()
-        binding.apply {
+        binding?.apply {
             languageSettingRcv.apply {
                 setHasFixedSize(false)
                 requireContext {
@@ -52,7 +52,7 @@ class LanguageFragment : BaseFragment<FragmentLanguageBinding>(), LanguageItem.O
     override fun setupListener() {
         super.setupListener()
 
-        binding.confirmLanguage.setOnSingleClickListener {
+        binding?.confirmLanguage.setOnSingleClickListener {
             newLocale = languageViewModel.chosenLanguage?.code ?: Locale.getDefault().displayLanguage
             val locale = BasePrefers.getPrefsInstance().locale
             if (locale != newLocale) {
@@ -61,7 +61,7 @@ class LanguageFragment : BaseFragment<FragmentLanguageBinding>(), LanguageItem.O
             refreshLayout()
         }
 
-        binding.backBtn.setOnSingleClickListener {
+        binding?.backBtn.setOnSingleClickListener {
             findNavController().navigateUp()
         }
     }
