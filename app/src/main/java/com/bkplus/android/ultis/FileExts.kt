@@ -1,7 +1,8 @@
 package com.bkplus.android.ultis
 
-import java.io.File
+import android.os.Environment
 import timber.log.Timber
+import java.io.File
 
 fun String.deleteFileIfExist() {
     try {
@@ -10,4 +11,9 @@ fun String.deleteFileIfExist() {
     } catch (e: Exception) {
         Timber.tag("FileException").e(e)
     }
+}
+fun getDownloadDir(childDir: String? = null): File {
+    val downloadDir =
+        Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
+    return if (childDir != null) File(downloadDir, childDir) else downloadDir
 }

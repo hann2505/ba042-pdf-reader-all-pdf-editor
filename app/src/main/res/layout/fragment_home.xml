@@ -15,9 +15,10 @@
             android:text="Pet Translation" />
 
         <Button
+            android:id="@+id/btnUploadFile"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Pet Game" />
+            android:text="UploadFile" />
 
         <Button
             android:layout_width="wrap_content"

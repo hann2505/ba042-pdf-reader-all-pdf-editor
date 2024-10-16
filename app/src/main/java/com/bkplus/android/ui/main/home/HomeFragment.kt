@@ -1,30 +1,36 @@
 package com.bkplus.android.ui.main.home
 
 import android.os.Bundle
+import android.os.Environment
 import android.util.Log
-import androidx.fragment.app.activityViewModels
+import androidx.fragment.app.viewModels
 import com.bkplus.android.ads.AdsContainer
-import com.bkplus.android.common.fragment.BaseFragmentNotRequireVM
-import com.bkplus.android.common.BasePrefers
+import com.bkplus.android.common.fragment.BaseFragment
+import com.bkplus.android.core.ffmeg.AudioEffect
+import com.bkplus.android.core.ffmeg.Effect
+import com.bkplus.android.core.ffmeg.EffectBuilder
+import com.bkplus.android.core.mediaplayer.MediaPlayerHelper
 import com.bkplus.android.ui.widget.ForceUpdateDialog
-import com.bkplus.android.ultis.findNavControllerSafely
 import com.bkplus.android.ultis.setOnSingleClickListener
-import com.harrison.myapplication.BuildConfig
+import com.bkplus.android.ultis.setupShowForceUpdate
 import com.harrison.myapplication.R
 import com.harrison.myapplication.databinding.FragmentHomeBinding
 import com.qrcode.ai.app.ui.main.widget.OptionUpdateDialog
 import dagger.hilt.android.AndroidEntryPoint
+import java.io.File
 import javax.inject.Inject
-import kotlin.math.max
+import kotlin.random.Random
 
 @AndroidEntryPoint
-class HomeFragment : BaseFragmentNotRequireVM<FragmentHomeBinding>() {
+class HomeFragment : BaseFragment<FragmentHomeBinding, HomeViewModel>() {
 
+    @Inject
+    lateinit var mediaPlayerHelper: MediaPlayerHelper
     @Inject
     lateinit var adsContainer: AdsContainer
     override val layoutId: Int
         get() = R.layout.fragment_home
-    private val viewModel: HomeViewModel by activityViewModels()
+    override val viewModel: HomeViewModel by viewModels()
 
     companion object {
         fun newInstance(): HomeFragment {
@@ -39,69 +45,49 @@ class HomeFragment : BaseFragmentNotRequireVM<FragmentHomeBinding>() {
 
     override fun setupUI() {
         super.setupUI()
-        setupShowForceUpdate()
-    }
-
-    override fun setupData() {
-        super.setupData()
-    }
-
-    override fun setupListener() {
-        super.setupListener()
-        binding?.apply {
-        buttonSetting.setOnSingleClickListener {
-            findNavControllerSafely()?.navigate(R.id.languageFragment)
-        }
-            btnPetTrans.setOnSingleClickListener {
-                Log.d("------","btnPetTrans")
-            }
-        }
-    }
-
-    private fun setupShowForceUpdate() {
-        when (compareVersions(BasePrefers.getPrefsInstance().app_version_latest.toString())) {
-            0, -1 -> return
-        }
-        when (compareVersions(BasePrefers.getPrefsInstance().app_version_force_update.toString())) {
-            1 -> {
+        setupShowForceUpdate(
+            onShowForceUpdate = {
                 val dialog = ForceUpdateDialog()
                 dialog.isCancelable = false
                 dialog.show(childFragmentManager, null)
-            }
-
-            0, -1 -> {
+            },
+            onShowOptionUpdate = {
                 if (isShowDialogForceUpdate == true) {
                     OptionUpdateDialog().show(childFragmentManager, null)
                     isShowDialogForceUpdate = false
                 }
             }
-        }
+        )
     }
 
-    private fun compareVersions(versionA: String): Int {
-        val versionTokensA = versionA.split("\\.".toRegex()).dropLastWhile { it.isEmpty() }
-            .toTypedArray()
-        val versionTokensB =
-            BuildConfig.VERSION_NAME.split("\\.".toRegex()).dropLastWhile { it.isEmpty() }
-                .toTypedArray()
-        val versionNumbersA: MutableList<Int> = ArrayList()
-        val versionNumbersB: MutableList<Int> = ArrayList()
-        for (versionToken in versionTokensA) {
-            versionNumbersA.add(versionToken.toInt())
-        }
-        for (versionToken in versionTokensB) {
-            versionNumbersB.add(versionToken.toInt())
-        }
-        val versionASize = versionNumbersA.size
-        val versionBSize = versionNumbersB.size
-        val maxSize = max(versionASize, versionBSize)
-        for (i in 0 until maxSize) {
-            if ((if (i < versionASize) versionNumbersA[i] else 0) > (if (i < versionBSize) versionNumbersB[i] else 0)) {
-                return 1
-            } else if ((if (i < versionASize) versionNumbersA[i] else 0) < (if (i < versionBSize) versionNumbersB[i] else 0)) {
-                return -1
+    override fun setupData() {
+        super.setupData()
+/*        val downloadDir =
+            Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
+        val outPutFile = File(downloadDir, "bkplus.mp3")
+        AudioEffect.getInstance().applyEffect(
+            inputFile = ,
+            outputFile = outPutFile,
+            effect = EffectBuilder.getEffect(Effect.ROBOT),
+            onSuccess = {
+                Log.d("----hungnv onSuccess", it.absolutePath)
+                mediaPlayerHelper.bindLifecycle(lifecycle)
+                mediaPlayerHelper.playAudio(it)
+            },
+            onError = {
+                Log.d("----hungnv onError", it)
+            },
+            onShowLoading = {
+                Log.d("----hungnv onShowLoading", it.toString())
+            }
+        )*/
+    }
+
+    override fun setupListener() {
+        super.setupListener()
+        binding?.apply {
+            btnUploadFile.setOnSingleClickListener {
             }
         }
-        return 0
     }
 }
