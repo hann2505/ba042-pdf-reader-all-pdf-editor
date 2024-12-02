@@ -2,7 +2,7 @@ package com.bkplus.android.ui.setting.language
 
 import android.view.View
 import com.bkplus.android.ads.EventTracking
-import com.bkplus.android.ads.TrackingManager
+import com.bkplus.android.ads.tracking
 import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.ultis.Language
 import com.bkplus.android.ultis.setOnSingleClickListener
@@ -36,7 +36,7 @@ class LanguageItem(
         viewBinding.root.setOnSingleClickListener {
             onLanguageListener.onChooseLanguage(language, position)
             viewBinding.checkbox.setImageResource(R.drawable.ic_check)
-            TrackingManager.tracking(EventTracking.language_choose_language_click)
+            tracking(EventTracking.language_choose_language_click)
         }
     }
 }

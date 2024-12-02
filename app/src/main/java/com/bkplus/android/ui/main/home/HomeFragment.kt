@@ -1,14 +1,9 @@
 package com.bkplus.android.ui.main.home
 
 import android.os.Bundle
-import android.os.Environment
-import android.util.Log
 import androidx.fragment.app.viewModels
 import com.bkplus.android.ads.AdsContainer
 import com.bkplus.android.common.fragment.BaseFragment
-import com.bkplus.android.core.ffmeg.AudioEffect
-import com.bkplus.android.core.ffmeg.Effect
-import com.bkplus.android.core.ffmeg.EffectBuilder
 import com.bkplus.android.core.mediaplayer.MediaPlayerHelper
 import com.bkplus.android.ui.widget.ForceUpdateDialog
 import com.bkplus.android.ultis.setOnSingleClickListener
@@ -17,9 +12,7 @@ import com.harrison.myapplication.R
 import com.harrison.myapplication.databinding.FragmentHomeBinding
 import com.qrcode.ai.app.ui.main.widget.OptionUpdateDialog
 import dagger.hilt.android.AndroidEntryPoint
-import java.io.File
 import javax.inject.Inject
-import kotlin.random.Random
 
 @AndroidEntryPoint
 class HomeFragment : BaseFragment<FragmentHomeBinding, HomeViewModel>() {

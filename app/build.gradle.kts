@@ -45,15 +45,15 @@ android {
     }
 
     applicationVariants.all {
+        val outputFileName = rootProject.name +
+                "_v${versionName}(${versionCode})" +
+                "_${SimpleDateFormat("dd.MM.yyyy", Locale.US).format(Date())}"+
+                "_${buildType.name}"
         outputs.all {
-            (this as BaseVariantOutputImpl).outputFileName =
-                "Base_App_v${versionName}(${versionCode})_${
-                    SimpleDateFormat(
-                        "dd.MM.yyyy",
-                        Locale.US
-                    ).format(Date())
-                }.apk"
+            val output = this as? BaseVariantOutputImpl
+            output?.outputFileName = "${outputFileName}.apk"
         }
+        setProperty("archivesBaseName", outputFileName)
     }
 
     signingConfigs {
@@ -193,10 +193,13 @@ dependencies {
     ksp(libs.androidx.room.compiler)
     implementation(libs.androidx.room.ktx)
 
+    implementation(libs.dataStore)
+    implementation(libs.dataStore.preferences)
+
     //BK Ads Lib
     implementation(libs.library)
 
-    //Appsflyer
+/*    //Appsflyer
     implementation(libs.adrevenue)
     // https://mvnrepository.com/artifact/com.appsflyer/af-android-sdk
     implementation(libs.af.android.sdk)
@@ -210,7 +213,7 @@ dependencies {
     implementation (libs.installreferrer)
     // Add the following if you are using the Adjust SDK inside web views on your app
     implementation(libs.adjust.android.webbridge)
-    implementation(libs.play.services.appset)
+    implementation(libs.play.services.appset)*/
 
     //Mediation Ads
     implementation(libs.applovin)
@@ -220,9 +223,6 @@ dependencies {
     implementation(libs.mintegral)
     implementation(libs.pangle)
     implementation(libs.fresco)
-
-    //
-    implementation(libs.mobile.ffmpeg.full.gpl)
 }
 tasks.register<GradleBuild>("distributionDev") {
     println("Task Distribution for Dev env")

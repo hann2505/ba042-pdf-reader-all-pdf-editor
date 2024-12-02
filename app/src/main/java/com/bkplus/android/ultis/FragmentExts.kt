@@ -16,9 +16,13 @@ fun <T> Fragment.setNavigationResult(key: String = this.javaClass.simpleName, re
 fun <T> Fragment.removeNavigationResult(key: String = this.javaClass.simpleName) {
     findNavController().currentBackStackEntry?.savedStateHandle?.remove<T>(key)
 }
-fun NavController.safeNavigate(direction: NavDirections, bundle: Bundle? = Bundle()) {
+fun NavController.safeNavigate(direction: NavDirections, bundle: Bundle? = null) {
     currentDestination?.getAction(direction.actionId)?.run {
-        navigate(direction.actionId, bundle)
+        if (bundle == null) {
+            navigate(direction)
+        } else {
+            navigate(direction.actionId, bundle)
+        }
     }
 }
 
@@ -34,6 +38,6 @@ fun Fragment.findNavControllerSafely(): NavController? {
     }
 }
 
-fun Fragment.safeNavigate(direction: NavDirections, bundle: Bundle? = Bundle()) {
+fun Fragment.safeNavigate(direction: NavDirections, bundle: Bundle? = null) {
     findNavControllerSafely()?.safeNavigate(direction, bundle)
 }

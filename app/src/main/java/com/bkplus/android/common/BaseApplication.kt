@@ -5,9 +5,10 @@ import android.os.Process
 import com.ads.bkplus_ads.core.BkPlusAdmobApplication
 import com.ads.bkplus_ads.core.adjust_sdk.AdjustTracking
 import com.bkplus.android.MainActivity
-import com.bkplus.android.ads.TrackingManager
+
 import com.bkplus.android.ultis.Constants
 import com.facebook.drawee.backends.pipeline.Fresco
+import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.harison.core.app.utils.timber.CrashlyticsTree
 import com.harison.core.app.utils.timber.MyDebugTree
 import com.harrison.myapplication.BuildConfig
@@ -28,9 +29,6 @@ class BaseApplication : BkPlusAdmobApplication() {
         BasePrefers.initPrefs(applicationContext)
         fetchRemoteConfig()
         setupTimber()
-        TrackingManager.init(this)
-        initAdjust(BuildConfig.DEBUG, Constants.adjust_token)
-        AdjustTracking.setRevenueToken(Constants.ads_revenue)
         if (BuildConfig.DEBUG.not()) handleException()
     }
 
@@ -60,6 +58,8 @@ class BaseApplication : BkPlusAdmobApplication() {
 
     private fun handleException() {
         Thread.setDefaultUncaughtExceptionHandler { _, throwable ->
+            FirebaseCrashlytics.getInstance().log("handleException : ${throwable.message}")
+            FirebaseCrashlytics.getInstance().recordException(throwable)
             Timber.tag("MyApp").e(throwable, "Uncaught exception: %s", throwable.message)
             val intent = Intent(this, MainActivity::class.java)
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)

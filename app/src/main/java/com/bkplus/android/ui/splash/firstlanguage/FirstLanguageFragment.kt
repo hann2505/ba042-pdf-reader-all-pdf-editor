@@ -11,15 +11,16 @@ import com.ads.bkplus_ads.core.callforward.BkPlusNativeAd
 import com.ads.bkplus_ads.core.model.BkNativeAd
 import com.bkplus.android.ads.AdsContainer
 import com.bkplus.android.ads.EventTracking
-import com.bkplus.android.ads.TrackingManager
+import com.bkplus.android.ads.tracking
 import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.common.fragment.BaseFragment
 import com.bkplus.android.ui.setting.language.LanguageItem
 import com.bkplus.android.ui.setting.language.LanguageViewModel
 import com.bkplus.android.ultis.ContextUtils
 import com.bkplus.android.ultis.Language
-import com.bkplus.android.ultis.MyContextWrapper
+import com.bkplus.android.ultis.LocaleManager
 import com.bkplus.android.ultis.gone
+import com.bkplus.android.ultis.safeNavigate
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.visible
 import com.google.android.gms.ads.LoadAdError
@@ -69,7 +70,7 @@ class FirstLanguageFragment : BaseFragment<FragmentFirstLanguageBinding,Language
 
     override fun setupUI() {
         super.setupUI()
-        TrackingManager.tracking(EventTracking.LFO_view)
+        tracking(EventTracking.LFO_view)
         binding?.apply {
             languageSettingRcv.apply {
                 setHasFixedSize(false)
@@ -85,18 +86,16 @@ class FirstLanguageFragment : BaseFragment<FragmentFirstLanguageBinding,Language
         super.setupListener()
 
         binding?.confirmLanguage.setOnSingleClickListener {
-            TrackingManager.tracking(EventTracking.language_choose_language_v_click)
+            tracking(EventTracking.language_choose_language_v_click)
             newLocale =
                 viewModel.chosenLanguage?.code ?: Locale.getDefault().displayLanguage
             if (newLocale != null) {
                 BasePrefers.getPrefsInstance().locale =
                     newLocale ?: Locale.getDefault().displayLanguage
-                requireContext {
-                    val wrapContext = MyContextWrapper.wrap(
-                        it, newLocale!!
-                    )
+                requireContext { context ->
+                    val wrapper = LocaleManager(context).setNewLocale(context, newLocale!!)
                     resources.updateConfiguration(
-                        wrapContext.resources.configuration, wrapContext.resources.displayMetrics
+                        wrapper.resources.configuration, wrapper.resources.displayMetrics
                     )
                 }
             }
@@ -120,7 +119,7 @@ class FirstLanguageFragment : BaseFragment<FragmentFirstLanguageBinding,Language
 
     private fun goToOnboarding() {
         BasePrefers.getPrefsInstance().newUser = false
-        findNavController().navigate(R.id.onboardFragment)
+        safeNavigate(FirstLanguageFragmentDirections.actionFirstLanguageFragmentToOnboardFragment())
     }
 
     private fun reloadNativeAd() {
@@ -146,7 +145,7 @@ class FirstLanguageFragment : BaseFragment<FragmentFirstLanguageBinding,Language
 
                     override fun onAdClicked() {
                         super.onAdClicked()
-                        TrackingManager.tracking(EventTracking.click_ads_native_language)
+                        tracking(EventTracking.click_ads_native_language)
                     }
                 })
         }

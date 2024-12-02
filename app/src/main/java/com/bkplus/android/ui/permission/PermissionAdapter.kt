@@ -1,12 +1,11 @@
-package com.harison.core.app.ui.main.ui.permission
+package com.bkplus.android.ui.permission
 
 import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import android.view.animation.AnimationUtils
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
-import com.harrison.myapplication.R
+import com.harison.core.app.ui.main.ui.permission.Permission
 import com.harrison.myapplication.databinding.ItemPermissionBinding
 
 class PermissionAdapter : RecyclerView.Adapter<PermissionAdapter.PermissionViewHolder>() {

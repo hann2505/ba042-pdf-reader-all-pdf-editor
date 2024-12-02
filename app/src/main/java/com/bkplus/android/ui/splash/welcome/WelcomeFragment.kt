@@ -4,7 +4,7 @@ import androidx.core.content.ContextCompat
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.bkplus.android.ads.EventTracking
-import com.bkplus.android.ads.TrackingManager
+import com.bkplus.android.ads.tracking
 import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.common.fragment.BaseFragment
 import com.bkplus.android.ultis.setOnSingleClickListener
@@ -22,7 +22,7 @@ class WelcomeFragment : BaseFragment<FragmentWelcomeBinding, WelcomeViewModel>()
 
     override fun setupUI() {
         super.setupUI()
-        TrackingManager.tracking(EventTracking.welcome)
+        tracking(EventTracking.welcome)
         context?.let {
             binding?.continueButton?.apply {
                 backgroundTintList =
@@ -63,7 +63,7 @@ class WelcomeFragment : BaseFragment<FragmentWelcomeBinding, WelcomeViewModel>()
         super.setupListener()
         binding?.apply {
             continueButton.setOnSingleClickListener {
-                TrackingManager.tracking(EventTracking.welcome_next)
+                tracking(EventTracking.welcome_next)
                 if (adapter.hasSelectedItem()) {
                     goToHome()
                 }

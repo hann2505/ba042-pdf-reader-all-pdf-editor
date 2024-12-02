@@ -7,6 +7,7 @@ import com.bkplus.android.common.fragment.BaseFragmentNotRequireVM
 import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.common.adapter.BaseViewPagerAdapter
 import com.bkplus.android.ultis.orZero
+import com.bkplus.android.ultis.safeNavigate
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.harrison.myapplication.R
 import com.harrison.myapplication.databinding.FragmentOnboardBinding
@@ -154,6 +155,6 @@ class OnboardFragment : BaseFragmentNotRequireVM<FragmentOnboardBinding>() {
 
     private fun gotoWelcome() {
         BasePrefers.getPrefsInstance().doneOnboard = true
-        findNavController().navigate(R.id.welcomeFragment)
+        safeNavigate(OnboardFragmentDirections.actionOnboardFragmentToWelcomeFragment())
     }
 }

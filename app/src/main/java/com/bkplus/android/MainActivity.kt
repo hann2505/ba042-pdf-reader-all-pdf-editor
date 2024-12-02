@@ -14,7 +14,6 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
-import com.adjust.sdk.Adjust
 import com.ads.bkplus_ads.core.callback.BkPlusAdConsentCallback
 import com.ads.bkplus_ads.core.callback.BkPlusAdmobInterstitialSplashCallback
 import com.ads.bkplus_ads.core.callback.BkPlusNativeAdCallback
@@ -112,9 +111,6 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
 
     @SuppressLint("MissingSuperCall")
     override fun onBackPressed() {
-        Adjust.getGoogleAdId(this) {
-            Log.d("Adjust", "Google Ad Id: $it")
-        }
         when (navController?.currentDestination?.id) {
             R.id.splashFragment,
             R.id.homeFragment,

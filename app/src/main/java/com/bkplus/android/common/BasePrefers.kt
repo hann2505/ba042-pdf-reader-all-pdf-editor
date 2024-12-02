@@ -15,7 +15,6 @@ class BasePrefers(private val context: Context) {
     private val prefsNewUser = "prefsNewUser${BuildConfig.VERSION_NAME}"
     private val prefsOnBoard = "prefsOnBoard${BuildConfig.VERSION_NAME}"
     private val prefsWelcome = "prefsWelcome${BuildConfig.VERSION_NAME}"
-    private val prefsLocale = "prefsLocale"
     private val prefsTimer = "prefsTimer"
 
     private val prefsBanner = "prefsBanner"
@@ -123,6 +122,8 @@ class BasePrefers(private val context: Context) {
     companion object {
         @Volatile
         private var INSTANCE: BasePrefers? = null
+
+        val prefsLocale = "prefsLocale"
 
         fun initPrefs(context: Context): BasePrefers {
             return INSTANCE ?: synchronized(this) {

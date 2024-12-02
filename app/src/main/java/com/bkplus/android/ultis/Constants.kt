@@ -45,10 +45,16 @@ object Constants {
     //URL
     const val LINK_STORE =
         "https://play.google.com/store/apps/details?id=${BuildConfig.APPLICATION_ID}&hl=en_IE"
+    //Moboco
     const val PRIVACY_POLICY_LINK =
         "https://mobocovietnam.com/Privacy-policy.html"
     const val TERMS_OF_USE_LINK =
         "https://mobocovietnam.com/Term-of-Use.html"
+    //Wolf Brothers Lab
+    const val PRIVACY_POLICY_LINK_WOLF =
+        "https://sites.google.com/view/wolf-brothers-lab-privacy"
+    const val TERMS_OF_USE_LINK_WOLF =
+        "https://sites.google.com/view/wolf-brothers-lab-privacy"
 
     //const support language
     const val en = "en"

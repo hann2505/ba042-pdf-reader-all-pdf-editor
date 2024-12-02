@@ -8,7 +8,7 @@ import android.os.Bundle
 import androidx.navigation.fragment.findNavController
 import com.ads.bkplus_ads.core.callforward.BkPlusAppOpenAdManager
 import com.bkplus.android.ads.EventTracking
-import com.bkplus.android.ads.TrackingManager
+import com.bkplus.android.ads.tracking
 import com.bkplus.android.common.fragment.BaseFragmentNotRequireVM
 import com.bkplus.android.ultis.Constants
 import com.bkplus.android.ultis.openShare
@@ -34,7 +34,7 @@ class SettingFragment : BaseFragmentNotRequireVM<FragmentSettingBinding>() {
     @SuppressLint("SetTextI18n")
     override fun setupUI() {
         super.setupUI()
-        TrackingManager.tracking(EventTracking.settings_view)
+        tracking(EventTracking.settings_view)
         activity?.let {
             val applicationInfo = it.packageManager.getApplicationInfo(
                 it.packageName,
