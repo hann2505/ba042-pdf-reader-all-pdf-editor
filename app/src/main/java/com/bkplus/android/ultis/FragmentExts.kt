@@ -2,10 +2,12 @@ package com.bkplus.android.ultis
 
 import android.os.Bundle
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.withResumed
 import androidx.navigation.NavController
 import androidx.navigation.NavDirections
-import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.fragment.findNavController
+import kotlinx.coroutines.launch
 
 fun <T> Fragment.getNavigationResult(key: String = this.javaClass.simpleName) =
     findNavController().currentBackStackEntry?.savedStateHandle?.getLiveData<T>(key)
@@ -15,15 +17,6 @@ fun <T> Fragment.setNavigationResult(key: String = this.javaClass.simpleName, re
 }
 fun <T> Fragment.removeNavigationResult(key: String = this.javaClass.simpleName) {
     findNavController().currentBackStackEntry?.savedStateHandle?.remove<T>(key)
-}
-fun NavController.safeNavigate(direction: NavDirections, bundle: Bundle? = null) {
-    currentDestination?.getAction(direction.actionId)?.run {
-        if (bundle == null) {
-            navigate(direction)
-        } else {
-            navigate(direction.actionId, bundle)
-        }
-    }
 }
 
 fun Fragment.findNavControllerSafely(): NavController? {
@@ -39,5 +32,17 @@ fun Fragment.findNavControllerSafely(): NavController? {
 }
 
 fun Fragment.safeNavigate(direction: NavDirections, bundle: Bundle? = null) {
-    findNavControllerSafely()?.safeNavigate(direction, bundle)
+    with(findNavControllerSafely()) {
+        this?.currentDestination?.getAction(direction.actionId)?.run {
+            lifecycleScope.launch {
+                withResumed {
+                    if (bundle == null) {
+                        navigate(direction)
+                    } else {
+                        navigate(direction.actionId, bundle)
+                    }
+                }
+            }
+        }
+    }
 }

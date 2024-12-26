@@ -3,7 +3,6 @@ package com.bkplus.android.ui.splash.firstlanguage
 import android.annotation.SuppressLint
 import android.view.View
 import androidx.fragment.app.viewModels
-import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.ads.bkplus_ads.core.callback.BkPlusNativeAdCallback

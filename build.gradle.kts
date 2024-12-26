@@ -18,3 +18,11 @@ buildscript {
         classpath(libs.firebase.appdistribution.gradle)
     }
 }
+tasks.register<GradleBuild>("distributionDev") {
+    description = "Task Distribution for Dev env"
+    dependsOn(":app:clean")
+    tasks = listOf(":app:assembleDebug", ":app:appDistributionUploadDevDebug")
+    doLast {
+        println(description)
+    }
+}
