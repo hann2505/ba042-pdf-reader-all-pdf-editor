@@ -6,7 +6,7 @@ import com.ads.bkplus_ads.core.callback.BkPlusNativeAdCallback
 import com.ads.bkplus_ads.core.callforward.BkPlusNativeAd
 import com.ads.bkplus_ads.core.model.BkNativeAd
 import com.bkplus.android.ads.AdsContainer
-import com.bkplus.android.common.BaseFragment
+import com.bkplus.android.common.fragment.BaseFragmentNotRequireVM
 import com.bkplus.android.common.BasePrefers
 import com.google.android.gms.ads.LoadAdError
 import com.harrison.myapplication.BuildConfig
@@ -16,7 +16,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class OnboardChildFragment : BaseFragment<FragmentOnboardChildBinding>() {
+class OnboardChildFragment : BaseFragmentNotRequireVM<FragmentOnboardChildBinding>() {
 
     @Inject
     lateinit var adsContainer: AdsContainer
@@ -47,7 +47,7 @@ class OnboardChildFragment : BaseFragment<FragmentOnboardChildBinding>() {
     override fun setupUI() {
         super.setupUI()
         setupNativeOnboard()
-        binding.apply {
+        binding?.apply {
             imageOnboard.setImageResource(arguments?.getInt(IMAGE_ONBOARD) ?: R.drawable.ob1)
             textTitle.text = getString(arguments?.getInt(TITLE_ONBOARD) ?: R.string.ob1_title)
             textContent.text =
@@ -56,7 +56,7 @@ class OnboardChildFragment : BaseFragment<FragmentOnboardChildBinding>() {
     }
 
     private fun setupNativeOnboard() {
-        if (BasePrefers.getPrefsInstance().native_onbroading) {
+        if (BasePrefers.getPrefsInstance().native_onboarding) {
             showNativeOnboardFromContainerAds()
         } else {
             removeNativeAds()
@@ -91,21 +91,25 @@ class OnboardChildFragment : BaseFragment<FragmentOnboardChildBinding>() {
     }
 
     private fun addNativeAds(native: BkNativeAd?) {
-        binding.shimmerContainerNative1.stopShimmer()
-        binding.shimmerContainerNative1.visibility = View.GONE
-        binding.flAdplaceholderActivity.visibility = View.VISIBLE
-        BkPlusNativeAd.populateNativeAd(this, native, binding.flAdplaceholderActivity)
+        binding?.apply {
+            shimmerContainerNative1.stopShimmer()
+            shimmerContainerNative1.visibility = View.GONE
+            flAdplaceholderActivity.visibility = View.VISIBLE
+            BkPlusNativeAd.populateNativeAd(this@OnboardChildFragment, native, flAdplaceholderActivity)
+        }
     }
 
     private fun removeNativeAds() {
-        binding.shimmerContainerNative1.stopShimmer()
-        binding.shimmerContainerNative1.visibility = View.INVISIBLE
-        binding.flAdplaceholderActivity.visibility = View.GONE
-        binding.frNativeAdsActivity.visibility = View.INVISIBLE
+        binding?.apply {
+            shimmerContainerNative1.stopShimmer()
+            shimmerContainerNative1.visibility = View.INVISIBLE
+            flAdplaceholderActivity.visibility = View.GONE
+            frNativeAdsActivity.visibility = View.INVISIBLE
+        }
     }
 
     private fun reloadUI() {
-        binding.apply {
+        binding?.apply {
             shimmerContainerNative1.startShimmer()
             shimmerContainerNative1.visibility = View.VISIBLE
             flAdplaceholderActivity.visibility = View.GONE
@@ -114,11 +118,11 @@ class OnboardChildFragment : BaseFragment<FragmentOnboardChildBinding>() {
     }
 
     private fun reloadNativeAds() {
-        if (BasePrefers.getPrefsInstance().native_onbroading) {
+        if (BasePrefers.getPrefsInstance().native_onboarding) {
             reloadUI()
             BkPlusNativeAd.loadNativeAd(
                 this,
-                BuildConfig.native_onbroading,
+                BuildConfig.native_onboarding,
                 R.layout.native_large_2,
                 object : BkPlusNativeAdCallback() {
                     override fun onNativeAdLoaded(nativeAd: BkNativeAd) {
@@ -132,10 +136,5 @@ class OnboardChildFragment : BaseFragment<FragmentOnboardChildBinding>() {
                     }
                 })
         }
-    }
-
-    override fun onDestroy() {
-        isReloadAds = false
-        super.onDestroy()
     }
 }

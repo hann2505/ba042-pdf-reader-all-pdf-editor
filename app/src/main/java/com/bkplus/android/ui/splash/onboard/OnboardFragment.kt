@@ -1,28 +1,30 @@
 package com.bkplus.android.ui.splash.onboard
 
 import androidx.databinding.ViewDataBinding
-import androidx.navigation.fragment.findNavController
 import androidx.viewpager2.widget.ViewPager2
-import com.bkplus.android.common.BaseFragment
+import com.bkplus.android.ads.EventTracking
+import com.bkplus.android.ads.tracking
 import com.bkplus.android.common.BasePrefers
-import com.bkplus.android.common.BaseViewPagerAdapter
-import com.bkplus.android.common.ViewPagerAdapter
+import com.bkplus.android.common.adapter.BaseViewPagerAdapter
+import com.bkplus.android.common.fragment.BaseFragmentNotRequireVM
+import com.bkplus.android.ultis.orZero
+import com.bkplus.android.ultis.safeNavigate
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.harrison.myapplication.R
 import com.harrison.myapplication.databinding.FragmentOnboardBinding
+import timber.log.Timber
 
-class OnboardFragment : BaseFragment<FragmentOnboardBinding>() {
+class OnboardFragment : BaseFragmentNotRequireVM<FragmentOnboardBinding>() {
     override val layoutId: Int
         get() = R.layout.fragment_onboard
 
-    private lateinit var adapterVP: BaseViewPagerAdapter
     private var previousPosition = 0
     private var scrollingViewPager: Boolean = false
+    private var adapter : BaseViewPagerAdapter ?= null
 
     override fun setupUI() {
         super.setupUI()
-        adapterVP = BaseViewPagerAdapter(childFragmentManager, lifecycle)
-        val fragmentList: ArrayList<BaseFragment<out ViewDataBinding>> = arrayListOf(
+        val fragmentList: ArrayList<BaseFragmentNotRequireVM<out ViewDataBinding>> = arrayListOf(
             OnboardChildFragment.newInstance(
                 0,
                 R.drawable.ob1,
@@ -48,110 +50,85 @@ class OnboardFragment : BaseFragment<FragmentOnboardBinding>() {
                 R.string.ob4_description
             ),
         )
-        val adapter = ViewPagerAdapter(fragmentList, childFragmentManager, lifecycle)
-        binding.viewpagerOnboard.adapter = adapter
-        binding.viewpagerOnboard.registerOnPageChangeCallback(object :
+        adapter = BaseViewPagerAdapter(childFragmentManager, lifecycle)
+        adapter?.init(fragmentList)
+        binding?.viewpagerOnboard?.adapter = adapter
+        binding?.viewpagerOnboard?.registerOnPageChangeCallback(object :
             ViewPager2.OnPageChangeCallback() {
             override fun onPageSelected(position: Int) {
                 super.onPageSelected(position)
                 when (position) {
-                    0 -> {
-//                        TrackingManager.tracking(EventTracking.fb005_onboarding_1)
-//                        AdjustTracking.trackingRevenue(EventTokens.fb005_onboarding_1)
-                    }
-
-                    1 -> {
-//                        TrackingManager.tracking(EventTracking.fb005_onboarding_2)
-//                        AdjustTracking.trackingRevenue(EventTokens.fb005_onboarding_2)
-                    }
-
-                    2 -> {
-//                        TrackingManager.tracking(EventTracking.fb005_onboarding_3)
-//                        AdjustTracking.trackingRevenue(EventTokens.fb005_onboarding_3)
-                    }
-
-                    3 -> {
-//                        TrackingManager.tracking(EventTracking.fb005_onboarding_4)
-//                        AdjustTracking.trackingRevenue(EventTokens.fb005_onboarding_4)
-                    }
+                    0 -> tracking(EventTracking.onboarding_1_view)
+                    1 -> tracking(EventTracking.onboarding_2_view)
+                    2 -> tracking(EventTracking.onboarding_3_view)
+                    3 -> tracking(EventTracking.onboarding_4_view)
                 }
-                if (position == 3) {
-                    binding.continueButton.setText(R.string.get_started_btn)
+                if (position == fragmentList.size - 1) {
+                    binding?.continueButton?.setText(R.string.get_started_btn)
                 } else {
-                    binding.continueButton.setText(R.string.next)
+                    binding?.continueButton?.setText(R.string.next)
                 }
             }
 
             override fun onPageScrollStateChanged(state: Int) {
                 super.onPageScrollStateChanged(state)
                 when (state) {
-                    ViewPager2.SCROLL_STATE_DRAGGING -> {
-                        scrollingViewPager = true
-                    }
-
+                    ViewPager2.SCROLL_STATE_DRAGGING -> scrollingViewPager = true
                     ViewPager2.SCROLL_STATE_IDLE -> {
                         if (scrollingViewPager) {
-                            if (previousPosition < binding.viewpagerOnboard.currentItem) {
-//                                TrackingManager.tracking(EventTracking.fb005_onboarding_swipe_right)
-//                                AdjustTracking.trackingRevenue(EventTokens.fb005_onboarding_swipe_right)
-                            } else if (previousPosition > binding.viewpagerOnboard.currentItem) {
-//                                TrackingManager.tracking(EventTracking.fb005_onboarding_swipe_left)
-//                                AdjustTracking.trackingRevenue(EventTokens.fb005_onboarding_swipe_left)
+                            val prevOB = "Ob${previousPosition + 1}"
+                            val currentOB = "Ob${binding?.viewpagerOnboard?.currentItem?.plus(1)}"
+                            Timber.d("Onboard Swipe $prevOB -> $currentOB")
+                            if (previousPosition < binding?.viewpagerOnboard?.currentItem.orZero()) {
+                                tracking("onboard_swipe_right")
+                                tracking("onboard_swipe_$prevOB" + "_to_$currentOB")
+                            } else if (previousPosition > binding?.viewpagerOnboard?.currentItem.orZero()) {
+                                tracking("Onboard Swipe Left")
+                                tracking("onboard_swipe_$prevOB" + "_to_$currentOB")
                             }
                         }
-                        previousPosition = binding.viewpagerOnboard.currentItem
+                        previousPosition = binding?.viewpagerOnboard?.currentItem.orZero()
                         scrollingViewPager = false
                     }
+
+                    ViewPager2.SCROLL_STATE_SETTLING -> {}
                 }
             }
         })
-        binding.indicatorView.attachTo(binding.viewpagerOnboard)
+        binding?.apply { indicatorView.attachTo(viewpagerOnboard) }
     }
 
     override fun onStart() {
         super.onStart()
         if (BasePrefers.getPrefsInstance().restart_onboarding) {
-            binding.viewpagerOnboard.setCurrentItem(0, false)
-            binding.indicatorView.attachTo(binding.viewpagerOnboard)   // because after change current item of view pager, the indicator is not updated
+            binding?.apply {
+                viewpagerOnboard.setCurrentItem(0, false)
+                indicatorView.attachTo(viewpagerOnboard) // because after change current item of view pager, the indicator is not updated
+            }
         }
     }
 
     override fun setupListener() {
         super.setupListener()
-
-        binding.continueButton.setOnSingleClickListener {
-            when (binding.viewpagerOnboard.currentItem) {
-                0 -> {
-//                    AdjustTracking.trackingRevenue(EventTokens.fb005_onboarding_1_next)
-//                    TrackingManager.tracking(EventTracking.fb005_onboarding_1_next)
+        binding?.apply {
+            continueButton.setOnSingleClickListener {
+                when (viewpagerOnboard.currentItem) {
+                    0 -> tracking(EventTracking.onboarding_1_next_click)
+                    1 -> tracking(EventTracking.onboarding_2_next_click)
+                    2 -> tracking(EventTracking.onboarding_3_next_click)
+                    3 -> tracking(EventTracking.onboarding_4_get_start_click)
                 }
-
-                1 -> {
-//                    AdjustTracking.trackingRevenue(EventTokens.fb005_onboarding_2_next)
-//                    TrackingManager.tracking(EventTracking.fb005_onboarding_2_next)
+                if (viewpagerOnboard.currentItem < ((adapter?.itemCount?.minus(1)) ?: 0)) {
+                    viewpagerOnboard.currentItem += 1
+                } else {
+                    gotoWelcome()
                 }
-
-                2 -> {
-//                    AdjustTracking.trackingRevenue(EventTokens.fb005_onboarding_3_next)
-//                    TrackingManager.tracking(EventTracking.fb005_onboarding_3_next)
-                }
-
-                3 -> {
-//                    AdjustTracking.trackingRevenue(EventTokens.fb005_onboarding_4_get_start)
-//                    TrackingManager.tracking(EventTracking.fb005_onboarding_4_get_start)
-                }
-            }
-            if (binding.viewpagerOnboard.currentItem < 3) {
-                binding.viewpagerOnboard.currentItem =
-                    binding.viewpagerOnboard.currentItem + 1
-            } else {
-                gotoWelcome()
             }
         }
     }
 
     private fun gotoWelcome() {
         BasePrefers.getPrefsInstance().doneOnboard = true
-        findNavController().navigate(R.id.welcomeFragment)
+        safeNavigate(OnboardFragmentDirections.actionOnboardFragmentToWelcomeFragment())
     }
 }

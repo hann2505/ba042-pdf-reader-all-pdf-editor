@@ -1,5 +1,3 @@
-@file:Suppress("DEPRECATION")
-
 package com.bkplus.android.ultis
 
 import android.content.Context
@@ -11,15 +9,14 @@ import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import androidx.lifecycle.LiveData
-import javax.inject.Singleton
 import timber.log.Timber
+import javax.inject.Singleton
 
 @Singleton
-class NetworkState constructor(applicationContext: Context) : LiveData<Boolean>() {
+class NetworkState(applicationContext: Context) : LiveData<Boolean>() {
 
     companion object {
-        private const val TAG = "NetworkManager"
-        const val TIME_DELAY_CHECK_NETWORK = 800L
+        const val TIME_DELAY_CHECK_NETWORK = 1000L
     }
 
     private var conManager = applicationContext.getSystemService(Context.CONNECTIVITY_SERVICE)
@@ -33,7 +30,6 @@ class NetworkState constructor(applicationContext: Context) : LiveData<Boolean>(
 
     override fun onActive() {
         super.onActive()
-
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             conManager.registerDefaultNetworkCallback(networkCallback)
         } else {
@@ -44,6 +40,7 @@ class NetworkState constructor(applicationContext: Context) : LiveData<Boolean>(
 
     override fun onInactive() {
         super.onInactive()
+        callbackRunnable?.let { handler.removeCallbacks(it) }
         conManager.unregisterNetworkCallback(networkCallback)
     }
 
@@ -60,17 +57,15 @@ class NetworkState constructor(applicationContext: Context) : LiveData<Boolean>(
             network: Network,
             networkCapabilities: NetworkCapabilities
         ) {
-            if (networkCapabilities.hasTransport(NetworkCapabilities.TRANSPORT_VPN)) {
-                postNetworkCallback()
-            }
+            postNetworkCallback()
         }
     }
 
-    private fun postNetworkCallback() {
+    fun postNetworkCallback() {
         callbackRunnable?.let { handler.removeCallbacks(it) }
         callbackRunnable = Runnable {
-            val ni = conManager.activeNetworkInfo
-            val isNetworkAvailable = (ni != null) && ni.isConnected && isInternetAvailable()
+            val capabilities = conManager.getNetworkCapabilities(conManager.activeNetwork)
+            val isNetworkAvailable = (capabilities != null) && isInternetAvailable()
             if (isNetworkAvailable) {
                 postValue(true)
                 Timber.d("----NetworkManager: true")
@@ -83,14 +78,14 @@ class NetworkState constructor(applicationContext: Context) : LiveData<Boolean>(
     }
 
     private fun isInternetAvailable(): Boolean {
-        val networkCapabilities = conManager.activeNetwork ?: return false
-        val actNw =
-            conManager.getNetworkCapabilities(networkCapabilities) ?: return false
-        return when {
-            actNw.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> true
-            actNw.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> true
-            actNw.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> true
-            else -> false
+        return try {
+            //Ping google dns
+            val process = Runtime.getRuntime().exec("ping -c 1 8.8.8.8")
+            val exitValue = process.waitFor()
+            exitValue == 0
+        } catch (e: Exception) {
+            e.printStackTrace()
+            false
         }
     }
 }

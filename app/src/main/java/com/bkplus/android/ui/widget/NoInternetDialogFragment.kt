@@ -3,7 +3,7 @@ package com.bkplus.android.ui.widget
 import android.os.Bundle
 import com.bkplus.android.ultis.openPickWifiSetting
 import com.bkplus.android.ultis.setOnSingleClickListener
-import com.bkplus.android.common.BaseFullScreenDialogFragment
+import com.bkplus.android.common.dialog.BaseFullScreenDialogFragment
 import com.harrison.myapplication.R
 import com.harrison.myapplication.databinding.FragmentNoInternetBinding
 

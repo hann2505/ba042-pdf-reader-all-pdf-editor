@@ -22,19 +22,59 @@
         android:name="com.bkplus.android.ui.main.home.HomeFragment"
         android:label="homeFragment"
         tools:layout="@layout/fragment_home">
+        <deepLink
+            app:uri="app://home"/>
     </fragment>
 
     <fragment
         android:id="@+id/firstLanguageFragment"
         android:name="com.bkplus.android.ui.splash.firstlanguage.FirstLanguageFragment"
         android:label="FirstLanguageFragment"
-        tools:layout="@layout/fragment_first_language" />
+        tools:layout="@layout/fragment_first_language">
+        <action
+            android:id="@+id/action_firstLanguageFragment_to_onboardFragment"
+            app:destination="@id/onboardFragment"
+            app:popUpTo="@id/firstLanguageFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_firstLanguageFragment_to_firstLanguage2Fragment"
+            app:destination="@id/firstLanguage2Fragment"
+            app:popUpTo="@id/firstLanguageFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/firstLanguage2Fragment"
+        android:name="com.bkplus.android.ui.splash.firstlanguage.FirstLanguage2Fragment"
+        android:label="FirstLanguage2Fragment"
+        tools:layout="@layout/fragment_first_language">
+        <action
+            android:id="@+id/action_firstLanguage2Fragment_to_onboardFragment"
+            app:destination="@id/onboardFragment"
+            app:popUpTo="@id/firstLanguage2Fragment"
+            app:popUpToInclusive="true" />
+        <argument
+            android:name="language"
+            app:argType="string" />
+        <argument
+            android:name="positionRcv"
+            app:argType="integer" />
+        <argument
+            android:name="offset"
+            app:argType="integer" />
+    </fragment>
 
     <fragment
         android:id="@+id/onboardFragment"
         android:name="com.bkplus.android.ui.splash.onboard.OnboardFragment"
         android:label="OnboardFragment"
-        tools:layout="@layout/fragment_onboard" />
+        tools:layout="@layout/fragment_onboard" >
+        <action
+            android:id="@+id/action_onboardFragment_to_welcomeFragment"
+            app:destination="@id/welcomeFragment"
+            app:popUpTo="@id/onboardFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
 
     <fragment
         android:id="@+id/welcomeFragment"

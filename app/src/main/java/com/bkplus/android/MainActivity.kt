@@ -1,46 +1,46 @@
 package com.bkplus.android
 
 import android.Manifest
-import android.annotation.SuppressLint
-import android.app.Activity
+import android.content.Intent
 import android.os.Build
-import android.util.Log
 import android.widget.Toast
+import androidx.activity.addCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.core.content.PermissionChecker
-import androidx.core.view.WindowCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.WindowInsetsControllerCompat
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavController
+import androidx.navigation.NavOptions
 import androidx.navigation.fragment.NavHostFragment
-import com.adjust.sdk.Adjust
-import com.ads.bkplus_ads.core.callback.BkPlusAdConsentCallback
 import com.ads.bkplus_ads.core.callback.BkPlusAdmobInterstitialCallback
+import com.ads.bkplus_ads.core.callback.BkPlusAdmobInterstitialSplashCallback
 import com.ads.bkplus_ads.core.callback.BkPlusNativeAdCallback
-import com.ads.bkplus_ads.core.callforward.BkPlusAdConsent
-import com.ads.bkplus_ads.core.callforward.BkPlusAdmob
+import com.ads.bkplus_ads.core.callforward.BkPlusInterstitialAd
 import com.ads.bkplus_ads.core.callforward.BkPlusNativeAd
 import com.ads.bkplus_ads.core.model.BkNativeAd
 import com.bkplus.android.ads.AdsContainer
-import com.bkplus.android.common.BaseActivity
 import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.common.FirebaseRemoteConfig
+import com.bkplus.android.common.activity.BaseActivityNotRequireVM
 import com.bkplus.android.ui.widget.NoInternetDialogFragment
 import com.bkplus.android.ultis.AppManager
 import com.bkplus.android.ultis.NetworkState
+import com.bkplus.android.ultis.observeOnce
+import com.bkplus.android.ultis.observeTrue
 import com.google.android.gms.ads.LoadAdError
-import com.google.android.ump.FormError
+import com.google.android.gms.ads.interstitial.InterstitialAd
 import com.harrison.myapplication.BuildConfig
 import com.harrison.myapplication.R
 import com.harrison.myapplication.databinding.ActivityMainBinding
 import dagger.hilt.android.AndroidEntryPoint
-import javax.inject.Inject
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import timber.log.Timber
+import javax.inject.Inject
 import kotlin.system.exitProcess
 
 @AndroidEntryPoint
-class MainActivity : BaseActivity<ActivityMainBinding>() {
+class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
 
     @Inject
     lateinit var appManager: AppManager
@@ -53,11 +53,6 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
 
     @Inject
     lateinit var networkState: NetworkState
-
-    companion object {
-        var isShowPopupRate = true
-        var isShowOptionUpdate = true
-    }
 
     private var navController: NavController? = null
     override val layoutId: Int
@@ -80,17 +75,42 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
     override fun setupUI() {
         super.setupUI()
         val navHostFragment =
-            supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as NavHostFragment
-        navController = navHostFragment.navController
+            supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as? NavHostFragment
+        navController = navHostFragment?.navController
         checkNetworkState()
         requestPermissionAndroid13()
-        remoteConfig.initAdsComplete.observe(this) {
-            if (it) {
-                //remove logic check CMP
-//                if (BasePrefers.getPrefsInstance().cmpEnable) {
-                loadAndShowCMP()
-//                } else {
-//                    checkInterSplash()
+        remoteConfig.initAdsComplete.observeTrue(this) {
+            loadAndShowCMP {
+                loadNativeSplash()
+                loadInterSplash()
+                preloadNativeAds()
+            }
+        }
+        registerBackPress()
+    }
+
+    private fun registerBackPress() {
+        onBackPressedDispatcher.addCallback(this) {
+            when (navController?.currentDestination?.id) {
+                R.id.splashFragment,
+                R.id.homeFragment,
+                R.id.firstLanguageFragment,
+                R.id.onboardFragment,
+                R.id.welcomeFragment
+                    -> {
+                    if (appManager.isBackPressFinish) {
+                        finishAffinity()
+                        exitProcess(0)
+                    } else {
+                        Toast.makeText(
+                            this@MainActivity,
+                            R.string.back_pressed_finish,
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                }
+
+                else -> navController?.popBackStack()
             }
         }
     }
@@ -106,7 +126,6 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
         }
     }
 
-
     private fun checkNetworkState() {
         val dialog = NoInternetDialogFragment.newInstance()
         dialog.isCancelable = false
@@ -114,124 +133,122 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
             if (it.not()) {
                 dialog.show(supportFragmentManager)
             } else {
-                if (dialog.isAdded) dialog.dismissNow()
-            }
-        }
-    }
-
-    @SuppressLint("MissingSuperCall")
-    override fun onBackPressed() {
-        Adjust.getGoogleAdId(this) {
-            Log.d("Adjust", "Google Ad Id: $it")
-        }
-        when (navController?.currentDestination?.id) {
-            R.id.splashFragment,
-            R.id.homeFragment,
-            R.id.firstLanguageFragment,
-            R.id.onboardFragment,
-            R.id.welcomeFragment
-            -> {
-                if (appManager.isBackPressFinish) {
-                    finishAffinity()
-                    exitProcess(0)
-                } else {
-                    Toast.makeText(this, R.string.back_pressed_finish, Toast.LENGTH_SHORT).show()
+                if (dialog.isAdded) {
+                    val intent = Intent(this, MainActivity::class.java)
+                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                    finish()
+                    startActivity(intent)
                 }
             }
-
-            else -> navController?.popBackStack()
         }
     }
 
-    override fun onWindowFocusChanged(hasFocus: Boolean) {
-        super.onWindowFocusChanged(hasFocus)
-        if (hasFocus) {
-            hideSystemUI()
-        }
+    override fun onStart() {
+        super.onStart()
+        networkState.postNetworkCallback()
     }
-
-    private fun hideSystemUI() {
-        WindowCompat.setDecorFitsSystemWindows(window, true)
-        WindowInsetsControllerCompat(window, binding.root).let { controller ->
-            controller.hide(WindowInsetsCompat.Type.systemBars())
-            controller.systemBarsBehavior =
-                WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
-        }
-    }
-
 
     private fun navigateNextScreen() {
+        val navOption = NavOptions.Builder().setPopUpTo(
+            destinationId = R.id.splashFragment,
+            inclusive = true,
+            saveState = false
+        ).build()
         val newUser = BasePrefers.getPrefsInstance().newUser
         if (newUser) {
-            navController?.navigate(R.id.firstLanguageFragment)
+            navController?.navigate(R.id.firstLanguageFragment,null, navOption)
         } else {
             if (!BasePrefers.getPrefsInstance().doneOnboard) {
-                navController?.navigate(R.id.onboardFragment)
+                navController?.navigate(R.id.onboardFragment,null, navOption)
             } else {
                 if (!BasePrefers.getPrefsInstance().doneWelcome) {
-                    navController?.navigate(R.id.welcomeFragment)
+                    navController?.navigate(R.id.welcomeFragment,null, navOption)
                 } else {
-                    navController?.navigate(R.id.homeFragment)
+                    navController?.navigate(R.id.homeFragment,null, navOption)
                 }
             }
         }
     }
 
-    private fun loadAndShowCMP() {
-        BkPlusAdConsent.setupConsent(object : BkPlusAdConsentCallback {
-            override fun activity(): Activity {
-                return this@MainActivity
-            }
+    private fun loadNativeSplash() {
+        if (BasePrefers.getPrefsInstance().native_splash){
+            BkPlusNativeAd.loadNativeAd(
+                this,
+                BuildConfig.native_splash,
+                R.layout.native_medium,
+                object : BkPlusNativeAdCallback() {
+                    override fun onNativeAdLoaded(nativeAd: BkNativeAd) {
+                        super.onNativeAdLoaded(nativeAd)
+                        adsContainer.nativeSplash.postValue(nativeAd)
+                        lifecycleScope.launch {
+                            delay(3000)
+                            showInterSplash()
+                        }
+                    }
 
-            override fun isDebug(): Boolean {
-                return false
-            }
-
-            override fun isUnderAgeAd(): Boolean {
-                return false
-            }
-
-            override fun onNotUsingAdConsent() {
-                Timber.tag("BkPlusConsent").d("onNotUsingAdConsent")
-                checkInterSplash()
-            }
-
-            override fun onFormComplete() {
-                Timber.tag("BkPlusConsent")
-                    .d("onFormComplete: ${BkPlusAdConsent.isCMPConsented(this.activity())}")
-                checkInterSplash()
-            }
-
-            override fun onFormError(formError: FormError) {
-                Timber.tag("BkPlusConsent").e(formError.message)
-                checkInterSplash()
-            }
-        })
+                    override fun onAdFailedToLoad(error: LoadAdError) {
+                        super.onAdFailedToLoad(error)
+                        adsContainer.nativeSplash.postValue(null)
+                        showInterSplash()
+                    }
+                })
+        }
     }
 
-    private fun checkInterSplash() {
-        preloadNativeAds()
+    private fun loadInterSplash() {
         if (BasePrefers.getPrefsInstance().inter_splash) {
-            BkPlusAdmob.showAdInterstitialSplash(
+            BkPlusInterstitialAd.loadAdInterstitial(
                 this,
                 BuildConfig.inter_splash,
                 object : BkPlusAdmobInterstitialCallback() {
-                    override fun onNextAction(tag: String, message: String) {
-                        super.onNextAction(tag, message)
-                        navigateNextScreen()
+                    override fun onAdLoaded(interstitialAd: InterstitialAd) {
+                        super.onAdLoaded(interstitialAd)
+                        adsContainer.interSplash.postValue(interstitialAd)
                     }
-                })
+
+                    override fun onAdFailed(tag: String, errorMessage: String) {
+                        super.onAdFailed(tag, errorMessage)
+                        adsContainer.interSplash.postValue(null)
+                    }
+                }
+            )
+        }
+    }
+
+    private fun showInterSplash() {
+        if (BasePrefers.getPrefsInstance().inter_splash) {
+            adsContainer.interSplash.observeOnce(this) { interSplash ->
+                BkPlusInterstitialAd.showAdInterstitialSplash(
+                    this,
+                    interSplash,
+                    object : BkPlusAdmobInterstitialSplashCallback() {
+                        override fun onNextAction(tag: String, message: String) {
+                            super.onNextAction(tag, message)
+                            navigateNextScreen()
+                        }
+
+                        override fun onInterstitialSplashLoaded(tag: String, message: String) {
+                            super.onInterstitialSplashLoaded(tag, message)
+                            navigateNextScreen()
+                        }
+
+                        override fun onInterstitialSplashShowed(tag: String, message: String) {
+                            super.onInterstitialSplashShowed(tag, message)
+                            navigateNextScreen()
+                        }
+                    })
+            }
         } else {
             navigateNextScreen()
         }
-
     }
 
     private fun preloadNativeAds() {
         if (BasePrefers.getPrefsInstance().native_language && BasePrefers.getPrefsInstance().newUser) {
             preloadNativeLanguage()
+            preloadNativeLanguage2()
         }
-        if (!BasePrefers.getPrefsInstance().doneOnboard && BasePrefers.getPrefsInstance().native_onbroading) {
+        if (!BasePrefers.getPrefsInstance().doneOnboard && BasePrefers.getPrefsInstance().native_onboarding) {
             preloadNativeOnboarding()
         }
     }
@@ -251,43 +268,43 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
                     super.onAdFailedToLoad(error)
                     adsContainer.nativeFirstLanguage.postValue(Pair(false, null))
                 }
+            })
+    }
+    private fun preloadNativeLanguage2() {
+        BkPlusNativeAd.loadNativeAd(
+            this,
+            BuildConfig.native_language_2,
+            R.layout.native_large_1,
+            object : BkPlusNativeAdCallback() {
+                override fun onNativeAdLoaded(nativeAd: BkNativeAd) {
+                    super.onNativeAdLoaded(nativeAd)
+                    adsContainer.nativeFirstLanguage2.postValue(Pair(true, nativeAd))
+                }
 
-                override fun onAdClicked() {
-                    super.onAdClicked()
-//                    TrackingManager.tracking(EventTracking.fb005_click_ads_native_language)
+                override fun onAdFailedToLoad(error: LoadAdError) {
+                    super.onAdFailedToLoad(error)
+                    adsContainer.nativeFirstLanguage2.postValue(Pair(false, null))
                 }
             })
     }
 
     private fun preloadNativeOnboarding() {
-        val stack = adsContainer.stack
-        for (i in 0 until 4) {
+        for (i in 0 until AdsContainer.PRELOAD_NATIVE_ONBOARD) {
             BkPlusNativeAd.loadNativeAd(
                 this,
-                BuildConfig.native_onbroading,
+                BuildConfig.native_onboarding,
                 R.layout.native_large_2,
                 object : BkPlusNativeAdCallback() {
                     override fun onNativeAdLoaded(nativeAd: BkNativeAd) {
                         super.onNativeAdLoaded(nativeAd)
                         val pair = Pair(true, nativeAd)
-                        stack.push(pair)
-                        if (stack.size == 4) {
-                            adsContainer.nativeOnboard.postValue(stack)
-                        }
+                        adsContainer.pushStack(pair)
                     }
 
                     override fun onAdFailedToLoad(error: LoadAdError) {
                         super.onAdFailedToLoad(error)
                         val pair = Pair(false, null)
-                        stack.push(pair)
-                        if (stack.size == 4) {
-                            adsContainer.nativeOnboard.postValue(stack)
-                        }
-                    }
-
-                    override fun onAdClicked() {
-                        super.onAdClicked()
-//                        TrackingManager.tracking(EventTracking.fb005_click_ads_onboarding)
+                        adsContainer.pushStack(pair)
                     }
                 })
         }

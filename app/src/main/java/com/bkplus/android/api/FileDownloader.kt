@@ -23,23 +23,23 @@ class FileDownloader @Inject constructor(
     suspend fun downloadFile(
         fileUrl: String,
         onStart: () -> Unit,
-        onSuccess: (String) -> Unit,
+        onSuccess: (File) -> Unit,
         onError: (String) -> Unit
     ) {
         try {
-            val response: Response<ResponseBody> = apiService.downloadFile(fileUrl)
             onStart()
             val fileName = fileUrl.substring(fileUrl.lastIndexOf('/') + 1)
             if (File(outputFolder, fileName).exists()) {
-                onSuccess(fileName)
+                onSuccess(File(outputFolder, fileName))
                 return
             }
+            val response: Response<ResponseBody> = apiService.downloadFile(fileUrl)
             if (response.isSuccessful) {
                 val responseBody = response.body()
                 Log.e("----", "file name: $fileName")
                 if (responseBody != null) {
                     saveFile(responseBody.byteStream(), fileName)
-                    onSuccess(fileName)
+                    onSuccess(File(outputFolder, fileName))
                 } else {
                     onError("Response body is empty.")
                 }

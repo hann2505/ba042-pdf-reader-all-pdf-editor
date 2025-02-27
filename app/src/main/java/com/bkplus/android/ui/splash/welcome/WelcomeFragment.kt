@@ -1,36 +1,30 @@
 package com.bkplus.android.ui.splash.welcome
 
-import android.view.View
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
-import com.ads.bkplus_ads.core.callback.BkPlusNativeAdCallback
-import com.ads.bkplus_ads.core.callforward.BkPlusNativeAd
-import com.ads.bkplus_ads.core.model.BkNativeAd
 import com.bkplus.android.ads.EventTracking
-import com.bkplus.android.ads.TrackingManager
-import com.bkplus.android.common.BaseFragment
+import com.bkplus.android.ads.tracking
 import com.bkplus.android.common.BasePrefers
+import com.bkplus.android.common.fragment.BaseFragment
 import com.bkplus.android.ultis.setOnSingleClickListener
-import com.google.android.gms.ads.LoadAdError
-import com.harrison.myapplication.BuildConfig
 import com.harrison.myapplication.R
 import com.harrison.myapplication.databinding.FragmentWelcomeBinding
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
-class WelcomeFragment : BaseFragment<FragmentWelcomeBinding>() {
+class WelcomeFragment : BaseFragment<FragmentWelcomeBinding, WelcomeViewModel>() {
     override val layoutId: Int
         get() = R.layout.fragment_welcome
 
-    private val viewModel: WelcomeViewModel by viewModels()
+    override val viewModel: WelcomeViewModel by viewModels()
     private lateinit var adapter: WelcomeAdapter
 
     override fun setupUI() {
         super.setupUI()
-        TrackingManager.tracking(EventTracking.fb011_welcome)
+        tracking(EventTracking.welcome)
         context?.let {
-            binding.continueButton.apply {
+            binding?.continueButton?.apply {
                 backgroundTintList =
                     ContextCompat.getColorStateList(it, R.color.naviColor1)
                 setTextColor(ContextCompat.getColorStateList(it, R.color.naviColor4))
@@ -41,14 +35,14 @@ class WelcomeFragment : BaseFragment<FragmentWelcomeBinding>() {
             setOnItemClickListener {
                 context?.let {
                     if (this.hasSelectedItem()) {
-                        binding.continueButton.apply {
+                        binding?.continueButton?.apply {
                             backgroundTintList = ContextCompat.getColorStateList(it, R.color.primary100)
                             elevation = 5f
                             setTextColor(ContextCompat.getColorStateList(it, R.color.white))
                             isEnabled = true
                         }
                     } else {
-                        binding.continueButton.apply {
+                        binding?.continueButton?.apply {
                             backgroundTintList =
                                 ContextCompat.getColorStateList(it, R.color.naviColor1)
                             setTextColor(ContextCompat.getColorStateList(it, R.color.naviColor4))
@@ -61,16 +55,15 @@ class WelcomeFragment : BaseFragment<FragmentWelcomeBinding>() {
         viewModel.categoriesLiveData.observe(viewLifecycleOwner) {
             adapter.updateData(it)
         }
-        binding.rv.adapter = adapter
+        binding?.rv?.adapter = adapter
         viewModel.fetchCategories()
-        loadNativeAd()
     }
 
     override fun setupListener() {
         super.setupListener()
-        binding.apply {
+        binding?.apply {
             continueButton.setOnSingleClickListener {
-                TrackingManager.tracking(EventTracking.fb011_welcome_next)
+                tracking(EventTracking.welcome_next)
                 if (adapter.hasSelectedItem()) {
                     goToHome()
                 }
@@ -81,38 +74,6 @@ class WelcomeFragment : BaseFragment<FragmentWelcomeBinding>() {
     private fun goToHome() {
         BasePrefers.getPrefsInstance().doneWelcome = true
         findNavController().navigate(R.id.homeFragment)
-    }
-
-    private fun loadNativeAd() {
-        if (BasePrefers.getPrefsInstance().native_welcome) {
-            BkPlusNativeAd.showNativeAdReload(
-                this,
-                BuildConfig.native_welcome,
-                R.layout.native_large_2,
-                binding.flAdplaceholderActivity,
-                object : BkPlusNativeAdCallback() {
-                    override fun onNativeAdLoaded(nativeAd: BkNativeAd) {
-                        super.onNativeAdLoaded(nativeAd)
-                        binding.shimmerContainerNative1.stopShimmer()
-                        binding.shimmerContainerNative1.visibility = View.GONE
-                        binding.flAdplaceholderActivity.visibility = View.VISIBLE
-                    }
-
-                    override fun onAdFailedToLoad(error: LoadAdError) {
-                        super.onAdFailedToLoad(error)
-                        removeNativeAds()
-                    }
-                }
-            )
-        } else {
-            removeNativeAds()
-        }
-    }
-
-    private fun removeNativeAds() {
-        binding.shimmerContainerNative1.stopShimmer()
-        binding.shimmerContainerNative1.visibility = View.GONE
-        binding.flAdplaceholderActivity.visibility = View.GONE
     }
 
     override fun onDestroy() {

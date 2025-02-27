@@ -8,7 +8,7 @@ import com.bkplus.android.ultis.gone
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.visible
 import com.google.android.gms.ads.LoadAdError
-import com.harison.core.app.platform.BaseDialogFragment
+import com.bkplus.android.common.dialog.BaseDialogFragment
 import com.harrison.myapplication.BuildConfig
 import com.harrison.myapplication.R
 import com.harrison.myapplication.databinding.LayoutDialogExitBinding
@@ -31,7 +31,7 @@ class PopupExitDialogFragment : BaseDialogFragment<LayoutDialogExitBinding>() {
 
     override fun setupListener() {
         super.setupListener()
-        binding.apply {
+        binding?.apply {
             btnExitYes.setOnSingleClickListener {
                 dismiss()
                 actionYes.invoke()

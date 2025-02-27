@@ -1,12 +1,11 @@
-package com.harison.core.app.ui.main.ui.permission
+package com.bkplus.android.ui.permission
 
 import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import android.view.animation.AnimationUtils
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
-import com.harrison.myapplication.R
+import com.harison.core.app.ui.main.ui.permission.Permission
 import com.harrison.myapplication.databinding.ItemPermissionBinding
 
 class PermissionAdapter : RecyclerView.Adapter<PermissionAdapter.PermissionViewHolder>() {
@@ -34,7 +33,7 @@ class PermissionAdapter : RecyclerView.Adapter<PermissionAdapter.PermissionViewH
     inner class PermissionViewHolder(private val binding: ItemPermissionBinding) :
         RecyclerView.ViewHolder(binding.root) {
         fun bind(item: Permission) {
-            binding.apply {
+            binding?.apply {
                 icPermission.setImageResource(item.iconRes)
                 tvDescription.setText(item.descriptionRes)
                 tvTitle.setText(item.titleRes)
@@ -52,7 +51,7 @@ class PermissionAdapter : RecyclerView.Adapter<PermissionAdapter.PermissionViewH
         }
 
         fun updateAllowedState(item: Permission) {
-            binding.apply {
+            binding?.apply {
                 btnAllow.isVisible = !item.isPermissionGranted(root.context)
             }
         }

@@ -6,9 +6,9 @@ import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.bkplus.android.common.BaseFragment
 import com.bkplus.android.common.BasePrefers
-import com.bkplus.android.ultis.Constants.en
+import com.bkplus.android.common.fragment.BaseFragmentNotRequireVM
+import com.bkplus.android.ultis.Constants
 import com.bkplus.android.ultis.ContextUtils
 import com.bkplus.android.ultis.Language
 import com.bkplus.android.ultis.setOnSingleClickListener
@@ -16,9 +16,8 @@ import com.harrison.myapplication.R
 import com.harrison.myapplication.databinding.FragmentLanguageBinding
 import com.xwray.groupie.GroupAdapter
 import com.xwray.groupie.GroupieViewHolder
-import java.util.Locale
 
-class LanguageFragment : BaseFragment<FragmentLanguageBinding>(), LanguageItem.OnLanguageListener {
+class LanguageFragment : BaseFragmentNotRequireVM<FragmentLanguageBinding>(), LanguageItem.OnLanguageListener {
 
     override val layoutId: Int
         get() = R.layout.fragment_language
@@ -27,7 +26,6 @@ class LanguageFragment : BaseFragment<FragmentLanguageBinding>(), LanguageItem.O
     private lateinit var locales: ArrayList<Language>
 
     private val languageViewModel: LanguageViewModel by viewModels()
-    private var newLocale: String? = null
 
     override fun setupData() {
         super.setupData()
@@ -38,7 +36,7 @@ class LanguageFragment : BaseFragment<FragmentLanguageBinding>(), LanguageItem.O
 
     override fun setupUI() {
         super.setupUI()
-        binding.apply {
+        binding?.apply {
             languageSettingRcv.apply {
                 setHasFixedSize(false)
                 requireContext {
@@ -52,27 +50,29 @@ class LanguageFragment : BaseFragment<FragmentLanguageBinding>(), LanguageItem.O
     override fun setupListener() {
         super.setupListener()
 
-        binding.confirmLanguage.setOnSingleClickListener {
-            newLocale = languageViewModel.chosenLanguage?.code ?: Locale.getDefault().displayLanguage
+        binding?.confirmLanguage.setOnSingleClickListener {
+            val newLocale = languageViewModel.chosenLanguage?.code
             val locale = BasePrefers.getPrefsInstance().locale
             if (locale != newLocale) {
-                BasePrefers.getPrefsInstance().locale = newLocale ?: en
+                BasePrefers.getPrefsInstance().locale = newLocale ?: Constants.en
             }
             refreshLayout()
         }
 
-        binding.backBtn.setOnSingleClickListener {
+        binding?.backBtn.setOnSingleClickListener {
             findNavController().navigateUp()
         }
     }
 
     private fun initLanguage() {
-        locales = ContextUtils.getLocalesListFirt(resources)
-        languageViewModel.chosenLanguage =
-            locales.firstOrNull { language: Language -> language.code == BasePrefers.getPrefsInstance().locale }
-        locales.forEach {
-            groupLanguage.add(LanguageItem(it, this, languageViewModel))
+        locales = ContextUtils.getLocalesListFirst(resources)
+        languageViewModel.groupLocales.addAll(locales.map {
+            LanguageItem(it, this, BasePrefers.getPrefsInstance().locale)
+        })
+        languageViewModel.chosenLanguage = locales.firstOrNull { language ->
+            language.code == BasePrefers.getPrefsInstance().locale
         }
+        groupLanguage.addAll(languageViewModel.groupLocales)
     }
 
     @SuppressLint("NotifyDataSetChanged")
@@ -83,9 +83,7 @@ class LanguageFragment : BaseFragment<FragmentLanguageBinding>(), LanguageItem.O
 
     private fun refreshLayout() {
         val intent = activity?.intent
-        intent?.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)
-        activity?.finish()
+        intent?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
         intent?.let { startActivity(it) }
     }
-
 }

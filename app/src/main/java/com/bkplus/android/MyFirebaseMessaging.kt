@@ -5,6 +5,7 @@ import android.app.NotificationManager
 import android.content.ContentValues
 import android.content.Context
 import android.media.RingtoneManager
+import android.os.Build
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import com.bkplus.android.ultis.Constants.channel_id
@@ -37,10 +38,12 @@ class MyFirebaseMessaging : FirebaseMessagingService() {
                     .setSmallIcon(R.drawable.ic_launcher_foreground).setAutoCancel(true)
             val notificationManager =
                 getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-            val channel = NotificationChannel(
-                channel_id, channel_name, NotificationManager.IMPORTANCE_LOW
-            )
-            notificationManager.createNotificationChannel(channel)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                val channel = NotificationChannel(
+                    channel_id, channel_name, NotificationManager.IMPORTANCE_LOW
+                )
+                notificationManager.createNotificationChannel(channel)
+            }
             notificationManager.notify(0, notificationBuilder.build())
         }
     }

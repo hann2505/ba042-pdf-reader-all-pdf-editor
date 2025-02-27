@@ -12,3 +12,11 @@ fun <T> LiveData<T>.observeOnce(lifecycleOwner: LifecycleOwner, observer: Observ
         }
     })
 }
+
+fun LiveData<Boolean>.observeTrue(owner: LifecycleOwner, observer: () -> Unit) {
+    this.observe(owner) { value ->
+        if (value == true) {
+            observer()
+        }
+    }
+}

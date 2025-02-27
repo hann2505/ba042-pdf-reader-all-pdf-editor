@@ -10,7 +10,7 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        jcenter()
+        maven { url = uri("https://maven.aliyun.com/repository/jcenter") }
         maven {
             url = uri("https://maven.pkg.github.com/BKPlusResearch/BKPlus-Ads")
             credentials {

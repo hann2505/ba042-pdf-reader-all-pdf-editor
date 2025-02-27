@@ -22,20 +22,11 @@
             android:layout_width="156dp"
             android:layout_height="156dp"
             android:layout_marginTop="120dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <ImageView
-            android:id="@+id/imgCongratulation"
-            android:layout_width="88dp"
-            android:layout_height="88dp"
-            android:layout_marginTop="150dp"
+            android:padding="30dp"
             android:src="@drawable/ic_congratulation"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
-
 
         <TextView
             android:id="@+id/congratulate_textview"

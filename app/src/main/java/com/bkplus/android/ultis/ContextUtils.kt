@@ -3,6 +3,7 @@ package com.bkplus.android.ultis
 import android.content.Context
 import android.content.ContextWrapper
 import android.content.res.Resources
+import android.os.Build
 import android.os.LocaleList
 import com.harrison.myapplication.R
 import java.util.Locale
@@ -11,20 +12,31 @@ class ContextUtils(base: Context) : ContextWrapper(base) {
 
     companion object {
 
-        fun getLocalesListFirt(resources: Resources): ArrayList<Language> {
+        fun getLocalesListFirst(resources: Resources): ArrayList<Language> {
             val codes = resources.getStringArray(R.array.supported_locales_first)
             val names = resources.getStringArray(R.array.supported_locales_names_first)
             val image = arrayListOf<Int>()
 
             image.add(R.mipmap.ic_uk)
-            image.add(R.mipmap.ic_german)
-            image.add(R.mipmap.ic_portu)
             image.add(R.mipmap.ic_spain)
-            //image.add(R.mipmap.ic_hindi)
-            //image.add(R.mipmap.ic_it)
-            image.add(R.mipmap.ic_french)
+            image.add(R.mipmap.ic_vn)
+            image.add(R.mipmap.ic_it)
+            image.add(R.mipmap.ic_hindi)
             image.add(R.mipmap.ic_china)
-            //image.add(R.mipmap.ic_vn)
+            image.add(R.mipmap.ic_german)
+            image.add(R.mipmap.ic_portugal)
+            image.add(R.mipmap.ic_france)
+            image.add(R.mipmap.ic_indonesia)
+            image.add(R.mipmap.ic_thailand)
+            image.add(R.mipmap.ic_korean)
+            image.add(R.mipmap.ic_japanese)
+            image.add(R.mipmap.ic_malaysia)
+            image.add(R.mipmap.ic_russian)
+            image.add(R.mipmap.ic_arabic)
+            image.add(R.mipmap.ic_taiwan)
+            image.add(R.mipmap.ic_myanmar)
+            image.add(R.mipmap.ic_turkrish)
+            image.add(R.mipmap.ic_pakistan)
 
 
             val localeList = arrayListOf<Language>()
@@ -78,10 +90,15 @@ class ContextUtils(base: Context) : ContextWrapper(base) {
             var context = ctx
             val resources = context.resources
             val configuration = resources.configuration
-            val localeList = LocaleList(localeToSwitchTo)
-            LocaleList.setDefault(localeList)
-            configuration.setLocales(localeList)
-            context = context.createConfigurationContext(configuration)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                val localeList = LocaleList(localeToSwitchTo)
+                LocaleList.setDefault(localeList)
+                configuration.setLocales(localeList)
+                context = context.createConfigurationContext(configuration)
+            } else {
+                configuration.locale = localeToSwitchTo
+                resources.updateConfiguration(configuration, resources.displayMetrics)
+            }
             return ContextUtils(context)
         }
     }

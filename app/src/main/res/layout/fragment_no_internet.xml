@@ -19,7 +19,7 @@
             android:layout_width="300dp"
             android:layout_height="82dp"
             android:layout_marginTop="16dp"
-            android:fontFamily="@font/roboto_regular"
+            android:fontFamily="@font/font_regular"
             android:gravity="center"
             android:text="@string/no_internet"
             android:textColor="#717171"

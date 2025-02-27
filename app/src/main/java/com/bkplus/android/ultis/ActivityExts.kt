@@ -6,6 +6,10 @@ import android.content.Intent
 import android.net.Uri
 import android.net.wifi.WifiManager
 import android.provider.Settings
+import android.util.Log
+import com.google.android.play.core.review.ReviewException
+import com.google.android.play.core.review.ReviewManagerFactory
+import com.google.android.play.core.review.model.ReviewErrorCode
 import com.harrison.myapplication.R
 
 fun Activity?.openPickWifiSetting() {
@@ -26,6 +30,42 @@ fun Activity?.goToFeedback(email: String? = null) {
         }
         val intentCreateChooser = Intent.createChooser(intent, "Feedback")
         safeStartActivity(intentCreateChooser)
+    }
+}
+
+fun Activity?.showInAppReview(
+    onCompleteListener: () -> Unit = {},
+    onError: (Exception?) -> Unit = {}
+) {
+    this?.let { activity ->
+        val manager = ReviewManagerFactory.create(activity)
+        val request = manager.requestReviewFlow()
+        request.addOnCompleteListener { task ->
+            if (task.isSuccessful) {
+                // We got the ReviewInfo object
+                val reviewInfo = task.result
+                val flow = activity.let { manager.launchReviewFlow(it, reviewInfo) }
+                flow.addOnCompleteListener {
+                    onCompleteListener.invoke()
+                }
+            } else {
+                // There was some problem, log or handle the error code.
+                try {
+                    val exception = task.exception
+                    onError.invoke(exception)
+                    if (exception is ReviewException) {
+                        @ReviewErrorCode val reviewErrorCode = exception.errorCode
+                        Log.d("---ReviewInApp", "Error $reviewErrorCode show in-app rating!")
+                    } else {
+                        Log.d("---ReviewInApp", "Error ${exception?.message} show in-app rating!")
+                    }
+                } catch (ex: Exception) {
+                    Log.e("---ReviewInApp", "Error ${ex.message} show in-app rating!")
+                    onError.invoke(ex)
+                }
+
+            }
+        }
     }
 }
 

@@ -1,0 +1,190 @@
+package com.bkplus.android.ui.splash.firstlanguage
+
+import android.annotation.SuppressLint
+import android.view.View
+import androidx.fragment.app.viewModels
+import androidx.navigation.fragment.navArgs
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.ads.bkplus_ads.core.callback.BkPlusNativeAdCallback
+import com.ads.bkplus_ads.core.callforward.BkPlusNativeAd
+import com.ads.bkplus_ads.core.model.BkNativeAd
+import com.bkplus.android.ads.AdsContainer
+import com.bkplus.android.ads.EventTracking
+import com.bkplus.android.ads.tracking
+import com.bkplus.android.common.BasePrefers
+import com.bkplus.android.common.fragment.BaseFragment
+import com.bkplus.android.ui.setting.language.LanguageItem
+import com.bkplus.android.ui.setting.language.LanguageViewModel
+import com.bkplus.android.ultis.ContextUtils
+import com.bkplus.android.ultis.Language
+import com.bkplus.android.ultis.MyContextWrapper
+import com.bkplus.android.ultis.gone
+import com.bkplus.android.ultis.safeNavigate
+import com.bkplus.android.ultis.setOnSingleClickListener
+import com.bkplus.android.ultis.visible
+import com.google.android.gms.ads.LoadAdError
+import com.harrison.myapplication.BuildConfig
+import com.harrison.myapplication.R
+import com.harrison.myapplication.databinding.FragmentFirstLanguageBinding
+import com.xwray.groupie.GroupAdapter
+import com.xwray.groupie.GroupieViewHolder
+import dagger.hilt.android.AndroidEntryPoint
+import timber.log.Timber
+import javax.inject.Inject
+
+@AndroidEntryPoint
+class FirstLanguage2Fragment : BaseFragment<FragmentFirstLanguageBinding, LanguageViewModel>(),
+    LanguageItem.OnLanguageListener {
+
+    override val layoutId: Int
+        get() = R.layout.fragment_first_language
+
+    @Inject
+    lateinit var adsContainer: AdsContainer
+
+    private val args: FirstLanguage2FragmentArgs by navArgs()
+    private lateinit var groupLanguage: GroupAdapter<GroupieViewHolder>
+    private lateinit var locales: ArrayList<Language>
+
+    override val viewModel: LanguageViewModel by viewModels()
+
+    private var canReloadAd = false
+
+    override fun setupData() {
+        super.setupData()
+        groupLanguage = GroupAdapter()
+        groupLanguage.clear()
+        viewModel.groupLocales.clear()
+        initLanguage()
+        showNativeAdIfReady()
+    }
+
+    override fun onStart() {
+        super.onStart()
+        if (BasePrefers.getPrefsInstance().native_language_2 && canReloadAd) {
+            reloadNativeAd()
+        }
+        canReloadAd = true
+    }
+
+    override fun setupUI() {
+        super.setupUI()
+        tracking(EventTracking.LFO_view)
+        binding?.apply {
+            confirmLanguage.visible()
+            languageSettingRcv.apply {
+                setHasFixedSize(false)
+                requireContext {
+                    layoutManager = LinearLayoutManager(it, RecyclerView.VERTICAL, false)
+                }
+                adapter = groupLanguage
+                val layoutManager2 = this.layoutManager as LinearLayoutManager
+                layoutManager2.scrollToPositionWithOffset(args.positionRcv, args.offset)
+            }
+        }
+    }
+
+    override fun setupListener() {
+        super.setupListener()
+        binding?.confirmLanguage.setOnSingleClickListener {
+            tracking(EventTracking.language_choose_language_v_click)
+            val newLocale =
+                viewModel.chosenLanguage?.code ?: args.language
+            BasePrefers.getPrefsInstance().locale =
+                newLocale
+            val wrapContext = context?.let { it1 ->
+                MyContextWrapper.wrap(
+                    it1, newLocale!!
+                )
+            }
+            resources.updateConfiguration(
+                wrapContext?.resources?.configuration, wrapContext?.resources?.displayMetrics
+            )
+            gotoOnboard()
+        }
+    }
+
+    private fun gotoOnboard() {
+        BasePrefers.getPrefsInstance().newUser = false
+        safeNavigate(FirstLanguage2FragmentDirections.actionFirstLanguage2FragmentToOnboardFragment())
+    }
+
+    private fun initLanguage() {
+        locales = ContextUtils.getLocalesListFirst(resources)
+        locales.forEach {
+            viewModel.groupLocales.add(LanguageItem(it, this, args.language))
+        }
+        groupLanguage.addAll(viewModel.groupLocales)
+    }
+
+    @SuppressLint("NotifyDataSetChanged")
+    override fun onChooseLanguage(language: Language, position: Int) {
+        viewModel.chosenLanguage = language
+        groupLanguage.notifyDataSetChanged()
+    }
+
+    private fun reloadNativeAd() {
+        if (BasePrefers.getPrefsInstance().native_language_2) {
+            Timber.d("reload native ad")
+            binding?.flAdplaceholderActivity?.removeAllViews()
+            binding?.shimmerContainerNative1?.startShimmer()
+            binding?.shimmerContainerNative1?.visibility = View.VISIBLE
+            BkPlusNativeAd.loadNativeAd(
+                activity,
+                BuildConfig.native_language_2,
+                R.layout.native_large_1,
+                object : BkPlusNativeAdCallback() {
+                    override fun onNativeAdLoaded(nativeAd: BkNativeAd) {
+                        super.onNativeAdLoaded(nativeAd)
+                        adsContainer.nativeFirstLanguage2.postValue(Pair(true, nativeAd))
+                    }
+
+                    override fun onAdFailedToLoad(error: LoadAdError) {
+                        super.onAdFailedToLoad(error)
+                        adsContainer.nativeFirstLanguage2.postValue(Pair(false, null))
+                    }
+
+                    override fun onAdClicked() {
+                        super.onAdClicked()
+                        tracking(EventTracking.click_ads_native_language)
+                    }
+                })
+        }
+    }
+
+    private fun showNativeAdIfReady() {
+        if (BasePrefers.getPrefsInstance().native_language_2) {
+            adsContainer.nativeFirstLanguage2.observe(viewLifecycleOwner) {
+                if (it.first) {
+                    populateNativeAd(it.second)
+                } else {
+                    removeNativeAd()
+                }
+            }
+        } else {
+            removeNativeAd()
+        }
+    }
+
+    private fun populateNativeAd(nativeAd: BkNativeAd?) {
+        binding?.apply {
+            shimmerContainerNative1.gone()
+            shimmerContainerNative1.stopShimmer()
+            flAdplaceholderActivity.visible()
+            BkPlusNativeAd.populateNativeAd(
+                this@FirstLanguage2Fragment,
+                nativeAd,
+                flAdplaceholderActivity
+            )
+        }
+    }
+
+    private fun removeNativeAd() {
+        binding?.apply {
+            shimmerContainerNative1.stopShimmer()
+            shimmerContainerNative1.gone()
+            frNativeAds.gone()
+        }
+    }
+}

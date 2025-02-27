@@ -1,26 +1,36 @@
 {
   "project_info": {
-    "project_number": "66789768568",
-    "project_id": "bk-plus-base-project",
-    "storage_bucket": "bk-plus-base-project.appspot.com"
+    "project_number": "661363074553",
+    "project_id": "base-project-a641e",
+    "storage_bucket": "base-project-a641e.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:66789768568:android:afce44cc9ff2c5cb155c8d",
+        "mobilesdk_app_id": "1:661363074553:android:1fe32f5c3eca787bcb4928",
         "android_client_info": {
-          "package_name": "com.base.bkplus.math"
+          "package_name": "com.bkplus.base"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "661363074553-m76fhml0aabk3eb0hvpgt6sfclgc8fq7.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
-          "current_key": "AIzaSyDR7HVQIs2aVg8u7CpTY8BbTXlJPpfyBO8"
+          "current_key": "AIzaSyDHlgNDVcOnzVhyiLhtiHRfPubcA_T9lIw"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "661363074553-m76fhml0aabk3eb0hvpgt6sfclgc8fq7.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }

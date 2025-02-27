@@ -6,7 +6,6 @@ import com.harrison.myapplication.BuildConfig
 object Constants {
     const val BASE_URL = "https://fb003-4k-wallpaper.ap-south-1.linodeobjects.com/"
     const val adjust_token = "r8smxa0e5ukg"
-    const val ads_revenue = "rxd4i8"
 
     //TIMEOUT
     const val TIME_OUT = 30000L
@@ -22,9 +21,11 @@ object Constants {
     const val request_code_share = 9999
 
     const val appopen_resume = "appopen_resume"
+    const val native_splash = "native_splash"
     const val inter_splash = "inter_splash"
     const val native_language = "native_language"
-    const val native_onbroading = "native_onbroading"
+    const val native_language_2 = "native_language_2"
+    const val native_onboarding = "native_onboarding"
     const val native_welcome = "native_welcome"
     const val Banner_all = "Banner_all"
     const val Banner_home_collapsible = "Banner_home_collapsible"
@@ -45,10 +46,16 @@ object Constants {
     //URL
     const val LINK_STORE =
         "https://play.google.com/store/apps/details?id=${BuildConfig.APPLICATION_ID}&hl=en_IE"
+    //Moboco
     const val PRIVACY_POLICY_LINK =
-        "https://firebasestorage.googleapis.com/v0/b/pm-bk-4k-wallpaper.appspot.com/o/Policy1.html?alt=media&token=4e34de8b-d4f9-491a-8d0f-5873ab596ffa"
+        "https://mobocovietnam.com/Privacy-policy.html"
     const val TERMS_OF_USE_LINK =
-        "https://firebasestorage.googleapis.com/v0/b/pm-bk-4k-wallpaper.appspot.com/o/TOS1.html?alt=media&token=5e7931d9-caf2-4534-8a7e-8b3c525406f3"
+        "https://mobocovietnam.com/Term-of-Use.html"
+    //Wolf Brothers Lab
+    const val PRIVACY_POLICY_LINK_WOLF =
+        "https://sites.google.com/view/wolf-brothers-lab-privacy"
+    const val TERMS_OF_USE_LINK_WOLF =
+        "https://sites.google.com/view/wolf-brothers-lab-privacy"
 
     //const support language
     const val en = "en"

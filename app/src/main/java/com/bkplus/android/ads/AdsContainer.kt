@@ -3,89 +3,50 @@ package com.bkplus.android.ads
 import androidx.lifecycle.MutableLiveData
 import com.ads.bkplus_ads.core.model.BkNativeAd
 import com.google.android.gms.ads.interstitial.InterstitialAd
-import com.google.android.gms.ads.rewarded.RewardedAd
 import java.util.Stack
 import javax.inject.Inject
 import javax.inject.Singleton
-import timber.log.Timber
 
 @Singleton
 class AdsContainer @Inject constructor() {
-    private val interAdMap = mutableMapOf<String, InterstitialAd?>()
-    private val rewardAdMap = mutableMapOf<String, RewardedAd?>()
+    companion object {
+        const val PRELOAD_NATIVE_ONBOARD = 4
+    }
     private var lastTimeShownInterAd = 0L
-    private var interCoolDownInMillis = 0L
-    var nativeFirstLanguage = MutableLiveData<Pair<Boolean, BkNativeAd?>>()
-    var nativeOnboard = MutableLiveData<Stack<Pair<Boolean, BkNativeAd?>>>()
-    val stack = Stack<Pair<Boolean, BkNativeAd?>>()
+    private var interCoolDownInMillis = 15000L
+    var interSplash = MutableLiveData<InterstitialAd?>()
+    val nativeSplash = MutableLiveData<BkNativeAd?>()
+    val nativeFirstLanguage = MutableLiveData<Pair<Boolean, BkNativeAd?>>()
+    val nativeFirstLanguage2 = MutableLiveData<Pair<Boolean, BkNativeAd?>>()
+    val nativeOnboard = MutableLiveData<Stack<Pair<Boolean, BkNativeAd?>>>()
+
+    private val stack = Stack<Pair<Boolean, BkNativeAd?>>()
+    fun pushStack(pair: Pair<Boolean, BkNativeAd?>) {
+        if (pair.second?.floor == BkNativeAd.NativeFloor.HIGH_FLOOR) {
+            stack.push(pair)
+        } else {
+            stack.add(0, pair)
+        }
+        if (stack.size == PRELOAD_NATIVE_ONBOARD) {
+            stack.sortWith { p1, p2 ->
+                val p1IsHigh = p1.second?.floor == BkNativeAd.NativeFloor.HIGH_FLOOR
+                val p2IsHigh = p2.second?.floor == BkNativeAd.NativeFloor.HIGH_FLOOR
+                when {
+                    p1IsHigh && !p2IsHigh -> -1
+                    !p1IsHigh && p2IsHigh -> 1
+                    else -> 0
+                }
+            }
+            nativeOnboard.postValue(stack)
+        }
+    }
     fun setInterCoolDownTime(interCoolDownTimeInSecond: Long) {
         this.interCoolDownInMillis = interCoolDownTimeInSecond * 1000
     }
-
-    @Synchronized
-    fun getInterAd(adId: String?): InterstitialAd? {
-        if (adId == null) return null
-        val canShowInterAd =
-            System.currentTimeMillis() - lastTimeShownInterAd > interCoolDownInMillis
-        if (canShowInterAd) {
-            lastTimeShownInterAd = System.currentTimeMillis()
-        } else {
-            Timber.tag(this.javaClass.simpleName).d("Interstitial ad is cooling down")
-        }
-        return if (canShowInterAd) interAdMap[adId] else null
+    fun setLastTimeShownInterAd() {
+        this.lastTimeShownInterAd = System.currentTimeMillis()
     }
-
-    @Synchronized
-    fun isInterAdReady(adId: String): Boolean {
-        val interAd = interAdMap[adId]
-        return interAd != null
-    }
-
-    @Synchronized
-    fun saveInterAd(adId: String?, interAd: InterstitialAd?) {
-        if (adId == null) {
-            Timber.tag(this.javaClass.simpleName)
-                .d("Save inter ad failed: Ad id is null")
-            return
-        }
-        if (!isInterAdReady(adId)) {
-            interAdMap[adId] = interAd
-            Timber.tag(this.javaClass.simpleName)
-                .d("An Interstitial ad for id '$adId' is stored")
-        } else {
-            Timber.tag(this.javaClass.simpleName)
-                .w("Interstitial ad for id '$adId' has already existed")
-        }
-    }
-
-    fun removeInterAd(adId: String) {
-        interAdMap.remove(adId)
-    }
-
-    @Synchronized
-    fun getRewardedAd(adId: String): RewardedAd? {
-        return rewardAdMap[adId]
-    }
-
-    @Synchronized
-    fun isRewardedAdReady(adId: String): Boolean {
-        val rewardAd = rewardAdMap[adId]
-        return rewardAd != null
-    }
-
-    @Synchronized
-    fun removeRewardedAd(adId: String) {
-        rewardAdMap.remove(adId)
-    }
-
-    @Synchronized
-    fun saveRewardedAd(adId: String, rewardAd: RewardedAd?) {
-        if (!isRewardedAdReady(adId)) {
-            rewardAdMap[adId] = rewardAd
-            Timber.tag(this.javaClass.simpleName).d("A Rewarded ad for id '$adId' is stored")
-        } else {
-            Timber.tag(this.javaClass.simpleName)
-                .w("Rewarded ad for id '$adId' has already existed")
-        }
+    fun checkShowInterAd(): Boolean {
+        return System.currentTimeMillis() - lastTimeShownInterAd > interCoolDownInMillis
     }
 }

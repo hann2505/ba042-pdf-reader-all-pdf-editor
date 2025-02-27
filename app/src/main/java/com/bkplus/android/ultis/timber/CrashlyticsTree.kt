@@ -1,4 +1,4 @@
-package com.harison.core.app.utils.timber
+package com.bkplus.android.ultis.timber
 
 import android.util.Log
 import com.google.firebase.crashlytics.ktx.crashlytics

@@ -14,11 +14,89 @@
         android:layout_height="match_parent">
 
         <TextView
+            android:id="@+id/textviewDebugAd"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/black"
+            android:textColor="@color/white"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/textSetting"
             style="@style/headingH1Medium"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:paddingBottom="16dp"
             android:text="@string/setting" />
+
+
+        <LinearLayout
+            android:id="@+id/btnAdReport"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/bg_radius_16"
+            android:backgroundTint="@color/naviColor1"
+            android:orientation="horizontal"
+            android:padding="16dp"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:contentDescription="@string/setting"
+                android:src="@android:drawable/ic_menu_delete" />
+
+            <TextView
+                style="@style/NormalTextButton1Regular"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:text="Ad Report"
+                android:textColor="@color/white" />
+
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_gravity="center_vertical|end"
+                android:contentDescription="@string/setting"
+                android:src="@drawable/ic_arrow_forward" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnMediation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/bg_radius_16"
+            android:backgroundTint="@color/naviColor1"
+            android:orientation="horizontal"
+            android:padding="16dp"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:contentDescription="@string/setting"
+                android:src="@android:drawable/ic_menu_delete" />
+
+            <TextView
+                style="@style/NormalTextButton1Regular"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:text="Ad Mediation"
+                android:textColor="@color/white" />
+
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_gravity="center_vertical|end"
+                android:contentDescription="@string/setting"
+                android:src="@drawable/ic_arrow_forward" />
+        </LinearLayout>
 
         <LinearLayout
             android:id="@+id/btn_language"
