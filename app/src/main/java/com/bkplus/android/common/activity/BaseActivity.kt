@@ -3,7 +3,6 @@ package com.bkplus.android.common.activity
 import android.os.Bundle
 import androidx.databinding.ViewDataBinding
 import com.bkplus.android.common.BaseViewModel
-import com.bkplus.android.ultis.observeTrue
 
 abstract class BaseActivity<BD : ViewDataBinding, VM : BaseViewModel> :
     BaseActivityNotRequireVM<BD>() {
