@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Mon application</string>
     <string name="back_pressed_finish">Veuillez appuyer à nouveau pour arrêter</string>
     <string name="setting_language">Langues</string>
     <string name="setting_policy">politique de confidentialité</string>

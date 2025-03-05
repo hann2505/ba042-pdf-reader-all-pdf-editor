@@ -15,13 +15,16 @@ import androidx.navigation.fragment.NavHostFragment
 import com.ads.bkplus_ads.core.callback.BkPlusAdmobInterstitialCallback
 import com.ads.bkplus_ads.core.callback.BkPlusAdmobInterstitialSplashCallback
 import com.ads.bkplus_ads.core.callback.BkPlusNativeAdCallback
+import com.ads.bkplus_ads.core.callback.BkPlusNativeAdHighFloorCallback
 import com.ads.bkplus_ads.core.callforward.BkPlusInterstitialAd
 import com.ads.bkplus_ads.core.callforward.BkPlusNativeAd
 import com.ads.bkplus_ads.core.model.BkNativeAd
 import com.bkplus.android.ads.AdsContainer
+import com.bkplus.android.ads.tracking
 import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.common.FirebaseRemoteConfig
 import com.bkplus.android.common.activity.BaseActivityNotRequireVM
+import com.bkplus.android.notification.ScheduleNotifications
 import com.bkplus.android.ui.widget.NoInternetDialogFragment
 import com.bkplus.android.ultis.AppManager
 import com.bkplus.android.ultis.NetworkState
@@ -74,6 +77,13 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
 
     override fun setupUI() {
         super.setupUI()
+        if (intent.data.toString() == "open_from_uninstall") {
+            tracking("open_from_uninstall")
+        }
+        if (BasePrefers.getPrefsInstance().is_notification_scheduled) {
+            ScheduleNotifications(this).scheduleNotifications()
+            BasePrefers.getPrefsInstance().is_notification_scheduled = false
+        }
         val navHostFragment =
             supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as? NavHostFragment
         navController = navHostFragment?.navController
@@ -156,22 +166,22 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
         ).build()
         val newUser = BasePrefers.getPrefsInstance().newUser
         if (newUser) {
-            navController?.navigate(R.id.firstLanguageFragment,null, navOption)
+            navController?.navigate(R.id.firstLanguageFragment, null, navOption)
         } else {
             if (!BasePrefers.getPrefsInstance().doneOnboard) {
-                navController?.navigate(R.id.onboardFragment,null, navOption)
+                navController?.navigate(R.id.onboardFragment, null, navOption)
             } else {
                 if (!BasePrefers.getPrefsInstance().doneWelcome) {
-                    navController?.navigate(R.id.welcomeFragment,null, navOption)
+                    navController?.navigate(R.id.welcomeFragment, null, navOption)
                 } else {
-                    navController?.navigate(R.id.homeFragment,null, navOption)
+                    navController?.navigate(R.id.homeFragment, null, navOption)
                 }
             }
         }
     }
 
     private fun loadNativeSplash() {
-        if (BasePrefers.getPrefsInstance().native_splash){
+        if (BasePrefers.getPrefsInstance().native_splash) {
             BkPlusNativeAd.loadNativeAd(
                 this,
                 BuildConfig.native_splash,
@@ -251,6 +261,10 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
         if (!BasePrefers.getPrefsInstance().doneOnboard && BasePrefers.getPrefsInstance().native_onboarding) {
             preloadNativeOnboarding()
         }
+
+        if (!BasePrefers.getPrefsInstance().doneOnboard && BasePrefers.getPrefsInstance().native_onboarding_fullscreen) {
+            preloadNativeOnboardFullScreen()
+        }
     }
 
     private fun preloadNativeLanguage() {
@@ -270,6 +284,7 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
                 }
             })
     }
+
     private fun preloadNativeLanguage2() {
         BkPlusNativeAd.loadNativeAd(
             this,
@@ -310,4 +325,29 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
         }
     }
 
+    private fun preloadNativeOnboardFullScreen() {
+        BkPlusNativeAd.loadNativeAd(
+            this,
+            BuildConfig.native_onboarding,
+            BuildConfig.native_onboarding_fullscreen,
+            R.layout.native_full_screen,
+            object : BkPlusNativeAdCallback() {
+                override fun onNativeAdLoaded(nativeAd: BkNativeAd) {
+                    super.onNativeAdLoaded(nativeAd)
+                    adsContainer.nativeOnboardFullScreen.postValue(nativeAd)
+                }
+
+                override fun onAdFailedToLoad(error: LoadAdError) {
+                    super.onAdFailedToLoad(error)
+                    adsContainer.nativeOnboardFullScreen.postValue(null)
+
+                }
+            }, object : BkPlusNativeAdHighFloorCallback() {
+                override fun onNativeAdHighFloorLoaded(nativeAd: BkNativeAd) {
+                    super.onNativeAdHighFloorLoaded(nativeAd)
+                    adsContainer.nativeOnboardFullScreen.postValue(nativeAd)
+
+                }
+            })
+    }
 }

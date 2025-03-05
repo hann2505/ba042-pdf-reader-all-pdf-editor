@@ -25,13 +25,13 @@ class LocaleManager(context: Context) {
     }
 
     val language: String
-        get() = prefs.getString(BasePrefers.prefsLocale, LANGUAGE_ENGLISH) ?: LANGUAGE_ENGLISH
+        get() = prefs.getString(BasePrefers.PREFS_LOCALE, LANGUAGE_ENGLISH) ?: LANGUAGE_ENGLISH
 
     @SuppressLint("ApplySharedPref")
     private fun persistLanguage(language: String) {
         // use commit() instead of apply(), because sometimes we kill the application process
         // immediately that prevents apply() from finishing
-        prefs.edit().putString(BasePrefers.prefsLocale, language).commit()
+        prefs.edit().putString(BasePrefers.PREFS_LOCALE, language).commit()
     }
 
     private fun updateResources(c: Context, language: String): Context {

@@ -68,6 +68,7 @@ class FirebaseRemoteConfig @Inject constructor() {
         val intersitial_viewhistory = config.getBoolean(Constants.intersitial_viewhistory)
         val native_sucsess = config.getBoolean(Constants.native_sucsess)
         val native_exit = config.getBoolean(Constants.native_exit)
+        val native_onboarding_fullscreen = config.getBoolean(Constants.native_onboarding_fullscreen)
 
         BasePrefers.getPrefsInstance().appopen_resume = appopen_resume
         BasePrefers.getPrefsInstance().inter_splash = inter_splash
@@ -86,5 +87,6 @@ class FirebaseRemoteConfig @Inject constructor() {
         BasePrefers.getPrefsInstance().intersitial_viewhistory = intersitial_viewhistory
         BasePrefers.getPrefsInstance().native_sucsess = native_sucsess
         BasePrefers.getPrefsInstance().native_exit = native_exit
+        BasePrefers.getPrefsInstance().native_onboarding_fullscreen = native_onboarding_fullscreen
     }
 }

@@ -42,6 +42,7 @@
     <string name="term_of_users">Term of Users</string>
     <string name="version_app">Version App</string>
     <string name="language">Language</string>
+    <string name="uninstall">Uninstall</string>
 
     <!--No Internet-->
     <string name="no_internet">Your internet connection is not working. Please check your network and try to connect again.</string>

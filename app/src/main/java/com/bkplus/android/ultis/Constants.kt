@@ -26,6 +26,7 @@ object Constants {
     const val native_language = "native_language"
     const val native_language_2 = "native_language_2"
     const val native_onboarding = "native_onboarding"
+    const val native_onboarding_fullscreen = "native_onboarding_fullscreen"
     const val native_welcome = "native_welcome"
     const val Banner_all = "Banner_all"
     const val Banner_home_collapsible = "Banner_home_collapsible"

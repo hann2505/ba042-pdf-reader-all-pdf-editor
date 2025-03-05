@@ -1,4 +1,4 @@
-package com.bkplus.android
+package com.bkplus.android.notification
 
 import android.app.NotificationChannel
 import android.app.NotificationManager

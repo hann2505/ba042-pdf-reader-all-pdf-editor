@@ -68,4 +68,8 @@
         <key>native_exit</key>
         <value>true</value>
     </entry>
+    <entry>
+        <key>native_onboarding_fullscreen</key>
+        <value>true</value>
+    </entry>
 </defaults>

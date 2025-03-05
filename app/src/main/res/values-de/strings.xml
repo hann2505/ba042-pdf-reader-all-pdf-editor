@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Meine Bewerbung</string>
     <string name="back_pressed_finish">Bitte drücken Sie erneut zurück, um aufzuhören</string>
     <string name="setting_language">Sprachen</string>
     <string name="setting_policy">Datenschutzrichtlinie</string>

@@ -1,5 +1,4 @@
 <resources>
-    <string name="app_name">My Application</string>
     <string name="back_pressed_finish">Please press back again to quit</string>
     <string name="setting_language">Languages</string>
     <string name="setting_policy">Privacy Policy</string>

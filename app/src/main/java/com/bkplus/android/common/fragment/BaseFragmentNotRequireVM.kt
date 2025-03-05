@@ -46,7 +46,6 @@ abstract class BaseFragmentNotRequireVM<T : ViewDataBinding> : Fragment() {
         setupData()
         setupUI()
         setupListener()
-        Firebase.analytics.logEvent(getNameScreen(), null)
     }
 
     override fun onResume() {

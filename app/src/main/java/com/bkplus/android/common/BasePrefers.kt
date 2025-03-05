@@ -3,7 +3,6 @@ package com.bkplus.android.common
 import android.content.Context
 import androidx.core.content.edit
 import androidx.preference.PreferenceManager
-import com.ads.bkplus_ads.core.callforward.BkPlusAdConsent
 import com.bkplus.android.model.Item
 import com.bkplus.android.ultis.Constants
 import com.google.gson.Gson
@@ -35,6 +34,10 @@ class BasePrefers private constructor(context: Context){
     var app_version_latest
         get() = mPrefs.getString(getPrefName(Constants.app_version_latest), BuildConfig.VERSION_NAME)
         set(value) = mPrefs.edit { putString(getPrefName(Constants.app_version_latest), value) }
+
+    var is_notification_scheduled
+        get() = mPrefs.getBoolean("is_notification_scheduled", true)
+        set(value) = mPrefs.edit { putBoolean("is_notification_scheduled", value) }
 
     var newUser
         get() = mPrefs.getBoolean(prefsNewUser, true)
@@ -70,6 +73,9 @@ class BasePrefers private constructor(context: Context){
     var native_onboarding
         get() = mPrefs.getBoolean(getPrefName(Constants.native_onboarding), true)
         set(value) = mPrefs.edit { putBoolean(getPrefName(Constants.native_onboarding), value) }
+    var native_onboarding_fullscreen
+        get() = mPrefs.getBoolean(getPrefName(Constants.native_onboarding_fullscreen), true)
+        set(value) = mPrefs.edit { putBoolean(getPrefName(Constants.native_onboarding_fullscreen), value) }
     var native_welcome
         get() = mPrefs.getBoolean(getPrefName(Constants.native_welcome), true)
         set(value) = mPrefs.edit { putBoolean(getPrefName(Constants.native_welcome), value) }

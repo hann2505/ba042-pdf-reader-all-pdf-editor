@@ -19,6 +19,7 @@ class AdsContainer @Inject constructor() {
     val nativeFirstLanguage = MutableLiveData<Pair<Boolean, BkNativeAd?>>()
     val nativeFirstLanguage2 = MutableLiveData<Pair<Boolean, BkNativeAd?>>()
     val nativeOnboard = MutableLiveData<Stack<Pair<Boolean, BkNativeAd?>>>()
+    val nativeOnboardFullScreen = MutableLiveData<BkNativeAd?>()
 
     private val stack = Stack<Pair<Boolean, BkNativeAd?>>()
     fun pushStack(pair: Pair<Boolean, BkNativeAd?>) {
