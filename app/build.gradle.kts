@@ -112,23 +112,27 @@ android {
         }
         create("production")
         val testAdIds = listOf(
-        "ca-app-pub-3940256099942544~3347511713", // Ad app id
-        "ca-app-pub-3940256099942544/9257395921", // App Open
-        "ca-app-pub-3940256099942544/6300978111", // Banner
-        "ca-app-pub-3940256099942544/1033173712", // Interstitial
-        "ca-app-pub-3940256099942544/8691691433", // Interstitial Video
-        "ca-app-pub-3940256099942544/5224354917", // Rewarded
-        "ca-app-pub-3940256099942544/5354046379", // Rewarded Interstitial
-        "ca-app-pub-3940256099942544/2247696110", // Native Advanced
-        "ca-app-pub-3940256099942544/1044960115"  // Native Advanced Video
-    )
-        forEach { flavor ->
-            val propertiesFile = getPropertiesFile("./config/environments/${flavor.name}.properties")
+            "ca-app-pub-3940256099942544~3347511713", // Ad app id
+            "ca-app-pub-3940256099942544/9257395921", // App Open
+            "ca-app-pub-3940256099942544/6300978111", // Banner
+            "ca-app-pub-3940256099942544/1033173712", // Interstitial
+            "ca-app-pub-3940256099942544/8691691433", // Interstitial Video
+            "ca-app-pub-3940256099942544/5224354917", // Rewarded
+            "ca-app-pub-3940256099942544/5354046379", // Rewarded Interstitial
+            "ca-app-pub-3940256099942544/2247696110", // Native Advanced
+            "ca-app-pub-3940256099942544/1044960115"  // Native Advanced Video
+        )
+
+        fun configureFlavor(
+            flavor: com.android.build.api.dsl.ApplicationProductFlavor,
+            flavorName: String
+        ) {
+            val propertiesFile = getPropertiesFile("./config/environments/${flavorName}.properties")
             propertiesFile.forEach { (key, value) ->
-                if (value in testAdIds && !flavor.name.contains("dev",true)) {
-                    throw GradleException("Found test ad ID ($key : $value) in flavor '${flavor.name}'. Please use a valid ad ID.")
+                if (flavorName.equals("production", ignoreCase = true) && value in testAdIds) {
+                    throw GradleException("Found test ad ID ($key : $value) in flavor 'production'. Please use a valid ad ID.")
                 }
-                println("Found property $key = $value for flavor ${flavor.name}")
+                println("Found property $key = $value for flavor $flavorName")
                 when (key) {
                     "ad_app_id" -> flavor.manifestPlaceholders["ad_app_id"] = "$value"
                     "APP_NAME" -> {
@@ -139,6 +143,12 @@ android {
                     else -> flavor.buildConfigField("String", key.toString(), "\"$value\"")
                 }
             }
+        }
+        named("dev") {
+            configureFlavor(this, "dev")
+        }
+        named("production") {
+            configureFlavor(this, "production")
         }
     }
 }
