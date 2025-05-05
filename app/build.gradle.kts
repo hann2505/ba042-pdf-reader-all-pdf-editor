@@ -11,6 +11,11 @@ fun getPropertiesFile(path: String): Properties {
     return properties
 }
 
+fun getLocalProps(key: String): String = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) load(file.inputStream())
+}[key].toString()
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.jetbrains.kotlin.android)
@@ -58,7 +63,7 @@ android {
 
     signingConfigs {
         create("release") {
-            storeFile = file("config/release_fc")
+            storeFile = file(getLocalProps("KEYSTORE_PATH"))
             storePassword = "bkplus@123"
             keyAlias = "4k_wallpaper"
             keyPassword = "bkplus@123"
@@ -76,7 +81,6 @@ android {
         }
         debug {
             isDebuggable = true
-            signingConfig = signingConfigs.getByName("release")
         }
     }
     compileOptions {
@@ -104,6 +108,9 @@ android {
 
     productFlavors {
         create("dev") {
+            applicationIdSuffix = ".bk.dev"
+            versionNameSuffix = "-dev"
+            resValue("string", "app_name", "My App [DEV]")
             firebaseAppDistribution {
                 artifactType = "APK"
                 releaseNotesFile = "./app/config/groups/ReleaseNote.txt"
