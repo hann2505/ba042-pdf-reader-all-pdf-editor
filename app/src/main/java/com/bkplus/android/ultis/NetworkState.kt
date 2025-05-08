@@ -64,28 +64,24 @@ class NetworkState(applicationContext: Context) : LiveData<Boolean>() {
     fun postNetworkCallback() {
         callbackRunnable?.let { handler.removeCallbacks(it) }
         callbackRunnable = Runnable {
-            val capabilities = conManager.getNetworkCapabilities(conManager.activeNetwork)
-            val isNetworkAvailable = (capabilities != null) && isInternetAvailable()
-            if (isNetworkAvailable) {
-                postValue(true)
-                Timber.d("----NetworkManager: true")
-            } else {
-                postValue(false)
-                Timber.d("----NetworkManager: false")
-            }
+            val isNetworkAvailable = isInternetAvailable()
+            postValue(isNetworkAvailable)
+            Timber.d("----NetworkManager: $isNetworkAvailable")
         }
         callbackRunnable?.let { handler.postDelayed(it, TIME_DELAY_CHECK_NETWORK) }
     }
 
     private fun isInternetAvailable(): Boolean {
-        return try {
-            //Ping google dns
-            val process = Runtime.getRuntime().exec("ping -c 1 8.8.8.8")
-            val exitValue = process.waitFor()
-            exitValue == 0
-        } catch (e: Exception) {
-            e.printStackTrace()
-            false
-        }
+        val network = conManager.activeNetwork ?: return false
+        val capabilities = conManager.getNetworkCapabilities(network) ?: return false
+
+        return when {
+            capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> true
+            capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> true
+            capabilities.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> true
+            capabilities.hasTransport(NetworkCapabilities.TRANSPORT_BLUETOOTH) -> true
+            else -> false
+        } && capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
+                capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
     }
 }

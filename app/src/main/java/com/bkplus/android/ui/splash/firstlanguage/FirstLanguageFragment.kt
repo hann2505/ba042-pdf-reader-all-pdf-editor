@@ -35,6 +35,9 @@ import javax.inject.Inject
 class FirstLanguageFragment : BaseFragment<FragmentFirstLanguageBinding,LanguageViewModel>(),
     LanguageItem.OnLanguageListener {
 
+    @Inject
+    lateinit var basePrefers: BasePrefers
+
     override val layoutId: Int
         get() = R.layout.fragment_first_language
 

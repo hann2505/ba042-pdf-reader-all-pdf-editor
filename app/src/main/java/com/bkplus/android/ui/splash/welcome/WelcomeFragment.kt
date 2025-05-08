@@ -11,9 +11,13 @@ import com.bkplus.android.ultis.setOnSingleClickListener
 import com.harrison.myapplication.R
 import com.harrison.myapplication.databinding.FragmentWelcomeBinding
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class WelcomeFragment : BaseFragment<FragmentWelcomeBinding, WelcomeViewModel>() {
+    @Inject
+    lateinit var basePrefers: BasePrefers
+
     override val layoutId: Int
         get() = R.layout.fragment_welcome
 
@@ -72,7 +76,7 @@ class WelcomeFragment : BaseFragment<FragmentWelcomeBinding, WelcomeViewModel>()
     }
 
     private fun goToHome() {
-        BasePrefers.getPrefsInstance().doneWelcome = true
+        basePrefers.doneWelcome = true
         findNavController().navigate(R.id.homeFragment)
     }
 

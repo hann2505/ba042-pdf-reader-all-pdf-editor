@@ -37,6 +37,9 @@ import javax.inject.Inject
 class FirstLanguage2Fragment : BaseFragment<FragmentFirstLanguageBinding, LanguageViewModel>(),
     LanguageItem.OnLanguageListener {
 
+    @Inject
+    lateinit var basePrefers: BasePrefers
+
     override val layoutId: Int
         get() = R.layout.fragment_first_language
 
@@ -62,7 +65,7 @@ class FirstLanguage2Fragment : BaseFragment<FragmentFirstLanguageBinding, Langua
 
     override fun onStart() {
         super.onStart()
-        if (BasePrefers.getPrefsInstance().native_language_2 && canReloadAd) {
+        if (basePrefers.native_language_2 && canReloadAd) {
             reloadNativeAd()
         }
         canReloadAd = true
@@ -91,7 +94,7 @@ class FirstLanguage2Fragment : BaseFragment<FragmentFirstLanguageBinding, Langua
             tracking(EventTracking.language_choose_language_v_click)
             val newLocale =
                 viewModel.chosenLanguage?.code ?: args.language
-            BasePrefers.getPrefsInstance().locale =
+            basePrefers.locale =
                 newLocale
             val wrapContext = context?.let { it1 ->
                 MyContextWrapper.wrap(
@@ -106,7 +109,7 @@ class FirstLanguage2Fragment : BaseFragment<FragmentFirstLanguageBinding, Langua
     }
 
     private fun gotoOnboard() {
-        BasePrefers.getPrefsInstance().newUser = false
+        basePrefers.newUser = false
         safeNavigate(FirstLanguage2FragmentDirections.actionFirstLanguage2FragmentToOnboardFragment())
     }
 
@@ -125,7 +128,7 @@ class FirstLanguage2Fragment : BaseFragment<FragmentFirstLanguageBinding, Langua
     }
 
     private fun reloadNativeAd() {
-        if (BasePrefers.getPrefsInstance().native_language_2) {
+        if (basePrefers.native_language_2) {
             Timber.d("reload native ad")
             binding?.flAdplaceholderActivity?.removeAllViews()
             binding?.shimmerContainerNative1?.startShimmer()
@@ -154,7 +157,7 @@ class FirstLanguage2Fragment : BaseFragment<FragmentFirstLanguageBinding, Langua
     }
 
     private fun showNativeAdIfReady() {
-        if (BasePrefers.getPrefsInstance().native_language_2) {
+        if (basePrefers.native_language_2) {
             adsContainer.nativeFirstLanguage2.observe(viewLifecycleOwner) {
                 if (it.first) {
                     populateNativeAd(it.second)

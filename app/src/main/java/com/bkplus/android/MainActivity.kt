@@ -57,6 +57,9 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
     @Inject
     lateinit var networkState: NetworkState
 
+    @Inject
+    lateinit var basePrefers: BasePrefers
+
     private var navController: NavController? = null
     override val layoutId: Int
         get() = R.layout.activity_main
@@ -80,9 +83,9 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
         if (intent.data.toString() == "open_from_uninstall") {
             tracking("open_from_uninstall")
         }
-        if (BasePrefers.getPrefsInstance().is_notification_scheduled) {
+        if (basePrefers.is_notification_scheduled) {
             ScheduleNotifications(this).scheduleNotifications()
-            BasePrefers.getPrefsInstance().is_notification_scheduled = false
+            basePrefers.is_notification_scheduled = false
         }
         val navHostFragment =
             supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as? NavHostFragment
@@ -164,14 +167,14 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
             inclusive = true,
             saveState = false
         ).build()
-        val newUser = BasePrefers.getPrefsInstance().newUser
+        val newUser = basePrefers.newUser
         if (newUser) {
             navController?.navigate(R.id.firstLanguageFragment, null, navOption)
         } else {
-            if (!BasePrefers.getPrefsInstance().doneOnboard) {
+            if (!basePrefers.doneOnboard) {
                 navController?.navigate(R.id.onboardFragment, null, navOption)
             } else {
-                if (!BasePrefers.getPrefsInstance().doneWelcome) {
+                if (!basePrefers.doneWelcome) {
                     navController?.navigate(R.id.welcomeFragment, null, navOption)
                 } else {
                     navController?.navigate(R.id.homeFragment, null, navOption)
@@ -181,7 +184,7 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
     }
 
     private fun loadNativeSplash() {
-        if (BasePrefers.getPrefsInstance().native_splash) {
+        if (basePrefers.native_splash) {
             BkPlusNativeAd.loadNativeAd(
                 this,
                 BuildConfig.native_splash,
@@ -206,7 +209,7 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
     }
 
     private fun loadInterSplash() {
-        if (BasePrefers.getPrefsInstance().inter_splash) {
+        if (basePrefers.inter_splash) {
             BkPlusInterstitialAd.loadAdInterstitial(
                 this,
                 BuildConfig.inter_splash,
@@ -226,7 +229,7 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
     }
 
     private fun showInterSplash() {
-        if (BasePrefers.getPrefsInstance().inter_splash) {
+        if (basePrefers.inter_splash) {
             adsContainer.interSplash.observeOnce(this) { interSplash ->
                 BkPlusInterstitialAd.showAdInterstitialSplash(
                     this,
@@ -254,15 +257,15 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
     }
 
     private fun preloadNativeAds() {
-        if (BasePrefers.getPrefsInstance().native_language && BasePrefers.getPrefsInstance().newUser) {
+        if (basePrefers.native_language && basePrefers.newUser) {
             preloadNativeLanguage()
             preloadNativeLanguage2()
         }
-        if (!BasePrefers.getPrefsInstance().doneOnboard && BasePrefers.getPrefsInstance().native_onboarding) {
+        if (!basePrefers.doneOnboard && basePrefers.native_onboarding) {
             preloadNativeOnboarding()
         }
 
-        if (!BasePrefers.getPrefsInstance().doneOnboard && BasePrefers.getPrefsInstance().native_onboarding_fullscreen) {
+        if (!basePrefers.doneOnboard && basePrefers.native_onboarding_fullscreen) {
             preloadNativeOnboardFullScreen()
         }
     }

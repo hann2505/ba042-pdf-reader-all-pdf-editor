@@ -8,11 +8,13 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 
 @HiltViewModel
-class LanguageViewModel @Inject constructor(): BaseViewModel() {
+class LanguageViewModel @Inject constructor(
+    private val basePrefers: BasePrefers
+): BaseViewModel() {
     var chosenLanguage: Language? = null
         set(value) {
             field = value
-            BasePrefers.getPrefsInstance().locale = value?.code ?: "en"
+            basePrefers.locale = value?.code ?: "en"
         }
     var groupLocales = ArrayList<LanguageItem>()
 }

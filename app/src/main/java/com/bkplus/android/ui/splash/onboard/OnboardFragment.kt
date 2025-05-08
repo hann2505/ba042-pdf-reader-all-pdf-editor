@@ -13,14 +13,21 @@ import com.bkplus.android.ultis.setOnSingleClickListener
 import com.harrison.myapplication.R
 import com.harrison.myapplication.databinding.FragmentOnboardBinding
 import timber.log.Timber
+import javax.inject.Inject
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class OnboardFragment : BaseFragmentNotRequireVM<FragmentOnboardBinding>() {
+
+    @Inject
+    lateinit var basePrefers: BasePrefers
+
     override val layoutId: Int
         get() = R.layout.fragment_onboard
 
     private var previousPosition = 0
     private var scrollingViewPager: Boolean = false
-    private var adapter : BaseViewPagerAdapter ?= null
+    private var adapter: BaseViewPagerAdapter? = null
 
     override fun setupUI() {
         super.setupUI()
@@ -100,10 +107,10 @@ class OnboardFragment : BaseFragmentNotRequireVM<FragmentOnboardBinding>() {
 
     override fun onStart() {
         super.onStart()
-        if (BasePrefers.getPrefsInstance().restart_onboarding) {
+        if (basePrefers.restart_onboarding) {
             binding?.apply {
                 viewpagerOnboard.setCurrentItem(0, false)
-                indicatorView.attachTo(viewpagerOnboard) // because after change current item of view pager, the indicator is not updated
+                indicatorView.attachTo(viewpagerOnboard)
             }
         }
     }
@@ -128,7 +135,7 @@ class OnboardFragment : BaseFragmentNotRequireVM<FragmentOnboardBinding>() {
     }
 
     private fun gotoWelcome() {
-        BasePrefers.getPrefsInstance().doneOnboard = true
+        basePrefers.doneOnboard = true
         safeNavigate(OnboardFragmentDirections.actionOnboardFragmentToWelcomeFragment())
     }
 }
