@@ -4,11 +4,17 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.TypeConverters
+import com.bkplus.android.model.TransactionTypeConverter
+import com.bkplus.android.model.ExpendEntity
+import com.bkplus.android.model.IncomeEntity
+import com.bkplus.android.model.LoanEntity
 
 @Database(
-    entities = [DatabaseEntity::class],
+    entities = [DatabaseEntity::class, com.bkplus.android.model.TransactionEntity::class, ExpendEntity::class, IncomeEntity::class, LoanEntity::class],
     version = 1
 )
+@TypeConverters(TransactionTypeConverter::class)
 abstract class RoomDB : RoomDatabase() {
     companion object {
         @Volatile
@@ -27,4 +33,8 @@ abstract class RoomDB : RoomDatabase() {
     }
 
     abstract fun itemDB(): DbDao
+    abstract fun transactionDao(): TransactionDao
+    abstract fun expendDao(): ExpendDao
+    abstract fun incomeDao(): IncomeDao
+    abstract fun loanDao(): LoanDao
 }
