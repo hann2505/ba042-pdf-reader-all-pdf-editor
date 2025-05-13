@@ -3,10 +3,17 @@ package com.bkplus.android.ultis
 import android.net.Uri
 import android.view.View
 import android.widget.ImageView
+import androidx.annotation.DrawableRes
+import androidx.annotation.RawRes
 import com.bumptech.glide.Glide
 import com.daimajia.androidanimations.library.Techniques
 import com.daimajia.androidanimations.library.YoYo
 import java.io.File
+
+fun ImageView?.loadImage(@RawRes @DrawableRes resId: Int?) {
+    if (resId == null || this == null) return
+    Glide.with(this).load(resId).into(this)
+}
 
 fun ImageView?.loadImage(uri: Uri?) {
     if (uri == null || this == null) return
@@ -22,6 +29,7 @@ fun ImageView?.loadImage(file: File?) {
     if (file == null || this == null) return
     Glide.with(this).load(file).into(this)
 }
+
 fun View?.gone() {
     if (this == null) return
     if (visibility != View.GONE) visibility = View.GONE

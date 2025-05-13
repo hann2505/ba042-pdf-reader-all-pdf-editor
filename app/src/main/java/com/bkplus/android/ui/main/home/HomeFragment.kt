@@ -22,6 +22,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeViewModel>() {
 
     @Inject
     lateinit var mediaPlayerHelper: MediaPlayerHelper
+
     @Inject
     lateinit var adsContainer: AdsContainer
     override val layoutId: Int
@@ -68,6 +69,9 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeViewModel>() {
             }
             buttonSetting.setOnSingleClickListener {
                 findNavController().navigate(R.id.settingFragment)
+            }
+            btnExpend.setOnSingleClickListener {
+                findNavController().navigate(R.id.expendFragment)
             }
         }
     }

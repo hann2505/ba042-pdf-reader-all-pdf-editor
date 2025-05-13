@@ -1,10 +1,20 @@
 package com.bkplus.android.di
 
-import com.bkplus.android.repository.TransactionRepository
-import com.bkplus.android.repository.ExpendRepository
-import com.bkplus.android.repository.IncomeRepository
-import com.bkplus.android.repository.LoanRepository
-import com.bkplus.android.usecase.*
+import com.bkplus.android.domain.repository.BudgetRepository
+import com.bkplus.android.domain.repository.ExpendRepository
+import com.bkplus.android.domain.usecase.AddBudgetUseCase
+import com.bkplus.android.domain.usecase.AddExpendUseCase
+import com.bkplus.android.domain.usecase.BudgetUseCases
+import com.bkplus.android.domain.usecase.DeleteBudgetUseCase
+import com.bkplus.android.domain.usecase.DeleteExpendUseCase
+import com.bkplus.android.domain.usecase.ExpendUseCases
+import com.bkplus.android.domain.usecase.GetAllBudgetsUseCase
+import com.bkplus.android.domain.usecase.GetAllExpendsUseCase
+import com.bkplus.android.domain.usecase.GetBudgetByIdUseCase
+import com.bkplus.android.domain.usecase.GetExpendByIdUseCase
+import com.bkplus.android.domain.usecase.GetExpendsByBudgetIdUseCase
+import com.bkplus.android.domain.usecase.UpdateBudgetUseCase
+import com.bkplus.android.domain.usecase.UpdateExpendUseCase
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -14,16 +24,6 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 object UseCaseModule {
-    @Singleton
-    @Provides
-    fun provideTransactionUseCases(repository: TransactionRepository): TransactionUseCases =
-        TransactionUseCases(
-            add = AddTransactionUseCase(repository),
-            update = UpdateTransactionUseCase(repository),
-            delete = DeleteTransactionUseCase(repository),
-            getAll = GetAllTransactionsUseCase(repository),
-            getById = GetTransactionByIdUseCase(repository)
-        )
 
     @Singleton
     @Provides
@@ -33,28 +33,18 @@ object UseCaseModule {
             update = UpdateExpendUseCase(repository),
             delete = DeleteExpendUseCase(repository),
             getAll = GetAllExpendsUseCase(repository),
-            getById = GetExpendByIdUseCase(repository)
+            getById = GetExpendByIdUseCase(repository),
+            getByBudgetId = GetExpendsByBudgetIdUseCase(repository)
         )
 
     @Singleton
     @Provides
-    fun provideIncomeUseCases(repository: IncomeRepository): IncomeUseCases =
-        IncomeUseCases(
-            add = AddIncomeUseCase(repository),
-            update = UpdateIncomeUseCase(repository),
-            delete = DeleteIncomeUseCase(repository),
-            getAll = GetAllIncomesUseCase(repository),
-            getById = GetIncomeByIdUseCase(repository)
-        )
-
-    @Singleton
-    @Provides
-    fun provideLoanUseCases(repository: LoanRepository): LoanUseCases =
-        LoanUseCases(
-            add = AddLoanUseCase(repository),
-            update = UpdateLoanUseCase(repository),
-            delete = DeleteLoanUseCase(repository),
-            getAll = GetAllLoansUseCase(repository),
-            getById = GetLoanByIdUseCase(repository)
+    fun provideBudgetUseCase(repository: BudgetRepository): BudgetUseCases =
+        BudgetUseCases(
+            add = AddBudgetUseCase(repository),
+            update = UpdateBudgetUseCase(repository),
+            delete = DeleteBudgetUseCase(repository),
+            getAll = GetAllBudgetsUseCase(repository),
+            getById = GetBudgetByIdUseCase(repository)
         )
 } 

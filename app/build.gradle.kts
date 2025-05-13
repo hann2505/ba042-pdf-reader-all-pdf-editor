@@ -109,7 +109,6 @@ android {
     productFlavors {
         create("dev") {
             applicationIdSuffix = ".bk.dev"
-            versionNameSuffix = "-dev"
             resValue("string", "app_name", "My App [DEV]")
             firebaseAppDistribution {
                 artifactType = "APK"

@@ -1,61 +1,59 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout xmlns:android="http://schemas.android.com/apk/res/android">
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <LinearLayout
-        android:orientation="vertical"
+    <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/navi1"
-        android:paddingTop="16dp">
+        android:background="#0A0A15">
 
-        <Button
-            android:id="@+id/btnPetTrans"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Pet Translation" />
+            android:orientation="vertical">
 
-        <Button
-            android:id="@+id/btnUploadFile"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="UploadFile" />
+            <Button
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Define common UI as: Button, CustomView, style,..... here" />
 
-        <Button
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Pet Song" />
+            <Button
+                android:id="@+id/btnAdReport"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Ad Report" />
 
-        <Button
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Pet Sound" />
+            <Button
+                android:id="@+id/buttonSetting"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Setting" />
 
-        <Button
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="FakeCall" />
+            <Button
+                android:id="@+id/btnExpend"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Expend" />
 
-        <Button
-            android:id="@+id/btnAdReport"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Ad Report" />
 
-        <Button
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Wifi Detect" />
+            <com.google.android.material.button.MaterialButton
+                style="@style/ButtonStyle1"
+                android:layout_width="200dp"
+                android:layout_height="wrap_content"
+                android:text="Play"
+                app:backgroundTint="@null"
+                app:icon="@drawable/ic_share"
+                app:iconGravity="textStart" />
 
-        <Button
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Charger Detect" />
+            <com.google.android.material.button.MaterialButton
+                style="@style/ButtonStyle1"
+                android:layout_width="200dp"
+                android:layout_height="wrap_content"
+                android:text="Shuffle"
+                app:backgroundTint="@null"
+                app:icon="@drawable/ic_check"
+                app:iconGravity="textStart" />
 
-        <Button
-            android:id="@+id/buttonSetting"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Setting" />
-
-    </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
 </layout>

@@ -2,7 +2,7 @@
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    app:startDestination="@id/splashFragment"
+    app:startDestination="@id/homeFragment"
     android:id="@+id/main_nav_graph">
 
     <fragment
@@ -86,5 +86,10 @@
         android:name="com.bkplus.android.ui.setting.language.LanguageFragment"
         android:label="LanguageFragment"
         tools:layout="@layout/fragment_language" />
+
+    <fragment
+        android:id="@+id/expendFragment"
+        android:name="com.bkplus.android.ui.ExpendFragment"
+        android:label="Expend Fragment" />
 
 </navigation>

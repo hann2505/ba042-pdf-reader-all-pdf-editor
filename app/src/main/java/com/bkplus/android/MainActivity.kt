@@ -83,22 +83,21 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
         if (intent.data.toString() == "open_from_uninstall") {
             tracking("open_from_uninstall")
         }
-        if (basePrefers.is_notification_scheduled) {
-            ScheduleNotifications(this).scheduleNotifications()
-            basePrefers.is_notification_scheduled = false
-        }
         val navHostFragment =
             supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as? NavHostFragment
         navController = navHostFragment?.navController
         checkNetworkState()
         requestPermissionAndroid13()
-        remoteConfig.initAdsComplete.observeTrue(this) {
-            loadAndShowCMP {
-                loadNativeSplash()
-                loadInterSplash()
-                preloadNativeAds()
-            }
-        }
+        //fixme: Ver1 No Ads
+//        remoteConfig.initAdsComplete.observeTrue(this) {
+//            loadAndShowCMP {
+//                loadNativeSplash()
+//                loadInterSplash()
+//                preloadNativeAds()
+//            }
+//        }
+        //fixme: Ver2 Ads
+        navController?.navigate(R.id.homeFragment)
         registerBackPress()
     }
 

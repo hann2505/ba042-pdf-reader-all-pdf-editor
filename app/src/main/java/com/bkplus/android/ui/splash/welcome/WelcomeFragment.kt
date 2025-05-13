@@ -1,6 +1,5 @@
 package com.bkplus.android.ui.splash.welcome
 
-import androidx.core.content.ContextCompat
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.bkplus.android.ads.EventTracking
@@ -12,6 +11,7 @@ import com.harrison.myapplication.R
 import com.harrison.myapplication.databinding.FragmentWelcomeBinding
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
+import kotlin.random.Random
 
 @AndroidEntryPoint
 class WelcomeFragment : BaseFragment<FragmentWelcomeBinding, WelcomeViewModel>() {
@@ -27,37 +27,23 @@ class WelcomeFragment : BaseFragment<FragmentWelcomeBinding, WelcomeViewModel>()
     override fun setupUI() {
         super.setupUI()
         tracking(EventTracking.welcome)
-        context?.let {
-            binding?.continueButton?.apply {
-                backgroundTintList =
-                    ContextCompat.getColorStateList(it, R.color.naviColor1)
-                setTextColor(ContextCompat.getColorStateList(it, R.color.naviColor4))
-                isEnabled = false
-            }
-        }
+        binding?.enableContinue = false
         adapter = WelcomeAdapter().apply {
-            setOnItemClickListener {
-                context?.let {
-                    if (this.hasSelectedItem()) {
-                        binding?.continueButton?.apply {
-                            backgroundTintList = ContextCompat.getColorStateList(it, R.color.primary100)
-                            elevation = 5f
-                            setTextColor(ContextCompat.getColorStateList(it, R.color.white))
-                            isEnabled = true
-                        }
-                    } else {
-                        binding?.continueButton?.apply {
-                            backgroundTintList =
-                                ContextCompat.getColorStateList(it, R.color.naviColor1)
-                            setTextColor(ContextCompat.getColorStateList(it, R.color.naviColor4))
-                            isEnabled = false
-                        }
-                    }
-                }
+            onItemClick = { item, pos ->
+                viewModel.selectCategory(pos)
             }
         }
-        viewModel.categoriesLiveData.observe(viewLifecycleOwner) {
-            adapter.updateData(it)
+
+        viewModel.categoriesLiveData.observe(viewLifecycleOwner) { listCategory ->
+            adapter.submitList(listCategory)
+            val enableBtnContinue = listCategory.any { it.isSelected }
+            binding?.enableContinue = enableBtnContinue
+        }
+
+        binding?.title?.setOnSingleClickListener {
+            val random = Random.nextInt(0, 7)
+            viewModel.removeAt(random)
+            toast(random.toString())
         }
         binding?.rv?.adapter = adapter
         viewModel.fetchCategories()
@@ -68,9 +54,7 @@ class WelcomeFragment : BaseFragment<FragmentWelcomeBinding, WelcomeViewModel>()
         binding?.apply {
             continueButton.setOnSingleClickListener {
                 tracking(EventTracking.welcome_next)
-                if (adapter.hasSelectedItem()) {
-                    goToHome()
-                }
+                goToHome()
             }
         }
     }

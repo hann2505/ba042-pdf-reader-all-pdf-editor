@@ -3,6 +3,7 @@ package com.bkplus.android.ui.splash
 import com.ads.bkplus_ads.core.callforward.BkPlusNativeAd
 import com.ads.bkplus_ads.core.model.BkNativeAd
 import com.bkplus.android.ads.AdsContainer
+import com.bkplus.android.api.entity.ItemEntity
 import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.common.fragment.BaseFragmentNotRequireVM
 import com.bkplus.android.ui.widget.ProgressBarAnimation

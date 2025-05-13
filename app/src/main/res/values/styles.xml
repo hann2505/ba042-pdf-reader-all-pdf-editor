@@ -176,6 +176,7 @@
         <item name="fontWeight">500</item>
         <item name="lineHeight">24sp</item>
     </style>
+
     <style name="NormalTextButton1SemiBold">
         <item name="android:fontFamily">@font/font_semi_bold</item>
         <item name="android:textSize">16sp</item>
@@ -289,4 +290,11 @@
     <style name="rounded_corner_20">
         <item name="cornerSize">20dp</item>
     </style>
+
+    <style name="ButtonStyle1">
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/colorWhite</item>
+        <item name="android:background">@drawable/bg_radius_12_stroke_blue40</item>
+    </style>
+
 </resources>

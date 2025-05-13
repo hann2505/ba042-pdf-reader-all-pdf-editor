@@ -3,7 +3,7 @@ package com.bkplus.android.common
 import android.content.Context
 import androidx.core.content.edit
 import androidx.preference.PreferenceManager
-import com.bkplus.android.model.Item
+import com.bkplus.android.domain.model.Item
 import com.bkplus.android.ultis.Constants
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken

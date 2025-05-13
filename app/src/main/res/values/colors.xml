@@ -37,6 +37,8 @@
     <color name="primaryPink20">#FAADFB</color>
     <color name="primaryPink50C">#F349F6</color>
     <color name="primaryBlue10">#D3E6F8</color>
+    <color name="primaryBlue20">#331935</color>
+    <color name="primaryBlue40">#93479A</color>
     <color name="primaryBlue50C">#358DDF</color>
     <color name="pinkInGradient">#F04AF6</color>
     <color name="blueInGradient">#358DDF</color>
