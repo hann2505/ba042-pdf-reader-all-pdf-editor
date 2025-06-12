@@ -7,7 +7,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import androidx.core.app.NotificationCompat
-import com.harrison.myapplication.R
+import com.bkplus.base.R
 import kotlin.random.Random
 
 class ScheduleNotificationReceiver : BroadcastReceiver() {

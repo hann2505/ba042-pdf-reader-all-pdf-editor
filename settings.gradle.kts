@@ -21,11 +21,15 @@ dependencyResolutionManagement {
 
         //AppFlyer
         maven {
-            url = uri("https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea")
+            url =
+                uri("https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea")
         }
+        //Pangle
         maven {
             url = uri("https://artifact.bytedance.com/repository/pangle/")
         }
+        //Premium Ads
+        maven { url = uri("https://repo.premiumads.net/artifactory/mobile-ads-sdk/") }
     }
 
 }

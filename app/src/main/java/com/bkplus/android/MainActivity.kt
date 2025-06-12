@@ -32,9 +32,9 @@ import com.bkplus.android.ultis.observeOnce
 import com.bkplus.android.ultis.observeTrue
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.interstitial.InterstitialAd
-import com.harrison.myapplication.BuildConfig
-import com.harrison.myapplication.R
-import com.harrison.myapplication.databinding.ActivityMainBinding
+import com.bkplus.base.BuildConfig
+import com.bkplus.base.R
+import com.bkplus.base.databinding.ActivityMainBinding
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch

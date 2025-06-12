@@ -1,6 +1,6 @@
 package com.bkplus.android.ultis
 
-import com.harrison.myapplication.BuildConfig
+import com.bkplus.base.BuildConfig
 
 
 object Constants {

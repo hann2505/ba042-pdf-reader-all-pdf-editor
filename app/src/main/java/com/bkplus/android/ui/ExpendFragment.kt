@@ -6,8 +6,8 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.bkplus.android.common.fragment.BaseFragmentNotRequireVM
 import com.bkplus.android.data.local.entity.ExpendEntity
 import com.bkplus.android.domain.usecase.ExpendUseCases
-import com.harrison.myapplication.R
-import com.harrison.myapplication.databinding.FragmentExpendBinding
+import com.bkplus.base.R
+import com.bkplus.base.databinding.FragmentExpendBinding
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import javax.inject.Inject

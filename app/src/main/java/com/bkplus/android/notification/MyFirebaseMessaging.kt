@@ -12,7 +12,7 @@ import com.bkplus.android.ultis.Constants.channel_id
 import com.bkplus.android.ultis.Constants.channel_name
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
-import com.harrison.myapplication.R
+import com.bkplus.base.R
 
 class MyFirebaseMessaging : FirebaseMessagingService() {
 

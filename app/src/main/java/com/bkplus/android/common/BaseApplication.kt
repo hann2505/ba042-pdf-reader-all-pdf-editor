@@ -4,16 +4,14 @@ import android.content.Intent
 import android.os.Process
 import com.ads.bkplus_ads.core.BkPlusAdmobApplication
 import com.bkplus.android.MainActivity
-
+import com.bkplus.android.ultis.timber.MyDebugTree
+import com.bkplus.base.BuildConfig
 import com.facebook.drawee.backends.pipeline.Fresco
 import com.google.firebase.crashlytics.FirebaseCrashlytics
-import com.bkplus.android.ultis.timber.MyDebugTree
-import com.google.android.gms.ads.MobileAds
-import com.google.android.gms.ads.RequestConfiguration
-import com.harrison.myapplication.BuildConfig
+import com.pubscale.admob_adapter.PubscaleAdmobAdapter
 import dagger.hilt.android.HiltAndroidApp
+import net.premiumads.sdk.PremiumAdSDK
 import timber.log.Timber
-import java.util.Arrays
 import javax.inject.Inject
 import kotlin.system.exitProcess
 
@@ -30,6 +28,12 @@ class BaseApplication : BkPlusAdmobApplication() {
         firebaseRemoteConfig.initRemoteConfig()
         setupTimber()
         if (BuildConfig.DEBUG.not()) handleException()
+        setupMediation()
+    }
+
+    private fun setupMediation() {
+        PremiumAdSDK.setDebug(BuildConfig.DEBUG)
+        PubscaleAdmobAdapter.enableDebugLogs = BuildConfig.DEBUG
     }
 
     override fun getAppOpenWhiteList(): List<Class<*>> {
@@ -47,9 +51,6 @@ class BaseApplication : BkPlusAdmobApplication() {
             logDebugTree.deleteFileLogFolder(this)
             Timber.plant(logDebugTree)
         }
-//        else {
-//            Timber.plant(CrashlyticsTree())
-//        }
     }
 
     private fun handleException() {

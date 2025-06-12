@@ -5,8 +5,8 @@ import androidx.core.view.isVisible
 import com.bkplus.android.common.adapter.BaseListAdapterSingleType
 import com.bkplus.android.common.adapter.createDiffCallback
 import com.bkplus.android.ultis.loadImage
-import com.harrison.myapplication.R
-import com.harrison.myapplication.databinding.ItemRecyclerWelcomeBinding
+import com.bkplus.base.R
+import com.bkplus.base.databinding.ItemRecyclerWelcomeBinding
 
 class WelcomeAdapter : BaseListAdapterSingleType<Category, ItemRecyclerWelcomeBinding>(
     createDiffCallback(

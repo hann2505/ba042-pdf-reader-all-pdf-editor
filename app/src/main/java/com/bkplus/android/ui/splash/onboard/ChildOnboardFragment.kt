@@ -9,9 +9,9 @@ import com.bkplus.android.ads.AdsContainer
 import com.bkplus.android.common.fragment.BaseFragmentNotRequireVM
 import com.bkplus.android.common.BasePrefers
 import com.google.android.gms.ads.LoadAdError
-import com.harrison.myapplication.BuildConfig
-import com.harrison.myapplication.R
-import com.harrison.myapplication.databinding.FragmentOnboardChildBinding
+import com.bkplus.base.BuildConfig
+import com.bkplus.base.R
+import com.bkplus.base.databinding.FragmentOnboardChildBinding
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 

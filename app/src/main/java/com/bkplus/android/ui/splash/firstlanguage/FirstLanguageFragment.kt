@@ -22,9 +22,9 @@ import com.bkplus.android.ultis.findNavControllerSafely
 import com.bkplus.android.ultis.gone
 import com.bkplus.android.ultis.visible
 import com.google.android.gms.ads.LoadAdError
-import com.harrison.myapplication.BuildConfig
-import com.harrison.myapplication.R
-import com.harrison.myapplication.databinding.FragmentFirstLanguageBinding
+import com.bkplus.base.BuildConfig
+import com.bkplus.base.R
+import com.bkplus.base.databinding.FragmentFirstLanguageBinding
 import com.xwray.groupie.GroupAdapter
 import com.xwray.groupie.GroupieViewHolder
 import dagger.hilt.android.AndroidEntryPoint

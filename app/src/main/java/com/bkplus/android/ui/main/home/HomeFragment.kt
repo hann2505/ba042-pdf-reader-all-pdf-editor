@@ -10,9 +10,9 @@ import com.bkplus.android.core.mediaplayer.MediaPlayerHelper
 import com.bkplus.android.ui.widget.ForceUpdateDialog
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.setupShowForceUpdate
-import com.harrison.myapplication.BuildConfig
-import com.harrison.myapplication.R
-import com.harrison.myapplication.databinding.FragmentHomeBinding
+import com.bkplus.base.BuildConfig
+import com.bkplus.base.R
+import com.bkplus.base.databinding.FragmentHomeBinding
 import com.qrcode.ai.app.ui.main.widget.OptionUpdateDialog
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
@@ -65,8 +65,6 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeViewModel>() {
     override fun setupListener() {
         super.setupListener()
         binding?.apply {
-            btnUploadFile.setOnSingleClickListener {
-            }
             buttonSetting.setOnSingleClickListener {
                 findNavController().navigate(R.id.settingFragment)
             }

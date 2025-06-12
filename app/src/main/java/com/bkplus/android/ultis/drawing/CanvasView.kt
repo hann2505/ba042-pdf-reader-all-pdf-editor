@@ -10,7 +10,7 @@ import android.graphics.Path
 import android.util.AttributeSet
 import android.view.MotionEvent
 import android.view.View
-import com.harrison.myapplication.R
+import com.bkplus.base.R
 import timber.log.Timber
 import kotlin.math.abs
 

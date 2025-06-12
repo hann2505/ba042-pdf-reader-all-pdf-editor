@@ -6,8 +6,8 @@ import com.bkplus.android.ads.tracking
 import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.ultis.Language
 import com.bkplus.android.ultis.setOnSingleClickListener
-import com.harrison.myapplication.R
-import com.harrison.myapplication.databinding.LanguageItemBinding
+import com.bkplus.base.R
+import com.bkplus.base.databinding.LanguageItemBinding
 import com.xwray.groupie.viewbinding.BindableItem
 import timber.log.Timber
 

@@ -10,7 +10,7 @@ import androidx.navigation.NavDirections
 import androidx.navigation.Navigation
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.fragment.findNavController
-import com.harrison.myapplication.R
+import com.bkplus.base.R
 import kotlinx.coroutines.launch
 
 fun <T> Fragment.getNavigationResult(key: String = this.javaClass.simpleName) =

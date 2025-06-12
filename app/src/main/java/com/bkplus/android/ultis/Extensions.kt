@@ -4,7 +4,7 @@ import android.app.Activity
 import android.content.Context
 import android.widget.Toast
 import androidx.fragment.app.Fragment
-import com.harrison.myapplication.BuildConfig
+import com.bkplus.base.BuildConfig
 
 fun toastDebug(msg: Any, context: Context?) {
     if (BuildConfig.DEBUG && context != null) {

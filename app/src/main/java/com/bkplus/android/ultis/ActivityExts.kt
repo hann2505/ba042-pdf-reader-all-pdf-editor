@@ -10,7 +10,7 @@ import android.util.Log
 import com.google.android.play.core.review.ReviewException
 import com.google.android.play.core.review.ReviewManagerFactory
 import com.google.android.play.core.review.model.ReviewErrorCode
-import com.harrison.myapplication.R
+import com.bkplus.base.R
 
 fun Activity?.openPickWifiSetting() {
     if (this == null) return

@@ -30,7 +30,7 @@ plugins {
 }
 
 android {
-    namespace = "com.harrison.myapplication"
+    namespace = "com.bkplus.base"
     compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {
@@ -240,7 +240,6 @@ dependencies {
     implementation(libs.adrevenue)
 
     //Adjust
-    implementation(files("libs/adjust-android-signature-3.10.0.aar"))
     implementation(libs.adjust.android)
     implementation (libs.installreferrer)
     // Add the following if you are using the Adjust SDK inside web views on your app
@@ -255,6 +254,8 @@ dependencies {
     releaseImplementation(libs.mintegral)
     releaseImplementation(libs.pangle)
     implementation(libs.fresco)
+    implementation(libs.pubscale.adapter)
+    implementation(libs.premiumads.adapter)
 }
 tasks.register<GradleBuild>("distributionDev") {
     println("Task Distribution for Dev env")

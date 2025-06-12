@@ -12,8 +12,8 @@ import com.bkplus.android.ultis.Constants
 import com.bkplus.android.ultis.ContextUtils
 import com.bkplus.android.ultis.Language
 import com.bkplus.android.ultis.setOnSingleClickListener
-import com.harrison.myapplication.R
-import com.harrison.myapplication.databinding.FragmentLanguageBinding
+import com.bkplus.base.R
+import com.bkplus.base.databinding.FragmentLanguageBinding
 import com.xwray.groupie.GroupAdapter
 import com.xwray.groupie.GroupieViewHolder
 

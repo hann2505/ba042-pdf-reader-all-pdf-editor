@@ -10,8 +10,8 @@ import com.bkplus.android.common.fragment.BaseFragmentNotRequireVM
 import com.bkplus.android.ultis.orZero
 import com.bkplus.android.ultis.safeNavigate
 import com.bkplus.android.ultis.setOnSingleClickListener
-import com.harrison.myapplication.R
-import com.harrison.myapplication.databinding.FragmentOnboardBinding
+import com.bkplus.base.R
+import com.bkplus.base.databinding.FragmentOnboardBinding
 import timber.log.Timber
 import javax.inject.Inject
 import dagger.hilt.android.AndroidEntryPoint

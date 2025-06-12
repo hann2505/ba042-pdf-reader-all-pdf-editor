@@ -7,7 +7,7 @@ import com.bkplus.android.domain.model.Item
 import com.bkplus.android.ultis.Constants
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
-import com.harrison.myapplication.BuildConfig
+import com.bkplus.base.BuildConfig
 import timber.log.Timber
 import javax.inject.Inject
 import javax.inject.Singleton

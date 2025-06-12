@@ -16,7 +16,7 @@ import android.view.MotionEvent
 import android.view.View
 import androidx.core.content.ContextCompat
 import com.bkplus.android.ultis.orZero
-import com.harrison.myapplication.R
+import com.bkplus.base.R
 
 //<uses-permission android:name="android.permission.SYSTEM_OVERLAY_WINDOW" />
 //<uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />

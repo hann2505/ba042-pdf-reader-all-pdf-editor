@@ -17,8 +17,8 @@ import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.showInAppReview
 import com.bkplus.android.ultis.visible
 import com.google.android.gms.ads.MobileAds
-import com.harrison.myapplication.R
-import com.harrison.myapplication.databinding.FragmentSettingBinding
+import com.bkplus.base.R
+import com.bkplus.base.databinding.FragmentSettingBinding
 
 class SettingFragment : BaseFragmentNotRequireVM<FragmentSettingBinding>() {
     override val layoutId: Int

@@ -5,7 +5,7 @@ import android.content.ContextWrapper
 import android.content.res.Resources
 import android.os.Build
 import android.os.LocaleList
-import com.harrison.myapplication.R
+import com.bkplus.base.R
 import java.util.Locale
 
 class ContextUtils(base: Context) : ContextWrapper(base) {

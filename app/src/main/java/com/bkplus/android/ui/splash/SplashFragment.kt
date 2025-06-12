@@ -12,8 +12,8 @@ import com.bkplus.android.ultis.gone
 import com.bkplus.android.ultis.playAnimation
 import com.bkplus.android.ultis.randomAnimIn
 import com.bkplus.android.ultis.visible
-import com.harrison.myapplication.R
-import com.harrison.myapplication.databinding.FragmentSplashBinding
+import com.bkplus.base.R
+import com.bkplus.base.databinding.FragmentSplashBinding
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 

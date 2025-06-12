@@ -1,4 +1,4 @@
-package com.harrison.myapplication
+package com.bkplus.base
 
 import org.junit.Test
 

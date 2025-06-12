@@ -2,8 +2,8 @@ package com.bkplus.android.ui.permission
 
 import com.bkplus.android.common.fragment.BaseFragmentNotRequireVM
 import com.harison.core.app.ui.main.ui.permission.Permission
-import com.harrison.myapplication.R
-import com.harrison.myapplication.databinding.FragmentPermissionsBinding
+import com.bkplus.base.R
+import com.bkplus.base.databinding.FragmentPermissionsBinding
 
 class PermissionFragment : BaseFragmentNotRequireVM<FragmentPermissionsBinding>() {
     override val layoutId: Int

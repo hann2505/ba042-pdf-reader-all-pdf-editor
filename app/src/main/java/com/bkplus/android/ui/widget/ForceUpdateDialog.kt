@@ -9,8 +9,8 @@ import com.bkplus.android.ultis.Constants
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bumptech.glide.Glide
 import com.bkplus.android.common.dialog.BaseDialogFragment
-import com.harrison.myapplication.R
-import com.harrison.myapplication.databinding.DialogForceUpdateBinding
+import com.bkplus.base.R
+import com.bkplus.base.databinding.DialogForceUpdateBinding
 import kotlin.system.exitProcess
 
 class ForceUpdateDialog : BaseDialogFragment<DialogForceUpdateBinding>() {
