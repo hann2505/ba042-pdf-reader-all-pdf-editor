@@ -175,6 +175,7 @@ class FirstLanguage2Fragment : BaseFragment<FragmentFirstLanguageBinding, Langua
             shimmerContainerNative1.gone()
             shimmerContainerNative1.stopShimmer()
             flAdplaceholderActivity.visible()
+            frNativeAds.gone()
             BkPlusNativeAd.populateNativeAd(
                 this@FirstLanguage2Fragment,
                 nativeAd,

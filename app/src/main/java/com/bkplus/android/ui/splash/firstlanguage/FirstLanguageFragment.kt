@@ -161,6 +161,7 @@ class FirstLanguageFragment : BaseFragment<FragmentFirstLanguageBinding,Language
 
     private fun populateNativeAd(nativeAd: BkNativeAd?) {
         binding?.apply {
+            frNativeAds.gone()
             shimmerContainerNative1.gone()
             shimmerContainerNative1.stopShimmer()
             flAdplaceholderActivity.visible()
