@@ -127,4 +127,6 @@
     <color name="data_visual_blue_2">#DDEDFF</color>
     <color name="data_visual_teal_1">#05BF92</color>
     <color name="data_visual_teal_2">#BEFFEF</color>
+
+    <color name="color_theme_app">#FF5545</color>
 </resources>

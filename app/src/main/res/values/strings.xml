@@ -114,4 +114,15 @@
     <string name="watch_an_ads">Watch an ADS</string>
     <string name="load_ads_fail">load ads fail</string>
     <string name="you_can_view_and_set">You can view and set this wallpaper by watching an ad! Ready?</string>
+    <string name="delete_dialog">Delete ?</string>
+    <string name="are_you_sure_you_want_to_delete_file">Are you sure you want to delete file?</string>
+    <string name="delete">Delete</string>
+    <string name="permission_required">Permission Required?</string>
+    <string name="please_grant_permission_to_read_all_files">Please grant permission to read all files.</string>
+    <string name="go_to_set">Go To Set</string>
+    <string name="file_name">File Name</string>
+    <string name="save">Save</string>
+    <string name="no_files_yet">No files yet</string>
+    <string name="grant_permission_to_read_all_files">Grant permission to read all files.</string>
+    <string name="no_recent_files">No recent files</string>
 </resources>
