@@ -137,4 +137,6 @@
     <string name="you_need_to_enter_the_password_to_open_it">You need to enter the password to open it.</string>
     <string name="rename">Rename</string>
     <string name="unfavorite">Unfavorite</string>
+    <string name="unfavorite_">Unfavorite ?</string>
+    <string name="are_you_sure_you_want_to_unfavourite_item">Are you sure you want to unfavourite item?</string>
 </resources>

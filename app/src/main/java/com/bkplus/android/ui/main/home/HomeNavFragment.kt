@@ -1,5 +1,6 @@
 package com.bkplus.android.ui.main.home
 
+import android.util.Log
 import android.view.View
 import androidx.fragment.app.viewModels
 import com.bkplus.android.common.fragment.BaseFragment
@@ -50,6 +51,14 @@ class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() 
                         clickBottomListener = object : BottomMore.ClickBottomListener {
                             override fun onFavoriteChanged(fileInfo: FileInfo, isFavorite: Boolean) {
                                 adapter.updateFavorite(fileInfo, isFavorite)
+                            }
+
+                            override fun onClickDelete(path: String) {
+                                adapter.deleteItem(path)
+                            }
+
+                            override fun onShareFile(path: String) {
+
                             }
                         }
                     }.show(childFragmentManager)

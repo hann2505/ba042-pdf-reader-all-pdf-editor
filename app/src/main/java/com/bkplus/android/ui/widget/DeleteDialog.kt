@@ -12,6 +12,14 @@ class DeleteDialog : BaseDialogFragment<DialogDeleteBinding>() {
     fun setEvent(event: OnEventDeleteDialog) {
         this.event = event
     }
+    private var path: String = ""
+    companion object{
+        fun newInstance(path: String): DeleteDialog {
+            val fragment = DeleteDialog()
+            fragment.path = path
+            return fragment
+        }
+    }
 
     override fun setupUI() {
         super.setupUI()
@@ -25,14 +33,14 @@ class DeleteDialog : BaseDialogFragment<DialogDeleteBinding>() {
             btnCancel.setOnClickListener {
                 dismiss()
             }
-            btnDelete.setOnClickListener {
-                event?.delete()
+            btnOK.setOnClickListener {
+                event?.delete(path)
                 dismiss()
             }
         }
     }
 
     interface OnEventDeleteDialog {
-        fun delete()
+        fun delete(path: String)
     }
 }

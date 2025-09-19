@@ -29,6 +29,14 @@ class ReaderAdapter : BaseListAdapterSingleType<FileInfo, ItemPdfBinding>(
             submitList(newList)
         }
     }
+    fun deleteItem(path: String) {
+        val index = currentList.indexOfFirst { it.storagePath == path }
+        if (index != -1) {
+            val newList = currentList.toMutableList()
+            newList.removeAt(index)
+            submitList(newList)
+        }
+    }
 
     override fun onBind(binding: ItemPdfBinding, item: FileInfo, position: Int) {
         binding.apply {
