@@ -3,8 +3,7 @@ package com.bkplus.android.di
 import android.content.Context
 import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.data.local.RoomDB
-import com.bkplus.android.data.local.dao.ExpendDao
-import com.bkplus.android.data.local.dao.BudgetDao
+import com.bkplus.android.data.local.dao.DbDao
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -28,13 +27,9 @@ class DatabaseModule {
     fun provideBasePrefers(@ApplicationContext context: Context): BasePrefers {
         return BasePrefers.initPrefs(context)
     }
-
     @Singleton
     @Provides
-    fun provideExpendDao(roomDB: RoomDB): ExpendDao = roomDB.expendDao()
-
-
-    @Singleton
-    @Provides
-    fun provideBudgetDao(roomDB: RoomDB): BudgetDao = roomDB.budgetDao()
+    fun providePDFDao(roomDB: RoomDB): DbDao {
+        return roomDB.itemDB()
+    }
 }

@@ -2,9 +2,12 @@ package com.bkplus.android.ultis
 
 import android.app.Activity
 import android.content.Context
+import android.graphics.pdf.PdfRenderer
+import android.os.ParcelFileDescriptor
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import com.bkplus.base.BuildConfig
+import java.io.File
 
 fun toastDebug(msg: Any, context: Context?) {
     if (BuildConfig.DEBUG && context != null) {
@@ -25,5 +28,15 @@ fun Long?.orZero(): Long = this ?: 0L
 fun Float?.orZero(): Float = this ?: 0.0f
 fun Double?.orZero(): Double = this ?: 0.0
 fun <T> List<T>.toArrayList(): ArrayList<T> { return ArrayList(this) }
+
+
+fun checkEncryptedPdf(filePath: String): Boolean {
+    return try {
+        PdfRenderer(ParcelFileDescriptor.open(File(filePath), ParcelFileDescriptor.MODE_READ_ONLY))
+        false
+    } catch (e: Exception) {
+        true
+    }
+}
 
 

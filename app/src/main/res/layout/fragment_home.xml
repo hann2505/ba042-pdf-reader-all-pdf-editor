@@ -1,59 +1,106 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
-    <ScrollView
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="#0A0A15">
+        android:background="@drawable/bg_home">
 
-        <LinearLayout
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/layoutHeader"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            app:layout_constraintTop_toTopOf="parent">
 
-            <Button
+            <TextView
+                android:id="@+id/tvTitle"
+                style="@style/headingH3Bold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Define common UI as: Button, CustomView, style,..... here" />
+                android:layout_margin="16dp"
+                android:text="@string/pdf_reader"
+                android:textColor="@color/white"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
 
-            <Button
-                android:id="@+id/btnAdReport"
+            <TextView
+                android:id="@+id/tvDescrip"
+                style="@style/SubtextCaption1Medium"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Ad Report" />
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="4dp"
+                android:text="@string/read_smarter_work_faster"
+                android:textColor="@color/white"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvTitle" />
 
-            <Button
-                android:id="@+id/buttonSetting"
+            <ImageView
+                android:id="@+id/btnSetting"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Setting" />
+                android:layout_marginEnd="16dp"
+                android:src="@drawable/ic_nav_setting_unselected"
+                app:layout_constraintBottom_toBottomOf="@id/tvDescrip"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/tvTitle" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <Button
-                android:id="@+id/btnExpend"
-                android:layout_width="wrap_content"
+        <androidx.viewpager2.widget.ViewPager2
+            android:id="@+id/viewPagerHome"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/bg_radius_24_tlr"
+            android:backgroundTint="@color/white"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:layout_marginBottom="73dp"
+            app:layout_constraintTop_toBottomOf="@id/layoutHeader" />
+
+        <androidx.coordinatorlayout.widget.CoordinatorLayout
+            android:id="@+id/layoutBottom"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/transparent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            tools:context=".MainActivity">
+
+            <View
+                android:id="@+id/topDivider"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_gravity="bottom"
+                android:background="@color/neutral20"
+                android:translationY="-72dp" />
+
+            <com.google.android.material.bottomappbar.BottomAppBar
+                android:id="@+id/bottomAppBar"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Expend" />
+                android:layout_gravity="bottom"
+                android:backgroundTint="@color/white"
+                app:elevation="0dp"
+                app:fabCradleMargin="10dp"
+                app:fabCradleRoundedCornerRadius="20dp"
+                app:fabCradleVerticalOffset="2dp">
 
+                <com.google.android.material.bottomnavigation.BottomNavigationView
+                    android:id="@+id/bottomNavigationView"
+                    style="@style/SubtextCaption1Medium"
+                    android:layout_width="match_parent"
+                    android:layout_height="72dp"
+                    android:layout_marginEnd="16dp"
+                    android:paddingVertical="6dp"
+                    app:backgroundTint="@color/transparent"
+                    app:elevation="0dp"
+                    app:itemTextColor="@color/selector_icon"
+                    app:labelVisibilityMode="labeled"
+                    app:menu="@menu/home_menu" />
 
-            <com.google.android.material.button.MaterialButton
-                style="@style/ButtonStyle1"
-                android:layout_width="200dp"
-                android:layout_height="wrap_content"
-                android:text="Play"
-                app:backgroundTint="@null"
-                app:icon="@drawable/ic_share"
-                app:iconGravity="textStart" />
+            </com.google.android.material.bottomappbar.BottomAppBar>
+        </androidx.coordinatorlayout.widget.CoordinatorLayout>
 
-            <com.google.android.material.button.MaterialButton
-                style="@style/ButtonStyle1"
-                android:layout_width="200dp"
-                android:layout_height="wrap_content"
-                android:text="Shuffle"
-                app:backgroundTint="@null"
-                app:icon="@drawable/ic_check"
-                app:iconGravity="textStart" />
-
-        </LinearLayout>
-    </ScrollView>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

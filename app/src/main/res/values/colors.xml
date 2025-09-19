@@ -27,12 +27,12 @@
 
     <!-- Primary-->
     <color name="primary5">#FFECE5</color>
-    <color name="primary10">#F0F7FF</color>
-    <color name="primary20">#D9EAFF</color>
-    <color name="primary30">#B3D4FF</color>
-    <color name="primary40">#8DBFFF</color>
-    <color name="primary50">#68A9FF</color>
-    <color name="primary60">#4294FF</color>
+    <color name="primary10">#FFF2F0</color>
+    <color name="primary20">#FFDDDA</color>
+    <color name="primary30">#FFBBB5</color>
+    <color name="primary40">#FF998F</color>
+    <color name="primary50">#FF776A</color>
+    <color name="primary60">#FF5545</color>
     <color name="primary100">#F11A7B</color>
     <color name="primaryPink20">#FAADFB</color>
     <color name="primaryPink50C">#F349F6</color>

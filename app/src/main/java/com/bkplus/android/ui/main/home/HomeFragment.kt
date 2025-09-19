@@ -1,24 +1,29 @@
 package com.bkplus.android.ui.main.home
 
 import android.os.Bundle
+import androidx.databinding.ViewDataBinding
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.ads.bkplus_ads.core.AdReportManager
 import com.bkplus.android.ads.AdsContainer
+import com.bkplus.android.common.adapter.BaseViewPagerAdapter
 import com.bkplus.android.common.fragment.BaseFragment
+import com.bkplus.android.common.fragment.BaseFragmentNotRequireVM
 import com.bkplus.android.core.mediaplayer.MediaPlayerHelper
+import com.bkplus.android.ui.setting.SettingFragment
 import com.bkplus.android.ui.widget.ForceUpdateDialog
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.setupShowForceUpdate
 import com.bkplus.base.BuildConfig
 import com.bkplus.base.R
 import com.bkplus.base.databinding.FragmentHomeBinding
+import com.google.android.material.navigation.NavigationBarView
 import com.qrcode.ai.app.ui.main.widget.OptionUpdateDialog
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class HomeFragment : BaseFragment<FragmentHomeBinding, HomeViewModel>() {
+class HomeFragment : BaseFragmentNotRequireVM<FragmentHomeBinding>() {
 
     @Inject
     lateinit var mediaPlayerHelper: MediaPlayerHelper
@@ -27,7 +32,8 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeViewModel>() {
     lateinit var adsContainer: AdsContainer
     override val layoutId: Int
         get() = R.layout.fragment_home
-    override val viewModel: HomeViewModel by viewModels()
+    private var homeNavFragment: HomeNavFragment? = null
+    private var settingFragment: SettingFragment? = null
 
     companion object {
         fun newInstance(): HomeFragment {
@@ -56,21 +62,80 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeViewModel>() {
                 }
             }
         )
+        setupBottomNavView()
+        setupViewPager()
+    }
+
+    private fun setupBottomNavView() {
+        binding?.bottomNavigationView?.apply {
+            itemIconTintList = null
+            itemTextColor = null
+            setOnItemSelectedListener { item ->
+                when (item.itemId) {
+                    R.id.homeFragment -> {
+                        binding?.viewPagerHome?.currentItem = 0
+                        true
+                    }
+
+                    R.id.settingFragment -> {
+                        binding?.viewPagerHome?.currentItem = 1
+                        true
+                    }
+
+                    else -> {
+                        true
+                    }
+                }
+            }
+            setOnItemReselectedListener { item ->
+                when (item.itemId) {
+                    R.id.homeFragment -> {
+                    }
+
+                    else -> {
+
+                    }
+                }
+            }
+        }
+    }
+
+    private fun setupViewPager() {
+        binding?.viewPagerHome?.apply {
+            val viewPagerAdapter = BaseViewPagerAdapter(childFragmentManager, lifecycle).apply {
+                init(getFragmentList())
+            }
+            adapter = viewPagerAdapter
+            isUserInputEnabled = false
+
+        }
+    }
+
+    private fun getFragmentList(): ArrayList<BaseFragmentNotRequireVM<out ViewDataBinding>> {
+        val listFragment = arrayListOf<BaseFragmentNotRequireVM<out ViewDataBinding>>()
+        listFragment.add(initFragment(0))
+        listFragment.add(initFragment(1))
+        return listFragment
+    }
+
+    private fun initFragment(position: Int): BaseFragmentNotRequireVM<out ViewDataBinding> {
+        return when (position) {
+            0 -> homeNavFragment ?: HomeNavFragment()
+            else -> settingFragment ?: SettingFragment()
+        }
     }
 
     override fun setupData() {
         super.setupData()
+        homeNavFragment = HomeNavFragment()
+        settingFragment = SettingFragment()
     }
+
 
     override fun setupListener() {
         super.setupListener()
         binding?.apply {
-            buttonSetting.setOnSingleClickListener {
-                findNavController().navigate(R.id.settingFragment)
-            }
-            btnExpend.setOnSingleClickListener {
-                findNavController().navigate(R.id.expendFragment)
-            }
+
         }
     }
 }

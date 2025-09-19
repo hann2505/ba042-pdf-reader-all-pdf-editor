@@ -34,5 +34,5 @@ dependencyResolutionManagement {
 
 }
 
-rootProject.name = "base-app-bkplus"
+rootProject.name = "ba042-pdf-reader-all-pdf-editor"
 include(":app")

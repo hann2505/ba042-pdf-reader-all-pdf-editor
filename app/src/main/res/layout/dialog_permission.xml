@@ -5,66 +5,75 @@
     <data>
 
     </data>
-    <LinearLayout
+
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@color/transparent"
-        android:orientation="vertical"
         android:gravity="center"
+        android:orientation="vertical"
         android:padding="20dp">
 
+
         <LinearLayout
+            android:id="@+id/layoutPermission"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_radius_12"
             android:layout_marginHorizontal="16dp"
-            android:orientation="vertical"
+            android:background="@drawable/bg_radius_12"
             android:backgroundTint="@color/white"
             android:clipToOutline="true"
-            >
+            android:orientation="vertical"
+            app:layout_constraintTop_toTopOf="parent">
 
             <ImageView
                 android:layout_width="44dp"
                 android:layout_height="44dp"
-                android:src="@drawable/ic_permission"
                 android:layout_gravity="center"
-                android:layout_marginTop="@dimen/_20sdp" />
+                android:layout_marginTop="@dimen/_20sdp"
+                android:src="@drawable/ic_permission" />
 
             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
                 style="@style/headingH4Medium"
-                android:text="@string/permission_required"
-                android:textColor="@color/neutral100"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:layout_marginTop="@dimen/_16sdp" />
+                android:layout_marginTop="@dimen/_16sdp"
+                android:text="@string/permission_required"
+                android:textColor="@color/neutral100" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_10sdp"
-                android:layout_marginHorizontal="16dp"
-                android:textColor="@color/neutral100"
-                android:text="@string/please_grant_permission_to_read_all_files"
                 android:layout_gravity="center"
-                android:gravity="center" />
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:gravity="center"
+                android:text="@string/please_grant_permission_to_read_all_files"
+                android:textColor="@color/neutral100" />
 
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnGoToSet"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:paddingHorizontal="@dimen/_30sdp"
-                android:background="@drawable/bg_radius_8"
-                android:text="@string/go_to_set"
-                android:backgroundTint="@color/secondaryDangerC"
-                android:textAllCaps="false"
-                android:textColor="@color/white"
                 android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="24dp"
                 android:layout_marginBottom="16dp"
-                />
-
+                android:background="@drawable/bg_radius_8"
+                android:backgroundTint="@color/secondaryDangerC"
+                android:paddingHorizontal="@dimen/_30sdp"
+                android:text="@string/go_to_set"
+                android:textAllCaps="false"
+                android:textColor="@color/white" />
         </LinearLayout>
 
-    </LinearLayout>
+        <ImageView
+            android:id="@+id/btnClose"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="8dp"
+            android:src="@drawable/ic_close"
+            app:layout_constraintEnd_toEndOf="@id/layoutPermission"
+            app:layout_constraintTop_toTopOf="@id/layoutPermission" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

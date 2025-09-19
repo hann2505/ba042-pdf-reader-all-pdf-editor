@@ -1,7 +1,6 @@
 package com.bkplus.android.di
 
-import com.bkplus.android.data.local.dao.ExpendDao
-import com.bkplus.android.data.repository.ExpendRepositoryImpl
+import com.bkplus.android.data.local.dao.DbDao
 import com.bkplus.android.domain.repository.ExpendRepository
 import dagger.Module
 import dagger.Provides
@@ -13,8 +12,5 @@ import javax.inject.Singleton
 @InstallIn(SingletonComponent::class)
 object RepositoryModule {
 
-    @Singleton
-    @Provides
-    fun provideExpendRepository(dao: ExpendDao): ExpendRepository = ExpendRepositoryImpl(dao)
 
 } 
