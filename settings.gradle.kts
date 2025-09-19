@@ -18,11 +18,10 @@ dependencyResolutionManagement {
                 password = providers.gradleProperty("gpr.token").orNull ?: System.getenv("GPR_TOKEN")
             }
         }
-
+        maven { url =  uri("https://jitpack.io") }
         //AppFlyer
         maven {
-            url =
-                uri("https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea")
+            url = uri("https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea")
         }
         //Pangle
         maven {
@@ -36,3 +35,6 @@ dependencyResolutionManagement {
 
 rootProject.name = "ba042-pdf-reader-all-pdf-editor"
 include(":app")
+include(":pdf-lib")
+include(":pdf-view")
+include(":pdfium")

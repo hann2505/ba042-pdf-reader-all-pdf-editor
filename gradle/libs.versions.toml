@@ -63,6 +63,7 @@ swiperefreshlayout = "1.1.0"
 timber = "5.0.1"
 vungle = "7.5.0.0"
 annotationJvm = "1.9.1"
+coreKtxVersion = "1.16.0"
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
@@ -160,3 +161,4 @@ mobile-ffmpeg-full-gpl = { module = "com.arthenica:mobile-ffmpeg-full-gpl", vers
 #Logging And Debug Tools
 timber = { module = "com.jakewharton.timber:timber", version.ref = "timber" }
 androidx-annotation-jvm = { group = "androidx.annotation", name = "annotation-jvm", version.ref = "annotationJvm" }
+core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtxVersion" }

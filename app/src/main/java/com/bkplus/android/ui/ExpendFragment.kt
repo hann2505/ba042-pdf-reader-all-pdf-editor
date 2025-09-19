@@ -5,7 +5,6 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bkplus.android.common.fragment.BaseFragmentNotRequireVM
 import com.bkplus.android.data.local.entity.ExpendEntity
-import com.bkplus.android.domain.usecase.ExpendUseCases
 import com.bkplus.base.R
 import com.bkplus.base.databinding.FragmentExpendBinding
 import dagger.hilt.android.AndroidEntryPoint
@@ -18,8 +17,8 @@ class ExpendFragment : BaseFragmentNotRequireVM<FragmentExpendBinding>() {
     override val layoutId: Int
         get() = R.layout.fragment_expend
 
-    @Inject
-    lateinit var expendUseCases: ExpendUseCases
+//    @Inject
+//    lateinit var expendUseCases: ExpendUseCases
 
     override fun setupUI() {
         super.setupUI()
@@ -48,7 +47,7 @@ class ExpendFragment : BaseFragmentNotRequireVM<FragmentExpendBinding>() {
                     time = null
                 )
                 lifecycleScope.launch {
-                    expendUseCases.add(expend)
+//                    expendUseCases.add(expend)
                 }
             }
         }
@@ -56,9 +55,9 @@ class ExpendFragment : BaseFragmentNotRequireVM<FragmentExpendBinding>() {
 
     private fun observeExpends() {
         lifecycleScope.launch {
-            expendUseCases.getAll().collect { expends ->
-                Log.d("ExpendFragment", "Expends: $expends")
-            }
+//            expendUseCases.getAll().collect { expends ->
+//                Log.d("ExpendFragment", "Expends: $expends")
+//            }
         }
     }
 } 

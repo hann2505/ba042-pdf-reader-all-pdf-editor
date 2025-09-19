@@ -132,4 +132,9 @@
     <string name="read_smarter_work_faster">Read Smarter, Work Faster</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="ok">OK</string>
+    <string name="enter_password">Enter Password</string>
+    <string name="you_need_to_enter_the_password_to_open_it">You need to enter the password to open it.</string>
+    <string name="rename">Rename</string>
+    <string name="unfavorite">Unfavorite</string>
 </resources>

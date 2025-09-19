@@ -2,7 +2,9 @@ package com.bkplus.android.data.local.favorite_database
 
 import android.net.Uri
 import android.os.Parcelable
+import com.bkplus.android.common.adapter.HasStableId
 import kotlinx.parcelize.Parcelize
+import kotlin.hashCode
 
 @Parcelize
 data class FileInfo(
@@ -15,7 +17,7 @@ data class FileInfo(
     val fileUri: Uri? = null,
     var isEncrypted: Boolean = false,
     var isFavorite: Boolean = false
-): Parcelable {
+): Parcelable, HasStableId {
 
     fun toEntity() = FavoriteFile(
         filePath = storagePath,
@@ -26,4 +28,6 @@ data class FileInfo(
         timeCreated = timeCreated,
         isEncrypted = isEncrypted
     )
+    override val stableId: Long
+        get() = name.hashCode().toLong()
 }

@@ -1,17 +1,30 @@
 package com.bkplus.android.ui.main.home
 
+import android.Manifest
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.os.Environment
+import android.provider.Settings
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
+import androidx.core.net.toUri
 import androidx.databinding.ViewDataBinding
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.ads.bkplus_ads.core.AdReportManager
 import com.bkplus.android.ads.AdsContainer
+import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.common.adapter.BaseViewPagerAdapter
 import com.bkplus.android.common.fragment.BaseFragment
 import com.bkplus.android.common.fragment.BaseFragmentNotRequireVM
 import com.bkplus.android.core.mediaplayer.MediaPlayerHelper
 import com.bkplus.android.ui.setting.SettingFragment
 import com.bkplus.android.ui.widget.ForceUpdateDialog
+import com.bkplus.android.ui.widget.PermissionDialog
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.setupShowForceUpdate
 import com.bkplus.base.BuildConfig
@@ -34,6 +47,106 @@ class HomeFragment : BaseFragmentNotRequireVM<FragmentHomeBinding>() {
         get() = R.layout.fragment_home
     private var homeNavFragment: HomeNavFragment? = null
     private var settingFragment: SettingFragment? = null
+
+    private val permissionDialog by lazy { PermissionDialog() }
+    private var action = {}
+
+    private val storagePermissionResultLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (Environment.isExternalStorageManager()) {
+                action.invoke()
+            }
+        } else {
+            context?.let {
+                if (ContextCompat.checkSelfPermission(it, Manifest.permission.READ_EXTERNAL_STORAGE)
+                    == PackageManager.PERMISSION_GRANTED &&
+                    ContextCompat.checkSelfPermission(
+                        it,
+                        Manifest.permission.WRITE_EXTERNAL_STORAGE
+                    )
+                    == PackageManager.PERMISSION_GRANTED
+                ) {
+                    action.invoke()
+                }
+            }
+        }
+    }
+
+     fun requestStoragePermission(actionAllow: () -> Unit) {
+        action = actionAllow
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            if (Environment.isExternalStorageManager()) {
+                actionAllow.invoke()
+            } else {
+                permissionDialog.setEvent(object : PermissionDialog.EventDialogConfirm {
+                    override fun goToSet() {
+                        try {
+                            val intent =
+                                Intent().setAction(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION)
+                                    .setData(("package:" + BuildConfig.APPLICATION_ID).toUri())
+                            storagePermissionResultLauncher.launch(intent)
+                        } catch (ex: Exception) {
+                            val intent =
+                                Intent().setAction(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION)
+                            storagePermissionResultLauncher.launch(intent)
+                        }
+                    }
+                })
+                permissionDialog.show(childFragmentManager)
+            }
+        } else {
+            activity?.let {
+                if (ContextCompat.checkSelfPermission(it, Manifest.permission.READ_EXTERNAL_STORAGE)
+                    == PackageManager.PERMISSION_GRANTED &&
+                    ContextCompat.checkSelfPermission(
+                        it,
+                        Manifest.permission.WRITE_EXTERNAL_STORAGE
+                    )
+                    == PackageManager.PERMISSION_GRANTED
+                ) {
+                    action.invoke()
+                } else {
+
+                    if (!shouldShowRequestPermissionRationale(Manifest.permission.READ_EXTERNAL_STORAGE)
+                        && !BasePrefers.getPrefsInstance().isFirstRequestPermission
+                        && ContextCompat.checkSelfPermission(
+                            it,
+                            Manifest.permission.READ_EXTERNAL_STORAGE
+                        ) != PackageManager.PERMISSION_GRANTED
+                    ) {
+                        permissionDialog.setEvent(object : PermissionDialog.EventDialogConfirm {
+                            override fun goToSet() {
+                                try {
+                                    val intent =
+                                        Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION).apply {
+                                            data = Uri.parse("package:${context?.packageName}")
+                                        }
+                                    context?.startActivity(intent)
+                                } catch (ex: Exception) {
+                                    val intent =
+                                        Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION)
+                                    context?.startActivity(intent)
+                                }
+                            }
+                        })
+                        permissionDialog.show(childFragmentManager)
+                        return@let
+                    }
+                    BasePrefers.getPrefsInstance().isFirstRequestPermission = false
+                    ActivityCompat.requestPermissions(
+                        it,
+                        arrayOf(
+                            Manifest.permission.READ_EXTERNAL_STORAGE,
+                            Manifest.permission.WRITE_EXTERNAL_STORAGE
+                        ),
+                        10
+                    )
+                }
+            }
+        }
+    }
 
     companion object {
         fun newInstance(): HomeFragment {
