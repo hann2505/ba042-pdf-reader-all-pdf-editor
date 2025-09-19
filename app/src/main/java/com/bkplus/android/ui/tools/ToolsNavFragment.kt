@@ -118,7 +118,7 @@ class ToolsNavFragment : BaseFragmentNotRequireVM<FragmentToolsBinding>() {
                     Log.d("---MLKit", "Saved to legacy path: ${file.absolutePath}")
                     toast("Saved to ${file.absolutePath}")
                 }
-                showSuccessDialog(fragmentManager = childFragmentManager, fileName = fileName)
+                showSuccessDialog(fragmentManager = childFragmentManager, fileName, cacheUri)
             }
 
         } catch (e: Exception) {

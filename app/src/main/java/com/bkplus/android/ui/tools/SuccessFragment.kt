@@ -1,12 +1,19 @@
 package com.bkplus.android.ui.tools
 
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
+import android.util.Log
 import androidx.core.content.FileProvider
 import androidx.navigation.fragment.findNavController
+import com.ads.bkplus_ads.toast
 import com.bkplus.android.common.dialog.BaseFullScreenDialogFragment
+import com.bkplus.android.ultis.deleteMlKitCacheFile
 import com.bkplus.android.ultis.gone
+import com.bkplus.android.ultis.openSavedFile
 import com.bkplus.android.ultis.setOnSingleClickListener
+import com.bkplus.android.ultis.shareFile
 import com.bkplus.base.R
 import com.bkplus.base.databinding.FragmentSuccessBinding
 import java.io.File
@@ -15,12 +22,17 @@ class SuccessFragment : BaseFullScreenDialogFragment<FragmentSuccessBinding>() {
     override val layoutId = R.layout.fragment_success
 
     lateinit var file: File
+    lateinit var cacheUri: Uri
+
+    override fun setupData() {
+        super.setupData()
+        deleteMlKitCacheFile(cacheUri)
+    }
 
     override fun setupUI() {
         super.setupUI()
         binding.apply {
             itemPdf.imgMore.gone()
-
         }
     }
 
@@ -41,25 +53,17 @@ class SuccessFragment : BaseFullScreenDialogFragment<FragmentSuccessBinding>() {
                     }
                 }
             }
+            btnOpenFile.setOnSingleClickListener {
+                if (::file.isInitialized) {
+                    context?.let { ctx ->
+                        openSavedFile(ctx, file)
+                    }
+                }
+            }
+
         }
 
     }
 
-    private fun shareFile(context: Context, file: File) {
-        val uri = FileProvider.getUriForFile(
-            context,
-            "${context.packageName}.fileprovider",
-            file
-        )
 
-        val shareIntent = Intent(Intent.ACTION_SEND).apply {
-            type = "application/pdf"
-            putExtra(Intent.EXTRA_STREAM, uri)
-            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        }
-
-        context.startActivity(
-            Intent.createChooser(shareIntent, "Share PDF with")
-        )
-    }
 }

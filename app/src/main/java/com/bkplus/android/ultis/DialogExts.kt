@@ -1,5 +1,6 @@
 package com.bkplus.android.ultis
 
+import android.net.Uri
 import android.os.Environment
 import androidx.fragment.app.FragmentManager
 import com.bkplus.android.ui.tools.SuccessFragment
@@ -17,12 +18,14 @@ fun showFileNameDialog(
 
 fun showSuccessDialog(
     fragmentManager: FragmentManager,
-    fileName: String
+    fileName: String,
+    cacheUri: Uri
 ) {
     SuccessFragment().apply {
         file = File(
             Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
             fileName
         )
+        this.cacheUri = cacheUri
     }.show(fragmentManager, SuccessFragment::class.java.simpleName)
 }
