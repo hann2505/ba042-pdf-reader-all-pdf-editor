@@ -68,9 +68,6 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, HomeViewModel>() {
             buttonSetting.setOnSingleClickListener {
                 findNavController().navigate(R.id.settingFragment)
             }
-            btnExpend.setOnSingleClickListener {
-                findNavController().navigate(R.id.expendFragment)
-            }
         }
     }
 }

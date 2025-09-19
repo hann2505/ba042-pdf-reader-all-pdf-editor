@@ -128,4 +128,6 @@
     <string name="scan_pdf">Scan PDF</string>
     <string name="image_to_pdf">Image to PDF</string>
     <string name="split_pdf">Split PDF</string>
+    <string name="save_successfully">save Successfully</string>
+    <string name="open_file">Open File</string>
 </resources>

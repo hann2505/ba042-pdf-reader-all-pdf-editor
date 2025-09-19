@@ -1,0 +1,28 @@
+package com.bkplus.android.ultis
+
+import android.os.Environment
+import androidx.fragment.app.FragmentManager
+import com.bkplus.android.ui.tools.SuccessFragment
+import com.bkplus.android.ui.widget.FileNameBottomSheetDialog
+import java.io.File
+
+fun showFileNameDialog(
+    fragmentManager: FragmentManager,
+    listener: FileNameBottomSheetDialog.FileNameListener
+) {
+    FileNameBottomSheetDialog().apply {
+        setFileNameListener(listener)
+    }.show(fragmentManager, FileNameBottomSheetDialog::class.java.simpleName)
+}
+
+fun showSuccessDialog(
+    fragmentManager: FragmentManager,
+    fileName: String
+) {
+    SuccessFragment().apply {
+        file = File(
+            Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
+            fileName
+        )
+    }.show(fragmentManager, SuccessFragment::class.java.simpleName)
+}
