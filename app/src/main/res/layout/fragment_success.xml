@@ -112,7 +112,7 @@
                 app:layout_constraintHorizontal_bias="0.5"
                 app:layout_constraintStart_toEndOf="@+id/btnShare"
                 style="@style/NormalTextButton1Medium"
-                android:textColor="@color/primaryBlue60"/>
+                android:textColor="@color/primary60"/>
 
         </LinearLayout>
 
@@ -121,7 +121,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:background="@drawable/bg_radius_8"
-            android:backgroundTint="@color/primaryBlue60"
+            android:backgroundTint="@color/primary60"
             android:text="@string/open_file"
             app:layout_constraintBottom_toTopOf="@+id/fr_native_ads"
             app:layout_constraintEnd_toEndOf="parent"
@@ -145,6 +145,7 @@
             android:layout_marginBottom="4dp"
             android:background="@drawable/bg_radius_12"
             android:orientation="vertical"
+            android:visibility="gone"
             app:layout_constraintBottom_toBottomOf="parent">
 
             <FrameLayout
