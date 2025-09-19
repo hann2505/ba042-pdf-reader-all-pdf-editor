@@ -231,6 +231,8 @@ dependencies {
 
     //BK Ads Lib
     implementation(libs.library)
+    implementation(project(":pdf-lib"))
+
 
 /*    //Appsflyer
     implementation(libs.adrevenue)

@@ -23,6 +23,9 @@ class PermissionDialog : BaseDialogFragment<DialogPermissionBinding>() {
                 event?.goToSet()
                 dismiss()
             }
+            btnClose.setOnClickListener {
+                dismiss()
+            }
         }
     }
 

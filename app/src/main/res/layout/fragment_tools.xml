@@ -34,7 +34,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:layout_marginBottom="24dp"
-                android:text="@string/scan_pdf" />
+                android:text="@string/scan_pdf"
+                android:textColor="@color/neutral100"/>
 
         </LinearLayout>
 
@@ -64,7 +65,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:layout_marginBottom="24dp"
-                android:text="@string/image_to_pdf" />
+                android:text="@string/image_to_pdf"
+                android:textColor="@color/neutral100"/>
 
         </LinearLayout>
 
@@ -96,7 +98,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:layout_marginBottom="24dp"
-                android:text="@string/split_pdf" />
+                android:text="@string/split_pdf"
+                android:textColor="@color/neutral100"/>
 
         </LinearLayout>
 
@@ -128,7 +131,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:layout_marginBottom="24dp"
-                android:text="Merge PDF" />
+                android:text="@string/merge_pdf"
+                android:textColor="@color/neutral100"/>
 
         </LinearLayout>
 

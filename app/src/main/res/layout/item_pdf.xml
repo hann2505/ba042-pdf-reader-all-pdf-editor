@@ -28,43 +28,46 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-
-        <TextView
-            android:id="@+id/tvFileName"
-            style="@style/NormalTextButton1Medium"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="FDF reader_20250328.pdf"
-            android:textColor="@color/neutral100"
-            app:layout_constraintBottom_toTopOf="@+id/tvTime"
-            app:layout_constraintStart_toEndOf="@+id/imgPdf"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <TextView
-            android:id="@+id/tvSize"
-            style="@style/SubtextCaption1Regular"
+        <androidx.appcompat.widget.LinearLayoutCompat
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:ellipsize="end"
-            android:maxLines="1"
-            android:text="231.6KB"
-            android:textColor="@color/neutral100"
-            app:layout_constraintBottom_toBottomOf="@+id/tvTime"
-            app:layout_constraintEnd_toStartOf="@+id/imgMore"
-            app:layout_constraintStart_toEndOf="@+id/tvTime"
-            app:layout_constraintTop_toTopOf="@+id/tvTime" />
+            android:layout_centerVertical="true"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="8dp"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/imgHeart"
+            app:layout_constraintStart_toEndOf="@id/imgPdf"
+            app:layout_constraintTop_toTopOf="parent">
 
-        <TextView
-            android:id="@+id/tvTime"
-            style="@style/SubtextCaption1Regular"
+            <TextView
+                android:id="@+id/tvFileName"
+                style="@style/NormalTextButton2Medium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="FDF reader_20250328.txt"
+                android:textColor="@color/neutral100" />
+
+            <TextView
+                android:id="@+id/tvTimeAndSize"
+                style="@style/SubtextCaption1Regular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="02/01/2025 231.6 KB"
+                android:textColor="@color/neutral60" />
+        </androidx.appcompat.widget.LinearLayoutCompat>
+
+        <ImageView
+            android:visibility="gone"
+            android:id="@+id/imgHeart"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="07/04/2025"
-            android:textColor="@color/neutral60"
+            android:layout_marginEnd="9dp"
+            android:src="@drawable/ic_heart"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toEndOf="@+id/imgPdf"
-            app:layout_constraintTop_toBottomOf="@+id/tvFileName" />
+            app:layout_constraintEnd_toStartOf="@id/imgMore"
+            app:layout_constraintTop_toTopOf="parent" />
 
         <ImageView
             android:id="@+id/imgMore"
@@ -75,6 +78,14 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
+        <ImageView
+            android:id="@+id/imgNewFile"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_red_dot"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>
