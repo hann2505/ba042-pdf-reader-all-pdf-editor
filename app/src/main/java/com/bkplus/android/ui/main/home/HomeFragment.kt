@@ -13,24 +13,20 @@ import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
 import androidx.databinding.ViewDataBinding
-import androidx.fragment.app.viewModels
-import androidx.navigation.fragment.findNavController
 import com.ads.bkplus_ads.core.AdReportManager
 import com.bkplus.android.ads.AdsContainer
 import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.common.adapter.BaseViewPagerAdapter
-import com.bkplus.android.common.fragment.BaseFragment
 import com.bkplus.android.common.fragment.BaseFragmentNotRequireVM
 import com.bkplus.android.core.mediaplayer.MediaPlayerHelper
 import com.bkplus.android.ui.setting.SettingFragment
+import com.bkplus.android.ui.tools.ToolsNavFragment
 import com.bkplus.android.ui.widget.ForceUpdateDialog
 import com.bkplus.android.ui.widget.PermissionDialog
-import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.setupShowForceUpdate
 import com.bkplus.base.BuildConfig
 import com.bkplus.base.R
 import com.bkplus.base.databinding.FragmentHomeBinding
-import com.google.android.material.navigation.NavigationBarView
 import com.qrcode.ai.app.ui.main.widget.OptionUpdateDialog
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
@@ -46,6 +42,7 @@ class HomeFragment : BaseFragmentNotRequireVM<FragmentHomeBinding>() {
     override val layoutId: Int
         get() = R.layout.fragment_home
     private var homeNavFragment: HomeNavFragment? = null
+    private var toolsNavFragment: ToolsNavFragment? = null
     private var settingFragment: SettingFragment? = null
 
     private val permissionDialog by lazy { PermissionDialog() }
@@ -190,10 +187,15 @@ class HomeFragment : BaseFragmentNotRequireVM<FragmentHomeBinding>() {
                         true
                     }
 
-                    R.id.settingFragment -> {
-                        binding?.viewPagerHome?.currentItem = 1
+                    R.id.toolsFragment -> {
+                        binding?.viewPagerHome?.currentItem = 3
                         true
                     }
+//
+//                    R.id.settingFragment -> {
+//                        binding?.viewPagerHome?.currentItem = 1
+//                        true
+//                    }
 
                     else -> {
                         true
@@ -203,6 +205,9 @@ class HomeFragment : BaseFragmentNotRequireVM<FragmentHomeBinding>() {
             setOnItemReselectedListener { item ->
                 when (item.itemId) {
                     R.id.homeFragment -> {
+                    }
+
+                    R.id.toolsFragment -> {
                     }
 
                     else -> {
@@ -227,13 +232,14 @@ class HomeFragment : BaseFragmentNotRequireVM<FragmentHomeBinding>() {
     private fun getFragmentList(): ArrayList<BaseFragmentNotRequireVM<out ViewDataBinding>> {
         val listFragment = arrayListOf<BaseFragmentNotRequireVM<out ViewDataBinding>>()
         listFragment.add(initFragment(0))
-        listFragment.add(initFragment(1))
+        listFragment.add(initFragment(3))
         return listFragment
     }
 
     private fun initFragment(position: Int): BaseFragmentNotRequireVM<out ViewDataBinding> {
         return when (position) {
             0 -> homeNavFragment ?: HomeNavFragment()
+            3 -> toolsNavFragment ?: ToolsNavFragment()
             else -> settingFragment ?: SettingFragment()
         }
     }
@@ -241,6 +247,7 @@ class HomeFragment : BaseFragmentNotRequireVM<FragmentHomeBinding>() {
     override fun setupData() {
         super.setupData()
         homeNavFragment = HomeNavFragment()
+        toolsNavFragment = ToolsNavFragment()
         settingFragment = SettingFragment()
     }
 

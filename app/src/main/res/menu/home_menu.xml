@@ -13,7 +13,7 @@
         android:icon="@drawable/selector_favorite"
         android:title="@string/favorite" />
     <item
-        android:id="@+id/toolFragment"
+        android:id="@+id/toolsFragment"
         android:icon="@drawable/selector_tool"
         android:title="@string/tool" />
 </menu>

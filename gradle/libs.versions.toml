@@ -35,7 +35,7 @@ junit = "4.13.2"
 junitVersion = "1.2.1"
 espressoCore = "3.6.1"
 appcompat = "1.7.1"
-library = "1.4.3-Module1.0.7"
+library = "1.5.2"
 lifecycleViewmodelKtx = "2.9.1"
 lifecycleLivedataKtx = "2.9.1"
 kotlinxCoroutinesAndroid = "1.9.0"
@@ -60,9 +60,11 @@ roomRuntime = "2.7.1"
 sdpAndroid = "1.1.1"
 shimmer = "0.5.0"
 swiperefreshlayout = "1.1.0"
+textRecognition = "16.0.1"
 timber = "5.0.1"
 vungle = "7.5.0.0"
 annotationJvm = "1.9.1"
+playServicesMlkitDocumentScanner = "16.0.0-beta1"
 coreKtxVersion = "1.16.0"
 
 [plugins]
@@ -100,6 +102,7 @@ installreferrer = { module = "com.android.installreferrer:installreferrer", vers
 af-android-sdk = { module = "com.appsflyer:af-android-sdk", version.ref = "afAndroidSdk" }
 adrevenue = { module = "com.appsflyer:adrevenue", version.ref = "adrevenue" }
 homereferrer = { module = "com.miui.referrer:homereferrer", version.ref = "homereferrer" }
+text-recognition = { module = "com.google.mlkit:text-recognition", version.ref = "textRecognition" }
 vungle = { module = "com.google.ads.mediation:vungle", version.ref = "vungle" }
 mintegral = { module = "com.google.ads.mediation:mintegral", version.ref = "mintegral" }
 pangle = { module = "com.google.ads.mediation:pangle", version.ref = "pangle" }
@@ -162,3 +165,4 @@ mobile-ffmpeg-full-gpl = { module = "com.arthenica:mobile-ffmpeg-full-gpl", vers
 timber = { module = "com.jakewharton.timber:timber", version.ref = "timber" }
 androidx-annotation-jvm = { group = "androidx.annotation", name = "annotation-jvm", version.ref = "annotationJvm" }
 core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtxVersion" }
+play-services-mlkit-document-scanner = { group = "com.google.android.gms", name = "play-services-mlkit-document-scanner", version.ref = "playServicesMlkitDocumentScanner" }

@@ -96,8 +96,9 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
 //                preloadNativeAds()
 //            }
 //        }
-        //fixme: Ver2 Ads
-        navController?.navigate(R.id.homeFragment)
+        navigateNextScreen()
+//        navController?.navigate(R.id.toolsFragment)
+
         registerBackPress()
     }
 
@@ -177,6 +178,7 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
                     navController?.navigate(R.id.welcomeFragment, null, navOption)
                 } else {
                     navController?.navigate(R.id.homeFragment, null, navOption)
+//                    navController?.navigate(R.id.toolsFragment, null, navOption)
                 }
             }
         }
