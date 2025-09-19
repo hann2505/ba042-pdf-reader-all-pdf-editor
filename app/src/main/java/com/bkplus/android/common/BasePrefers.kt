@@ -33,6 +33,7 @@ class BasePrefers @Inject constructor(private val context: Context) {
             return INSTANCE ?: error("BasePrefers not initialized! Call initPrefs() first.")
         }
     }
+    private val prefersIsFirstRequest = "prefersIsFirstRequest"
 
     private val mPrefs = PreferenceManager.getDefaultSharedPreferences(context)
     private val gson = Gson()
@@ -157,6 +158,9 @@ class BasePrefers @Inject constructor(private val context: Context) {
     var restart_onboarding: Boolean
         get() = mPrefs.getBoolean(getPrefName(Constants.restart_onboarding), true)
         set(value) = mPrefs.edit { putBoolean(getPrefName(Constants.restart_onboarding), value) }
+    var isFirstRequestPermission
+        get() = mPrefs.getBoolean(prefersIsFirstRequest, true)
+        set(value) = mPrefs.edit { putBoolean(prefersIsFirstRequest, value) }
 
     // Complex data storage
     var listItemsFree: ArrayList<Item>

@@ -4,13 +4,13 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
-import com.bkplus.android.data.local.dao.BudgetDao
-import com.bkplus.android.data.local.dao.ExpendDao
+import com.bkplus.android.data.local.dao.DbDao
 import com.bkplus.android.data.local.entity.BudgetEntity
 import com.bkplus.android.data.local.entity.ExpendEntity
+import com.bkplus.android.data.local.favorite_database.FavoriteFile
 
 @Database(
-    entities = [ExpendEntity::class, BudgetEntity::class],
+    entities = [FavoriteFile::class,],
     exportSchema = false,
     version = 1
 )
@@ -26,11 +26,9 @@ abstract class RoomDB : RoomDatabase() {
             return Room.databaseBuilder(
                 context,
                 RoomDB::class.java,
-                "RoomDB"
+                "PDFManagerDB"
             ).fallbackToDestructiveMigration().allowMainThreadQueries().build()
         }
     }
-
-    abstract fun expendDao(): ExpendDao
-    abstract fun budgetDao(): BudgetDao
+    abstract fun itemDB(): DbDao
 }

@@ -1,0 +1,42 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="20"
+    android:viewportHeight="20">
+
+    <!-- Các path sẵn có -->
+    <path
+        android:strokeColor="#FF9197A4"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M12.1 7.9l-4.2 4.2c-0.55-0.53-0.88-1.28-0.88-2.1 0-1.65 1.33-2.98 2.98-2.98 0.82 0 1.57 0.33 2.1 0.87Z"/>
+
+    <path
+        android:strokeColor="#FF9197A4"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M14.85 4.8C13.4 3.7 11.73 3.1 10 3.1c-2.94 0-5.68 1.74-7.59 4.74-0.75 1.18-0.75 3.15 0 4.33 0.66 1.03 1.43 1.92 2.26 2.64"/>
+
+    <path
+        android:strokeColor="#FF9197A4"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M7.02 16.27c0.95 0.4 1.95 0.62 2.98 0.62 2.94 0 5.68-1.73 7.6-4.73 0.74-1.18 0.74-3.15 0-4.33C17.31 7.4 17.01 7 16.7 6.61"/>
+
+    <path
+        android:strokeColor="#FF9197A4"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M12.92 10.58c-0.21 1.18-1.17 2.14-2.35 2.35"/>
+
+    <!-- Đường gạch chéo từ phải qua trái -->
+    <path
+        android:strokeColor="#FF9197A4"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:pathData="M17 3 L3 17" />
+</vector>

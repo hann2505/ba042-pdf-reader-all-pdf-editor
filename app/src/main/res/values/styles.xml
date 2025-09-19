@@ -151,6 +151,14 @@
         <item name="lineHeight">32sp</item>
     </style>
 
+    <style name="headingH3Bold" parent="headingH3SemiBold">
+        <item name="android:fontFamily">@font/font_bold</item>
+    </style>
+
+    <style name="headingH3Regular" parent="headingH3SemiBold">
+        <item name="android:fontFamily">@font/font_regular</item>
+    </style>
+
     <style name="headingH4Medium">
         <item name="android:fontFamily">@font/font_medium</item>
         <item name="android:textColor">@color/white</item>
@@ -160,13 +168,37 @@
         <item name="lineHeight">28sp</item>
     </style>
 
-
     <style name="headingH4Bold" parent="headingH4Medium">
         <item name="fontFamily">@font/font_bold</item>
     </style>
 
+    <style name="headingH4SemiBold" parent="headingH4Medium">
+        <item name="fontFamily">@font/font_semi_bold</item>
+    </style>
+
     <style name="headingH4Regular" parent="headingH4Medium">
         <item name="fontFamily">@font/font_regular</item>
+    </style>
+
+    <style name="headingH5Medium">
+        <item name="android:fontFamily">@font/font_medium</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">18sp</item>
+        <item name="fontStyle">normal</item>
+        <item name="fontWeight">500</item>
+        <item name="lineHeight">26sp</item>
+    </style>
+
+    <style name="headingH5Bold" parent="headingH5Medium">
+        <item name="android:fontFamily">@font/font_bold</item>
+    </style>
+
+    <style name="headingH5SemiBold" parent="headingH5Medium">
+        <item name="android:fontFamily">@font/font_semi_bold</item>
+    </style>
+
+    <style name="headingH5Regular" parent="headingH5Medium">
+        <item name="android:fontFamily">@font/font_regular</item>
     </style>
 
     <style name="NormalTextButton1Medium">
@@ -175,6 +207,8 @@
         <item name="fontStyle">normal</item>
         <item name="fontWeight">500</item>
         <item name="lineHeight">24sp</item>
+        <item name="textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
     </style>
 
     <style name="NormalTextButton1SemiBold">
@@ -183,6 +217,14 @@
         <item name="fontStyle">normal</item>
         <item name="fontWeight">600</item>
         <item name="lineHeight">24sp</item>
+    </style>
+
+    <style name="NormalTextButton2Bold">
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">@font/font_bold</item>
+        <item name="fontWeight">700</item>
+        <item name="android:textColor">@color/white</item>
     </style>
 
     <style name="NormalTextButton2SemiBold">
@@ -237,6 +279,11 @@
         <item name="lineHeight">16sp</item>
         <item name="fontFamily">@font/font_regular</item>
         <item name="fontStyle">normal</item>
+        <item name="textAllCaps">false</item>
+    </style>
+
+    <style name="SubtextCaption1Bold" parent="SubtextCaption1Regular">
+        <item name="fontFamily">@font/font_bold</item>
     </style>
 
     <style name="SubtextCaption1Medium" parent="SubtextCaption1Regular">
@@ -254,6 +301,10 @@
         <item name="fontStyle">normal</item>
     </style>
 
+    <style name="SubtextCaption2Bold" parent="SubtextCaption2Regular">
+        <item name="fontFamily">@font/font_bold</item>
+    </style>
+
     <style name="SubtextCaption2Medium" parent="SubtextCaption2Regular">
         <item name="fontFamily">@font/font_medium</item>
     </style>
@@ -262,12 +313,31 @@
         <item name="fontFamily">@font/font_semi_bold</item>
     </style>
 
-    <style name="normal_iv">
-        <item name="placeholderImage">@drawable/ic_4k</item>
-        <item name="progressBarImage">@drawable/ic_loading</item>
-        <item name="placeholderImageScaleType">centerCrop</item>
-        <item name="actualImageScaleType">centerCrop</item>
+    <style name="SubtextCaption3Regular">
+        <item name="android:textSize">8sp</item>
+        <item name="lineHeight">12sp</item>
+        <item name="fontFamily">@font/font_regular</item>
+        <item name="fontStyle">normal</item>
     </style>
+
+    <style name="SubtextCaption3Bold" parent="SubtextCaption3Regular">
+        <item name="fontFamily">@font/font_bold</item>
+    </style>
+
+    <style name="SubtextCaption3Medium" parent="SubtextCaption3Regular">
+        <item name="fontFamily">@font/font_medium</item>
+    </style>
+
+    <style name="SubtextCaption3SemiBold" parent="SubtextCaption3Regular">
+        <item name="fontFamily">@font/font_semi_bold</item>
+    </style>
+
+    <!--    <style name="normal_iv">-->
+    <!--        <item name="placeholderImage">@drawable/ic_4k</item>-->
+    <!--        <item name="progressBarImage">@drawable/ic_loading</item>-->
+    <!--        <item name="placeholderImageScaleType">centerCrop</item>-->
+    <!--        <item name="actualImageScaleType">centerCrop</item>-->
+    <!--    </style>-->
 
     <style name="NativeFullWidthCTA">
         <item name="android:layout_width">match_parent</item>
@@ -275,7 +345,6 @@
         <item name="android:layout_marginHorizontal">12dp</item>
         <item name="android:layout_marginBottom">8dp</item>
         <item name="android:paddingVertical">10dp</item>
-
         <item name="android:background">@drawable/bg_radius_100</item>
         <item name="android:backgroundTint">@color/primary100</item>
         <item name="android:backgroundTintMode">add</item>
@@ -287,14 +356,42 @@
     </style>
 
     <!-- Rounded-->
+    <style name="rounded_corner_4">
+        <item name="cornerSize">4dp</item>
+    </style>
+
     <style name="rounded_corner_20">
         <item name="cornerSize">20dp</item>
-    </style>
+    </style><style name="rounded_corner_10">
+    <item name="cornerSize">10dp</item>
+</style>
 
     <style name="ButtonStyle1">
         <item name="android:textAllCaps">false</item>
-        <item name="android:textColor">@color/colorWhite</item>
+        <!--        <item name="android:textColor">@color/colorWhite</item>-->
         <item name="android:background">@drawable/bg_radius_12_stroke_blue40</item>
     </style>
 
+    <style name="Theme.Fab_Bottom_app_bar" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!--        <item name="colorPrimary">#0F9D58</item>-->
+        <!--        <item name="colorPrimaryVariant">#0F9D58</item>-->
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="bottomSheetDialogTheme">@style/AppBottomSheetDialogTheme</item>
+    </style>
+
+    <style name="BottomSheetDialogThemeNoFloating" parent="Theme.MaterialComponents.BottomSheetDialog">
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowSoftInputMode">adjustResize</item>
+    </style>
+
+
+    <style name="AppBottomSheetDialogTheme" parent="Theme.Design.Light.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/AppModalStyle</item>
+    </style>
+
+    <style name="AppModalStyle" parent="Widget.Design.BottomSheet.Modal">
+        <item name="android:background">@drawable/bg_radius_16_tlr</item>
+        <item name="android:backgroundTint">@color/white</item>
+    </style>
 </resources>

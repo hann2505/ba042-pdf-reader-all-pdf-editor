@@ -1,0 +1,101 @@
+package com.bkplus.android.ui.main.home
+
+import android.view.View
+import androidx.fragment.app.viewModels
+import com.bkplus.android.common.fragment.BaseFragment
+import com.bkplus.base.R
+import com.bkplus.base.databinding.FragmentHomeNavBinding
+import dagger.hilt.android.AndroidEntryPoint
+import timber.log.Timber
+import com.ads.bkplus_ads.core.callforward.BkPlusAppOpenAdManager
+import com.bkplus.android.common.BasePrefers
+import com.bkplus.android.data.local.favorite_database.FileInfo
+import com.bkplus.android.ui.main.favorite.FavoriteViewModel
+import com.bkplus.android.ui.widget.bottomdialog.BottomMore
+import com.bkplus.android.ultis.checkPermission
+import com.bkplus.android.ultis.gone
+import com.bkplus.android.ultis.visible
+
+@AndroidEntryPoint
+class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() {
+
+    override val layoutId: Int
+        get() = R.layout.fragment_home_nav
+
+    override val viewModel: ReaderViewModel by viewModels()
+    private val adapter by lazy { ReaderAdapter() }
+    private val favouriteViewModel: FavoriteViewModel by viewModels()
+
+
+
+    override fun setupUI() {
+        super.setupUI()
+        Timber.tag("HomeNavFragment")
+            .d("setupUI: firstPermission=${BasePrefers.getPrefsInstance().isFirstRequestPermission}")
+    }
+
+    override fun setupData() {
+        super.setupData()
+        binding?.apply {
+            adapter.setonClickListener(object : ReaderAdapter.EventClickReader {
+                override fun onClickItem(fileInfo: FileInfo) {
+                    if (!fileInfo.isEncrypted) {
+
+                    } else {
+                        showBottomSheetPassword(fileInfo)
+                    }
+                }
+                override fun onClickMore(view: View, item: FileInfo) {
+                    BottomMore.newInstance(item).apply {
+                        clickBottomListener = object : BottomMore.ClickBottomListener {
+                            override fun onFavoriteChanged(fileInfo: FileInfo, isFavorite: Boolean) {
+                                adapter.updateFavorite(fileInfo, isFavorite)
+                            }
+                        }
+                    }.show(childFragmentManager)
+                }
+
+                override fun onClickFavorite(fileInfo: FileInfo, isFavorite: Boolean) {
+                   if (isFavorite) {
+                       favouriteViewModel.addFavourite(fileInfo.toEntity())
+                   } else {
+                       favouriteViewModel.removeFavourite(fileInfo.toEntity())
+                   }
+                }
+            })
+            rcvItem.adapter = adapter
+        }
+        fetchData()
+    }
+
+    override fun setupListener() {
+        super.setupListener()
+        binding?.layoutNoFilePermission?.btnGoToSet?.setOnClickListener {
+            BkPlusAppOpenAdManager.disableAdResume()
+            (parentFragment as? HomeFragment)?.requestStoragePermission {
+                fetchData()
+            }
+        }
+    }
+
+    private fun fetchData() {
+        if (!checkPermission(requireContext())) {
+            binding?.layoutNoFilePermission?.root?.visible()
+            binding?.layoutNoFiles?.root?.gone()
+            return
+        }
+        viewModel.fetchPDFFiles().observe(viewLifecycleOwner) { list ->
+            if (list.isNullOrEmpty()) {
+                binding?.layoutNoFiles?.root?.visible()
+                binding?.layoutNoFilePermission?.root?.gone()
+                binding?.rcvItem?.gone()
+            } else {
+                binding?.layoutNoFiles?.root?.gone()
+                binding?.layoutNoFilePermission?.root?.gone()
+                binding?.rcvItem?.visible()
+                adapter.submitList(list)
+            }
+        }
+    }
+
+}
