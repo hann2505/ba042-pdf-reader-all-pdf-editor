@@ -51,9 +51,9 @@ class SettingFragment : BaseFragmentNotRequireVM<FragmentSettingBinding>() {
                 activity.showInAppReview()
             }
 
-            btnShare.setOnSingleClickListener {
-                activity.openShare()
-            }
+//            btnShare.setOnSingleClickListener {
+//                activity.openShare()
+//            }
             btnPolicy.setOnSingleClickListener {
                 BkPlusAppOpenAdManager.disableAdResume()
                 openWebView(Constants.PRIVACY_POLICY_LINK)

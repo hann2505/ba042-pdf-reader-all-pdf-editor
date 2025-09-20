@@ -31,6 +31,9 @@ class FileNameBottomSheetDialog : BaseBottomSheetDialog<DialogFileNameBinding>()
                 listener?.onCancel()
                 dismiss()
             }
+            btnDelete.setOnSingleClickListener {
+
+            }
         }
     }
 

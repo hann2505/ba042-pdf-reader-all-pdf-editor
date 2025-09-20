@@ -65,16 +65,12 @@ fun deleteFileFromExternalStorage(context: Context, uri: Uri) {
     }
 }
 
-fun shareFile(context: Context, file: File) {
-    val uri = FileProvider.getUriForFile(
-        context,
-        "${context.packageName}.fileprovider",
-        file
-    )
-
+fun shareFile(context: Context, fileUri: Uri) {
+    Log.d("ShareFile", "File URI: $fileUri")
+    if (isUriValid(context, fileUri).not()) return
     val shareIntent = Intent(Intent.ACTION_SEND).apply {
         type = "application/pdf"
-        putExtra(Intent.EXTRA_STREAM, uri)
+        putExtra(Intent.EXTRA_STREAM, fileUri)
         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     }
 
@@ -95,15 +91,12 @@ fun deleteMlKitCacheFile(cacheUri: Uri) {
     }
 }
 
-fun openSavedFile(context: Context, file: File) {
+fun openSavedFile(context: Context, fileUri: Uri) {
     try {
-        val uri = FileProvider.getUriForFile(
-            context,
-            "${context.packageName}.fileprovider",
-            file
-        )
+        Log.d("ShareFile", "File URI: $fileUri")
+        if (isUriValid(context, fileUri).not()) return
         val intent = Intent(Intent.ACTION_VIEW).apply {
-            setDataAndType(uri, "application/pdf")
+            setDataAndType(fileUri, "application/pdf")
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
         context.startActivity(Intent.createChooser(intent, "Open with"))
@@ -111,5 +104,41 @@ fun openSavedFile(context: Context, file: File) {
     } catch (e: ActivityNotFoundException) {
         e.printStackTrace()
         Log.e("OpenFile", "No activity found to open the file.")
+    }
+}
+
+fun getUniqueFile(dir: File, baseName: String, extension: String): File {
+    var file = File(dir, "$baseName.$extension")
+    var counter = 1
+    while (file.exists()) {
+        file = File(dir, "${baseName}($counter).$extension")
+        counter++
+    }
+    return file
+}
+
+fun isUriValid(context: Context, uri: Uri): Boolean {
+    return when (uri.scheme) {
+        "file" -> {
+            val file = File(uri.path ?: return false)
+            file.exists()
+        }
+        "content" -> {
+            try {
+                context.contentResolver.query(
+                    uri,
+                    arrayOf(MediaStore.MediaColumns._ID),
+                    null,
+                    null,
+                    null
+                )?.use { cursor ->
+                    cursor.moveToFirst()
+                } ?: false
+            } catch (e: Exception) {
+                e.printStackTrace()
+                false
+            }
+        }
+        else -> false
     }
 }

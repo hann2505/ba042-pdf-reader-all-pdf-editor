@@ -21,7 +21,7 @@ import java.io.File
 class SuccessFragment : BaseFullScreenDialogFragment<FragmentSuccessBinding>() {
     override val layoutId = R.layout.fragment_success
 
-    lateinit var file: File
+    lateinit var fileUri: Uri
     lateinit var cacheUri: Uri
 
     override fun setupData() {
@@ -47,16 +47,16 @@ class SuccessFragment : BaseFullScreenDialogFragment<FragmentSuccessBinding>() {
                 dismiss()
             }
             btnShare.setOnSingleClickListener {
-                if (::file.isInitialized) {
+                if (::fileUri.isInitialized) {
                     context?.let { ctx ->
-                        shareFile(ctx, file)
+                        shareFile(ctx, fileUri)
                     }
                 }
             }
             btnOpenFile.setOnSingleClickListener {
-                if (::file.isInitialized) {
+                if (::fileUri.isInitialized) {
                     context?.let { ctx ->
-                        openSavedFile(ctx, file)
+                        openSavedFile(ctx, fileUri)
                     }
                 }
             }

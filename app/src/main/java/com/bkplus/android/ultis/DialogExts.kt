@@ -18,14 +18,11 @@ fun showFileNameDialog(
 
 fun showSuccessDialog(
     fragmentManager: FragmentManager,
-    fileName: String,
+    fileUri: Uri,
     cacheUri: Uri
 ) {
     SuccessFragment().apply {
-        file = File(
-            Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
-            fileName
-        )
+        this.fileUri = fileUri
         this.cacheUri = cacheUri
     }.show(fragmentManager, SuccessFragment::class.java.simpleName)
 }
