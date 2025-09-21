@@ -18,6 +18,7 @@ class FileNameBottomSheetDialog : BaseBottomSheetDialog<DialogFileNameBinding>()
     override fun setupUI() {
         super.setupUI()
         binding.edtName.addTextChangedListener(this)
+        binding.edtName.setText("PDF reader_${System.currentTimeMillis()}.pdf")
     }
 
     override fun setupListener() {
