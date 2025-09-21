@@ -54,6 +54,12 @@
             app:popUpTo="@id/firstLanguage2Fragment"
             app:popUpToInclusive="true" />
         <argument
+            android:name="selectedGroups"
+            app:argType="string[]" />
+        <argument
+            android:name="indexInGroup"
+            app:argType="integer" />
+        <argument
             android:name="language"
             app:argType="string" />
         <argument

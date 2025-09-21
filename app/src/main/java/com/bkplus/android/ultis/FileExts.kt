@@ -7,6 +7,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Environment
 import android.provider.MediaStore
+import android.provider.OpenableColumns
 import android.util.Log
 import androidx.core.content.FileProvider
 import com.ads.bkplus_ads.toast
@@ -141,4 +142,43 @@ fun isUriValid(context: Context, uri: Uri): Boolean {
         }
         else -> false
     }
+}
+
+fun getFileName(context: Context, uri: Uri): String? {
+    return when (uri.scheme) {
+        "content" -> {
+            var name: String? = null
+            val projection = arrayOf(OpenableColumns.DISPLAY_NAME)
+            context.contentResolver.query(uri, projection, null, null, null)?.use { cursor ->
+                if (cursor.moveToFirst()) {
+                    val columnIndex = cursor.getColumnIndexOrThrow(OpenableColumns.DISPLAY_NAME)
+                    name = cursor.getString(columnIndex)
+                }
+            }
+            name
+        }
+        "file" -> {
+            File(uri.path ?: return null).name
+        }
+        else -> null
+    }
+}
+
+fun getFilePathFromUri(context: Context, uri: Uri): String? {
+    if (uri.scheme == "content") {
+        val projection = arrayOf(MediaStore.Files.FileColumns.DATA)
+        try {
+            context.contentResolver.query(uri, projection, null, null, null)?.use { cursor ->
+                if (cursor.moveToFirst()) {
+                    val columnIndex = cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.DATA)
+                    return cursor.getString(columnIndex)
+                }
+            }
+        } catch (e: Exception) {
+            return null
+        }
+    } else if (uri.scheme == "file") {
+        return uri.path
+    }
+    return null
 }

@@ -3,6 +3,15 @@
     <string name="back_pressed_finish">Please press back again to quit</string>
 
     <!--Setting-->
+    <string name="setting_en_uk">English (UK)</string>
+    <string name="setting_en_us">English (US)</string>
+    <string name="setting_en_india">English (Indian)</string>
+    <string name="setting_pt_brazilian">Brazilian</string>
+    <string name="setting_pt_european">European</string>
+    <string name="setting_pt_african">African</string>
+    <string name="setting_spain_castilian">Castilian</string>
+    <string name="setting_spain_mexican">Mexican</string>
+    <string name="setting_spain_rioplatense">Rioplatense</string>
     <string name="setting_language">Languages</string>
     <string name="setting_policy">Privacy Policy</string>
     <string name="setting_en">English</string>
@@ -143,4 +152,6 @@
     <string name="rename">Rename</string>
     <string name="unfavorite">Unfavorite</string>
     <string name="merge_pdf">Merge PDF</string>
+    <string name="apply">Apply</string>
+
 </resources>

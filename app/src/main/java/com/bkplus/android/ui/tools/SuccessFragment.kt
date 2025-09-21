@@ -10,6 +10,8 @@ import androidx.navigation.fragment.findNavController
 import com.ads.bkplus_ads.toast
 import com.bkplus.android.common.dialog.BaseFullScreenDialogFragment
 import com.bkplus.android.ultis.deleteMlKitCacheFile
+import com.bkplus.android.ultis.getFileName
+import com.bkplus.android.ultis.getFilePathFromUri
 import com.bkplus.android.ultis.gone
 import com.bkplus.android.ultis.openSavedFile
 import com.bkplus.android.ultis.setOnSingleClickListener
@@ -33,6 +35,11 @@ class SuccessFragment : BaseFullScreenDialogFragment<FragmentSuccessBinding>() {
         super.setupUI()
         binding.apply {
             itemPdf.imgMore.gone()
+            context?.let { ctx ->
+                itemPdf.tvFileName.text = getFileName(ctx, fileUri)
+                itemPdf.tvTimeAndSize.text = getFilePathFromUri(ctx, fileUri)
+            }
+
         }
     }
 
