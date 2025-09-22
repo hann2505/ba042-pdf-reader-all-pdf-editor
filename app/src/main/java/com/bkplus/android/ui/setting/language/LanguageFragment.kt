@@ -60,7 +60,7 @@ class LanguageFragment : BaseFragment<FragmentLanguageBinding, LanguageViewModel
             refreshLayout()
         }
 
-        binding?.backBtn.setOnSingleClickListener {
+        binding?.btnBack.setOnSingleClickListener {
             findNavController().popBackStack()
         }
     }

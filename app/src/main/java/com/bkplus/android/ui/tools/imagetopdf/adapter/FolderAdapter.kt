@@ -1,0 +1,33 @@
+package com.bkplus.android.ui.tools.imagetopdf.adapter
+
+import com.ads.bkplus_ads.common.BaseRecyclerViewAdapter
+import com.bkplus.android.ui.tools.reader.Folder
+import com.bkplus.base.R
+import com.bkplus.base.databinding.ItemFolderBinding
+
+class FolderAdapter : BaseRecyclerViewAdapter<Folder, ItemFolderBinding>() {
+
+    var clickFolderNameListener: ClickFolderNameListener? = null
+
+    override fun getLayoutId(viewType: Int): Int {
+        return R.layout.item_folder
+    }
+
+    override fun onBindViewHolder(
+        holder: BaseViewHolder<ItemFolderBinding, Folder>,
+        position: Int
+    ) {
+        val item = items.getOrNull(position)
+        holder.binding.apply {
+            tvFolderName.text = item?.name ?: "default"
+        }
+        holder.itemView.setOnClickListener {
+            item?.let { it1 -> clickFolderNameListener?.onClickFolderName(it1) }
+        }
+
+    }
+
+    interface ClickFolderNameListener{
+        fun onClickFolderName(item: Folder)
+    }
+}

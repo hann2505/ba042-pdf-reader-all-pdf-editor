@@ -13,6 +13,7 @@ import androidx.core.net.toFile
 import androidx.core.net.toUri
 import com.bkplus.android.common.fragment.BaseFragmentNotRequireVM
 import com.bkplus.android.ui.widget.FileNameBottomSheetDialog
+import com.bkplus.android.ultis.findNavControllerSafely
 import com.bkplus.android.ultis.getUniqueFile
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.showFileNameDialog
@@ -58,7 +59,7 @@ class ToolsNavFragment : BaseFragmentNotRequireVM<FragmentToolsBinding>() {
                 openScanner()
             }
             btnImagePdf.setOnSingleClickListener {
-
+                findNavControllerSafely()?.navigate(R.id.imageToPdfFragment)
             }
             btnSplitPdf.setOnSingleClickListener {
 
