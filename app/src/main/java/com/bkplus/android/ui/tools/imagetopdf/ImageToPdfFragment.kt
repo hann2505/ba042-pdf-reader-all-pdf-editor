@@ -30,11 +30,6 @@ class ImageToPdfFragment : BaseFragment<FragmentImageToPdfBinding, ImageToPdfVie
 
     private val shareViewModel: SharedViewModel by activityViewModels()
 
-
-    override fun onStart() {
-        super.onStart()
-    }
-
     override fun setupData() {
         super.setupData()
         viewModel.fetchAllFolder()

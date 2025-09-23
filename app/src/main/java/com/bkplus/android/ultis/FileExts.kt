@@ -2,17 +2,23 @@ package com.bkplus.android.ultis
 
 import android.content.ActivityNotFoundException
 import android.content.ContentUris
+import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
+import android.graphics.pdf.PdfDocument
+import android.media.MediaScannerConnection
 import android.net.Uri
+import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
 import android.provider.OpenableColumns
 import android.util.Log
+import androidx.annotation.RequiresApi
 import androidx.core.content.FileProvider
 import com.ads.bkplus_ads.toast
 import timber.log.Timber
 import java.io.File
+import java.io.FileOutputStream
 
 fun String.deleteFileIfExist() {
     try {
@@ -182,3 +188,98 @@ fun getFilePathFromUri(context: Context, uri: Uri): String? {
     }
     return null
 }
+
+fun createPdfFromImages(
+    context: Context,
+    imageUris: List<Uri>,
+    outputFile: File
+) : Uri? {
+    return try {
+        val pdfDocument = PdfDocument()
+
+        imageUris.forEachIndexed { index, uri ->
+            val bitmap = MediaStore.Images.Media.getBitmap(context.contentResolver, uri)
+            val pageInfo = PdfDocument.PageInfo.Builder(bitmap.width, bitmap.height, index + 1).create()
+            val page = pdfDocument.startPage(pageInfo)
+
+            val canvas = page.canvas
+            canvas.drawBitmap(bitmap, 0f, 0f, null)
+
+            pdfDocument.finishPage(page)
+            bitmap.recycle()
+        }
+
+        FileOutputStream(outputFile).use { outputStream ->
+            pdfDocument.writeTo(outputStream)
+        }
+        pdfDocument.close()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            savePdfToDownloads(context, outputFile.nameWithoutExtension, outputFile.readBytes())
+        } else {
+            savePdfLegacy(context, outputFile.nameWithoutExtension, outputFile.readBytes())
+        }
+    } catch (e: Exception) {
+        e.printStackTrace()
+        null
+    }
+}
+
+@RequiresApi(Build.VERSION_CODES.Q)
+fun savePdfToDownloads(context: Context, fileName: String, pdfBytes: ByteArray): Uri? {
+    return try {
+        val resolver = context.contentResolver
+        val cleanName = if (fileName.endsWith(".pdf", ignoreCase = true)) {
+            fileName
+        } else {
+            "$fileName.pdf"
+        }
+        val contentValues = ContentValues().apply {
+            put(MediaStore.Files.FileColumns.DISPLAY_NAME, cleanName)
+            put(MediaStore.Files.FileColumns.MIME_TYPE, "application/pdf")
+            put(MediaStore.Files.FileColumns.RELATIVE_PATH, Environment.DIRECTORY_DOCUMENTS)
+            put(MediaStore.Files.FileColumns.IS_PENDING, 1)
+
+        }
+
+        val itemUri = resolver.insert(MediaStore.Files.getContentUri("external"), contentValues)
+
+        itemUri?.let { uri ->
+            resolver.openOutputStream(uri)?.use { outputStream ->
+                outputStream.write(pdfBytes)
+            }
+            contentValues.clear()
+            contentValues.put(MediaStore.Downloads.IS_PENDING, 0)
+            resolver.update(uri, contentValues, null, null)
+        }
+        itemUri
+    } catch (e: Exception) {
+        e.printStackTrace()
+        null
+    }
+}
+
+@Suppress("DEPRECATION")
+fun savePdfLegacy(context: Context, fileName: String, pdfBytes: ByteArray): Uri? {
+    return try {
+        val downloadsDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS)
+        if (!downloadsDir.exists()) downloadsDir.mkdirs()
+
+        val cleanName = if (fileName.endsWith(".pdf", ignoreCase = true)) {
+            fileName
+        } else {
+            "$fileName.pdf"
+        }
+
+        val file = File(downloadsDir, cleanName)
+        FileOutputStream(file).use { it.write(pdfBytes) }
+
+        MediaScannerConnection.scanFile(context, arrayOf(file.absolutePath), arrayOf("application/pdf"), null)
+
+        Uri.fromFile(file)
+    } catch (e: Exception) {
+        e.printStackTrace()
+        null
+    }
+}
+
+
