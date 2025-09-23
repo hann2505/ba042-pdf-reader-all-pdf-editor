@@ -98,7 +98,11 @@ class ConvertImageToPdfFragment : BaseFragment<FragmentConvertBinding, ConvertVi
             val resultUri = createPdfFromImages(ctx, uris, outputFile)
             withContext(Dispatchers.Main) {
                 if (resultUri != null) {
+                    sharedViewModel.clearListUriSelected()
                     showSuccessDialog(childFragmentManager, resultUri, Uri.EMPTY)
+                    if (processDialog.isAdded || processDialog.isVisible) {
+                        processDialog.dismiss()
+                    }
                     Log.d("---ConvertImageToPdfFragment", "convertImageToPdf: $resultUri")
                 } else {
                     if (processDialog.isAdded || processDialog.isVisible) {
@@ -116,11 +120,11 @@ class ConvertImageToPdfFragment : BaseFragment<FragmentConvertBinding, ConvertVi
         processDialog.apply {
             isCancelable = false
             action = {
-                showSuccessDialog(
-                    childFragmentManager,
-                    Uri.EMPTY,
-                    Uri.EMPTY
-                )
+//                showSuccessDialog(
+//                    parentFragment,
+//                    Uri.EMPTY,
+//                    Uri.EMPTY
+//                )
             }
         }.show(childFragmentManager, ProcessDialog::class.java.simpleName)
     }

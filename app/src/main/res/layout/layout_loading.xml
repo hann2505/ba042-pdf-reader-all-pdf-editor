@@ -2,35 +2,46 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <LinearLayout
-        android:layout_width="202dp"
-        android:layout_height="202dp"
-        android:background="@drawable/bg_transparent_radius_16dp"
-        android:orientation="vertical"
-        android:paddingHorizontal="36dp"
-        android:paddingVertical="16dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
         android:gravity="center"
-        android:backgroundTint="@color/white">
+        android:background="@color/transparent"
+        >
 
-        <com.google.android.material.progressindicator.CircularProgressIndicator
-            android:id="@+id/process"
+        <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            app:indicatorSize="100dp"
-            app:indicatorInset="6dp"
-            app:trackThickness="10dp"
-            android:max="100"
-            android:progress="30"
-            app:trackCornerRadius="6dp"
-            app:indicatorColor="@color/primary60"
-            app:trackColor="@color/primary10"
-            app:indicatorDirectionCircular="clockwise" />
+            android:orientation="vertical"
+            android:paddingHorizontal="36dp"
+            android:paddingVertical="16dp"
+            android:layout_marginHorizontal="50dp"
+            android:backgroundTint="@color/white"
+            android:background="@drawable/bg_radius_16"
+            android:gravity="center">
+            <com.google.android.material.progressindicator.CircularProgressIndicator
+                android:id="@+id/process"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:indicatorSize="100dp"
+                app:indicatorInset="6dp"
+                app:trackThickness="10dp"
+                android:max="100"
+                android:progress="30"
+                app:trackCornerRadius="6dp"
+                app:indicatorColor="@color/primary60"
+                app:trackColor="@color/primary10"
+                app:indicatorDirectionCircular="clockwise" />
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            style="@style/headingH4Medium"
-            android:text="@string/converting"
-            android:textColor="@color/neutral100"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                style="@style/headingH4Medium"
+                android:text="@string/converting"
+                android:textColor="@color/neutral100"/>
+
+        </LinearLayout>
+
+
 
     </LinearLayout>
 </layout>
