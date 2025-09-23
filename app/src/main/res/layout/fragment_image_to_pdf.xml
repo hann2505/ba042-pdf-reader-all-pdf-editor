@@ -122,7 +122,7 @@
             android:layout_height="wrap_content"
             android:background="@color/white"
             android:layout_marginBottom="8dp"
-            app:layout_constraintBottom_toTopOf="@id/fr_native_ads_activity"
+            app:layout_constraintBottom_toBottomOf="parent"
             tools:visibility="visible"
             android:orientation="vertical"
             android:paddingHorizontal="16dp"
@@ -158,35 +158,35 @@
 
         </LinearLayout>
 
-        <FrameLayout
-            android:id="@+id/fr_native_ads_activity"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="8dp"
-            android:orientation="vertical"
-            android:visibility="gone"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent">
+<!--        <FrameLayout-->
+<!--            android:id="@+id/fr_native_ads_activity"-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:layout_marginHorizontal="8dp"-->
+<!--            android:orientation="vertical"-->
+<!--            android:visibility="gone"-->
+<!--            app:layout_constraintBottom_toBottomOf="parent"-->
+<!--            app:layout_constraintEnd_toEndOf="parent"-->
+<!--            app:layout_constraintStart_toStartOf="parent">-->
 
-            <FrameLayout
-                android:id="@+id/fl_adplaceholder_activity"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:visibility="gone"/>
+<!--            <FrameLayout-->
+<!--                android:id="@+id/fl_adplaceholder_activity"-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:orientation="vertical"-->
+<!--                android:visibility="gone"/>-->
 
-            <com.facebook.shimmer.ShimmerFrameLayout
-                android:id="@+id/shimmer_container_native_1"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:shimmer_auto_start="true"
-                app:shimmer_base_color="#333333">
-                <include layout="@layout/native_medium"/>
+<!--            <com.facebook.shimmer.ShimmerFrameLayout-->
+<!--                android:id="@+id/shimmer_container_native_1"-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                app:shimmer_auto_start="true"-->
+<!--                app:shimmer_base_color="#333333">-->
+<!--                <include layout="@layout/native_medium"/>-->
 
-            </com.facebook.shimmer.ShimmerFrameLayout>
+<!--            </com.facebook.shimmer.ShimmerFrameLayout>-->
 
-        </FrameLayout>
+<!--        </FrameLayout>-->
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

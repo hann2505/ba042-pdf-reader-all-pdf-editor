@@ -160,5 +160,6 @@
     <string name="select_at_least_1_image">Select at least 1 image</string>
     <string name="no_image">No Image</string>
     <string name="deselect_all">Deselect All</string>
-
+    <string name="long_press_and_drag_to_reorder">Long press and drag to reorder</string>
+    <string name="convert_page">Convert (%d page)</string>
 </resources>

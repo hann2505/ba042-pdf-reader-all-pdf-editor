@@ -1,8 +1,10 @@
 package com.bkplus.android.ui.tools.imagetopdf
 
 import android.net.Uri
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
+import com.bkplus.android.SharedViewModel
 import com.bkplus.android.common.fragment.BaseFragment
 import com.bkplus.android.ui.tools.imagetopdf.adapter.FolderAdapter
 import com.bkplus.android.ui.tools.imagetopdf.adapter.ImageAdapter
@@ -23,9 +25,10 @@ class ImageToPdfFragment : BaseFragment<FragmentImageToPdfBinding, ImageToPdfVie
     private val folderAdapter by lazy { FolderAdapter() }
     private val imageAdapter by lazy { ImageAdapter() }
     override val viewModel: ImageToPdfViewModel by viewModels()
-//    private val shareViewModel: ImageShareViewModel by activityViewModels()
     override val layoutId: Int
         get() = R.layout.fragment_image_to_pdf
+
+    private val shareViewModel: SharedViewModel by activityViewModels()
 
 
     override fun onStart() {
@@ -42,12 +45,10 @@ class ImageToPdfFragment : BaseFragment<FragmentImageToPdfBinding, ImageToPdfVie
         super.setupUI()
         binding?.apply {
             isSelectedFolder = false
-            btnContinue.isSelected = false
             rcvImage.adapter = imageAdapter
             rcvFolder.adapter = folderAdapter
             tvFolderName.text = viewModel.getAlbumHaveAllFile()?.name
             tvSelectedItem.text = getString(R.string.image_selected, 0)
-            enableDeselectAll(false)
         }
         observerData()
     }
@@ -56,6 +57,7 @@ class ImageToPdfFragment : BaseFragment<FragmentImageToPdfBinding, ImageToPdfVie
         super.setupListener()
         binding?.apply {
             imgBack.setOnSingleClickListener {
+                shareViewModel.clearListUriSelected()
                 findNavControllerSafely()?.popBackStack()
             }
             tvFolderName.setOnSingleClickListener {
@@ -63,83 +65,36 @@ class ImageToPdfFragment : BaseFragment<FragmentImageToPdfBinding, ImageToPdfVie
             }
 
             btnContinue.setOnSingleClickListener {
-//                imageAdapter.listItemSelected.clear()
+                findNavControllerSafely()?.navigate(R.id.convertImageToPdfFragment)
             }
             tvDeselect.setOnSingleClickListener {
                 imageAdapter.clearAllSelectedItem()
+                shareViewModel.clearListUriSelected()
+                tvSelectedItem.text = getString(R.string.image_selected, 0)
             }
         }
         folderAdapterListener()
         imageAdapterListener()
     }
 
-//    private fun selectAllImage() {
-//        binding?.isSelectedAll = !(binding?.isSelectedAll ?: false)
-//
-//        val allPhotos = viewModel.getAlbumHaveAllFile()?.photos.orEmpty()
-//        val isNotAllSelected = imageAdapter.listItemSelected.size != allPhotos.size
-//
-//        if (isNotAllSelected) {
-//            val selectedPhotos = allPhotos.toMutableList()
-//            imageAdapter.listItemSelected = selectedPhotos as ArrayList<Uri>
-//            imageAdapter.notifyAllItem(selectedPhotos)
-////            shareViewModel.listFileSelected = imageAdapter.listItemSelected.take(50).toArrayList()
-//            binding?.isSelectedFile = true
-//        } else {
-//            imageAdapter.listItemSelected.clear()
-//            shareViewModel.listFileSelected.clear()
-//            imageAdapter.notifyAllItem(ArrayList(viewModel.currentAlbumLiveData.value?.photos.orEmpty()))
-//            smallAdapter.clear()
-//            binding?.isSelectedFile = false
-//        }
-//    }
-
     private fun imageAdapterListener() {
         imageAdapter.clickImageListener = object : ImageAdapter.ClickImageListener {
             override fun onClickImage(listImageSelected: ArrayList<Uri>) {
                 binding?.apply {
                     btnContinue.isSelected = listImageSelected.isNotEmpty()
-                    if (listImageSelected.size == 1) {
+                    if (listImageSelected.size <= 1) {
                         tvSelectedItem.text = getString(R.string.image_selected, listImageSelected.size)
                     } else if (listImageSelected.size > 1) {
                         tvSelectedItem.text = getString(R.string.images_selected, listImageSelected.size)
                     }
                     enableDeselectAll(listImageSelected.isNotEmpty())
-//                    shareViewModel.listFileSelected =
+                    enableContinueButton(listImageSelected.isNotEmpty())
                     imageAdapter.listItemSelected.take(50).toArrayList()
-//                    rcvImageSmall.smoothScrollToPosition(lastIndex)
+                    shareViewModel.setListUriSelected(listImageSelected)
                 }
             }
 
-            override fun onClickPreview(uri: Uri, selected: Boolean, index: Int) {
-//                val position = viewModel.getAlbumHaveAllFile()?.photos?.indexOf(uri) ?: 0
-//                val total = viewModel.getAlbumHaveAllFile()?.photos?.size ?: 0
-//                val uriImage = uri.toString()
-//                val popupPreview = PreviewImageDialogFragment.newInstance(
-//                    isCheckSelected = selected,
-//                    position = position,
-//                    total = total,
-//                    index = index,
-//                    uri = uriImage,
-//                    sizeListSelected = imageAdapter.listItemSelected.size
-//                )
-//                popupPreview.setListImageSelected(imageAdapter.listItemSelected)
-//                popupPreview.checkSelectedListener = { listImageSelected ->
-//                    imageAdapter.listItemSelected = listImageSelected
-//                    imageAdapter.notifyDataSetChanged()
-//                    smallAdapter.notifyAllItem(listImageSelected)
-//                    binding?.apply {
-//                        isSelectedFile = listImageSelected.isNotEmpty()
-//                        isSelectedAll = listImageSelected.containsAll(imageAdapter.items)
-//                    }
-//                }
-////                popupPreview.importImageInListSelected = { listSelected ->
-////                    shareViewModel.listFileSelected = listSelected.take(50).toArrayList()
-////                    findNavControllerSafely()?.navigate(R.id.editImageFragment)
-////                    imageAdapter.listItemSelected.clear()
-////                }
-//                popupPreview.show(childFragmentManager)
-            }
+            override fun onClickPreview(uri: Uri, selected: Boolean, index: Int) {}
         }
     }
 
@@ -150,6 +105,7 @@ class ImageToPdfFragment : BaseFragment<FragmentImageToPdfBinding, ImageToPdfVie
                 binding?.apply {
                     tvFolderName.text = item.name
                     isSelectedFolder = false
+                    shareViewModel.clearListUriSelected()
                 }
             }
         }
@@ -174,6 +130,17 @@ class ImageToPdfFragment : BaseFragment<FragmentImageToPdfBinding, ImageToPdfVie
                 tvFolderName.text = it.name
             }
             setupListImageAdapter(it)
+        }
+        shareViewModel.listUriSelectedLiveData.observe(viewLifecycleOwner) {
+            binding?.apply {
+                if (it.size <= 1)
+                    tvSelectedItem.text = getString(R.string.image_selected, it.size)
+                else
+                    tvSelectedItem.text = getString(R.string.images_selected, it.size)
+                enableDeselectAll(it.isNotEmpty())
+                enableContinueButton(it.isNotEmpty())
+                imageAdapter.listItemSelected = it
+            }
         }
     }
 
@@ -202,6 +169,14 @@ class ImageToPdfFragment : BaseFragment<FragmentImageToPdfBinding, ImageToPdfVie
             } else {
                 0.5f
             }
+        }
+
+    }
+
+    private fun enableContinueButton(canContinue: Boolean) {
+        binding?.btnContinue?.apply {
+            isEnabled = canContinue
+            isSelected = canContinue
         }
 
     }

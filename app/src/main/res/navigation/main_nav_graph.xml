@@ -104,4 +104,10 @@
         android:name="com.bkplus.android.ui.tools.imagetopdf.ImageToPdfFragment"
         android:label="ImageToPdfFragment"
         tools:layout="@layout/fragment_image_to_pdf"/>
+
+    <fragment
+        android:id="@+id/convertImageToPdfFragment"
+        android:name="com.bkplus.android.ui.tools.imagetopdf.ConvertImageToPdfFragment"
+        android:label="ConvertImageToPdfFragment"
+        tools:layout="@layout/fragment_convert"/>
 </navigation>
