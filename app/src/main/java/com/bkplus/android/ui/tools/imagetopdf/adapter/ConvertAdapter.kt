@@ -1,10 +1,12 @@
 package com.bkplus.android.ui.tools.imagetopdf.adapter
 
-import android.graphics.Bitmap
 import android.net.Uri
+import android.util.Log
 import com.ads.bkplus_ads.common.BaseRecyclerViewAdapter
+import com.bkplus.android.ultis.gone
 import com.bkplus.android.ultis.loadImage
 import com.bkplus.android.ultis.setOnSingleClickListener
+import com.bkplus.android.ultis.visible
 import com.bkplus.base.R
 import com.bkplus.base.databinding.ItemConvertImageToPdfBinding
 import java.util.Collections
@@ -29,35 +31,69 @@ class ConvertAdapter :
     ) {
         val item = items.getOrNull(position)
         holder.binding.apply {
-            imgPhoto.loadImage(item)
-            tvPosition.text = (position + 1).toString()
+            if (position < items.count() - 1) {
+                layoutAddNew.gone()
+                imgPhoto.loadImage(item)
+                tvPosition.text = (position + 1).toString()
+
+            } else {
+                layoutAddNew.visible()
+                imgPhoto.gone()
+                tvPosition.gone()
+                imgClose.gone()
+            }
+            layoutAddNew.setOnSingleClickListener {
+                clickItemConvertListener?.addNewItem()
+            }
+            Log.e("---ConvertAdapter", "onBindViewHolder: $position - $item")
             imgClose.setOnSingleClickListener {
-                clickItemConvertListener?.closeItem(position)
+                item?.let {
+                    clickItemConvertListener?.closeItem(it)
+                }
             }
         }
     }
 
     interface ClickItemConvertListener {
-        fun closeItem(position: Int)
+        fun closeItem(item: Uri)
+        fun addNewItem()
+
+        fun moveItem(fromPosition: Int, toPosition: Int)
+
     }
 
     override fun onItemMove(fromPosition: Int, toPosition: Int): Boolean {
-        if (fromPosition !in items.indices || toPosition !in items.indices) return false
+        if (fromPosition !in items.indices
+            || toPosition !in items.indices
+            || fromPosition == items.lastIndex
+            || toPosition == items.lastIndex
+            ) return false
 
         if (draggedFrom == -1) draggedFrom = fromPosition
         draggedTo = toPosition
 
-        Collections.swap(items, fromPosition, toPosition)
+        Log.e("---ConvertAdapter", "onItemMove: $fromPosition - $toPosition")
+
+//        Collections.swap(items, fromPosition, toPosition
+        val item = items.removeAt(fromPosition)
+        items.add(toPosition, item)
+        clickItemConvertListener?.moveItem(fromPosition, toPosition)
         notifyItemMoved(fromPosition, toPosition)
         return true
     }
 
     fun onDragFinished() {
         if (draggedFrom != -1 && draggedTo != -1) {
-            notifyDataSetChanged()
+//            notifyDataSetChanged()
         }
         draggedFrom = -1
         draggedTo = -1
+    }
+
+    fun submitList(list: List<Uri>) {
+        items.clear()
+        items = ArrayList(list)
+        notifyDataSetChanged()
     }
 }
 interface ItemTouchHelperAdapter {

@@ -87,8 +87,6 @@ class ImageToPdfFragment : BaseFragment<FragmentImageToPdfBinding, ImageToPdfVie
                     } else if (listImageSelected.size > 1) {
                         tvSelectedItem.text = getString(R.string.images_selected, listImageSelected.size)
                     }
-                    enableDeselectAll(listImageSelected.isNotEmpty())
-                    enableContinueButton(listImageSelected.isNotEmpty())
                     imageAdapter.listItemSelected.take(50).toArrayList()
                     shareViewModel.setListUriSelected(listImageSelected)
                 }
@@ -178,6 +176,5 @@ class ImageToPdfFragment : BaseFragment<FragmentImageToPdfBinding, ImageToPdfVie
             isEnabled = canContinue
             isSelected = canContinue
         }
-
     }
 }

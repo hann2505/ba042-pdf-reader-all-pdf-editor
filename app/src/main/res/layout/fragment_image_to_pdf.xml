@@ -120,13 +120,15 @@
             android:id="@+id/layout_list_item_bottom"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/white"
             android:layout_marginBottom="8dp"
             app:layout_constraintBottom_toBottomOf="parent"
             tools:visibility="visible"
             android:orientation="vertical"
             android:paddingHorizontal="16dp"
-            android:paddingVertical="12dp">
+            android:paddingVertical="12dp"
+            android:background="@drawable/bg_radius_16_tlr"
+            android:backgroundTint="@color/white">
+
 
             <TextView
                 android:id="@+id/tvSelectedItem"

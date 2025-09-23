@@ -162,4 +162,5 @@
     <string name="deselect_all">Deselect All</string>
     <string name="long_press_and_drag_to_reorder">Long press and drag to reorder</string>
     <string name="convert_page">Convert (%d page)</string>
+    <string name="add_page">Add Page</string>
 </resources>

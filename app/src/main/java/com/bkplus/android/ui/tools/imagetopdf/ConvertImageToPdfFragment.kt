@@ -1,6 +1,7 @@
 package com.bkplus.android.ui.tools.imagetopdf
 
 import android.net.Uri
+import android.util.Log
 import androidx.core.view.isVisible
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
@@ -15,6 +16,7 @@ import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.base.R
 import com.bkplus.base.databinding.FragmentConvertBinding
 import dagger.hilt.android.AndroidEntryPoint
+import okhttp3.internal.notifyAll
 
 @AndroidEntryPoint
 class ConvertImageToPdfFragment : BaseFragment<FragmentConvertBinding, ConvertViewModel>(){
@@ -114,16 +116,28 @@ class ConvertImageToPdfFragment : BaseFragment<FragmentConvertBinding, ConvertVi
 
     private fun observeData() {
         sharedViewModel.listUriSelectedLiveData.observe(viewLifecycleOwner) {
-            adapter.updateItems(it)
+            val fullItems = it + Uri.EMPTY
+            adapter.updateItems(fullItems)
             setupButtonConvert(it)
+            it.forEachIndexed { index, uri ->
+                Log.e("---ConvertImageToPdfFragment", "observeData: $index - $uri")
+            }
+            adapter.notifyDataSetChanged()
         }
     }
 
     private fun adapterClickListener() {
         adapter.clickItemConvertListener = object : ConvertAdapter.ClickItemConvertListener {
-            override fun closeItem(position: Int) {
-                sharedViewModel.removeUriAtPosition(position)
-                adapter.notifyDataSetChanged()
+            override fun closeItem(item: Uri) {
+                sharedViewModel.removeUri(item)
+            }
+
+            override fun addNewItem() {
+                findNavControllerSafely()?.popBackStack()
+            }
+
+            override fun moveItem(fromPosition: Int, toPosition: Int) {
+                sharedViewModel.reorderItems(fromPosition, toPosition)
             }
         }
     }

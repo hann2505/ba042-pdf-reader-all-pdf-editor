@@ -11,13 +11,41 @@
         android:background="@drawable/bg_radius_4"
         android:padding="2dp">
 
+        <LinearLayout
+            android:id="@+id/layoutAddNew"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@drawable/bg_radius_4"
+            android:backgroundTint="@color/primary10"
+            android:visibility="gone"
+            >
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/ic_add_page"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/add_page"
+                style="@style/SubtextCaption1Regular"
+                android:textColor="@color/primary60"
+                android:layout_marginTop="8dp"/>
+
+        </LinearLayout>
+
+
         <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/imgPhoto"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:scaleType="centerCrop"
             android:src="@mipmap/sample_image"
-            app:shapeAppearanceOverlay="@style/rounded_corner_4" />
+            app:shapeAppearanceOverlay="@style/rounded_corner_4"
+            android:visibility="visible"/>
 
         <ImageView
             android:id="@+id/imgClose"
