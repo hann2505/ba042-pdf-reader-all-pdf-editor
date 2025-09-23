@@ -28,7 +28,6 @@ class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() 
     private val favouriteViewModel: FavoriteViewModel by viewModels()
 
 
-
     override fun setupUI() {
         super.setupUI()
         Timber.tag("HomeNavFragment")
@@ -46,10 +45,14 @@ class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() 
                         showBottomSheetPassword(fileInfo)
                     }
                 }
+
                 override fun onClickMore(view: View, item: FileInfo) {
                     BottomMore.newInstance(item).apply {
                         clickBottomListener = object : BottomMore.ClickBottomListener {
-                            override fun onFavoriteChanged(fileInfo: FileInfo, isFavorite: Boolean) {
+                            override fun onFavoriteChanged(
+                                fileInfo: FileInfo,
+                                isFavorite: Boolean
+                            ) {
                                 adapter.updateFavorite(fileInfo, isFavorite)
                             }
 
@@ -60,16 +63,20 @@ class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() 
                             override fun onShareFile(path: String) {
 
                             }
+
+                            override fun onRename(fileInfo: FileInfo, newName: String) {
+                                adapter.updateName(fileInfo, newName)
+                            }
                         }
                     }.show(childFragmentManager)
                 }
 
                 override fun onClickFavorite(fileInfo: FileInfo, isFavorite: Boolean) {
-                   if (isFavorite) {
-                       favouriteViewModel.addFavourite(fileInfo.toEntity())
-                   } else {
-                       favouriteViewModel.removeFavourite(fileInfo.toEntity())
-                   }
+                    if (isFavorite) {
+                        favouriteViewModel.addFavourite(fileInfo.toEntity())
+                    } else {
+                        favouriteViewModel.removeFavourite(fileInfo.toEntity())
+                    }
                 }
             })
             rcvItem.adapter = adapter

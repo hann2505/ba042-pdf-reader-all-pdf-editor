@@ -12,7 +12,7 @@ import androidx.core.content.FileProvider
 import com.ads.bkplus_ads.toast
 import timber.log.Timber
 import java.io.File
-
+typealias oldFilePath = String
 fun String.deleteFileIfExist() {
     try {
         val file = File(this)
@@ -111,5 +111,17 @@ fun openSavedFile(context: Context, file: File) {
     } catch (e: ActivityNotFoundException) {
         e.printStackTrace()
         Log.e("OpenFile", "No activity found to open the file.")
+    }
+}
+
+fun oldFilePath.renameFile(newName: String): String? {
+    val newFilePath = this.substringBeforeLast('/') + "/" + newName + "." + this.substringAfterLast('.')
+    val oldFile = File(this)
+    val newFile = File(newFilePath)
+
+    return if (oldFile.exists() && oldFile.renameTo(newFile)) {
+        newFilePath
+    } else {
+        null
     }
 }

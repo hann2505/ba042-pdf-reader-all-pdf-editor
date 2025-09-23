@@ -1,4 +1,4 @@
-package com.bkplus.android.ui.widget
+package com.bkplus.android.ui.widget.dialog
 
 import com.bkplus.android.common.dialog.BaseDialogFragment
 import com.bkplus.base.R

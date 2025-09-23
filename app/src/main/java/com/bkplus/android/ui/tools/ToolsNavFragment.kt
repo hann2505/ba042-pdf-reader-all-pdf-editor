@@ -10,7 +10,7 @@ import android.util.Log
 import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import com.bkplus.android.common.fragment.BaseFragmentNotRequireVM
-import com.bkplus.android.ui.widget.FileNameBottomSheetDialog
+import com.bkplus.android.ui.widget.dialog.FileNameBottomSheetDialog
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.showFileNameDialog
 import com.bkplus.android.ultis.showSuccessDialog

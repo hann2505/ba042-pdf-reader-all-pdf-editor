@@ -1,6 +1,7 @@
 package com.bkplus.android.ui.main.home
 
 import android.view.View
+import androidx.recyclerview.widget.DiffUtil
 import com.bkplus.android.common.adapter.BaseListAdapterSingleType
 import com.bkplus.android.common.adapter.createDiffCallback
 import com.bkplus.android.data.local.favorite_database.FileInfo
@@ -29,6 +30,17 @@ class ReaderAdapter : BaseListAdapterSingleType<FileInfo, ItemPdfBinding>(
             submitList(newList)
         }
     }
+
+    fun updateName(fileInfo: FileInfo, newName: String) {
+        val index = currentList.indexOfFirst { it.storagePath == fileInfo.storagePath }
+        if (index != -1) {
+            val updatedItem = fileInfo.copy(name = "$newName.pdf")
+            val newList = currentList.toMutableList()
+            newList[index] = updatedItem
+            submitList(newList)
+        }
+    }
+
     fun deleteItem(path: String) {
         val index = currentList.indexOfFirst { it.storagePath == path }
         if (index != -1) {

@@ -96,8 +96,8 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
 //                preloadNativeAds()
 //            }
 //        }
-        navigateNextScreen()
-//        navController?.navigate(R.id.toolsFragment)
+//        navigateNextScreen()
+        navController?.navigate(R.id.homeFragment)
 
         registerBackPress()
     }

@@ -5,9 +5,12 @@ import androidx.fragment.app.viewModels
 import com.bkplus.android.common.dialog.BaseBottomSheetDialog
 import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.bkplus.android.ui.main.favorite.FavoriteViewModel
-import com.bkplus.android.ui.widget.DeleteDialog
+import com.bkplus.android.ui.widget.dialog.DeleteDialog
 import com.bkplus.android.ui.widget.dialog.FavoriteDialog
+import com.bkplus.android.ui.widget.dialog.FileNameBottomSheetDialog
 import com.bkplus.android.ultis.deleteFileIfExist
+import com.bkplus.android.ultis.renameFile
+import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.base.R
 import com.bkplus.base.databinding.LayoutBottomMoreBinding
 import dagger.hilt.android.AndroidEntryPoint
@@ -103,6 +106,36 @@ class BottomMore : BaseBottomSheetDialog<LayoutBottomMoreBinding>() {
             btnShare.setOnClickListener {
                 clickBottomListener?.onShareFile(fileInfo?.storagePath ?: "")
             }
+            btnRename.setOnSingleClickListener {
+                FileNameBottomSheetDialog.newInstance(
+                    getString(R.string.rename_file),
+                    fileInfo?.name ?: ""
+                ).apply {
+                    setFileNameListener(listener = object :
+                        FileNameBottomSheetDialog.FileNameListener {
+                        override fun onSaved(fileName: String) {
+                            fileInfo?.let {
+                                val newPath = it.storagePath.renameFile(fileName)
+                                if (it.isFavorite){
+                                    favouriteViewModel.removeFavourite(it.toEntity())
+                                    val newFileInfo = it.copy(name = fileName, storagePath = newPath?:"", isFavorite = true)
+                                    favouriteViewModel.addFavourite(newFileInfo.toEntity())
+                                }
+                                if (newPath != null) {
+                                    it.storagePath = newPath
+                                    clickBottomListener?.onRename(it, fileName)
+                                } else {
+
+                                }
+                            }
+                            this@BottomMore.dismiss()
+                        }
+                        override fun onCancel() {
+
+                        }
+                    })
+                }.show(childFragmentManager)
+            }
 
         }
     }
@@ -111,6 +144,7 @@ class BottomMore : BaseBottomSheetDialog<LayoutBottomMoreBinding>() {
         fun onFavoriteChanged(fileInfo: FileInfo, isFavorite: Boolean)
         fun onClickDelete(path: String)
         fun onShareFile(path: String)
+        fun onRename(fileInfo: FileInfo, newName: String)
     }
 
 

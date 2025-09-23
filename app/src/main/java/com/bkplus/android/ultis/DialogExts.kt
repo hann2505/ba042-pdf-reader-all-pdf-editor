@@ -4,7 +4,7 @@ import android.net.Uri
 import android.os.Environment
 import androidx.fragment.app.FragmentManager
 import com.bkplus.android.ui.tools.SuccessFragment
-import com.bkplus.android.ui.widget.FileNameBottomSheetDialog
+import com.bkplus.android.ui.widget.dialog.FileNameBottomSheetDialog
 import java.io.File
 
 fun showFileNameDialog(
