@@ -14,9 +14,11 @@ import android.provider.MediaStore
 import android.provider.OpenableColumns
 import android.util.Log
 import androidx.annotation.RequiresApi
-import androidx.core.content.FileProvider
-import com.ads.bkplus_ads.toast
+import com.lowagie.text.Document
+import com.lowagie.text.pdf.PdfCopy
+import com.lowagie.text.pdf.PdfReader
 import timber.log.Timber
+import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.FileOutputStream
 
@@ -214,7 +216,7 @@ fun createPdfFromImages(
         }
         pdfDocument.close()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            savePdfToDownloads(context, outputFile.nameWithoutExtension, outputFile.readBytes())
+            savePdfToDocuments(context, outputFile.nameWithoutExtension, outputFile.readBytes())
         } else {
             savePdfLegacy(context, outputFile.nameWithoutExtension, outputFile.readBytes())
         }
@@ -225,7 +227,7 @@ fun createPdfFromImages(
 }
 
 @RequiresApi(Build.VERSION_CODES.Q)
-fun savePdfToDownloads(context: Context, fileName: String, pdfBytes: ByteArray): Uri? {
+private fun savePdfToDocuments(context: Context, fileName: String, pdfBytes: ByteArray): Uri? {
     return try {
         val resolver = context.contentResolver
         val cleanName = if (fileName.endsWith(".pdf", ignoreCase = true)) {
@@ -259,7 +261,33 @@ fun savePdfToDownloads(context: Context, fileName: String, pdfBytes: ByteArray):
 }
 
 @Suppress("DEPRECATION")
-fun savePdfLegacy(context: Context, fileName: String, pdfBytes: ByteArray): Uri? {
+fun mergePdfsToBytes(pdfPaths: List<String>): ByteArray {
+    val outputStream = ByteArrayOutputStream()
+    val document = Document()
+    val copy = PdfCopy(document, outputStream)
+
+    document.open()
+    pdfPaths.forEach { path ->
+        val reader = PdfReader(path)
+        for (page in 1..reader.numberOfPages) {
+            copy.addPage(copy.getImportedPage(reader, page))
+        }
+        reader.close()
+    }
+    document.close()
+    return outputStream.toByteArray()
+}
+
+fun saveMergedPdf(context: Context, fileName: String, pdfBytes: ByteArray): Uri? {
+    return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+        savePdfToDocuments(context, fileName, pdfBytes)
+    } else {
+        savePdfLegacy(context, fileName, pdfBytes)
+    }
+}
+
+@Suppress("DEPRECATION")
+private fun savePdfLegacy(context: Context, fileName: String, pdfBytes: ByteArray): Uri? {
     return try {
         val downloadsDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS)
         if (!downloadsDir.exists()) downloadsDir.mkdirs()
