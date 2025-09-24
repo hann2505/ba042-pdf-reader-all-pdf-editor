@@ -10,6 +10,7 @@ import androidx.recyclerview.widget.ItemTouchHelper
 import com.bkplus.android.SharedViewModel
 import com.bkplus.android.common.fragment.BaseFragment
 import com.bkplus.android.ui.tools.imagetopdf.adapter.ConvertAdapter
+import com.bkplus.android.ui.tools.imagetopdf.viewmodel.ConvertViewModel
 import com.bkplus.android.ui.widget.FileNameBottomSheetDialog
 import com.bkplus.android.ui.widget.ProcessDialog
 import com.bkplus.android.ultis.createPdfFromImages

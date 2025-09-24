@@ -1,4 +1,4 @@
-package com.bkplus.android.ui.tools.imagetopdf
+package com.bkplus.android.ui.tools.imagetopdf.viewmodel
 
 import android.net.Uri
 import androidx.lifecycle.LiveData

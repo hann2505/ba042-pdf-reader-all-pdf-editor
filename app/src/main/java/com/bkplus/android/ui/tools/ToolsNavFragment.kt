@@ -65,7 +65,7 @@ class ToolsNavFragment : BaseFragmentNotRequireVM<FragmentToolsBinding>() {
 
             }
             btnMergePdf.setOnSingleClickListener {
-
+                findNavControllerSafely()?.navigate(R.id.selectPdfFragment)
             }
         }
     }

@@ -16,9 +16,9 @@ abstract class BaseFragment<DB : ViewDataBinding, VM : BaseViewModel> :
 
     override fun setupData() {
         super.setupData()
-        viewModel.isLoading.observe(viewLifecycleOwner){
-            showHideLoading(it)
-        }
+//        viewModel.isLoading.observe(viewLifecycleOwner){
+//            showHideLoading(it)
+//        }
     }
     fun showBottomSheetPassword(file : FileInfo) {
         val popupBottomSheet = BottomEnterPassword()

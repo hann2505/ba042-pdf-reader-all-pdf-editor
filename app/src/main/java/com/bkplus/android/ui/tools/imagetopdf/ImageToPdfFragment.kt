@@ -8,6 +8,8 @@ import com.bkplus.android.SharedViewModel
 import com.bkplus.android.common.fragment.BaseFragment
 import com.bkplus.android.ui.tools.imagetopdf.adapter.FolderAdapter
 import com.bkplus.android.ui.tools.imagetopdf.adapter.ImageAdapter
+import com.bkplus.android.ui.tools.imagetopdf.viewmodel.ImageToPdfViewModel
+import com.bkplus.android.ui.tools.imagetopdf.viewmodel.LatestNewsFolderState
 import com.bkplus.android.ui.tools.reader.Folder
 import com.bkplus.android.ultis.findNavControllerSafely
 import com.bkplus.android.ultis.gone
@@ -126,6 +128,7 @@ class ImageToPdfFragment : BaseFragment<FragmentImageToPdfBinding, ImageToPdfVie
         }
         shareViewModel.listUriSelectedLiveData.observe(viewLifecycleOwner) {
             binding?.apply {
+                this.isEmpty = it.isEmpty()
                 if (it.size <= 1)
                     tvSelectedItem.text = getString(R.string.image_selected, it.size)
                 else
@@ -155,20 +158,14 @@ class ImageToPdfFragment : BaseFragment<FragmentImageToPdfBinding, ImageToPdfVie
     }
 
     private fun enableDeselectAll(canBeDeselectedAll: Boolean) {
-        binding?.tvDeselect?.apply {
-            isEnabled = canBeDeselectedAll
-            alpha = if (canBeDeselectedAll) {
-                1f
-            } else {
-                0.5f
-            }
+        binding?.apply {
+            isSelectedFile = canBeDeselectedAll
         }
 
     }
 
     private fun enableContinueButton(canContinue: Boolean) {
         binding?.btnContinue?.apply {
-            isEnabled = canContinue
             isSelected = canContinue
         }
     }

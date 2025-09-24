@@ -4,6 +4,7 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.onCompletion
 import kotlinx.coroutines.flow.onStart
 
@@ -25,6 +26,17 @@ abstract class BaseViewModel : ViewModel() {
     }
 
     fun <T> Flow<T>.handleLoading(): Flow<T> {
+        return this.onStart {
+            showLoading()
+        }.onCompletion {
+            hideLoading()
+            it?.let {
+                showToast(it.message.toString())
+            }
+        }
+    }
+
+    fun <T> StateFlow<T>.handleLoading(): Flow<T> {
         return this.onStart {
             showLoading()
         }.onCompletion {

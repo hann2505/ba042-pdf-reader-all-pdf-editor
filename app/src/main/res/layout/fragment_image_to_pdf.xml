@@ -11,6 +11,14 @@
             name="isSelectedFolder"
             type="Boolean" />
 
+        <variable
+            name="isSelectedFile"
+            type="Boolean" />
+
+        <variable
+            name="isEmpty"
+            type="Boolean" />
+
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -24,6 +32,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:gravity="center"
+            android:visibility="@{isEmpty ? View.VISIBLE : View.GONE}"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -68,8 +77,8 @@
                 android:layout_centerVertical="true"
                 android:layout_toEndOf="@id/img_back"
                 android:textColor="@color/neutral100"
-                tools:text="@string/folder_name"
-                android:drawableEnd="@drawable/ic_arrow_drop_down"/>
+                app:drawableEndCompat="@drawable/ic_arrow_drop_down"
+                tools:text="@string/folder_name" />
 
             <TextView
                 android:id="@+id/tvDeselect"
@@ -82,8 +91,8 @@
                 android:text="@string/deselect_all"
                 android:textColor="@color/secondaryInforC"
                 android:layout_centerInParent="true"
-                android:enabled="false"
-                android:alpha="0.5" />
+                android:enabled="@{isSelectedFile}"
+                android:alpha="@{isSelectedFile ? 1f : 0.5f}" />
 
         </RelativeLayout>
 
@@ -92,7 +101,7 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:background="@color/neutral10"
-            android:paddingHorizontal="4dp"
+            android:paddingHorizontal="16dp"
             android:paddingTop="12dp"
             app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
             app:layout_constraintBottom_toTopOf="@id/layout_list_item_bottom"
@@ -155,8 +164,9 @@
                 android:background="@drawable/selector_continue_button"
                 android:text="@string/txt_continue"
                 android:textAllCaps="false"
+                android:enabled="@{isSelectedFile}"
                 android:textColor="@color/selector_continue_text_button"
-                />
+                android:stateListAnimator="@null"/>
 
         </LinearLayout>
 

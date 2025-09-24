@@ -4,6 +4,7 @@ import android.net.Uri
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.bkplus.android.ultis.remove
 import com.bkplus.android.ultis.reOrderItems
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -15,7 +16,10 @@ import javax.inject.Inject
 class SharedViewModel @Inject constructor() : ViewModel() {
 
     private val _listUriSelected = MutableLiveData<ArrayList<Uri>>()
-    val listUriSelectedLiveData : LiveData<ArrayList<Uri>> = _listUriSelected
+    val listUriSelectedLiveData : LiveData<ArrayList<Uri>> get() = _listUriSelected
+
+    private val _listFileInfo = MutableStateFlow<ArrayList<FileInfo>>(arrayListOf())
+    val listFileInfo: StateFlow<ArrayList<FileInfo>> get() =  _listFileInfo
 
     fun setListUriSelected(listUriSelected: ArrayList<Uri>) {
         _listUriSelected.value = listUriSelected
@@ -31,6 +35,14 @@ class SharedViewModel @Inject constructor() : ViewModel() {
 
     fun reorderItems(fromPosition: Int, toPosition: Int) {
         _listUriSelected.reOrderItems(fromPosition, toPosition)
+    }
+
+    fun setListFileSelected(listFileInfo: ArrayList<FileInfo>) {
+        _listFileInfo.value = listFileInfo
+    }
+
+    fun clearListFileSelected() {
+        _listFileInfo.value = arrayListOf()
     }
 
 }
