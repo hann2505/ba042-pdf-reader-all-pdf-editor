@@ -116,4 +116,11 @@
         android:name="com.bkplus.android.ui.tools.mergeToPdf.SelectPdfFragment"
         android:label="MergeToPdfFragment"
         tools:layout="@layout/fragment_select_pdf"/>
+
+    <fragment
+        android:id="@+id/mergeFragment"
+        android:name="com.bkplus.android.ui.tools.mergeToPdf.MergePdfFragment"
+        android:label="MergeToPdfFragment"
+        tools:layout="@layout/fragment_merge_pdf"/>
+
 </navigation>

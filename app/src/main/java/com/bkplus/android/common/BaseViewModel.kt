@@ -35,15 +35,4 @@ abstract class BaseViewModel : ViewModel() {
             }
         }
     }
-
-    fun <T> StateFlow<T>.handleLoading(): Flow<T> {
-        return this.onStart {
-            showLoading()
-        }.onCompletion {
-            hideLoading()
-            it?.let {
-                showToast(it.message.toString())
-            }
-        }
-    }
 }

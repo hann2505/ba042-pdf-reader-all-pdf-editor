@@ -165,4 +165,5 @@
     <string name="add_page">Add Page</string>
     <string name="select_file">Select File</string>
     <string name="add">Add</string>
+    <string name="merge_file">Merge (%d file)</string>
 </resources>

@@ -8,14 +8,6 @@
         <import type="android.view.View" />
 
         <variable
-            name="isSelectedFolder"
-            type="Boolean" />
-
-        <variable
-            name="isSelectedFile"
-            type="Boolean" />
-
-        <variable
             name="isEmpty"
             type="Boolean" />
 
@@ -25,33 +17,6 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@color/white">
-
-        <LinearLayout
-            android:id="@+id/emptyFolder"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:gravity="center"
-            android:visibility="@{isEmpty ? View.VISIBLE : View.GONE}"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/layout_header" >
-
-            <ImageView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:src="@drawable/ic_empty_folder"
-                />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/no_image"
-                style="@style/NormalTextButton1Medium"
-                android:textColor="@color/neutral100"/>
-
-        </LinearLayout>
 
         <RelativeLayout
             android:id="@+id/layout_header"
@@ -92,8 +57,7 @@
                 android:drawableEnd="@drawable/ic_add"
                 android:textColor="@color/secondaryInforC"
                 android:layout_centerInParent="true"
-                android:enabled="@{isSelectedFile}"
-                android:alpha="@{isSelectedFile ? 1f : 0.5f}" />
+                />
 
         </RelativeLayout>
 
@@ -117,10 +81,11 @@
             android:padding="16dp"
             android:background="@drawable/bg_radius_16_tlr"
             android:backgroundTint="@color/white"
+            android:visibility="@{isEmpty ? View.GONE : View.VISIBLE}"
             >
 
             <TextView
-                android:id="@+id/btn_covert"
+                android:id="@+id/btnMerge"
                 style="@style/NormalTextButton1Medium"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -132,6 +97,33 @@
                 android:textColor="@color/white"
                 tools:text="Convert (4 pages)" />
         </FrameLayout>
+
+        <LinearLayout
+            android:id="@+id/emptyFolder"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:visibility="@{isEmpty ? View.VISIBLE : View.GONE}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/layout_header" >
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/ic_empty_folder"
+                />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/no_image"
+                style="@style/NormalTextButton1Medium"
+                android:textColor="@color/neutral100"/>
+
+        </LinearLayout>
 
         <!--        <FrameLayout-->
         <!--            android:id="@+id/fr_native_ads_activity"-->

@@ -63,6 +63,8 @@ class ConvertAdapter(
                     imgClose.setOnSingleClickListener {
                         item?.let { clickItemConvertListener?.closeItem(it) }
                     }
+                    Log.d("---ConvertAdapter", "onItemAdapt: $type - $position - $item")
+
                 }
                 TYPE_ADD_NEW -> {
                     layoutAddNew.visible()
@@ -73,6 +75,8 @@ class ConvertAdapter(
                     layoutAddNew.setOnSingleClickListener {
                         clickItemConvertListener?.addNewItem()
                     }
+                    Log.d("---ConvertAdapter", "onItemAdapt: $type - $position - $item")
+
                 }
             }
         }

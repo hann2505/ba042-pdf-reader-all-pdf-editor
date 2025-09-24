@@ -35,7 +35,7 @@ class SelectPdfFragment : BaseFragment<FragmentSelectPdfBinding, SelectFileViewM
 
     override fun setupData() {
         super.setupData()
-        viewModel.fetchAllPdfFiles()
+        viewModel.fetchAllPdfFiles(sharedViewModel.listFileSelected)
     }
 
     override fun setupUI() {
@@ -43,6 +43,7 @@ class SelectPdfFragment : BaseFragment<FragmentSelectPdfBinding, SelectFileViewM
         binding?.apply {
             rcvFile.adapter = adapter
         }
+
         observeData()
     }
 
@@ -51,14 +52,15 @@ class SelectPdfFragment : BaseFragment<FragmentSelectPdfBinding, SelectFileViewM
         setupAdapterListener()
         binding?.apply {
             imgBack.setOnSingleClickListener {
-                sharedViewModel.clearListFileSelected()
+                sharedViewModel.listFileSelected.clear()
                 findNavControllerSafely()?.popBackStack()
             }
             tvDeselect.setOnSingleClickListener {
                 viewModel.deselectAllFiles()
+                sharedViewModel.listFileSelected.clear()
             }
             btnContinue.setOnSingleClickListener {
-
+                findNavControllerSafely()?.navigate(R.id.mergeFragment)
             }
         }
     }
@@ -70,20 +72,21 @@ class SelectPdfFragment : BaseFragment<FragmentSelectPdfBinding, SelectFileViewM
                 .onEach { latestNewsFileState ->
                     when (latestNewsFileState) {
                         is LatestNewsFileState.Success -> {
-                            adapter.updateItems(ArrayList(latestNewsFileState.fileMergeInfo))
+                            val fileInfo = latestNewsFileState.fileMergeInfo
+                            adapter.updateItems(ArrayList(fileInfo))
                             adapter.notifyDataSetChanged()
                             binding?.apply {
-                                isEmpty = latestNewsFileState.fileMergeInfo.isEmpty()
+                                isEmpty = fileInfo.isEmpty()
                                 tvSelectedItem.text = getString(
                                     R.string.image_selected,
-                                    latestNewsFileState.fileMergeInfo.count { it.isSelected })
+                                    fileInfo.count { it.isSelected })
                             }
-                            setupContinueButton(latestNewsFileState.fileMergeInfo.any { it.isSelected })
-                            sharedViewModel.setListFileSelected(
-                                latestNewsFileState.fileMergeInfo.filter { it.isSelected }
+                            setupContinueButton(fileInfo.any { it.isSelected })
+                            sharedViewModel.listFileSelected =
+                                fileInfo.filter { it.isSelected }
                                     .map { it.fileInfo }
                                     .toArrayList()
-                            )
+
                         }
 
                         is LatestNewsFileState.Error -> {
@@ -93,6 +96,7 @@ class SelectPdfFragment : BaseFragment<FragmentSelectPdfBinding, SelectFileViewM
                     }
                 }.launchIn(lifecycleScope)
         }
+
     }
 
     private fun setupAdapterListener() {

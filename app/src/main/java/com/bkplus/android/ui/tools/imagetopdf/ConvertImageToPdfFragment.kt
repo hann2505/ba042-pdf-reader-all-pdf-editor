@@ -127,7 +127,7 @@ class ConvertImageToPdfFragment : BaseFragment<FragmentConvertBinding, ConvertVi
         lifecycleScope.launch {
             sharedViewModel.listUriSelectedLiveData.observe(viewLifecycleOwner) {
                 val fullItems = it + Uri.EMPTY
-                adapter.submitList(ArrayList(it))
+                adapter.submitList(ArrayList(fullItems))
                 setupButtonConvert(it)
                 fullItems.forEachIndexed { index, uri ->
                     Log.e("---ConvertImageToPdfFragment", "observeData: $index - $uri")

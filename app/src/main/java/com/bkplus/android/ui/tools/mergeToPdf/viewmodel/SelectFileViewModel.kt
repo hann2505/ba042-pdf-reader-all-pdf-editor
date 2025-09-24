@@ -6,6 +6,7 @@ import com.bkplus.android.data.local.favorite_database.FILES
 import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.bkplus.android.ui.tools.mergeToPdf.adapter.FileMergeInfo
 import com.bkplus.android.ultis.GetDataFile
+import com.bkplus.android.ultis.toArrayList
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -24,7 +25,7 @@ class SelectFileViewModel @Inject constructor(
 
     private var isLock = false
 
-    fun fetchAllPdfFiles() {
+    fun fetchAllPdfFiles(listFileSelected: ArrayList<FileInfo>) {
         viewModelScope.launch {
             getDataFiles.getAllFiles(FILES.PDF)
                 .handleLoading()
@@ -36,7 +37,7 @@ class SelectFileViewModel @Inject constructor(
                         currentState.map {
                             FileMergeInfo(
                                 it,
-                                false
+                                listFileSelected.contains(it)
                             )
                         }
                     )
@@ -66,6 +67,22 @@ class SelectFileViewModel @Inject constructor(
             if (currentState is LatestNewsFileState.Success) {
                 val updatedList = currentState.fileMergeInfo.map {
                     it.copy(isSelected = false)
+                }
+                _listFileState.value = LatestNewsFileState.Success(updatedList)
+            }
+        }
+    }
+
+    fun deselectFile(item: FileInfo) {
+        viewModelScope.launch {
+            val currentState = _listFileState.value
+            if (currentState is LatestNewsFileState.Success) {
+                val updatedList = currentState.fileMergeInfo.map {
+                    if (it.fileInfo.storagePath == item.storagePath) {
+                        it.copy(isSelected = false)
+                    } else {
+                        it
+                    }
                 }
                 _listFileState.value = LatestNewsFileState.Success(updatedList)
             }

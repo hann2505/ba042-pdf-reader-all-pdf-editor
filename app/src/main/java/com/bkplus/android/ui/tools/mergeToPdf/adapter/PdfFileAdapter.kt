@@ -1,6 +1,5 @@
 package com.bkplus.android.ui.tools.mergeToPdf.adapter
 
-import androidx.core.view.isVisible
 import com.ads.bkplus_ads.common.BaseRecyclerViewAdapter
 import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.bkplus.android.ultis.getDateTime

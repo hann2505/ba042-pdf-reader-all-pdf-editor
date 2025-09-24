@@ -18,8 +18,10 @@ class SharedViewModel @Inject constructor() : ViewModel() {
     private val _listUriSelected = MutableLiveData<ArrayList<Uri>>()
     val listUriSelectedLiveData : LiveData<ArrayList<Uri>> get() = _listUriSelected
 
-    private val _listFileInfo = MutableStateFlow<ArrayList<FileInfo>>(arrayListOf())
-    val listFileInfo: StateFlow<ArrayList<FileInfo>> get() =  _listFileInfo
+//    private val _listFileInfo = MutableStateFlow<ArrayList<FileInfo>>(arrayListOf())
+//    val listFileInfo: StateFlow<ArrayList<FileInfo>> get() =  _listFileInfo
+
+    var listFileSelected = ArrayList<FileInfo>()
 
     fun setListUriSelected(listUriSelected: ArrayList<Uri>) {
         _listUriSelected.value = listUriSelected
@@ -37,12 +39,16 @@ class SharedViewModel @Inject constructor() : ViewModel() {
         _listUriSelected.reOrderItems(fromPosition, toPosition)
     }
 
-    fun setListFileSelected(listFileInfo: ArrayList<FileInfo>) {
-        _listFileInfo.value = listFileInfo
-    }
-
-    fun clearListFileSelected() {
-        _listFileInfo.value = arrayListOf()
-    }
+//    fun setListFileSelected(listFileInfo: ArrayList<FileInfo>) {
+//        _listFileInfo.value = listFileInfo
+//    }
+//
+//    fun clearListFileSelected() {
+//        _listFileInfo.value = arrayListOf()
+//    }
+//
+//    fun removeFile(item: FileInfo) {
+//        _listFileInfo.remove(item)
+//    }
 
 }
