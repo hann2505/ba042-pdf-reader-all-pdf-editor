@@ -18,6 +18,7 @@
             android:backgroundTint="@color/white"
             android:background="@drawable/bg_radius_16"
             android:gravity="center">
+
             <com.google.android.material.progressindicator.CircularProgressIndicator
                 android:id="@+id/process"
                 android:layout_width="wrap_content"

@@ -99,13 +99,12 @@ class ConvertAdapter(
         val item = items.removeAt(fromPosition)
         items.add(toPosition, item)
         notifyItemMoved(fromPosition, toPosition)
-
-        clickItemConvertListener?.moveItem(fromPosition, toPosition)
         return true
     }
 
     fun onDragFinished() {
         if (draggedFrom != 1 && draggedTo != -1) {
+            clickItemConvertListener?.moveItem(draggedFrom, draggedTo)
             notifyDataSetChanged()
         }
         draggedFrom = -1

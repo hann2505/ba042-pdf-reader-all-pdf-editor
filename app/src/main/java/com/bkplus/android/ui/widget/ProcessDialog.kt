@@ -1,5 +1,6 @@
 package com.bkplus.android.ui.widget
 
+import android.animation.ObjectAnimator
 import android.animation.ValueAnimator
 import android.view.animation.LinearInterpolator
 import androidx.core.animation.doOnEnd
@@ -10,31 +11,22 @@ import com.bkplus.base.databinding.LayoutLoadingBinding
 class ProcessDialog : BaseDialogFragment<LayoutLoadingBinding>() {
     override val layoutId = R.layout.layout_loading
 
-    private var animator: ValueAnimator? = null
-
-    var action = {}
-
+    private var animator: ObjectAnimator? = null
 
     override fun setupUI() {
         super.setupUI()
-        startProcessInSeconds(4000L)
+//        startProcessInSeconds(40000L)
+        binding.process.isIndeterminate = true
     }
 
     private fun startProcessInSeconds(milliSeconds: Long) {
-        val totalDuration = milliSeconds.coerceAtLeast(500L) // convert sec → ms
+        val totalDuration = milliSeconds.coerceAtLeast(500L)
         animator?.cancel()
-
-        animator = ValueAnimator.ofInt(0, 100).apply {
+        animator = ObjectAnimator.ofInt(binding.process, "progress",0, 100).apply {
             duration = totalDuration
             interpolator = LinearInterpolator()
-            addUpdateListener {
-                val progress = it.animatedValue as Int
-                binding.process.progress = progress
-            }
-            doOnEnd {
-                action.invoke()
-                dismiss()
-            }
+            repeatMode = ValueAnimator.RESTART
+            repeatCount = ValueAnimator.INFINITE
             start()
         }
     }

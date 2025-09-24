@@ -94,7 +94,7 @@ class ConvertImageToPdfFragment : BaseFragment<FragmentConvertBinding, ConvertVi
         }
 
         lifecycleScope.launch(Dispatchers.IO) {
-            val outputFile = File(ctx.getExternalFilesDir(null), "$cleanName.pdf")
+            val outputFile = File(ctx.getExternalFilesDir(null), cleanName)
             val resultUri = createPdfFromImages(ctx, uris, outputFile)
             withContext(Dispatchers.Main) {
                 if (resultUri != null) {
@@ -119,13 +119,6 @@ class ConvertImageToPdfFragment : BaseFragment<FragmentConvertBinding, ConvertVi
     private fun showProcessing() {
         processDialog.apply {
             isCancelable = false
-            action = {
-//                showSuccessDialog(
-//                    parentFragment,
-//                    Uri.EMPTY,
-//                    Uri.EMPTY
-//                )
-            }
         }.show(childFragmentManager, ProcessDialog::class.java.simpleName)
     }
 
