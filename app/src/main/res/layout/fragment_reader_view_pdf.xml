@@ -114,7 +114,7 @@
             android:visibility="@{isFullScreen ? View.GONE : View.VISIBLE}"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
             app:layout_constraintBottom_toBottomOf="parent"
-            tools:listitem="@layout/item_pdf" />
+            tools:listitem="@layout/item_view_pdf" />
 
         <ImageView
             android:id="@+id/imgCloseFullScreen"

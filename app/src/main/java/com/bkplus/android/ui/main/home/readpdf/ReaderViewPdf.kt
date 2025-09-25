@@ -2,11 +2,14 @@ package com.bkplus.android.ui.main.home.readpdf
 
 
 import android.graphics.Bitmap
+import androidx.core.view.isVisible
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import com.bkplus.android.common.fragment.BaseFragment
+import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.bkplus.android.ui.main.home.ReaderViewModel
+import com.bkplus.android.ui.widget.bottomdialog.BottomMoreViewPDF
 
 import com.bkplus.base.R
 import com.bkplus.base.databinding.FragmentReaderViewPdfBinding
@@ -39,7 +42,23 @@ class ReaderViewPdf : BaseFragment<FragmentReaderViewPdfBinding, ReaderViewModel
 
             }
             imgMore.setOnClickListener {
+                BottomMoreViewPDF.newInstance(args.fileInfo).apply {
+                    clickBottomListener = object : BottomMoreViewPDF.ClickBottomViewPDFListener {
+                        override fun onClickFullScreen(isFullScreen: Boolean) {
+                            binding?.isFullScreen = isFullScreen
+                        }
 
+                        override fun onClickEyeProtect(isEyeProtect: Boolean) {
+                            protectEyeColorView.isVisible = isEyeProtect
+                        }
+
+                        override fun onClickFileInfo(fileInfo: FileInfo) {
+                            TODO("Not yet implemented")
+                        }
+                    }
+                    updateSwitchEyeProtected = { protectEyeColorView.isVisible }
+                    updateSwitchFullScreen = { isFullScreen == true }
+                }.show(childFragmentManager)
             }
             imgCloseFullScreen.setOnClickListener {
                 isFullScreen = false
