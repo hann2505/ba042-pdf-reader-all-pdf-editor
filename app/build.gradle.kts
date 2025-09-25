@@ -263,6 +263,7 @@ dependencies {
     //ML kit
     implementation(libs.text.recognition)
     implementation("com.google.android.gms:play-services-mlkit-document-scanner:16.0.0-beta1")
+
 }
 tasks.register<GradleBuild>("distributionDev") {
     println("Task Distribution for Dev env")

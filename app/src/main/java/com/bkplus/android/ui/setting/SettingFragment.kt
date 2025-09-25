@@ -11,11 +11,13 @@ import com.bkplus.android.ads.EventTracking
 import com.bkplus.android.ads.tracking
 import com.bkplus.android.common.fragment.BaseFragmentNotRequireVM
 import com.bkplus.android.ultis.Constants
+import com.bkplus.android.ultis.findNavControllerSafely
 import com.bkplus.android.ultis.getAppVerInfo
 import com.bkplus.android.ultis.openShare
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.showInAppReview
 import com.bkplus.android.ultis.visible
+import com.bkplus.base.BuildConfig
 import com.google.android.gms.ads.MobileAds
 import com.bkplus.base.R
 import com.bkplus.base.databinding.FragmentSettingBinding
@@ -37,7 +39,9 @@ class SettingFragment : BaseFragmentNotRequireVM<FragmentSettingBinding>() {
     override fun setupUI() {
         super.setupUI()
         tracking(EventTracking.settings_view)
-        binding?.tvVersion?.text = getAppVerInfo(context)
+        binding?.apply {
+            versionName = BuildConfig.VERSION_NAME
+        }
     }
 
     override fun setupListener() {
@@ -49,10 +53,6 @@ class SettingFragment : BaseFragmentNotRequireVM<FragmentSettingBinding>() {
             btnRate.setOnSingleClickListener {
                 BkPlusAppOpenAdManager.disableAdResume()
                 activity.showInAppReview()
-            }
-
-            btnShare.setOnSingleClickListener {
-                activity.openShare()
             }
             btnPolicy.setOnSingleClickListener {
                 BkPlusAppOpenAdManager.disableAdResume()
@@ -89,6 +89,10 @@ class SettingFragment : BaseFragmentNotRequireVM<FragmentSettingBinding>() {
             btnMediation.setOnSingleClickListener {
                 textviewDebugAd.visible()
             }
+            btnBack.setOnSingleClickListener {
+                findNavControllerSafely()?.popBackStack()
+            }
+
         }
     }
 

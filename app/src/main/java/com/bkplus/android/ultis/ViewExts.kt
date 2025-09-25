@@ -1,5 +1,6 @@
 package com.bkplus.android.ultis
 
+import android.graphics.Bitmap
 import android.net.Uri
 import android.view.View
 import android.widget.ImageView
@@ -24,6 +25,12 @@ fun ImageView?.loadImage(string: String?) {
     if (string == null || this == null) return
     Glide.with(this).load(string).into(this)
 }
+
+fun ImageView?.loadImage(bitmap: Bitmap?) {
+    if (bitmap == null || this == null) return
+    Glide.with(this).load(bitmap).into(this)
+}
+
 
 fun ImageView?.loadImage(file: File?) {
     if (file == null || this == null) return

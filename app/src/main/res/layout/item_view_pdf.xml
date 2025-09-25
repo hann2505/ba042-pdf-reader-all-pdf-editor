@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/ctlContainer"
+        android:layout_width="48dp"
+        android:layout_height="62dp"
+        android:layout_marginEnd="8dp"
+        android:background="@drawable/bg_radius_2_stroke_neutral_30">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/imgPdf"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:padding="1.5dp"
+            app:shapeAppearanceOverlay="@style/rounded_corner_2" />
+
+        <TextView
+            android:id="@+id/tvCount"
+            style="@style/SubtextCaption3Medium"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_radius_top_left_bottom_right"
+            android:backgroundTint="@color/neutral50"
+            android:paddingHorizontal="5dp"
+            android:text="1"
+            android:textColor="@color/white"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

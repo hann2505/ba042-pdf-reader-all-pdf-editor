@@ -19,6 +19,8 @@ class BasePrefers @Inject constructor(private val context: Context) {
         @Volatile
         private var INSTANCE: BasePrefers? = null
 
+
+        const val PREFS_CHILD_LOCALE_INDEX = "prefsLocaleIndex"
         const val PREFS_LOCALE = "prefsLocale"
 
         fun initPrefs(context: Context): BasePrefers {
@@ -64,6 +66,11 @@ class BasePrefers @Inject constructor(private val context: Context) {
     var locale: String
         get() = mPrefs.getString(PREFS_LOCALE, "en") ?: "en"
         set(value) = mPrefs.edit { putString(PREFS_LOCALE, value) }
+
+    var childLocaleIndex: Int
+        get() = mPrefs.getInt(PREFS_CHILD_LOCALE_INDEX, 0) ?: 0
+        set(value) = mPrefs.edit { putInt(PREFS_CHILD_LOCALE_INDEX, value) }
+
 
     // Notification preference
     var is_notification_scheduled: Boolean

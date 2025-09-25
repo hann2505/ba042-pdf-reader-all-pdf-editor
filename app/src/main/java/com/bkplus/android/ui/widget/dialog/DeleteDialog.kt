@@ -1,4 +1,4 @@
-package com.bkplus.android.ui.widget
+package com.bkplus.android.ui.widget.dialog
 
 import com.bkplus.android.common.dialog.BaseDialogFragment
 import com.bkplus.base.R
@@ -11,6 +11,14 @@ class DeleteDialog : BaseDialogFragment<DialogDeleteBinding>() {
 
     fun setEvent(event: OnEventDeleteDialog) {
         this.event = event
+    }
+    private var path: String = ""
+    companion object{
+        fun newInstance(path: String): DeleteDialog {
+            val fragment = DeleteDialog()
+            fragment.path = path
+            return fragment
+        }
     }
 
     override fun setupUI() {
@@ -25,14 +33,14 @@ class DeleteDialog : BaseDialogFragment<DialogDeleteBinding>() {
             btnCancel.setOnClickListener {
                 dismiss()
             }
-            btnDelete.setOnClickListener {
-                event?.delete()
+            btnOK.setOnClickListener {
+                event?.delete(path)
                 dismiss()
             }
         }
     }
 
     interface OnEventDeleteDialog {
-        fun delete()
+        fun delete(path: String)
     }
 }

@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_radius_16_tlr"
+        android:backgroundTint="@color/white"
+        android:paddingHorizontal="16dp"
+        android:paddingBottom="32dp">
+
+        <ImageView
+            android:id="@+id/fileIcon"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/ic_pdf2"
+            app:layout_constraintBottom_toTopOf="@id/diver"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.appcompat.widget.LinearLayoutCompat
+            android:id="@+id/layoutInfo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="8dp"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="@id/fileIcon"
+            app:layout_constraintEnd_toStartOf="@id/imgHeart"
+            app:layout_constraintStart_toEndOf="@id/fileIcon"
+            app:layout_constraintTop_toTopOf="@id/fileIcon">
+
+            <TextView
+                android:id="@+id/tvFileName"
+                style="@style/NormalTextButton2Medium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="FDF reader_20250328.txt"
+                android:textColor="@color/neutral100" />
+
+            <TextView
+                android:id="@+id/tvFilePath"
+                style="@style/SubtextCaption1Regular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="02/01/2025 231.6 KB"
+                android:textColor="@color/neutral60" />
+        </androidx.appcompat.widget.LinearLayoutCompat>
+
+        <ImageView
+            android:id="@+id/imgHeart"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_empty_heart"
+            app:layout_constraintBottom_toBottomOf="@id/fileIcon"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/fileIcon" />
+
+        <com.google.android.material.divider.MaterialDivider
+            android:id="@+id/diver"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="16dp"
+            android:background="@color/neutral20"
+            app:layout_constraintTop_toBottomOf="@id/layoutInfo" />
+
+        <RelativeLayout
+            android:id="@+id/layoutEyeProtect"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:background="@color/white"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/diver">
+
+            <TextView
+                style="@style/NormalTextButton1Medium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
+                android:drawablePadding="12dp"
+                android:gravity="center_vertical"
+                android:text="@string/eye_protect"
+                android:textColor="@color/neutral100"
+                app:drawableStartCompat="@drawable/ic_eyes_protect" />
+
+            <Switch
+                android:id="@+id/switchEyeProtect"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:thumb="@drawable/thumb_white_20dp"
+                android:track="@drawable/track_green_neutral20" />
+        </RelativeLayout>
+
+        <com.google.android.material.divider.MaterialDivider
+            android:id="@+id/diver1"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="12dp"
+            app:layout_constraintTop_toBottomOf="@id/layoutEyeProtect" />
+
+        <RelativeLayout
+            android:id="@+id/layoutFullScreen"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@color/white"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/diver1">
+
+            <TextView
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
+                style="@style/NormalTextButton1Medium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:drawablePadding="12dp"
+                android:gravity="center_vertical"
+                android:text="@string/fullscreen"
+                android:textColor="@color/neutral100"
+                app:drawableStartCompat="@drawable/ic_full_screen" />
+            <Switch
+                android:id="@+id/switchFullScreen"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:thumb="@drawable/thumb_white_20dp"
+                android:track="@drawable/track_green_neutral20" />
+        </RelativeLayout>
+
+        <com.google.android.material.divider.MaterialDivider
+            android:id="@+id/diver2"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="12dp"
+            app:layout_constraintTop_toBottomOf="@id/layoutFullScreen" />
+
+        <LinearLayout
+            android:id="@+id/layoutFileInfo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@color/white"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/diver2">
+
+            <TextView
+                style="@style/NormalTextButton1Medium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:drawablePadding="12dp"
+                android:gravity="center_vertical"
+                android:text="@string/file_info"
+                android:textColor="@color/neutral100"
+                app:drawableStartCompat="@drawable/ic_file_info" />
+        </LinearLayout>
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

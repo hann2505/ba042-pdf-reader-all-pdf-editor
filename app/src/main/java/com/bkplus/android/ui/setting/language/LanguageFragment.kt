@@ -2,82 +2,107 @@ package com.bkplus.android.ui.setting.language
 
 import android.annotation.SuppressLint
 import android.content.Intent
+import android.util.Log
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.bkplus.android.common.BasePrefers
-import com.bkplus.android.common.fragment.BaseFragmentNotRequireVM
-import com.bkplus.android.ultis.Constants
-import com.bkplus.android.ultis.ContextUtils
-import com.bkplus.android.ultis.Language
+import com.bkplus.android.common.fragment.BaseFragment
+import com.bkplus.android.ui.setting.GroupLanguageItem
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.base.R
 import com.bkplus.base.databinding.FragmentLanguageBinding
+import com.bkplus.android.ultis.ContextUtils
+import com.bkplus.android.ultis.GroupLanguage
+import com.bkplus.android.ultis.Language
 import com.xwray.groupie.GroupAdapter
 import com.xwray.groupie.GroupieViewHolder
+import dagger.hilt.android.AndroidEntryPoint
 
-class LanguageFragment : BaseFragmentNotRequireVM<FragmentLanguageBinding>(), LanguageItem.OnLanguageListener {
-
-    override val layoutId: Int
-        get() = R.layout.fragment_language
+@AndroidEntryPoint
+class LanguageFragment : BaseFragment<FragmentLanguageBinding, LanguageViewModel>(), LanguageItem.OnLanguageListener, GroupLanguageItem.OnLanguageListener {
 
     private lateinit var groupLanguage: GroupAdapter<GroupieViewHolder>
+    private lateinit var groupLocales: ArrayList<GroupLanguage>
     private lateinit var locales: ArrayList<Language>
 
-    private val languageViewModel: LanguageViewModel by viewModels()
 
+    override val viewModel: LanguageViewModel by viewModels()
     override fun setupData() {
-        super.setupData()
         groupLanguage = GroupAdapter()
         groupLanguage.clear()
         initLanguage()
     }
 
+    override val layoutId: Int = R.layout.fragment_language
+
     override fun setupUI() {
-        super.setupUI()
         binding?.apply {
             languageSettingRcv.apply {
                 setHasFixedSize(false)
-                requireContext {
-                    layoutManager = LinearLayoutManager(it, RecyclerView.VERTICAL, false)
-                }
+                layoutManager = LinearLayoutManager(context, RecyclerView.VERTICAL, false)
                 adapter = groupLanguage
             }
         }
     }
 
     override fun setupListener() {
-        super.setupListener()
-
-        binding?.confirmLanguage.setOnSingleClickListener {
-            val newLocale = languageViewModel.chosenLanguage?.code
+        binding?.btnApply.setOnSingleClickListener {
+            val newLocale = viewModel.chosenLanguage?.code
+            val newLocaleId = viewModel.chosenLanguage?.id
             val locale = BasePrefers.getPrefsInstance().locale
-            if (locale != newLocale) {
-                BasePrefers.getPrefsInstance().locale = newLocale ?: Constants.en
+            val childLocalIndex = BasePrefers.getPrefsInstance().childLocaleIndex
+            if (locale != newLocale || childLocalIndex != newLocaleId) {
+                Log.d("LanguageViewModel", "applyLanguage: ${newLocale} ${locale}")
+                viewModel.applyLanguage()
             }
             refreshLayout()
         }
 
-        binding?.backBtn.setOnSingleClickListener {
-            findNavController().navigateUp()
+        binding?.btnBack.setOnSingleClickListener {
+            findNavController().popBackStack()
         }
     }
 
     private fun initLanguage() {
-        locales = ContextUtils.getLocalesListFirst(resources)
-        languageViewModel.groupLocales.addAll(locales.map {
-            LanguageItem(it, this, BasePrefers.getPrefsInstance().locale)
+        groupLocales = ContextUtils.getGroupLocalList(resources)
+        viewModel.groupLocales.addAll(groupLocales.map {
+            GroupLanguageItem(it, this, BasePrefers.getPrefsInstance().childLocaleIndex, BasePrefers.getPrefsInstance().locale)
         })
-        languageViewModel.chosenLanguage = locales.firstOrNull { language ->
+
+        locales = ContextUtils.getLocalesListFirst(resources)
+        viewModel.locales.addAll(locales.map {
+            LanguageItem(it, this, BasePrefers.getPrefsInstance().locale)
+
+        })
+        viewModel.chosenLanguage = locales.firstOrNull { language ->
             language.code == BasePrefers.getPrefsInstance().locale
         }
-        groupLanguage.addAll(languageViewModel.groupLocales)
+
+        if (viewModel.chosenLanguage == null) {
+            viewModel.chosenLanguage = groupLocales.firstOrNull { groupLanguage ->
+                groupLanguage.code == BasePrefers.getPrefsInstance().locale
+            }?.childLanguage?.firstOrNull { language ->
+                language.code == BasePrefers.getPrefsInstance().locale
+            }
+        }
+//        languageViewModel.chosenLanguageName = BasePrefers.getPrefsInstance().localeName
+        groupLanguage.addAll(viewModel.groupLocales)
+        groupLanguage.addAll(viewModel.locales)
     }
 
-    @SuppressLint("NotifyDataSetChanged")
+    @SuppressLint("viewModel")
     override fun onChooseLanguage(language: Language, position: Int) {
-        languageViewModel.chosenLanguage = language
+        Log.d("GroupLanguageItem", "bind: ${language.name}")
+        viewModel.chosenLanguage = language
+        viewModel.groupLocales.forEach {
+            it.selectedLanguageIndex = language.id
+            it.selectedLanguageCode = language.code
+        }
+        viewModel.locales.forEach {
+            it.selectedLanguageCode = language.code
+        }
         groupLanguage.notifyDataSetChanged()
     }
 

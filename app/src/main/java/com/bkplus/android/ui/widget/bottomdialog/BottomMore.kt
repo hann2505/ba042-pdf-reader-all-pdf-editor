@@ -1,16 +1,23 @@
 package com.bkplus.android.ui.widget.bottomdialog
 
+import android.util.Log
 import androidx.fragment.app.viewModels
 import com.bkplus.android.common.dialog.BaseBottomSheetDialog
 import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.bkplus.android.ui.main.favorite.FavoriteViewModel
+import com.bkplus.android.ui.widget.dialog.DeleteDialog
+import com.bkplus.android.ui.widget.dialog.FavoriteDialog
+import com.bkplus.android.ui.widget.dialog.FileNameBottomSheetDialog
+import com.bkplus.android.ultis.deleteFileIfExist
+import com.bkplus.android.ultis.renameFile
+import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.base.R
 import com.bkplus.base.databinding.LayoutBottomMoreBinding
 import dagger.hilt.android.AndroidEntryPoint
 import kotlin.getValue
 
 @AndroidEntryPoint
-class BottomMore: BaseBottomSheetDialog<LayoutBottomMoreBinding>() {
+class BottomMore : BaseBottomSheetDialog<LayoutBottomMoreBinding>() {
     override val layoutId: Int
         get() = R.layout.layout_bottom_more
 
@@ -19,7 +26,8 @@ class BottomMore: BaseBottomSheetDialog<LayoutBottomMoreBinding>() {
     private var fileInfo: FileInfo? = null
     private var isFavorites = false
 
-   var clickBottomListener: ClickBottomListener? = null
+    var clickBottomListener: ClickBottomListener? = null
+
     companion object {
         fun newInstance(fileInfo: FileInfo): BottomMore {
             val fragment = BottomMore()
@@ -30,8 +38,9 @@ class BottomMore: BaseBottomSheetDialog<LayoutBottomMoreBinding>() {
 
     override fun setupUI() {
         super.setupUI()
+        isFavorites = fileInfo?.isFavorite ?: false
         binding.apply {
-            isFavorite = fileInfo?.isFavorite ?: false
+            isFavorite = isFavorites
             tvFileName.text = fileInfo?.name
             tvFilePath.text = fileInfo?.storagePath
         }
@@ -41,21 +50,101 @@ class BottomMore: BaseBottomSheetDialog<LayoutBottomMoreBinding>() {
         super.setupListener()
         binding.apply {
             imgHeart.setOnClickListener {
-                isFavorites = !isFavorites
-                isFavorite = isFavorites
-                if (isFavorites) {
+                if (!isFavorites) {
                     favouriteViewModel.addFavourite(fileInfo?.toEntity())
+                    isFavorites = true
+                    isFavorite = isFavorites
+                    fileInfo?.let {
+                        clickBottomListener?.onFavoriteChanged(it, isFavorites)
+                    }
+                    dismiss()
                 } else {
-                    favouriteViewModel.removeFavourite(fileInfo?.toEntity())
-                }
-                fileInfo?.let {
-                    clickBottomListener?.onFavoriteChanged(it, isFavorites)
+                    FavoriteDialog().apply {
+                        listener = object : FavoriteDialog.OnClickListener {
+                            override fun onClickYes() {
+                                favouriteViewModel.removeFavourite(fileInfo?.toEntity())
+                                isFavorites = false
+                                isFavorite = isFavorites
+                                fileInfo?.let {
+                                    clickBottomListener?.onFavoriteChanged(it, isFavorites)
+                                }
+                                this@BottomMore.dismiss()
+                            }
+                        }
+                    }.show(childFragmentManager)
                 }
             }
+            btnUnfavorite.setOnClickListener {
+                FavoriteDialog().apply {
+                    listener = object : FavoriteDialog.OnClickListener {
+                        override fun onClickYes() {
+                            favouriteViewModel.removeFavourite(fileInfo?.toEntity())
+                            isFavorites = false
+                            isFavorite = isFavorites
+                            fileInfo?.let {
+                                clickBottomListener?.onFavoriteChanged(it, isFavorites)
+                            }
+                            this@BottomMore.dismiss()
+                        }
+                    }
+                }.show(childFragmentManager)
+            }
+            btnDelete.setOnClickListener {
+                DeleteDialog.newInstance(fileInfo?.storagePath ?: "").apply {
+                    setEvent(object : DeleteDialog.OnEventDeleteDialog {
+                        override fun delete(path: String) {
+                            favouriteViewModel.removeFavourite(fileInfo?.toEntity())
+                            path.deleteFileIfExist()
+                            fileInfo?.let {
+                                clickBottomListener?.onClickDelete(it.storagePath)
+                            }
+                            this@BottomMore.dismiss()
+                        }
+                    })
+                }.show(childFragmentManager)
+            }
+            btnShare.setOnClickListener {
+                clickBottomListener?.onShareFile(fileInfo?.storagePath ?: "")
+            }
+            btnRename.setOnSingleClickListener {
+                FileNameBottomSheetDialog.newInstance(
+                    getString(R.string.rename_file),
+                    fileInfo?.name ?: ""
+                ).apply {
+                    setFileNameListener(listener = object :
+                        FileNameBottomSheetDialog.FileNameListener {
+                        override fun onSaved(fileName: String) {
+                            fileInfo?.let {
+                                val newPath = it.storagePath.renameFile(fileName)
+                                if (it.isFavorite){
+                                    favouriteViewModel.removeFavourite(it.toEntity())
+                                    val newFileInfo = it.copy(name = fileName, storagePath = newPath?:"", isFavorite = true)
+                                    favouriteViewModel.addFavourite(newFileInfo.toEntity())
+                                }
+                                if (newPath != null) {
+                                    it.storagePath = newPath
+                                    clickBottomListener?.onRename(it, fileName)
+                                } else {
+
+                                }
+                            }
+                            this@BottomMore.dismiss()
+                        }
+                        override fun onCancel() {
+
+                        }
+                    })
+                }.show(childFragmentManager)
+            }
+
         }
     }
+
     interface ClickBottomListener {
         fun onFavoriteChanged(fileInfo: FileInfo, isFavorite: Boolean)
+        fun onClickDelete(path: String)
+        fun onShareFile(path: String)
+        fun onRename(fileInfo: FileInfo, newName: String)
     }
 
 

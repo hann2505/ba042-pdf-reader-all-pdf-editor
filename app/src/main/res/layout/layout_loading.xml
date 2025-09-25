@@ -1,19 +1,48 @@
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent">
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <FrameLayout
-        android:layout_width="100dp"
-        android:layout_height="100dp"
-        android:layout_gravity="center"
-        android:background="@drawable/bg_transparent_radius_16dp">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:background="@color/transparent"
+        >
 
-        <ProgressBar
+        <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:layout_margin="16dp"
-            android:indeterminateTint="@color/primaryBlue50C" />
-    </FrameLayout>
+            android:orientation="vertical"
+            android:paddingHorizontal="36dp"
+            android:paddingVertical="16dp"
+            android:layout_marginHorizontal="50dp"
+            android:backgroundTint="@color/white"
+            android:background="@drawable/bg_radius_16"
+            android:gravity="center">
 
-</FrameLayout>
+            <com.google.android.material.progressindicator.CircularProgressIndicator
+                android:id="@+id/process"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:indicatorSize="100dp"
+                app:indicatorInset="6dp"
+                app:trackThickness="10dp"
+                android:max="100"
+                android:progress="30"
+                app:trackCornerRadius="6dp"
+                app:indicatorColor="@color/primary60"
+                app:trackColor="@color/primary10"
+                app:indicatorDirectionCircular="clockwise" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                style="@style/headingH4Medium"
+                android:text="@string/converting"
+                android:textColor="@color/neutral100"/>
+
+        </LinearLayout>
+
+
+
+    </LinearLayout>
+</layout>

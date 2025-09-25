@@ -37,7 +37,7 @@ abstract class BaseDialogFragment<T : ViewDataBinding> : DialogFragment() {
                     WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
             }
             if (isFullWidth) {
-                val width = ViewGroup.LayoutParams.MATCH_PARENT
+                val width = ViewGroup.LayoutParams.WRAP_CONTENT
                 val height = ViewGroup.LayoutParams.WRAP_CONTENT
                 it.setGravity(Gravity.CENTER_VERTICAL)
                 it.setLayout(width, height)

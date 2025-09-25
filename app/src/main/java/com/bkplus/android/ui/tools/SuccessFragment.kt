@@ -1,15 +1,14 @@
 package com.bkplus.android.ui.tools
 
-import android.content.ActivityNotFoundException
-import android.content.Context
-import android.content.Intent
 import android.net.Uri
 import android.util.Log
-import androidx.core.content.FileProvider
 import androidx.navigation.fragment.findNavController
-import com.ads.bkplus_ads.toast
 import com.bkplus.android.common.dialog.BaseFullScreenDialogFragment
+import com.bkplus.android.ui.tools.splitPdf.adapter.SuccessSplitFile
+import com.bkplus.android.ui.tools.splitPdf.adapter.SuccessSpitAdapter
 import com.bkplus.android.ultis.deleteMlKitCacheFile
+import com.bkplus.android.ultis.getFileName
+import com.bkplus.android.ultis.getFilePathFromUri
 import com.bkplus.android.ultis.gone
 import com.bkplus.android.ultis.openSavedFile
 import com.bkplus.android.ultis.setOnSingleClickListener
@@ -21,18 +20,36 @@ import java.io.File
 class SuccessFragment : BaseFullScreenDialogFragment<FragmentSuccessBinding>() {
     override val layoutId = R.layout.fragment_success
 
-    lateinit var file: File
+    lateinit var fileUri: Uri
     lateinit var cacheUri: Uri
+
+    lateinit var listFile: List<SuccessSplitFile>
+
+    private val adapter by lazy { SuccessSpitAdapter() }
+
 
     override fun setupData() {
         super.setupData()
-        deleteMlKitCacheFile(cacheUri)
+        if (::cacheUri.isInitialized) {
+            deleteMlKitCacheFile(cacheUri)
+        }
     }
 
     override fun setupUI() {
         super.setupUI()
         binding.apply {
-            itemPdf.imgMore.gone()
+            itemPdf.imgDragHandle.gone()
+            context?.let { ctx ->
+                if (::listFile.isInitialized) {
+                    binding.isSplit = true
+                    setupAdapter()
+                } else {
+                    binding.isSplit = false
+                    itemPdf.tvFileName.text = getFileName(ctx, fileUri)
+                    itemPdf.tvTimeAndSize.text = getFilePathFromUri(ctx, fileUri)
+                    itemPdf.imgCheck.gone()
+                }
+            }
         }
     }
 
@@ -47,20 +64,63 @@ class SuccessFragment : BaseFullScreenDialogFragment<FragmentSuccessBinding>() {
                 dismiss()
             }
             btnShare.setOnSingleClickListener {
-                if (::file.isInitialized) {
+                if (::fileUri.isInitialized && ::cacheUri.isInitialized) {
                     context?.let { ctx ->
-                        shareFile(ctx, file)
+                        shareFile(ctx, fileUri)
+                    }
+                } else if (::listFile.isInitialized) {
+                    context?.let { ctx ->
+                        val sharedItem = listFile.find { it.isSelected }
+                        Log.d("---SuccessFragment", "setupAdapterListener: $sharedItem")
+                        sharedItem?.uri?.let { uri ->
+                            shareFile(ctx, uri)
+                        }
                     }
                 }
             }
             btnOpenFile.setOnSingleClickListener {
-                if (::file.isInitialized) {
+                if (::fileUri.isInitialized && ::cacheUri.isInitialized) {
                     context?.let { ctx ->
-                        openSavedFile(ctx, file)
+                        openSavedFile(ctx, fileUri)
+                    }
+                } else if (::listFile.isInitialized) {
+                    context?.let { ctx ->
+                        val openedItem = listFile.find { it.isSelected }
+                        Log.d("---SuccessFragment", "setupAdapterListener: $openedItem")
+                        openedItem?.uri?.let { uri ->
+                            openSavedFile(ctx, uri)
+                        }
                     }
                 }
             }
+            setupAdapterListener()
+        }
+    }
 
+    private fun setupAdapter() {
+        binding.apply {
+            rcvSplitFiles.adapter = adapter
+        }
+        adapter.updateItems(listFile)
+    }
+
+    private fun setupAdapterListener() {
+        if (!(::listFile.isInitialized)) return
+        adapter.setOnItemClickListener { clickedItem ->
+            if (listFile.find {
+                it.isSelected
+            } == clickedItem) return@setOnItemClickListener
+
+            val newList = listFile.map { item ->
+                item.copy(isSelected = item == clickedItem)
+            }
+            adapter.updateItems(newList)
+            listFile = newList
+            adapter.notifyDataSetChanged()
+
+            val selectedItem = newList.find { it.isSelected }
+            Log.d("---SuccessFragment", "setupAdapterListener: $newList")
+            Log.d("---SuccessFragment", "Selected: $selectedItem")
         }
 
     }

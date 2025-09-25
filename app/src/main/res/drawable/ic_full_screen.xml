@@ -1,0 +1,16 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="40dp"
+    android:height="40dp"
+    android:viewportWidth="40"
+    android:viewportHeight="40">
+  <path
+      android:pathData="M8,0L32,0A8,8 0,0 1,40 8L40,32A8,8 0,0 1,32 40L8,40A8,8 0,0 1,0 32L0,8A8,8 0,0 1,8 0z"
+      android:fillColor="#F8F8FA"/>
+  <group>
+    <clip-path
+        android:pathData="M8,8h24v24h-24z"/>
+    <path
+        android:pathData="M14,22C13.45,22 13,22.45 13,23V26C13,26.55 13.45,27 14,27H17C17.55,27 18,26.55 18,26C18,25.45 17.55,25 17,25H15V23C15,22.45 14.55,22 14,22ZM14,18C14.55,18 15,17.55 15,17V15H17C17.55,15 18,14.55 18,14C18,13.45 17.55,13 17,13H14C13.45,13 13,13.45 13,14V17C13,17.55 13.45,18 14,18ZM25,25H23C22.45,25 22,25.45 22,26C22,26.55 22.45,27 23,27H26C26.55,27 27,26.55 27,26V23C27,22.45 26.55,22 26,22C25.45,22 25,22.45 25,23V25ZM22,14C22,14.55 22.45,15 23,15H25V17C25,17.55 25.45,18 26,18C26.55,18 27,17.55 27,17V14C27,13.45 26.55,13 26,13H23C22.45,13 22,13.45 22,14Z"
+        android:fillColor="#16213E"/>
+  </group>
+</vector>
