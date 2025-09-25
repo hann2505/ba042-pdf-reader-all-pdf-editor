@@ -394,4 +394,7 @@
         <item name="android:background">@drawable/bg_radius_16_tlr</item>
         <item name="android:backgroundTint">@color/white</item>
     </style>
+    <style name="rounded_corner_2">
+        <item name="cornerSize">2dp</item>
+    </style>
 </resources>

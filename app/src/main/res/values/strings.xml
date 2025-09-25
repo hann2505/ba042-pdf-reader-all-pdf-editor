@@ -146,4 +146,5 @@
     <string name="unfavorite_">Unfavorite ?</string>
     <string name="are_you_sure_you_want_to_unfavourite_item">Are you sure you want to unfavourite item?</string>
     <string name="rename_file">Rename File</string>
+    <string name="reader">Reader</string>
 </resources>

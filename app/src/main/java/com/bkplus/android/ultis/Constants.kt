@@ -19,6 +19,8 @@ object Constants {
     const val channel_name = "channel_name"
 
     const val request_code_share = 9999
+    const val PASSWORD = "password"
+    const val FILE_INFO = "fileInfo"
 
     const val appopen_resume = "appopen_resume"
     const val native_splash = "native_splash"

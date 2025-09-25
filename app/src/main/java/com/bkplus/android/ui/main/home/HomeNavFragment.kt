@@ -2,7 +2,9 @@ package com.bkplus.android.ui.main.home
 
 import android.util.Log
 import android.view.View
+import androidx.core.os.bundleOf
 import androidx.fragment.app.viewModels
+import androidx.navigation.fragment.findNavController
 import com.bkplus.android.common.fragment.BaseFragment
 import com.bkplus.base.R
 import com.bkplus.base.databinding.FragmentHomeNavBinding
@@ -13,6 +15,7 @@ import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.bkplus.android.ui.main.favorite.FavoriteViewModel
 import com.bkplus.android.ui.widget.bottomdialog.BottomMore
+import com.bkplus.android.ultis.Constants
 import com.bkplus.android.ultis.checkPermission
 import com.bkplus.android.ultis.gone
 import com.bkplus.android.ultis.visible
@@ -40,7 +43,13 @@ class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() 
             adapter.setonClickListener(object : ReaderAdapter.EventClickReader {
                 override fun onClickItem(fileInfo: FileInfo) {
                     if (!fileInfo.isEncrypted) {
-
+                        findNavController().navigate(
+                            R.id.readerViewPdfFragment,
+                            bundleOf(
+                                Constants.PASSWORD to "",
+                                Constants.FILE_INFO to fileInfo
+                            )
+                        )
                     } else {
                         showBottomSheetPassword(fileInfo)
                     }
