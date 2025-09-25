@@ -1,4 +1,4 @@
-package com.bkplus.android.ui.tools.imagetopdf
+package com.bkplus.android.ui.tools.imageToPdf
 
 import android.net.Uri
 import android.util.Log
@@ -9,14 +9,14 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.ItemTouchHelper
 import com.bkplus.android.SharedViewModel
 import com.bkplus.android.common.fragment.BaseFragment
-import com.bkplus.android.ui.tools.imagetopdf.adapter.ConvertAdapter
-import com.bkplus.android.ui.tools.imagetopdf.viewmodel.ConvertViewModel
+import com.bkplus.android.ui.tools.imageToPdf.adapter.ConvertAdapter
+import com.bkplus.android.ui.tools.imageToPdf.viewmodel.ConvertViewModel
 import com.bkplus.android.ui.widget.FileNameBottomSheetDialog
 import com.bkplus.android.ui.widget.ProcessDialog
 import com.bkplus.android.ultis.createPdfFromImages
 import com.bkplus.android.ultis.findNavControllerSafely
 import com.bkplus.android.ultis.gone
-import com.bkplus.android.ultis.helper.ItemTouchHelperCallback
+import com.bkplus.android.ultis.helper.ItemGridTouchHelperCallback
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.showFileNameDialog
 import com.bkplus.android.ultis.showSuccessDialog
@@ -52,7 +52,7 @@ class ConvertImageToPdfFragment : BaseFragment<FragmentConvertBinding, ConvertVi
 
     private fun setupAdapter() {
         binding?.rcvImage?.adapter = adapter
-        val callback = ItemTouchHelperCallback(adapter)
+        val callback = ItemGridTouchHelperCallback(adapter)
         val itemTouchHelper = ItemTouchHelper(callback)
         itemTouchHelper.attachToRecyclerView(binding?.rcvImage)
     }

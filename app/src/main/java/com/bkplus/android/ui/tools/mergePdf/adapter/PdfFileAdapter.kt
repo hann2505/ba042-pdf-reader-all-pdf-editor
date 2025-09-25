@@ -1,4 +1,4 @@
-package com.bkplus.android.ui.tools.mergeToPdf.adapter
+package com.bkplus.android.ui.tools.mergePdf.adapter
 
 import com.ads.bkplus_ads.common.BaseRecyclerViewAdapter
 import com.bkplus.android.data.local.favorite_database.FileInfo

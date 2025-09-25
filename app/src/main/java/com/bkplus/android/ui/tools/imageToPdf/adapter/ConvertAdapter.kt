@@ -1,18 +1,16 @@
-package com.bkplus.android.ui.tools.imagetopdf.adapter
+package com.bkplus.android.ui.tools.imageToPdf.adapter
 
 import android.net.Uri
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import com.ads.bkplus_ads.common.BaseRecyclerViewAdapter
 import com.bkplus.android.ultis.gone
 import com.bkplus.android.ultis.loadImage
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.visible
-import com.bkplus.base.R
 import com.bkplus.base.databinding.ItemConvertImageToPdfBinding
-import java.util.Collections
+
 class ConvertAdapter(
     private val items: MutableList<Uri> = mutableListOf()
 ) : RecyclerView.Adapter<ConvertAdapter.ConvertViewHolder>(), ItemTouchHelperAdapter {

@@ -1,4 +1,4 @@
-package com.bkplus.android.ui.tools.imagetopdf.adapter
+package com.bkplus.android.ui.tools.imageToPdf.adapter
 
 import com.ads.bkplus_ads.common.BaseRecyclerViewAdapter
 import com.bkplus.android.ui.tools.reader.Folder

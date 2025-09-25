@@ -1,4 +1,4 @@
-package com.bkplus.android.ui.tools.imagetopdf
+package com.bkplus.android.ui.tools.imageToPdf
 
 import android.net.Uri
 import androidx.fragment.app.activityViewModels
@@ -6,10 +6,10 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import com.bkplus.android.SharedViewModel
 import com.bkplus.android.common.fragment.BaseFragment
-import com.bkplus.android.ui.tools.imagetopdf.adapter.FolderAdapter
-import com.bkplus.android.ui.tools.imagetopdf.adapter.ImageAdapter
-import com.bkplus.android.ui.tools.imagetopdf.viewmodel.ImageToPdfViewModel
-import com.bkplus.android.ui.tools.imagetopdf.viewmodel.LatestNewsFolderState
+import com.bkplus.android.ui.tools.imageToPdf.adapter.FolderAdapter
+import com.bkplus.android.ui.tools.imageToPdf.adapter.ImageAdapter
+import com.bkplus.android.ui.tools.imageToPdf.viewmodel.ImageToPdfViewModel
+import com.bkplus.android.ui.tools.imageToPdf.viewmodel.LatestNewsFolderState
 import com.bkplus.android.ui.tools.reader.Folder
 import com.bkplus.android.ultis.findNavControllerSafely
 import com.bkplus.android.ultis.gone

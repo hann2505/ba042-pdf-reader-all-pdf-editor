@@ -101,25 +101,25 @@
 
     <fragment
         android:id="@+id/imageToPdfFragment"
-        android:name="com.bkplus.android.ui.tools.imagetopdf.ImageToPdfFragment"
+        android:name="com.bkplus.android.ui.tools.imageToPdf.ImageToPdfFragment"
         android:label="ImageToPdfFragment"
         tools:layout="@layout/fragment_image_to_pdf"/>
 
     <fragment
         android:id="@+id/convertImageToPdfFragment"
-        android:name="com.bkplus.android.ui.tools.imagetopdf.ConvertImageToPdfFragment"
+        android:name="com.bkplus.android.ui.tools.imageToPdf.ConvertImageToPdfFragment"
         android:label="ConvertImageToPdfFragment"
         tools:layout="@layout/fragment_convert"/>
 
     <fragment
         android:id="@+id/selectPdfFragment"
-        android:name="com.bkplus.android.ui.tools.mergeToPdf.SelectPdfFragment"
+        android:name="com.bkplus.android.ui.tools.mergePdf.SelectPdfFragment"
         android:label="MergeToPdfFragment"
         tools:layout="@layout/fragment_select_pdf"/>
 
     <fragment
         android:id="@+id/mergeFragment"
-        android:name="com.bkplus.android.ui.tools.mergeToPdf.MergePdfFragment"
+        android:name="com.bkplus.android.ui.tools.mergePdf.MergePdfFragment"
         android:label="MergeToPdfFragment"
         tools:layout="@layout/fragment_merge_pdf"/>
 

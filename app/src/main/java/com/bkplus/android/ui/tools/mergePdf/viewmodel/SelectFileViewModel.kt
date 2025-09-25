@@ -1,12 +1,11 @@
-package com.bkplus.android.ui.tools.mergeToPdf.viewmodel
+package com.bkplus.android.ui.tools.mergePdf.viewmodel
 
 import androidx.lifecycle.viewModelScope
 import com.bkplus.android.common.BaseViewModel
 import com.bkplus.android.data.local.favorite_database.FILES
 import com.bkplus.android.data.local.favorite_database.FileInfo
-import com.bkplus.android.ui.tools.mergeToPdf.adapter.FileMergeInfo
+import com.bkplus.android.ui.tools.mergePdf.adapter.FileMergeInfo
 import com.bkplus.android.ultis.GetDataFile
-import com.bkplus.android.ultis.toArrayList
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

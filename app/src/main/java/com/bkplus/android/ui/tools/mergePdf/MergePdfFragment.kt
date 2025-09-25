@@ -1,22 +1,20 @@
-package com.bkplus.android.ui.tools.mergeToPdf
+package com.bkplus.android.ui.tools.mergePdf
 
 import android.net.Uri
 import android.util.Log
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.ItemTouchHelper
 import com.bkplus.android.SharedViewModel
-import com.bkplus.android.common.dialog.BaseFullScreenDialogFragment
 import com.bkplus.android.common.fragment.BaseFragment
 import com.bkplus.android.data.local.favorite_database.FileInfo
-import com.bkplus.android.ui.tools.mergeToPdf.adapter.MergePdfAdapter
-import com.bkplus.android.ui.tools.mergeToPdf.viewmodel.MergePdfViewModel
+import com.bkplus.android.ui.tools.mergePdf.adapter.MergePdfAdapter
+import com.bkplus.android.ui.tools.mergePdf.viewmodel.MergePdfViewModel
 import com.bkplus.android.ui.widget.FileNameBottomSheetDialog
 import com.bkplus.android.ui.widget.ProcessDialog
-import com.bkplus.android.ultis.createPdfFromImages
 import com.bkplus.android.ultis.findNavControllerSafely
+import com.bkplus.android.ultis.helper.ItemGridTouchHelperCallback
 import com.bkplus.android.ultis.mergePdfsToBytes
 import com.bkplus.android.ultis.saveMergedPdf
 import com.bkplus.android.ultis.setOnSingleClickListener
@@ -26,12 +24,8 @@ import com.bkplus.android.ultis.toastDebug
 import com.bkplus.base.R
 import com.bkplus.base.databinding.FragmentMergePdfBinding
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.launchIn
-import kotlinx.coroutines.flow.merge
-import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.File
 
 class MergePdfFragment : BaseFragment<FragmentMergePdfBinding, MergePdfViewModel>() {
 
@@ -46,8 +40,7 @@ class MergePdfFragment : BaseFragment<FragmentMergePdfBinding, MergePdfViewModel
 
     override fun setupUI() {
         super.setupUI()
-//        observeData()
-        adapter.updateItems(sharedViewModel.listFileSelected)
+        setupAdapter()
         listenToAdapter()
     }
 
@@ -79,6 +72,13 @@ class MergePdfFragment : BaseFragment<FragmentMergePdfBinding, MergePdfViewModel
         setupAdapterListener()
     }
 
+    private fun setupAdapter() {
+        adapter.updateItems(sharedViewModel.listFileSelected)
+        val callback = ItemGridTouchHelperCallback(adapter)
+        val itemTouchHelper = ItemTouchHelper(callback)
+        itemTouchHelper.attachToRecyclerView(binding?.rcvFile)
+    }
+
     private fun setupAdapterListener() {
         binding?.rcvFile?.adapter = adapter
         adapter.setItemClickLister(object : MergePdfAdapter.ItemClickListener {
@@ -89,9 +89,11 @@ class MergePdfFragment : BaseFragment<FragmentMergePdfBinding, MergePdfViewModel
                 listenToAdapter()
             }
 
-            override fun onMove(fromPosition: Int, toPosition: Int) {
-
+            override fun onMove(items: ArrayList<FileInfo>) {
+                sharedViewModel.listFileSelected = items
+                listenToAdapter()
             }
+
 
         })
     }

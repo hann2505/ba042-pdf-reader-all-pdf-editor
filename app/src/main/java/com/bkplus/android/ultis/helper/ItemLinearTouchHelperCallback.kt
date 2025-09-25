@@ -2,10 +2,11 @@ package com.bkplus.android.ultis.helper
 
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.RecyclerView
-import com.bkplus.android.ui.tools.imagetopdf.adapter.ConvertAdapter
-import com.bkplus.android.ui.tools.imagetopdf.adapter.ItemTouchHelperAdapter
+import com.bkplus.android.ui.tools.imageToPdf.adapter.ConvertAdapter
+import com.bkplus.android.ui.tools.imageToPdf.adapter.ItemTouchHelperAdapter
+import com.bkplus.android.ui.tools.mergePdf.adapter.MergePdfAdapter
 
-class ItemTouchHelperCallback(
+class ItemLinearTouchHelperCallback(
     private val adapter: ItemTouchHelperAdapter
 ) : ItemTouchHelper.Callback() {
     override fun isLongPressDragEnabled(): Boolean = true
@@ -16,8 +17,7 @@ class ItemTouchHelperCallback(
         recyclerView: RecyclerView,
         viewHolder: RecyclerView.ViewHolder
     ): Int {
-        val dragFlags = ItemTouchHelper.UP or ItemTouchHelper.DOWN or
-                ItemTouchHelper.LEFT or ItemTouchHelper.RIGHT
+        val dragFlags = ItemTouchHelper.UP or ItemTouchHelper.DOWN
         return makeMovementFlags(dragFlags, 0)
     }
 
@@ -33,7 +33,7 @@ class ItemTouchHelperCallback(
 
     override fun clearView(recyclerView: RecyclerView, viewHolder: RecyclerView.ViewHolder) {
         super.clearView(recyclerView, viewHolder)
-        if (adapter is ConvertAdapter) {
+        if (adapter is MergePdfAdapter) {
             adapter.onDragFinished()
         }
     }

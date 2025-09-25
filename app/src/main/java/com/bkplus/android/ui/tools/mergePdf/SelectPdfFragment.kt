@@ -1,4 +1,4 @@
-package com.bkplus.android.ui.tools.mergeToPdf
+package com.bkplus.android.ui.tools.mergePdf
 
 import android.util.Log
 import androidx.fragment.app.activityViewModels
@@ -8,9 +8,9 @@ import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.bkplus.android.SharedViewModel
 import com.bkplus.android.common.fragment.BaseFragment
-import com.bkplus.android.ui.tools.mergeToPdf.adapter.MergeToPdfAdapter
-import com.bkplus.android.ui.tools.mergeToPdf.viewmodel.LatestNewsFileState
-import com.bkplus.android.ui.tools.mergeToPdf.viewmodel.SelectFileViewModel
+import com.bkplus.android.ui.tools.mergePdf.adapter.MergeToPdfAdapter
+import com.bkplus.android.ui.tools.mergePdf.viewmodel.LatestNewsFileState
+import com.bkplus.android.ui.tools.mergePdf.viewmodel.SelectFileViewModel
 import com.bkplus.android.ultis.findNavControllerSafely
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.toArrayList
