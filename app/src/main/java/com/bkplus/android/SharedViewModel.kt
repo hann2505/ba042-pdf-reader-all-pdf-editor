@@ -7,6 +7,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.bkplus.android.ui.tools.splitPdf.adapter.SelectPageItem
+import com.bkplus.android.ui.tools.splitPdf.adapter.SplitFile
 import com.bkplus.android.ultis.remove
 import com.bkplus.android.ultis.reOrderItems
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -24,6 +25,7 @@ class SharedViewModel @Inject constructor() : ViewModel() {
 
     var listItemPageSelect = mutableListOf<SelectPageItem>()
 
+    var listSplitFile = mutableListOf<SplitFile>()
 
     fun setListUriSelected(listUriSelected: ArrayList<Uri>) {
         _listUriSelected.value = listUriSelected

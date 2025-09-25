@@ -20,6 +20,7 @@ import android.provider.MediaStore
 import android.provider.OpenableColumns
 import android.util.Log
 import androidx.annotation.RequiresApi
+import androidx.core.content.FileProvider
 import com.lowagie.text.Document
 import com.lowagie.text.pdf.PdfCopy
 import com.lowagie.text.pdf.PdfReader
@@ -110,7 +111,7 @@ fun deleteMlKitCacheFile(cacheUri: Uri) {
 
 fun openSavedFile(context: Context, fileUri: Uri) {
     try {
-        Log.d("ShareFile", "File URI: $fileUri")
+        Log.d("OpenFile", "File URI: $fileUri")
         if (isUriValid(context, fileUri).not()) return
         val intent = Intent(Intent.ACTION_VIEW).apply {
             setDataAndType(fileUri, "application/pdf")
@@ -199,7 +200,7 @@ fun getFilePathFromUri(context: Context, uri: Uri): String? {
     return null
 }
 
-suspend fun convertPdfToImages(
+suspend fun convertPdfFromImages(
     context: Context,
     imageUris: List<Uri>?,
     outputFile: File
@@ -372,7 +373,6 @@ private fun savePdfLegacy(context: Context, fileName: String, pdfBytes: ByteArra
 
         val file = File(downloadsDir, cleanName)
         FileOutputStream(file).use { it.write(pdfBytes) }
-
         MediaScannerConnection.scanFile(context, arrayOf(file.absolutePath), arrayOf("application/pdf"), null)
 
         Uri.fromFile(file)
@@ -411,5 +411,62 @@ suspend fun convertPdfToBitmaps(pdfFile: File): List<Bitmap> = withContext(Dispa
     }
     return@withContext bitmaps
 }
+suspend fun saveBitmapsAsPdf(
+    context: Context,
+    bitmaps: List<Bitmap>,
+    fileName: String
+): Uri? = withContext(Dispatchers.IO) {
+    val document = PdfDocument()
+    val cleanName = if (fileName.endsWith(".pdf", ignoreCase = true)) {
+        fileName
+    } else {
+        "$fileName.pdf"
+    }
 
+    return@withContext try {
+        val pageWidth = 595
+        val pageHeight = 842
+
+        for ((index, bitmap) in bitmaps.withIndex()) {
+            val pageInfo = PdfDocument.PageInfo.Builder(pageWidth, pageHeight, index + 1).create()
+            val page = document.startPage(pageInfo)
+
+            val canvas = page.canvas
+            val paint = Paint().apply { color = Color.WHITE }
+            canvas.drawPaint(paint)
+
+            val scale = minOf(
+                pageWidth.toFloat() / bitmap.width,
+                pageHeight.toFloat() / bitmap.height
+            )
+            val scaledWidth = (bitmap.width * scale).toInt()
+            val scaledHeight = (bitmap.height * scale).toInt()
+            val scaledBitmap = Bitmap.createScaledBitmap(bitmap, scaledWidth, scaledHeight, true)
+
+            val x = (pageWidth - scaledWidth) / 2
+            val y = (pageHeight - scaledHeight) / 2
+            canvas.drawBitmap(scaledBitmap, x.toFloat(), y.toFloat(), null)
+
+            document.finishPage(page)
+            if (scaledBitmap != bitmap) scaledBitmap.recycle()
+        }
+
+        val outputFile = File(context.cacheDir, cleanName)
+        FileOutputStream(outputFile).use { document.writeTo(it) }
+
+        val finalUri = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            savePdfToDocuments(context, outputFile.nameWithoutExtension, outputFile.readBytes())
+        } else {
+            savePdfLegacy(context, outputFile.nameWithoutExtension, outputFile.readBytes())
+        }
+
+        outputFile.delete()
+        finalUri
+    } catch (e: Exception) {
+        e.printStackTrace()
+        null
+    } finally {
+        document.close()
+    }
+}
 

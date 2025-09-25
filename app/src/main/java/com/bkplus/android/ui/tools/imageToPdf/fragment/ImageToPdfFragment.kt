@@ -108,7 +108,7 @@ class ImageToPdfFragment : BaseFragment<FragmentImageToPdfBinding, ImageToPdfVie
 
     private fun observerData() {
         lifecycleScope.launch {
-            viewModel.listAlbum.collect {
+            viewModel.listFolder.collect {
                 when (it) {
                     is LatestNewsFolderState.Success -> {
                         setupListAlbumAdapter(it.news)
@@ -128,7 +128,7 @@ class ImageToPdfFragment : BaseFragment<FragmentImageToPdfBinding, ImageToPdfVie
         }
         shareViewModel.listUriSelectedLiveData.observe(viewLifecycleOwner) {
             binding?.apply {
-                this.isEmpty = it.isEmpty()
+                this.isSelectedFile = it.isEmpty()
                 if (it.size <= 1)
                     tvSelectedItem.text = getString(R.string.image_selected, it.size)
                 else
@@ -145,9 +145,9 @@ class ImageToPdfFragment : BaseFragment<FragmentImageToPdfBinding, ImageToPdfVie
             if (it?.photos?.isNotEmpty() == true) {
                 rcvImage.visible()
                 imageAdapter.updateItems((it.photos ?: ArrayList()))
-                emptyFolder.gone()
+                isEmpty = false
             } else {
-                emptyFolder.visible()
+                isEmpty = true
                 rcvImage.gone()
             }
         }

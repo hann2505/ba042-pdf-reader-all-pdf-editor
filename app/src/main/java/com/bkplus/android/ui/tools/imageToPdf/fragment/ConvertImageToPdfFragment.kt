@@ -13,7 +13,7 @@ import com.bkplus.android.ui.tools.imageToPdf.adapter.ConvertAdapter
 import com.bkplus.android.ui.tools.imageToPdf.viewmodel.ConvertViewModel
 import com.bkplus.android.ui.widget.FileNameBottomSheetDialog
 import com.bkplus.android.ui.widget.ProcessDialog
-import com.bkplus.android.ultis.convertPdfToImages
+import com.bkplus.android.ultis.convertPdfFromImages
 import com.bkplus.android.ultis.findNavControllerSafely
 import com.bkplus.android.ultis.gone
 import com.bkplus.android.ultis.helper.ItemGridTouchHelperCallback
@@ -97,7 +97,7 @@ class ConvertImageToPdfFragment : BaseFragment<FragmentConvertBinding, ConvertVi
 
         lifecycleScope.launch(Dispatchers.IO) {
             val outputFile = File(ctx.getExternalFilesDir(null), cleanName)
-            val resultUri = convertPdfToImages(ctx, uris, outputFile)
+            val resultUri = convertPdfFromImages(ctx, uris, outputFile)
             withContext(Dispatchers.Main) {
                 if (resultUri != null) {
                     sharedViewModel.clearListUriSelected()

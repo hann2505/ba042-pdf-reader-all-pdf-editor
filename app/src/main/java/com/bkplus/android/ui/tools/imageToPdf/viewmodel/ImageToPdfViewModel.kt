@@ -20,7 +20,7 @@ class ImageToPdfViewModel@Inject constructor(
 ) : BaseViewModel() {
 
     private val _listFolder : MutableStateFlow<LatestNewsFolderState> = MutableStateFlow(LatestNewsFolderState.Success(emptyList()))
-    val listAlbum : StateFlow<LatestNewsFolderState> = _listFolder
+    val listFolder : StateFlow<LatestNewsFolderState> = _listFolder
 
     private val _currentFolder = MutableLiveData<Folder>()
     val currentFolder: LiveData<Folder> = _currentFolder

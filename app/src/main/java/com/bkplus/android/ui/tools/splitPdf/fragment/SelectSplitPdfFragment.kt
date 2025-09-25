@@ -6,10 +6,9 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.bkplus.android.common.fragment.BaseFragment
-import com.bkplus.android.ui.splash.onboard.OnboardFragmentDirections
-import com.bkplus.android.ui.tools.splitPdf.adapter.SplitAdapter
+import com.bkplus.android.ui.tools.splitPdf.adapter.SelectPdfAdapter
 import com.bkplus.android.ui.tools.splitPdf.viewmodel.FileInfoState
-import com.bkplus.android.ui.tools.splitPdf.viewmodel.SplitPdfViewModel
+import com.bkplus.android.ui.tools.splitPdf.viewmodel.SelectPdfViewModel
 import com.bkplus.android.ultis.findNavControllerSafely
 import com.bkplus.android.ultis.gone
 import com.bkplus.android.ultis.setOnSingleClickListener
@@ -21,12 +20,12 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
-class SelectSplitPdfFragment : BaseFragment<FragmentSelectPdfBinding, SplitPdfViewModel>() {
-    override val viewModel: SplitPdfViewModel by viewModels()
+class SelectSplitPdfFragment : BaseFragment<FragmentSelectPdfBinding, SelectPdfViewModel>() {
+    override val viewModel: SelectPdfViewModel by viewModels()
     override val layoutId = R.layout.fragment_select_pdf
 
     private val adapter by lazy {
-        SplitAdapter()
+        SelectPdfAdapter()
     }
 
     override fun setupData() {

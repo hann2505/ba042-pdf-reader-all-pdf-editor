@@ -10,6 +10,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.navArgs
 import com.bkplus.android.SharedViewModel
 import com.bkplus.android.common.fragment.BaseFragment
+import com.bkplus.android.ui.tools.splitPdf.adapter.SplitFile
 import com.bkplus.android.ui.tools.splitPdf.adapter.SplitPageAdapter
 import com.bkplus.android.ui.tools.splitPdf.viewmodel.SelectPageViewModel
 import com.bkplus.android.ultis.findNavControllerSafely
@@ -58,7 +59,13 @@ class SelectSplitPageFragment : BaseFragment<FragmentSelectPageBinding, SelectPa
         super.setupListener()
         binding?.apply {
             btnContinue.setOnClickListener {
-
+                sharedViewModel.listSplitFile.add(
+                    SplitFile(
+                        "Split_${System.currentTimeMillis()}.pdf",
+                        sharedViewModel.listItemPageSelect
+                    )
+                )
+                findNavControllerSafely()?.navigate(R.id.splitPdfFragment)
             }
             imgBack.setOnClickListener {
                 sharedViewModel.listItemPageSelect.clear()

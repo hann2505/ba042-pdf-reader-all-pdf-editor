@@ -1,11 +1,10 @@
 package com.bkplus.android.ultis
 
 import android.net.Uri
-import android.os.Environment
 import androidx.fragment.app.FragmentManager
 import com.bkplus.android.ui.tools.SuccessFragment
+import com.bkplus.android.ui.tools.splitPdf.adapter.SuccessSplitFile
 import com.bkplus.android.ui.widget.FileNameBottomSheetDialog
-import java.io.File
 
 fun showFileNameDialog(
     fragmentManager: FragmentManager,
@@ -24,5 +23,14 @@ fun showSuccessDialog(
     SuccessFragment().apply {
         this.fileUri = fileUri
         this.cacheUri = cacheUri
+    }.show(fragmentManager, SuccessFragment::class.java.simpleName)
+}
+
+fun showSplitSuccessDialog(
+    fragmentManager: FragmentManager,
+    listFileUri: ArrayList<SuccessSplitFile>
+) {
+    SuccessFragment().apply {
+        this.listFile = listFileUri
     }.show(fragmentManager, SuccessFragment::class.java.simpleName)
 }

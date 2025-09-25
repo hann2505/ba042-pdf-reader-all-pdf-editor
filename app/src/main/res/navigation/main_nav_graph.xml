@@ -147,5 +147,14 @@
             app:popUpToInclusive="true" />
 
     </fragment>
+    <fragment
+        android:id="@+id/splitPdfFragment"
+        android:name="com.bkplus.android.ui.tools.splitPdf.fragment.SplitPdfFragment"
+        android:label="SplitPdfFragment"
+        tools:layout="@layout/fragment_merge_pdf">
+        <action
+            android:id="@+id/action_splitPdfFragment_self"
+            app:destination="@id/splitPdfFragment" />
+    </fragment>
 
 </navigation>

@@ -1,8 +1,11 @@
 package com.bkplus.android.ui.tools
 
 import android.net.Uri
+import android.util.Log
 import androidx.navigation.fragment.findNavController
 import com.bkplus.android.common.dialog.BaseFullScreenDialogFragment
+import com.bkplus.android.ui.tools.splitPdf.adapter.SuccessSplitFile
+import com.bkplus.android.ui.tools.splitPdf.adapter.SuccessSpitAdapter
 import com.bkplus.android.ultis.deleteMlKitCacheFile
 import com.bkplus.android.ultis.getFileName
 import com.bkplus.android.ultis.getFilePathFromUri
@@ -19,20 +22,33 @@ class SuccessFragment : BaseFullScreenDialogFragment<FragmentSuccessBinding>() {
     lateinit var fileUri: Uri
     lateinit var cacheUri: Uri
 
+    lateinit var listFile: List<SuccessSplitFile>
+
+    private val adapter by lazy { SuccessSpitAdapter() }
+
+
     override fun setupData() {
         super.setupData()
-        deleteMlKitCacheFile(cacheUri)
+        if (::cacheUri.isInitialized) {
+            deleteMlKitCacheFile(cacheUri)
+        }
     }
 
     override fun setupUI() {
         super.setupUI()
         binding.apply {
-            itemPdf.imgMore.gone()
+            itemPdf.imgDragHandle.gone()
             context?.let { ctx ->
-                itemPdf.tvFileName.text = getFileName(ctx, fileUri)
-                itemPdf.tvTimeAndSize.text = getFilePathFromUri(ctx, fileUri)
+                if (::listFile.isInitialized) {
+                    binding.isSplit = true
+                    setupAdapter()
+                } else {
+                    binding.isSplit = false
+                    itemPdf.tvFileName.text = getFileName(ctx, fileUri)
+                    itemPdf.tvTimeAndSize.text = getFilePathFromUri(ctx, fileUri)
+                    itemPdf.imgCheck.gone()
+                }
             }
-
         }
     }
 
@@ -47,22 +63,56 @@ class SuccessFragment : BaseFullScreenDialogFragment<FragmentSuccessBinding>() {
                 dismiss()
             }
             btnShare.setOnSingleClickListener {
-                if (::fileUri.isInitialized) {
+                if (::fileUri.isInitialized && ::cacheUri.isInitialized) {
                     context?.let { ctx ->
                         shareFile(ctx, fileUri)
+                    }
+                } else if (::listFile.isInitialized) {
+                    context?.let { ctx ->
+                        val sharedItem = listFile.find { it.isSelected }
+                        Log.d("---SuccessFragment", "setupAdapterListener: $sharedItem")
+                        sharedItem?.uri?.let { uri ->
+                            shareFile(ctx, uri)
+                        }
                     }
                 }
             }
             btnOpenFile.setOnSingleClickListener {
-                if (::fileUri.isInitialized) {
+                if (::fileUri.isInitialized && ::cacheUri.isInitialized) {
                     context?.let { ctx ->
                         openSavedFile(ctx, fileUri)
                     }
+                } else if (::listFile.isInitialized) {
+                    context?.let { ctx ->
+                        val openedItem = listFile.find { it.isSelected }
+                        Log.d("---SuccessFragment", "setupAdapterListener: $openedItem")
+                        openedItem?.uri?.let { uri ->
+                            openSavedFile(ctx, uri)
+                        }
+                    }
+                    setupAdapterListener()
                 }
             }
-
         }
+    }
 
+    private fun setupAdapter() {
+        binding.apply {
+            rcvSplitFiles.adapter = adapter
+        }
+        adapter.updateItems(listFile)
+    }
+
+    private fun setupAdapterListener() {
+        adapter.setOnItemClickListener { clickedItem ->
+            val newList = listFile.map { item ->
+                item.copy(isSelected = item == clickedItem)
+            }
+            Log.d("---SuccessFragment", "setupAdapterListener: $newList")
+            Log.d("---SuccessFragment", "setupAdapterListener: ${clickedItem.isSelected}")
+            adapter.updateItems(newList)
+            adapter.notifyDataSetChanged()
+        }
     }
 
 
