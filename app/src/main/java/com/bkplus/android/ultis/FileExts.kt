@@ -5,11 +5,17 @@ import android.content.ContentUris
 import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.Color
+import android.graphics.Paint
 import android.graphics.pdf.PdfDocument
+import android.graphics.pdf.PdfRenderer
 import android.media.MediaScannerConnection
 import android.net.Uri
 import android.os.Build
 import android.os.Environment
+import android.os.ParcelFileDescriptor
 import android.provider.MediaStore
 import android.provider.OpenableColumns
 import android.util.Log
@@ -17,6 +23,8 @@ import androidx.annotation.RequiresApi
 import com.lowagie.text.Document
 import com.lowagie.text.pdf.PdfCopy
 import com.lowagie.text.pdf.PdfReader
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import timber.log.Timber
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -191,40 +199,104 @@ fun getFilePathFromUri(context: Context, uri: Uri): String? {
     return null
 }
 
-fun createPdfFromImages(
+suspend fun convertPdfToImages(
     context: Context,
-    imageUris: List<Uri>,
+    imageUris: List<Uri>?,
     outputFile: File
-) : Uri? {
-    return try {
-        val pdfDocument = PdfDocument()
+): Uri? = withContext(Dispatchers.IO) {
+    val document = PdfDocument()
 
-        imageUris.forEachIndexed { index, uri ->
-            val bitmap = MediaStore.Images.Media.getBitmap(context.contentResolver, uri)
-            val pageInfo = PdfDocument.PageInfo.Builder(bitmap.width, bitmap.height, index + 1).create()
-            val page = pdfDocument.startPage(pageInfo)
+    return@withContext try {
+        val pageWidth = 595
+        val pageHeight = 842
+        if (imageUris == null) return@withContext null
+        for (uri in imageUris) {
+            val inputStream = context.contentResolver.openInputStream(uri) ?: continue
+            val originalBitmap = BitmapFactory.decodeStream(inputStream) ?: continue
+            inputStream.close()
+
+            val pageInfo = PdfDocument.PageInfo.Builder(pageWidth, pageHeight, 1).create()
+            val page = document.startPage(pageInfo)
 
             val canvas = page.canvas
-            canvas.drawBitmap(bitmap, 0f, 0f, null)
+            val paint = Paint().apply { color = Color.WHITE }
+            canvas.drawPaint(paint)
 
-            pdfDocument.finishPage(page)
-            bitmap.recycle()
+            val scale = minOf(
+                pageWidth.toFloat() / originalBitmap.width,
+                pageHeight.toFloat() / originalBitmap.height
+            )
+            val scaledWidth = (originalBitmap.width * scale).toInt()
+            val scaledHeight = (originalBitmap.height * scale).toInt()
+            val scaledBitmap = Bitmap.createScaledBitmap(originalBitmap, scaledWidth, scaledHeight, true)
+
+            val x = (pageWidth - scaledWidth) / 2
+            val y = (pageHeight - scaledHeight) / 2
+            canvas.drawBitmap(scaledBitmap, x.toFloat(), y.toFloat(), null)
+
+            document.finishPage(page)
+
+            if (scaledBitmap != originalBitmap) scaledBitmap.recycle()
+            originalBitmap.recycle()
         }
-
         FileOutputStream(outputFile).use { outputStream ->
-            pdfDocument.writeTo(outputStream)
+            document.writeTo(outputStream)
         }
-        pdfDocument.close()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             savePdfToDocuments(context, outputFile.nameWithoutExtension, outputFile.readBytes())
         } else {
             savePdfLegacy(context, outputFile.nameWithoutExtension, outputFile.readBytes())
         }
+
     } catch (e: Exception) {
         e.printStackTrace()
         null
+    } finally {
+        document.close()
     }
 }
+
+// Convert PdfDocument to ByteArray
+private fun documentToBytes(document: PdfDocument): ByteArray {
+    val outputStream = ByteArrayOutputStream()
+    document.writeTo(outputStream)
+    return outputStream.toByteArray()
+}
+
+//fun createPdfFromImages(
+//    context: Context,
+//    imageUris: List<Uri>,
+//    outputFile: File
+//) : Uri? {
+//    return try {
+//        val pdfDocument = PdfDocument()
+//
+//        imageUris.forEachIndexed { index, uri ->
+//            val bitmap = MediaStore.Images.Media.getBitmap(context.contentResolver, uri)
+//            val pageInfo = PdfDocument.PageInfo.Builder(bitmap.width, bitmap.height, index + 1).create()
+//            val page = pdfDocument.startPage(pageInfo)
+//
+//            val canvas = page.canvas
+//            canvas.drawBitmap(bitmap, 0f, 0f, null)
+//
+//            pdfDocument.finishPage(page)
+//            bitmap.recycle()
+//        }
+//
+//        FileOutputStream(outputFile).use { outputStream ->
+//            pdfDocument.writeTo(outputStream)
+//        }
+//        pdfDocument.close()
+//        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+//            savePdfToDocuments(context, outputFile.nameWithoutExtension, outputFile.readBytes())
+//        } else {
+//            savePdfLegacy(context, outputFile.nameWithoutExtension, outputFile.readBytes())
+//        }
+//    } catch (e: Exception) {
+//        e.printStackTrace()
+//        null
+//    }
+//}
 
 @RequiresApi(Build.VERSION_CODES.Q)
 private fun savePdfToDocuments(context: Context, fileName: String, pdfBytes: ByteArray): Uri? {
@@ -308,6 +380,36 @@ private fun savePdfLegacy(context: Context, fileName: String, pdfBytes: ByteArra
         e.printStackTrace()
         null
     }
+}
+
+suspend fun convertPdfToBitmaps(pdfFile: File): List<Bitmap> = withContext(Dispatchers.IO) {
+
+    val bitmaps = mutableListOf<Bitmap>()
+    try {
+        val fileDescriptor = ParcelFileDescriptor.open(pdfFile, ParcelFileDescriptor.MODE_READ_ONLY)
+        val pdfRenderer = PdfRenderer(fileDescriptor)
+        try {
+            for (i in 0 until pdfRenderer.pageCount) {
+                val page = pdfRenderer.openPage(i)
+                val width = page.width * 2
+                val height = page.height * 2
+                val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+                page.render(bitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+                bitmaps.add(bitmap)
+                page.close()
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+            return@withContext emptyList()
+        } finally {
+            pdfRenderer.close()
+            fileDescriptor.close()
+        }
+    } catch (e: Exception) {
+        e.printStackTrace()
+        return@withContext emptyList()
+    }
+    return@withContext bitmaps
 }
 
 

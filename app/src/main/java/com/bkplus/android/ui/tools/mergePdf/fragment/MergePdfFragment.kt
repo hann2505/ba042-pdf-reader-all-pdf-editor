@@ -1,4 +1,4 @@
-package com.bkplus.android.ui.tools.mergePdf
+package com.bkplus.android.ui.tools.mergePdf.fragment
 
 import android.net.Uri
 import android.util.Log

@@ -1,4 +1,4 @@
-package com.bkplus.android.ui.tools.mergePdf
+package com.bkplus.android.ui.tools.mergePdf.fragment
 
 import android.util.Log
 import androidx.fragment.app.activityViewModels

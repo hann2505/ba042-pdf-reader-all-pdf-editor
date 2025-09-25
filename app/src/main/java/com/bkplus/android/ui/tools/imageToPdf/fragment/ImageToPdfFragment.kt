@@ -1,4 +1,4 @@
-package com.bkplus.android.ui.tools.imageToPdf
+package com.bkplus.android.ui.tools.imageToPdf.fragment
 
 import android.net.Uri
 import androidx.fragment.app.activityViewModels

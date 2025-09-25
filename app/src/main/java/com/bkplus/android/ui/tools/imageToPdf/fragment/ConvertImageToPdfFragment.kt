@@ -1,4 +1,4 @@
-package com.bkplus.android.ui.tools.imageToPdf
+package com.bkplus.android.ui.tools.imageToPdf.fragment
 
 import android.net.Uri
 import android.util.Log
@@ -13,7 +13,7 @@ import com.bkplus.android.ui.tools.imageToPdf.adapter.ConvertAdapter
 import com.bkplus.android.ui.tools.imageToPdf.viewmodel.ConvertViewModel
 import com.bkplus.android.ui.widget.FileNameBottomSheetDialog
 import com.bkplus.android.ui.widget.ProcessDialog
-import com.bkplus.android.ultis.createPdfFromImages
+import com.bkplus.android.ultis.convertPdfToImages
 import com.bkplus.android.ultis.findNavControllerSafely
 import com.bkplus.android.ultis.gone
 import com.bkplus.android.ultis.helper.ItemGridTouchHelperCallback
@@ -28,6 +28,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
+import kotlin.collections.plus
 
 @AndroidEntryPoint
 class ConvertImageToPdfFragment : BaseFragment<FragmentConvertBinding, ConvertViewModel>() {
@@ -96,7 +97,7 @@ class ConvertImageToPdfFragment : BaseFragment<FragmentConvertBinding, ConvertVi
 
         lifecycleScope.launch(Dispatchers.IO) {
             val outputFile = File(ctx.getExternalFilesDir(null), cleanName)
-            val resultUri = createPdfFromImages(ctx, uris, outputFile)
+            val resultUri = convertPdfToImages(ctx, uris, outputFile)
             withContext(Dispatchers.Main) {
                 if (resultUri != null) {
                     sharedViewModel.clearListUriSelected()
