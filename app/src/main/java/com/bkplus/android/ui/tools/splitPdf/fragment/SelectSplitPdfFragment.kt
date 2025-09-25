@@ -5,6 +5,7 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
 import com.bkplus.android.common.fragment.BaseFragment
 import com.bkplus.android.ui.tools.splitPdf.adapter.SelectPdfAdapter
 import com.bkplus.android.ui.tools.splitPdf.viewmodel.FileInfoState
@@ -35,10 +36,6 @@ class SelectSplitPdfFragment : BaseFragment<FragmentSelectPdfBinding, SelectPdfV
 
     override fun setupUI() {
         super.setupUI()
-        binding?.apply {
-            tvDeselect.gone()
-            layoutListItemBottom.gone()
-        }
         setupAdapter()
         observeData()
     }
@@ -46,9 +43,6 @@ class SelectSplitPdfFragment : BaseFragment<FragmentSelectPdfBinding, SelectPdfV
     override fun setupListener() {
         super.setupListener()
         binding?.apply {
-            btnContinue.setOnSingleClickListener {
-                findNavControllerSafely()?.navigate(R.id.selectSplitPageFragment)
-            }
             imgBack.setOnSingleClickListener {
                 findNavControllerSafely()?.popBackStack()
             }

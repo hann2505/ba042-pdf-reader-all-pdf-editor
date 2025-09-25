@@ -1,6 +1,7 @@
 package com.bkplus.android.ui.tools.splitPdf.adapter
 
 import android.net.Uri
+import android.util.Log
 import com.ads.bkplus_ads.common.BaseRecyclerViewAdapter
 import com.bkplus.android.ultis.getFilePathFromUri
 import com.bkplus.android.ultis.gone
@@ -30,6 +31,7 @@ class SuccessSpitAdapter : BaseRecyclerViewAdapter<SuccessSplitFile, ItemPdf2Bin
         }
 
         holder.binding.root.setOnSingleClickListener {
+            Log.d("---SuccessSplitAdapter", "Click on Adapter")
             _onItemClickListener?.invoke(currentItem)
         }
     }

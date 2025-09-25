@@ -90,9 +90,9 @@ class SuccessFragment : BaseFullScreenDialogFragment<FragmentSuccessBinding>() {
                             openSavedFile(ctx, uri)
                         }
                     }
-                    setupAdapterListener()
                 }
             }
+            setupAdapterListener()
         }
     }
 
@@ -104,15 +104,24 @@ class SuccessFragment : BaseFullScreenDialogFragment<FragmentSuccessBinding>() {
     }
 
     private fun setupAdapterListener() {
+        if (!(::listFile.isInitialized)) return
         adapter.setOnItemClickListener { clickedItem ->
+            if (listFile.find {
+                it.isSelected
+            } == clickedItem) return@setOnItemClickListener
+
             val newList = listFile.map { item ->
                 item.copy(isSelected = item == clickedItem)
             }
-            Log.d("---SuccessFragment", "setupAdapterListener: $newList")
-            Log.d("---SuccessFragment", "setupAdapterListener: ${clickedItem.isSelected}")
             adapter.updateItems(newList)
+            listFile = newList
             adapter.notifyDataSetChanged()
+
+            val selectedItem = newList.find { it.isSelected }
+            Log.d("---SuccessFragment", "setupAdapterListener: $newList")
+            Log.d("---SuccessFragment", "Selected: $selectedItem")
         }
+
     }
 
 

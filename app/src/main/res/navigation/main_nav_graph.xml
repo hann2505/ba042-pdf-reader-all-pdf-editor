@@ -139,22 +139,15 @@
         android:name="com.bkplus.android.ui.tools.splitPdf.fragment.SelectSplitPdfFragment"
         android:label="SelectSplitPdfFragment"
         tools:layout="@layout/fragment_select_pdf">
-
         <action
             android:id="@+id/action_selectSplitPdfFragment_to_selectSplitPageFragment"
-            app:destination="@id/selectSplitPageFragment"
-            app:popUpTo="@id/selectSplitPdfFragment"
-            app:popUpToInclusive="true" />
-
+            app:destination="@id/selectSplitPageFragment" />
     </fragment>
     <fragment
         android:id="@+id/splitPdfFragment"
         android:name="com.bkplus.android.ui.tools.splitPdf.fragment.SplitPdfFragment"
         android:label="SplitPdfFragment"
-        tools:layout="@layout/fragment_merge_pdf">
-        <action
-            android:id="@+id/action_splitPdfFragment_self"
-            app:destination="@id/splitPdfFragment" />
-    </fragment>
+        tools:layout="@layout/fragment_merge_pdf"/>
+
 
 </navigation>

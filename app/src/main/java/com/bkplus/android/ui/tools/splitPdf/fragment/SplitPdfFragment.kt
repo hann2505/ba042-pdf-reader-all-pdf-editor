@@ -53,7 +53,7 @@ class SplitPdfFragment : BaseFragment<FragmentMergePdfBinding, SplitPdfViewModel
         super.setupListener()
         binding?.apply {
             tvAdd.setOnSingleClickListener {
-                sharedViewModel.listItemPageSelect.clear()
+//                sharedViewModel.listItemPageSelect.clear()
                 findNavControllerSafely()?.popBackStack()
             }
             imgBack.setOnSingleClickListener {
@@ -99,6 +99,7 @@ class SplitPdfFragment : BaseFragment<FragmentMergePdfBinding, SplitPdfViewModel
         lifecycleScope.launch(Dispatchers.IO) {
             for (item in sharedViewModel.listSplitFile) {
                 val listBitmap = item.listSplitPage.map { it.bitmap }
+                Log.d("---SplitPdfFragment", "splitPdf: $listBitmap")
                 val targetUri = saveBitmapsAsPdf(ctx, listBitmap, item.name)
                 targetUri?.let {
                     listUri.add(SuccessSplitFile(
