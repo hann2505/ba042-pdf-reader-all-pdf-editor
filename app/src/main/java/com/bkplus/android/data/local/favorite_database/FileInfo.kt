@@ -9,7 +9,7 @@ import kotlin.hashCode
 @Parcelize
 data class FileInfo(
     val name: String,
-    val storagePath: String,
+    var storagePath: String,
     val lastModified: Long,
     val fileSize: Long,
     val size: String,

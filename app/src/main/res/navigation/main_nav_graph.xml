@@ -2,8 +2,8 @@
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    app:startDestination="@id/homeFragment"
-    android:id="@+id/main_nav_graph">
+    android:id="@+id/main_nav_graph"
+    app:startDestination="@id/homeFragment">
 
     <fragment
         android:id="@+id/splashFragment"
@@ -12,18 +12,17 @@
         tools:layout="@layout/fragment_splash" />
 
     <fragment
-        tools:layout="@layout/fragment_setting"
-        android:name="com.bkplus.android.ui.setting.SettingFragment"
         android:id="@+id/settingFragment"
-        android:label="settingFragment" />
+        android:name="com.bkplus.android.ui.setting.SettingFragment"
+        android:label="settingFragment"
+        tools:layout="@layout/fragment_setting" />
 
     <fragment
         android:id="@+id/homeFragment"
         android:name="com.bkplus.android.ui.main.home.HomeFragment"
         android:label="homeFragment"
         tools:layout="@layout/fragment_home">
-        <deepLink
-            app:uri="app://home"/>
+        <deepLink app:uri="app://home" />
     </fragment>
 
     <fragment
@@ -74,7 +73,7 @@
         android:id="@+id/onboardFragment"
         android:name="com.bkplus.android.ui.splash.onboard.OnboardFragment"
         android:label="OnboardFragment"
-        tools:layout="@layout/fragment_onboard" >
+        tools:layout="@layout/fragment_onboard">
         <action
             android:id="@+id/action_onboardFragment_to_welcomeFragment"
             app:destination="@id/welcomeFragment"
@@ -97,7 +96,23 @@
         android:id="@+id/toolsFragment"
         android:name="com.bkplus.android.ui.tools.ToolsNavFragment"
         android:label="ToolsFragment"
-        tools:layout="@layout/fragment_tools"/>
+        tools:layout="@layout/fragment_tools" />
+    <fragment
+        android:id="@+id/readerViewPdfFragment"
+        android:name="com.bkplus.android.ui.main.home.readpdf.ReaderViewPdf"
+        android:label="ReaderViewPdfFragment"
+        tools:layout="@layout/fragment_reader_view_pdf">
+        <argument
+            android:name="password"
+            android:defaultValue=""
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="fileInfo"
+            app:argType="com.bkplus.android.data.local.favorite_database.FileInfo"
+            app:nullable="false" />
+
+    </fragment>
 
     <fragment
         android:id="@+id/imageToPdfFragment"

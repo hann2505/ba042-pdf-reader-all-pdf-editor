@@ -170,4 +170,14 @@
     <string name="more_page">More Page</string>
     <string name="split_file">Split (%d File)</string>
 
+    <string name="unfavorite_">Unfavorite ?</string>
+    <string name="are_you_sure_you_want_to_unfavourite_item">Are you sure you want to unfavourite item?</string>
+    <string name="rename_file">Rename File</string>
+    <string name="reader">Reader</string>
+    <string name="eye_protect">Eye Protect</string>
+    <string name="fullscreen">Fullscreen</string>
+    <string name="file_info">File Info</string>
+    <string name="storage_path">Storage Path</string>
+    <string name="last_modified">Last Modified</string>
+    <string name="file_size">File Size</string>
 </resources>

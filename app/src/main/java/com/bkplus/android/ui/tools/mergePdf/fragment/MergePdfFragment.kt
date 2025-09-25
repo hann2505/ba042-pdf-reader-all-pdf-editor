@@ -11,8 +11,8 @@ import com.bkplus.android.common.fragment.BaseFragment
 import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.bkplus.android.ui.tools.mergePdf.adapter.MergePdfAdapter
 import com.bkplus.android.ui.tools.mergePdf.viewmodel.MergePdfViewModel
-import com.bkplus.android.ui.widget.FileNameBottomSheetDialog
 import com.bkplus.android.ui.widget.ProcessDialog
+import com.bkplus.android.ui.widget.dialog.FileNameBottomSheetDialog
 import com.bkplus.android.ultis.findNavControllerSafely
 import com.bkplus.android.ultis.helper.ItemGridTouchHelperCallback
 import com.bkplus.android.ultis.mergePdfsToBytes
@@ -62,7 +62,6 @@ class MergePdfFragment : BaseFragment<FragmentMergePdfBinding, MergePdfViewModel
                         }
 
                         override fun onCancel() {
-                            TODO("Not yet implemented")
                         }
 
                     }

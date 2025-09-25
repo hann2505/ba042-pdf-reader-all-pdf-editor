@@ -1,7 +1,11 @@
 package com.bkplus.android.ui.main.home
 
+import android.util.Log
 import android.view.View
+import androidx.core.content.FileProvider
+import androidx.core.os.bundleOf
 import androidx.fragment.app.viewModels
+import androidx.navigation.fragment.findNavController
 import com.bkplus.android.common.fragment.BaseFragment
 import com.bkplus.base.R
 import com.bkplus.base.databinding.FragmentHomeNavBinding
@@ -12,9 +16,12 @@ import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.bkplus.android.ui.main.favorite.FavoriteViewModel
 import com.bkplus.android.ui.widget.bottomdialog.BottomMore
+import com.bkplus.android.ultis.Constants
 import com.bkplus.android.ultis.checkPermission
 import com.bkplus.android.ultis.gone
+import com.bkplus.android.ultis.shareFile
 import com.bkplus.android.ultis.visible
+import java.io.File
 
 @AndroidEntryPoint
 class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() {
@@ -25,7 +32,6 @@ class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() 
     override val viewModel: ReaderViewModel by viewModels()
     private val adapter by lazy { ReaderAdapter() }
     private val favouriteViewModel: FavoriteViewModel by viewModels()
-
 
 
     override fun setupUI() {
@@ -40,27 +46,53 @@ class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() 
             adapter.setonClickListener(object : ReaderAdapter.EventClickReader {
                 override fun onClickItem(fileInfo: FileInfo) {
                     if (!fileInfo.isEncrypted) {
-
+                        findNavController().navigate(
+                            R.id.readerViewPdfFragment,
+                            bundleOf(
+                                Constants.PASSWORD to "",
+                                Constants.FILE_INFO to fileInfo
+                            )
+                        )
                     } else {
                         showBottomSheetPassword(fileInfo)
                     }
                 }
+
                 override fun onClickMore(view: View, item: FileInfo) {
                     BottomMore.newInstance(item).apply {
                         clickBottomListener = object : BottomMore.ClickBottomListener {
-                            override fun onFavoriteChanged(fileInfo: FileInfo, isFavorite: Boolean) {
+                            override fun onFavoriteChanged(
+                                fileInfo: FileInfo,
+                                isFavorite: Boolean
+                            ) {
                                 adapter.updateFavorite(fileInfo, isFavorite)
+                            }
+
+                            override fun onClickDelete(path: String) {
+                                adapter.deleteItem(path)
+                            }
+
+                            override fun onShareFile(path: String) {
+                                context?.let { ctx ->
+                                    val file = File(path)
+                                    val uri = FileProvider.getUriForFile(ctx, "${ctx.packageName}.fileprovider", file)
+                                    shareFile(ctx, uri)
+                                }
+                            }
+
+                            override fun onRename(fileInfo: FileInfo, newName: String) {
+                                adapter.updateName(fileInfo, newName)
                             }
                         }
                     }.show(childFragmentManager)
                 }
 
                 override fun onClickFavorite(fileInfo: FileInfo, isFavorite: Boolean) {
-                   if (isFavorite) {
-                       favouriteViewModel.addFavourite(fileInfo.toEntity())
-                   } else {
-                       favouriteViewModel.removeFavourite(fileInfo.toEntity())
-                   }
+                    if (isFavorite) {
+                        favouriteViewModel.addFavourite(fileInfo.toEntity())
+                    } else {
+                        favouriteViewModel.removeFavourite(fileInfo.toEntity())
+                    }
                 }
             })
             rcvItem.adapter = adapter

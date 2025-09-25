@@ -8,6 +8,7 @@ import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.bkplus.android.ui.widget.bottomdialog.BottomEnterPassword
 import com.bkplus.android.ultis.Constants
 import com.bkplus.android.ultis.isPdfPasswordCorrect
+import com.bkplus.base.R
 
 abstract class BaseFragment<DB : ViewDataBinding, VM : BaseViewModel> :
     BaseFragmentNotRequireVM<DB>() {
@@ -28,13 +29,13 @@ abstract class BaseFragment<DB : ViewDataBinding, VM : BaseViewModel> :
                 val isCheckPassword = isPdfPasswordCorrect(file.storagePath, password)
                 if(isCheckPassword){
                     toast("Password is correct")
-//                    findNavController().navigate(
-//                        R.id.readerViewPdfFragment,
-//                        bundleOf(
-//                            Constants.PASSWORD to password,
-//                            Constants.FILE_INFO to file
-//                        )
-//                    )
+                    findNavController().navigate(
+                        R.id.readerViewPdfFragment,
+                        bundleOf(
+                            Constants.PASSWORD to password,
+                            Constants.FILE_INFO to file
+                        )
+                    )
                 }else{
                     toast("Password is incorrect, please try again")
 //                    hideKeyboard()

@@ -15,6 +15,7 @@ import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.shareFile
 import com.bkplus.base.R
 import com.bkplus.base.databinding.FragmentSuccessBinding
+import java.io.File
 
 class SuccessFragment : BaseFullScreenDialogFragment<FragmentSuccessBinding>() {
     override val layoutId = R.layout.fragment_success

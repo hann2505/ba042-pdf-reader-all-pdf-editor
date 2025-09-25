@@ -12,7 +12,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.net.toFile
 import androidx.core.net.toUri
 import com.bkplus.android.common.fragment.BaseFragmentNotRequireVM
-import com.bkplus.android.ui.widget.FileNameBottomSheetDialog
+import com.bkplus.android.ui.widget.dialog.FileNameBottomSheetDialog
 import com.bkplus.android.ultis.findNavControllerSafely
 import com.bkplus.android.ultis.getUniqueFile
 import com.bkplus.android.ultis.setOnSingleClickListener

@@ -1,4 +1,4 @@
-package com.bkplus.android.ui.widget
+package com.bkplus.android.ui.widget.dialog
 
 import android.text.Editable
 import android.text.TextWatcher
@@ -12,28 +12,40 @@ import com.bkplus.base.databinding.DialogFileNameBinding
 class FileNameBottomSheetDialog : BaseBottomSheetDialog<DialogFileNameBinding>(), TextWatcher {
     override val layoutId: Int
         get() = R.layout.dialog_file_name
+    private var title: String = ""
+    private var currentName: String = ""
+    companion object {
+        fun newInstance(title: String, currentName: String): FileNameBottomSheetDialog {
+            val fragment = FileNameBottomSheetDialog()
+            fragment.title = title
+            fragment.currentName = currentName
+            return fragment
+        }
+    }
 
     private var listener: FileNameListener? = null
 
     override fun setupUI() {
         super.setupUI()
         binding.edtName.addTextChangedListener(this)
+        binding.tvTitle.text = title
+        binding.edtName.setText(currentName)
         binding.edtName.setText("PDF reader_${System.currentTimeMillis()}.pdf")
     }
 
     override fun setupListener() {
         super.setupListener()
         binding.apply {
-            btnSave.setOnSingleClickListener {
+            btnSave.setOnClickListener {
                 listener?.onSaved(edtName.text.toString())
                 dismiss()
             }
-            btnCancel.setOnSingleClickListener {
+            btnCancel.setOnClickListener {
                 listener?.onCancel()
                 dismiss()
             }
-            btnDelete.setOnSingleClickListener {
-
+            btnClearText.setOnClickListener {
+                edtName.text.clear()
             }
         }
     }
@@ -57,14 +69,14 @@ class FileNameBottomSheetDialog : BaseBottomSheetDialog<DialogFileNameBinding>()
                     isEnabled = true
                     alpha = 1f
                 }
-                btnCancel.visible()
+                btnClearText.visible()
 
             } else {
                 btnSave.apply {
                     isEnabled = false
                     alpha = 0.5f
                 }
-                btnCancel.gone()
+                btnClearText.gone()
             }
         }    }
 

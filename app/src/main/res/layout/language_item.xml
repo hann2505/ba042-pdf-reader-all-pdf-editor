@@ -8,8 +8,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="12dp"
-        android:background="@drawable/bg_radius_12"
-        android:backgroundTint="@color/white"
+        android:background="@drawable/bg_unselected_language"
         android:padding="16dp">
 
         <androidx.appcompat.widget.AppCompatImageView

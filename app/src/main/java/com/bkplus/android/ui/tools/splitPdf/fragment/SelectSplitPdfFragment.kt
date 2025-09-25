@@ -36,6 +36,9 @@ class SelectSplitPdfFragment : BaseFragment<FragmentSelectPdfBinding, SelectPdfV
 
     override fun setupUI() {
         super.setupUI()
+        binding?.apply {
+            tvDeselect.gone()
+        }
         setupAdapter()
         observeData()
     }

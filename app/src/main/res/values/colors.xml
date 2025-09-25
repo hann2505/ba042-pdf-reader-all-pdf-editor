@@ -88,6 +88,8 @@
     <color name="secondarySuccessP">#E2FCE3</color>
     <color name="secondaryWarningC">#FFB800</color>
     <color name="secondaryWarningP">#FFF8E0</color>
+    <color name="protectEyeColor">#0DFFC800</color>
+
 
     <!-- dark-->
     <color name="dark3">#252E39</color>

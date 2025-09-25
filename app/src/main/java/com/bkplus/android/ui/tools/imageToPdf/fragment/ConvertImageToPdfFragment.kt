@@ -11,8 +11,8 @@ import com.bkplus.android.SharedViewModel
 import com.bkplus.android.common.fragment.BaseFragment
 import com.bkplus.android.ui.tools.imageToPdf.adapter.ConvertAdapter
 import com.bkplus.android.ui.tools.imageToPdf.viewmodel.ConvertViewModel
-import com.bkplus.android.ui.widget.FileNameBottomSheetDialog
 import com.bkplus.android.ui.widget.ProcessDialog
+import com.bkplus.android.ui.widget.dialog.FileNameBottomSheetDialog
 import com.bkplus.android.ultis.convertPdfFromImages
 import com.bkplus.android.ultis.findNavControllerSafely
 import com.bkplus.android.ultis.gone
