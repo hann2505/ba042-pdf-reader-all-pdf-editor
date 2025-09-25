@@ -101,7 +101,7 @@ class MergePdfFragment : BaseFragment<FragmentMergePdfBinding, MergePdfViewModel
     private fun listenToAdapter() {
         binding?.apply {
             this.isEmpty = sharedViewModel.listFileSelected.isEmpty
-            this.btnMerge.text = getString(R.string.convert_page, sharedViewModel.listFileSelected.size)
+            this.btnMerge.text = getString(R.string.merge_file, sharedViewModel.listFileSelected.size)
         }
     }
 
