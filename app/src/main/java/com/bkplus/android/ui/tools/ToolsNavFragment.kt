@@ -37,6 +37,8 @@ class ToolsNavFragment : BaseFragmentNotRequireVM<FragmentToolsBinding>() {
                 scanningResult?.pdf?.let { pdf ->
                     Log.d("---MLKit", "PDF saved at: ${pdf.uri}")
                     showFileNameDialog(
+                        title = getString(R.string.file_name),
+                        currentName = "PDF reader_${System.currentTimeMillis()}.pdf",
                         childFragmentManager,
                         object : FileNameBottomSheetDialog.FileNameListener {
                             override fun onSaved(fileName: String) {

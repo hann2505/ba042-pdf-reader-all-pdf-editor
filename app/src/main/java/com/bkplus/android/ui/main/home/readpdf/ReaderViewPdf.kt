@@ -60,9 +60,6 @@ class ReaderViewPdf : BaseFragment<FragmentReaderViewPdfBinding, ReaderViewModel
                         override fun onClickEyeProtect(isEyeProtect: Boolean) {
                             protectEyeColorView.isVisible = isEyeProtect
                         }
-
-                        override fun onClickFileInfo(fileInfo: FileInfo) {
-                        }
                     }
                     updateSwitchEyeProtected = { protectEyeColorView.isVisible }
                     updateSwitchFullScreen = { isFullScreen == true }

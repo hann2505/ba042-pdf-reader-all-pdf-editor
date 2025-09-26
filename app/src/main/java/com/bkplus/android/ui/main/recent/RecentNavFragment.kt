@@ -1,6 +1,7 @@
 package com.bkplus.android.ui.main.recent
 
 import android.view.View
+import androidx.core.content.FileProvider
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -17,10 +18,12 @@ import com.bkplus.android.ui.widget.bottomdialog.BottomMore
 import com.bkplus.android.ultis.Constants
 import com.bkplus.android.ultis.checkPermission
 import com.bkplus.android.ultis.gone
+import com.bkplus.android.ultis.shareFile
 import com.bkplus.android.ultis.visible
 import com.bkplus.base.R
 import com.bkplus.base.databinding.FragmentRecentNavBinding
 import dagger.hilt.android.AndroidEntryPoint
+import java.io.File
 
 @AndroidEntryPoint
 class RecentNavFragment : BaseFragment<FragmentRecentNavBinding, ReaderViewModel>() {
@@ -80,7 +83,11 @@ class RecentNavFragment : BaseFragment<FragmentRecentNavBinding, ReaderViewModel
                             }
 
                             override fun onShareFile(path: String) {
-
+                                context?.let { ctx ->
+                                    val file = File(path)
+                                    val uri = FileProvider.getUriForFile(ctx, "${ctx.packageName}.fileprovider", file)
+                                    shareFile(ctx, uri)
+                                }
                             }
                             override fun onRename(fileInfo: FileInfo, newName: String) {
                                 adapter.updateName(fileInfo, newName)

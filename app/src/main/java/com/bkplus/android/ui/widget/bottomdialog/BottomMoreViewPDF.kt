@@ -84,6 +84,5 @@ class BottomMoreViewPDF : BaseBottomSheetDialog<BottomMoreViewPdfBinding>() {
 
         fun onClickFullScreen(isFullScreen: Boolean)
         fun onClickEyeProtect(isEyeProtect: Boolean)
-        fun onClickFileInfo(fileInfo: FileInfo)
     }
 }

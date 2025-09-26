@@ -69,6 +69,8 @@ class ConvertImageToPdfFragment : BaseFragment<FragmentConvertBinding, ConvertVi
             }
             btnCovert.setOnSingleClickListener {
                 showFileNameDialog(
+                    title = getString(R.string.file_name),
+                    currentName = "PDF reader_${System.currentTimeMillis()}.pdf",
                     childFragmentManager,
                     object : FileNameBottomSheetDialog.FileNameListener {
                         override fun onSaved(fileName: String) {
