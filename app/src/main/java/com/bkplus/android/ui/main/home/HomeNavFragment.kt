@@ -6,6 +6,7 @@ import androidx.core.content.FileProvider
 import androidx.core.os.bundleOf
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.bkplus.android.common.fragment.BaseFragment
 import com.bkplus.base.R
 import com.bkplus.base.databinding.FragmentHomeNavBinding
@@ -97,7 +98,7 @@ class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() 
             })
             rcvItem.adapter = adapter
         }
-        fetchData()
+//        fetchData()
     }
 
     override fun setupListener() {
@@ -110,6 +111,12 @@ class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() 
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        (binding?.rcvItem?.layoutManager as? LinearLayoutManager)?.scrollToPositionWithOffset(0, 0)
+        fetchData()
+    }
+
     private fun fetchData() {
         if (!checkPermission(requireContext())) {
             binding?.layoutNoFilePermission?.root?.visible()
@@ -119,6 +126,7 @@ class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() 
         viewModel.fetchPDFFiles().observe(viewLifecycleOwner) { list ->
             if (list.isNullOrEmpty()) {
                 binding?.layoutNoFiles?.root?.visible()
+                binding?.layoutNoFiles?.tvDescrip?.text = getString(R.string.no_file_yet)
                 binding?.layoutNoFilePermission?.root?.gone()
                 binding?.rcvItem?.gone()
             } else {

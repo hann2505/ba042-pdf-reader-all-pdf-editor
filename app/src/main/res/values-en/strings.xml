@@ -1,5 +1,16 @@
 <resources>
     <string name="back_pressed_finish">Please press back again to quit</string>
+
+
+    <string name="setting_en_uk">English (UK)</string>
+    <string name="setting_en_us">English (US)</string>
+    <string name="setting_en_india">English (Indian)</string>
+    <string name="setting_pt_brazilian">Brazilian</string>
+    <string name="setting_pt_european">European</string>
+    <string name="setting_pt_african">African</string>
+    <string name="setting_spain_castilian">Castilian</string>
+    <string name="setting_spain_mexican">Mexican</string>
+    <string name="setting_spain_rioplatense">Rioplatense</string>
     <string name="setting_language">Languages</string>
     <string name="setting_policy">Privacy Policy</string>
     <string name="setting_en">English</string>
@@ -7,35 +18,46 @@
     <string name="setting_it">Italian</string>
     <string name="setting_spain">Spanish</string>
     <string name="setting_hindi">Hindi</string>
-    <string name="setting_china">China</string> <!-- China -->
-    <string name="setting_russian">Russian</string> <!-- Russian -->
-    <string name="setting_bengal">Bengal</string> <!-- Bengal -->
-    <string name="setting_japan">Japan</string> <!-- Japan -->
-    <string name="setting_marathi">Marathi</string> <!-- Marathi -->
-    <string name="setting_telugu">Telugu</string> <!-- Telugu -->
-    <string name="setting_turkish">Turkish</string> <!-- Turkish -->
-    <string name="setting_tamil">Tamil</string> <!-- Tamil -->
-    <string name="setting_korea">Korea</string> <!-- Korea -->
-    <string name="setting_italian">Italian</string> <!-- Italian -->
-    <string name="setting_thailand">Thailand</string> <!-- Thailand -->
+    <string name="setting_china">China</string>
+    <string name="setting_russian">Russian</string>
+    <string name="setting_bengal">Bengal</string>
+    <string name="setting_japan">Japan</string>
+    <string name="setting_marathi">Marathi</string>
+    <string name="setting_telugu">Telugu</string>
+    <string name="setting_turkish">Turkish</string>
+    <string name="setting_tamil">Tamil</string>
+    <string name="setting_korea">Korea</string>
+    <string name="setting_italian">Italian</string>
+    <string name="setting_thailand">Thailand</string>
     <string name="setting_pt">Portuguese</string>
     <string name="setting_de">German</string>
     <string name="setting_fr">French</string>
+    <string name="setting_in">Indonesia</string>
+    <string name="setting_th">Thai</string>
+    <string name="setting_ms">Malaysia</string>
+    <string name="setting_ar">Arabic</string>
+    <string name="setting_zh_tw">Taiwanese</string>
+    <string name="setting_my">Myanmar</string>
+    <string name="setting_tr">Turkish</string>
+    <string name="setting_ur">Pakistan</string>
     <string name="view">View</string>
-
-    <!-- Setting-->
     <string name="your_friend">\"Your friend \"</string>
     <string name="visit_app">\" wants you to check out our app!. Visit us at: \"</string>
     <string name="choose_way_share">Choose a way to share:</string>
+    <string name="rate_app">Rate app</string>
+    <string name="share_us">Share Us</string>
+    <string name="privacy_policy">Privacy Policy</string>
+    <string name="term_of_users">Term of Users</string>
+    <string name="version_app">Version App</string>
+    <string name="language">Language</string>
+    <string name="uninstall">Uninstall</string>
 
-    <!-- App-->
-    <string name="top_trending">Top Trending</string>
-    <string name="view_all">View All</string>
-    <string name="latest">Latest</string>
-    <string name="_4k_wallpaper">4K Wallpaper</string>
-    <string name="the_action_may_contain_advertising">The action may contain advertising</string>
+
     <string name="no_internet">Your internet connection is not working. Please check your network and try to connect again.</string>
     <string name="connect">Connect</string>
+
+
+    <string name="the_action_may_contain_advertising">The action may contain advertising</string>
     <string name="ob1_title">Trendy Wallpapers</string>
     <string name="ob2_title">Personalize Wallpaper Creation</string>
     <string name="ob3_title">Set Wallpaper</string>
@@ -46,16 +68,28 @@
     <string name="ob4_description">Let\'s explore 4k wallpapers with our hot themes now.</string>
     <string name="next">Next</string>
     <string name="get_started_btn">Get Started</string>
+
+
+    <string name="unspecified_failure">"Unspecified Failure"</string>
+    <string name="normal">Normal</string>
+    <string name="danger">Danger</string>
+    <string name="is_plugged">Plugged</string>
+    <string name="strong">Strong</string>
+    <string name="weak">Weak</string>
+    <string name="health">Health</string>
+    <string name="capacity">Capacity</string>
+    <string name="good">Good</string>
+    <string name="unplugged">Unplugged</string>
+
+
     <string name="congratulations">Congratulations</string>
     <string name="success_installing_text">You have successfully installed this</string>
     <string name="home">Home</string>
     <string name="setting">Setting</string>
-    <string name="language">Language</string>
-    <string name="rate_app">Rate app</string>
-    <string name="share_us">Share Us</string>
-    <string name="privacy_policy">Privacy Policy</string>
-    <string name="term_of_users">Term of Users</string>
-    <string name="version_app">Version App</string>
+    <string name="top_trending">Top Trending</string>
+    <string name="view_all">View All</string>
+    <string name="latest">Latest</string>
+    <string name="_4k_wallpaper">4K Wallpaper</string>
     <string name="application_update">Application Updates</string>
     <string name="your_are_has_new">Your app has a new updated version \n Please update for a better experience</string>
     <string name="update_now">Update now!</string>
@@ -85,4 +119,66 @@
     <string name="set_wallpaper_btn">Set Wallpaper</string>
     <string name="galaxy">Galaxy</string>
     <string name="wallpapers">" wallpapers"</string>
+    <string name="watch_an_ads">Watch an ADS</string>
+    <string name="load_ads_fail">load ads fail</string>
+    <string name="you_can_view_and_set">You can view and set this wallpaper by watching an ad! Ready?</string>
+    <string name="delete_dialog">Delete ?</string>
+    <string name="are_you_sure_you_want_to_delete_file">Are you sure you want to delete file?</string>
+    <string name="delete">Delete</string>
+    <string name="permission_required">Permission Required?</string>
+    <string name="please_grant_permission_to_read_all_files">Please grant permission to read all files.</string>
+    <string name="go_to_set">Go To Set</string>
+    <string name="file_name">File Name</string>
+    <string name="save">Save</string>
+    <string name="no_files_yet">No files yet</string>
+    <string name="grant_permission_to_read_all_files">Grant permission to read all files.</string>
+    <string name="no_recent_files">No recent files</string>
+    <string name="scan_pdf">Scan PDF</string>
+    <string name="image_to_pdf">Image to PDF</string>
+    <string name="split_pdf">Split PDF</string>
+    <string name="save_successfully">save Successfully</string>
+    <string name="open_file">Open File</string>
+    <string name="recent">Recent</string>
+    <string name="favorite">Favorite</string>
+    <string name="tool">Tool</string>
+    <string name="pdf_reader">PDF Reader</string>
+    <string name="read_smarter_work_faster">Read Smarter, Work Faster</string>
+
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="ok">OK</string>
+    <string name="enter_password">Enter Password</string>
+    <string name="you_need_to_enter_the_password_to_open_it">You need to enter the password to open it.</string>
+    <string name="rename">Rename</string>
+    <string name="unfavorite">Unfavorite</string>
+    <string name="merge_pdf">Merge PDF</string>
+    <string name="apply">Apply</string>
+    <string name="converting">Converting...</string>
+    <string name="folder_name">Folder Name</string>
+    <string name="image_selected">%d image selected</string>
+    <string name="images_selected">%d images selected</string>
+    <string name="select_at_least_1_image">Select at least 1 image</string>
+    <string name="no_image">No Image</string>
+    <string name="deselect_all">Deselect All</string>
+    <string name="long_press_and_drag_to_reorder">Long press and drag to reorder</string>
+    <string name="convert_page">Convert (%d page)</string>
+    <string name="add_page">Add Page</string>
+    <string name="select_file">Select File</string>
+    <string name="add">Add</string>
+    <string name="merge_file">Merge (%d file)</string>
+    <string name="select_page">Select Page</string>
+    <string name="more_page">More Page</string>
+    <string name="split_file">Split (%d File)</string>
+
+    <string name="unfavorite_">Unfavorite ?</string>
+    <string name="are_you_sure_you_want_to_unfavourite_item">Are you sure you want to unfavourite item?</string>
+    <string name="rename_file">Rename File</string>
+    <string name="reader">Reader</string>
+    <string name="eye_protect">Eye Protect</string>
+    <string name="fullscreen">Fullscreen</string>
+    <string name="file_info">File Info</string>
+    <string name="storage_path">Storage Path</string>
+    <string name="last_modified">Last Modified</string>
+    <string name="file_size">File Size</string>
+    <string name="no_file_yet">No files yet</string>
+    <string name="today">To day</string>
 </resources>

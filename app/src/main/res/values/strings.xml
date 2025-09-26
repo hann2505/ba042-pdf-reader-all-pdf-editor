@@ -180,4 +180,6 @@
     <string name="storage_path">Storage Path</string>
     <string name="last_modified">Last Modified</string>
     <string name="file_size">File Size</string>
+    <string name="no_file_yet">No files yet</string>
+    <string name="today">To day</string>
 </resources>

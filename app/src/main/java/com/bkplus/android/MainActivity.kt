@@ -97,7 +97,7 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
 //            }
 //        }
 //        navigateNextScreen()
-        navController?.navigate(R.id.homeFragment)
+//        navController?.navigate(R.id.homeFragment)
 
         registerBackPress()
     }

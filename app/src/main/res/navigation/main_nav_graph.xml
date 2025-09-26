@@ -113,6 +113,16 @@
             app:nullable="false" />
 
     </fragment>
+    <fragment
+        android:id="@+id/recentFragment"
+        android:name="com.bkplus.android.ui.main.recent.RecentNavFragment"
+        android:label="RecentFragment"
+        tools:layout="@layout/fragment_recent_nav" />
+    <fragment
+        android:id="@+id/favoriteFragment"
+        android:name="com.bkplus.android.ui.main.favorite.FavoriteNavFragment"
+        android:label="FavoriteFragment"
+        tools:layout="@layout/fragment_favorite_nav" />
 
     <fragment
         android:id="@+id/imageToPdfFragment"

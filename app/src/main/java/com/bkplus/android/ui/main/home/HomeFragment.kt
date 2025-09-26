@@ -19,6 +19,8 @@ import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.common.adapter.BaseViewPagerAdapter
 import com.bkplus.android.common.fragment.BaseFragmentNotRequireVM
 import com.bkplus.android.core.mediaplayer.MediaPlayerHelper
+import com.bkplus.android.ui.main.favorite.FavoriteNavFragment
+import com.bkplus.android.ui.main.recent.RecentNavFragment
 import com.bkplus.android.ui.setting.SettingFragment
 import com.bkplus.android.ui.tools.ToolsNavFragment
 import com.bkplus.android.ui.widget.ForceUpdateDialog
@@ -44,6 +46,8 @@ class HomeFragment : BaseFragmentNotRequireVM<FragmentHomeBinding>() {
     override val layoutId: Int
         get() = R.layout.fragment_home
     private var homeNavFragment: HomeNavFragment? = null
+    private var recentNavFragment: RecentNavFragment? = null
+    private var favoriteNavFragment: FavoriteNavFragment? = null
     private var toolsNavFragment: ToolsNavFragment? = null
     private var settingFragment: SettingFragment? = null
 
@@ -188,6 +192,14 @@ class HomeFragment : BaseFragmentNotRequireVM<FragmentHomeBinding>() {
                         binding?.viewPagerHome?.currentItem = 0
                         true
                     }
+                    R.id.recentFragment -> {
+                        binding?.viewPagerHome?.currentItem = 1
+                        true
+                    }
+                    R.id.favoriteFragment ->{
+                        binding?.viewPagerHome?.currentItem = 2
+                        true
+                    }
 
                     R.id.toolsFragment -> {
                         binding?.viewPagerHome?.currentItem = 3
@@ -207,6 +219,12 @@ class HomeFragment : BaseFragmentNotRequireVM<FragmentHomeBinding>() {
             setOnItemReselectedListener { item ->
                 when (item.itemId) {
                     R.id.homeFragment -> {
+                    }
+
+                    R.id.recentFragment -> {
+                    }
+                    R.id.favoriteFragment ->{
+
                     }
 
                     R.id.toolsFragment -> {
@@ -234,6 +252,8 @@ class HomeFragment : BaseFragmentNotRequireVM<FragmentHomeBinding>() {
     private fun getFragmentList(): ArrayList<BaseFragmentNotRequireVM<out ViewDataBinding>> {
         val listFragment = arrayListOf<BaseFragmentNotRequireVM<out ViewDataBinding>>()
         listFragment.add(initFragment(0))
+        listFragment.add(initFragment(1))
+        listFragment.add(initFragment(2))
         listFragment.add(initFragment(3))
         return listFragment
     }
@@ -241,6 +261,8 @@ class HomeFragment : BaseFragmentNotRequireVM<FragmentHomeBinding>() {
     private fun initFragment(position: Int): BaseFragmentNotRequireVM<out ViewDataBinding> {
         return when (position) {
             0 -> homeNavFragment ?: HomeNavFragment()
+            1 -> recentNavFragment ?: RecentNavFragment()
+            2 -> favoriteNavFragment ?: FavoriteNavFragment()
             3 -> toolsNavFragment ?: ToolsNavFragment()
             else -> settingFragment ?: SettingFragment()
         }
@@ -249,6 +271,8 @@ class HomeFragment : BaseFragmentNotRequireVM<FragmentHomeBinding>() {
     override fun setupData() {
         super.setupData()
         homeNavFragment = HomeNavFragment()
+        recentNavFragment = RecentNavFragment()
+        favoriteNavFragment = FavoriteNavFragment()
         toolsNavFragment = ToolsNavFragment()
         settingFragment = SettingFragment()
     }

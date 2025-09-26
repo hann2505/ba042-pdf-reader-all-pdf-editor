@@ -37,7 +37,8 @@ class BaseApplication : BkPlusAdmobApplication() {
     }
 
     override fun getAppOpenWhiteList(): List<Class<*>> {
-        return listOf(MainActivity::class.java)
+//        return listOf(MainActivity::class.java)
+        return emptyList()
     }
 
     override fun getAdOpenAppUnitId(): String {

@@ -55,6 +55,8 @@ class MergePdfFragment : BaseFragment<FragmentMergePdfBinding, MergePdfViewModel
             }
             btnMerge.setOnSingleClickListener {
                 showFileNameDialog(
+                    title = getString(R.string.file_name),
+                    currentName = "PDF reader_${System.currentTimeMillis()}.pdf",
                     childFragmentManager,
                     object : FileNameBottomSheetDialog.FileNameListener {
                         override fun onSaved(fileName: String) {

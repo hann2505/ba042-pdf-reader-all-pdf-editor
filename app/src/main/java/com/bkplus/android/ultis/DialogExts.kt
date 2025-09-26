@@ -9,10 +9,12 @@ import com.bkplus.android.ui.widget.dialog.FileNameBottomSheetDialog
 import java.io.File
 
 fun showFileNameDialog(
+    title: String,
+    currentName: String,
     fragmentManager: FragmentManager,
     listener: FileNameBottomSheetDialog.FileNameListener
 ) {
-    FileNameBottomSheetDialog().apply {
+    FileNameBottomSheetDialog.newInstance(title, currentName).apply {
         setFileNameListener(listener)
     }.show(fragmentManager, FileNameBottomSheetDialog::class.java.simpleName)
 }
