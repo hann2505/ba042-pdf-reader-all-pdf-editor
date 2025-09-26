@@ -28,7 +28,9 @@ class SelectPdfViewModel @Inject constructor(
                     _listFileState.value = FileInfoState.Error(it.message.toString())
                 }
                 .collect { currentState ->
-                    _listFileState.value = FileInfoState.Success(currentState)
+                    _listFileState.value = FileInfoState.Success(currentState.filter {
+                        it.isEncrypted.not()
+                    })
                 }
         }
     }
@@ -36,6 +38,6 @@ class SelectPdfViewModel @Inject constructor(
 }
 
 sealed class FileInfoState {
-    data class Success(val fileMergeInfo: List<FileInfo>) : FileInfoState()
+    data class Success(val fileInfo: List<FileInfo>) : FileInfoState()
     data class Error(val message: String) : FileInfoState()
 }

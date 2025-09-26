@@ -5,7 +5,6 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.lifecycleScope
-import androidx.navigation.fragment.findNavController
 import com.bkplus.android.common.fragment.BaseFragment
 import com.bkplus.android.ui.tools.splitPdf.adapter.SelectPdfAdapter
 import com.bkplus.android.ui.tools.splitPdf.viewmodel.FileInfoState
@@ -75,7 +74,7 @@ class SelectSplitPdfFragment : BaseFragment<FragmentSelectPdfBinding, SelectPdfV
                             toast(fileState.message)
                         }
                         is FileInfoState.Success -> {
-                            adapter.updateItems(ArrayList(fileState.fileMergeInfo))
+                            adapter.updateItems(ArrayList(fileState.fileInfo))
                             adapter.notifyDataSetChanged()
                         }
                     }

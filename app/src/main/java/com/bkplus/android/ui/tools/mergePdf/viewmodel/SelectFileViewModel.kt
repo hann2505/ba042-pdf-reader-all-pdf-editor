@@ -32,13 +32,13 @@ class SelectFileViewModel @Inject constructor(
                     _listFileState.value = LatestNewsFileState.Error(it.message.toString())
                 }
                 .collect { currentState ->
+                    val unlockedFiles = currentState.filter {
+                        !it.isEncrypted
+                    }.map {
+                        FileMergeInfo(it, listFileSelected.contains(it))
+                    }
                     _listFileState.value = LatestNewsFileState.Success(
-                        currentState.map {
-                            FileMergeInfo(
-                                it,
-                                listFileSelected.contains(it)
-                            )
-                        }
+                        unlockedFiles
                     )
                 }
         }
