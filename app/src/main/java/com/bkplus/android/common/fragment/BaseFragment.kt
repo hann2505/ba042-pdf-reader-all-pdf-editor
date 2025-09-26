@@ -7,8 +7,9 @@ import com.bkplus.android.common.BaseViewModel
 import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.bkplus.android.ui.widget.bottomdialog.BottomEnterPassword
 import com.bkplus.android.ultis.Constants
-import com.bkplus.android.ultis.isPdfPasswordCorrect
+import com.bkplus.android.ultis.isPdfPasswordValid
 import com.bkplus.base.R
+import java.io.File
 
 abstract class BaseFragment<DB : ViewDataBinding, VM : BaseViewModel> :
     BaseFragmentNotRequireVM<DB>() {
@@ -26,7 +27,8 @@ abstract class BaseFragment<DB : ViewDataBinding, VM : BaseViewModel> :
         popupBottomSheet.clickBottomListener = object : BottomEnterPassword.ClickBottomListener{
             override fun onClickOk(password: String) {
                 popupBottomSheet.dismiss()
-                val isCheckPassword = isPdfPasswordCorrect(file.storagePath, password)
+                val isCheckPassword = isPdfPasswordValid(requireContext(),
+                    File(file.storagePath), password)
                 if(isCheckPassword){
                     toast("Password is correct")
                     findNavController().navigate(
@@ -43,7 +45,7 @@ abstract class BaseFragment<DB : ViewDataBinding, VM : BaseViewModel> :
                 }
             }
         }
-        popupBottomSheet.show(childFragmentManager)
+        popupBottomSheet.show(parentFragmentManager)
     }
 
 

@@ -52,8 +52,8 @@ abstract class BaseBottomSheetDialog<T : ViewDataBinding> : BottomSheetDialogFra
                 (dlg as BottomSheetDialog).findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)
                     ?: return@setOnShowListener
             val behavior = BottomSheetBehavior.from(bottomSheet)
-            behavior.isFitToContents = true
-            behavior.state = BottomSheetBehavior.STATE_EXPANDED
+//            behavior.isFitToContents = true
+//            behavior.state = BottomSheetBehavior.STATE_EXPANDED
         }
 
         setupData()

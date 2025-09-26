@@ -17,6 +17,8 @@ import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import com.bkplus.base.BuildConfig
 import com.lowagie.text.pdf.PdfReader
+import com.shockwave.pdfium.PdfPasswordException
+import com.shockwave.pdfium.PdfiumCore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -79,6 +81,20 @@ fun isPdfPasswordCorrect(path: String, password: String): Boolean {
     } catch (e: Exception) {
         e.printStackTrace()
         false
+    }
+}
+fun isPdfPasswordValid(context: Context, file: File, password: String): Boolean {
+    var pfd: ParcelFileDescriptor? = null
+    return try {
+        pfd = ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY)
+        val pdfium = PdfiumCore(context)
+        val doc = pdfium.newDocument(pfd, password)
+        pdfium.closeDocument(doc)
+        true
+    } catch (_: PdfPasswordException) {
+        false
+    } finally {
+        try { pfd?.close() } catch (_: Throwable) {}
     }
 }
 
