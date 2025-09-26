@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/ctlContainer"
+        android:layout_width="match_parent"
+        android:layout_height="216dp"
+        android:layout_marginHorizontal="2dp"
+        android:layout_marginBottom="6dp"
+        android:background="@drawable/bg_radius_4"
+        android:padding="2dp">
+
+        <LinearLayout
+            android:id="@+id/layoutAddNew"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@drawable/bg_radius_4"
+            android:backgroundTint="@color/primary10"
+            android:visibility="gone"
+            >
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/ic_add_page"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/add_page"
+                style="@style/SubtextCaption1Regular"
+                android:textColor="@color/primary60"
+                android:layout_marginTop="8dp"/>
+
+        </LinearLayout>
+
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/imgPhoto"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:src="@mipmap/sample_image"
+            app:shapeAppearanceOverlay="@style/rounded_corner_4"
+            android:visibility="visible"/>
+
+        <ImageView
+            android:id="@+id/imgClose"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="4dp"
+            android:src="@drawable/ic_remove_image"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <ImageView
+            android:id="@+id/imgCheck"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="4dp"
+            android:src="@drawable/selector_check_page"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:visibility="gone"/>
+
+        <TextView
+            android:id="@+id/tv_position"
+            android:layout_margin="6dp"
+            tools:text="1"
+            android:paddingHorizontal="6dp"
+            android:paddingVertical="2dp"
+            android:alpha="0.5"
+            android:backgroundTint="@color/neutral_black"
+            app:layout_constraintStart_toStartOf="@id/imgPhoto"
+            app:layout_constraintBottom_toBottomOf="@id/imgPhoto"
+            android:background="@drawable/bg_radius_3"
+            android:textColor="@color/white"
+            style="@style/SubtextCaption1Medium"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <View
+            android:id="@+id/selectedContainer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_radius_4_stroke"
+            android:visibility="gone"
+            />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

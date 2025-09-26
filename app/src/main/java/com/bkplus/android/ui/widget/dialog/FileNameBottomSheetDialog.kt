@@ -30,6 +30,7 @@ class FileNameBottomSheetDialog : BaseBottomSheetDialog<DialogFileNameBinding>()
         binding.edtName.addTextChangedListener(this)
         binding.tvTitle.text = title
         binding.edtName.setText(currentName)
+        binding.edtName.setText("PDF reader_${System.currentTimeMillis()}.pdf")
     }
 
     override fun setupListener() {

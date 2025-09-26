@@ -25,6 +25,8 @@ import com.bkplus.android.ui.setting.SettingFragment
 import com.bkplus.android.ui.tools.ToolsNavFragment
 import com.bkplus.android.ui.widget.ForceUpdateDialog
 import com.bkplus.android.ui.widget.PermissionDialog
+import com.bkplus.android.ultis.findNavControllerSafely
+import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.setupShowForceUpdate
 import com.bkplus.base.BuildConfig
 import com.bkplus.base.R
@@ -279,7 +281,9 @@ class HomeFragment : BaseFragmentNotRequireVM<FragmentHomeBinding>() {
     override fun setupListener() {
         super.setupListener()
         binding?.apply {
-
+            btnSetting.setOnSingleClickListener {
+                findNavControllerSafely()?.navigate(R.id.settingFragment)
+            }
         }
     }
 }

@@ -44,7 +44,7 @@
                 android:layout_marginStart="8dp"
                 android:layout_toStartOf="@id/btnClearText"
                 android:background="@android:color/transparent"
-                android:text="FDF reader_20250328.pdf"
+                android:text="PDF reader_20250328.pdf"
                 android:textColor="@color/neutral100" />
 
             <ImageView

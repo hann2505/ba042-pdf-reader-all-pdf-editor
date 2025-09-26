@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:context="com.bkplus.android.ui.main.imagetopdf.convertpdf.ConvertFragment"
+    >
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="isSelectedFile"
+            type="Boolean" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/neutral10">
+
+        <RelativeLayout
+            android:id="@+id/layout_header"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/white"
+            android:orientation="horizontal"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:id="@+id/img_back"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:padding="16dp"
+                android:src="@drawable/arrow_back"
+                app:tint="@color/neutral100" />
+
+            <TextView
+                android:id="@+id/title"
+                style="@style/headingH4Medium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_toEndOf="@id/img_back"
+                android:text="@string/select_page"
+                android:textColor="@color/neutral100" />
+
+
+            <TextView
+                android:id="@+id/tvDeselect"
+                style="@style/NormalTextButton1Medium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="16dp"
+                android:layout_alignParentEnd="true"
+                android:layout_alignParentTop="true"
+                android:text="@string/deselect_all"
+                android:textColor="@color/secondaryInforC"
+                android:layout_centerInParent="true"
+                android:enabled="@{isSelectedFile}"
+                android:alpha="@{isSelectedFile ? 1f : 0.5f}" />
+
+        </RelativeLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rcv_image"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginBottom="4dp"
+            android:background="@color/neutral10"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="12dp"
+            app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+            app:layout_constraintBottom_toTopOf="@id/continueContainer"
+            app:layout_constraintTop_toBottomOf="@id/layout_header"
+            app:spanCount="2"
+            tools:layout_editor_absoluteX="0dp"
+            tools:listitem="@layout/item_convert_image_to_pdf" />
+
+        <FrameLayout
+            android:id="@+id/continueContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:padding="16dp"
+            android:background="@drawable/bg_radius_16_tlr"
+            android:backgroundTint="@color/white"
+            >
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnContinue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/selector_continue_button"
+                android:text="@string/txt_continue"
+                android:textAllCaps="false"
+                android:enabled="@{isSelectedFile}"
+                android:textColor="@color/selector_continue_text_button"
+                android:stateListAnimator="@null"
+                />
+        </FrameLayout>
+
+<!--        <FrameLayout-->
+<!--            android:id="@+id/fr_native_ads_activity"-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:layout_marginHorizontal="8dp"-->
+<!--            android:orientation="vertical"-->
+<!--            tools:visibility="gone"-->
+<!--            app:layout_constraintBottom_toBottomOf="parent"-->
+<!--            app:layout_constraintEnd_toEndOf="parent"-->
+<!--            app:layout_constraintStart_toStartOf="parent">-->
+
+<!--            <FrameLayout-->
+<!--                android:id="@+id/fl_adplaceholder_activity"-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:orientation="vertical"-->
+<!--                android:visibility="gone"/>-->
+
+<!--            <com.facebook.shimmer.ShimmerFrameLayout-->
+<!--                android:id="@+id/shimmer_container_native_1"-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                app:shimmer_auto_start="true"-->
+<!--                app:shimmer_base_color="#333333">-->
+<!--                <include layout="@layout/native_medium"/>-->
+
+<!--            </com.facebook.shimmer.ShimmerFrameLayout>-->
+
+<!--        </FrameLayout>-->
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

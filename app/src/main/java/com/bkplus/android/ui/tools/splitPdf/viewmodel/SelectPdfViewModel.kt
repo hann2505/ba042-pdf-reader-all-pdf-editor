@@ -1,0 +1,41 @@
+package com.bkplus.android.ui.tools.splitPdf.viewmodel
+
+import androidx.lifecycle.viewModelScope
+import com.bkplus.android.common.BaseViewModel
+import com.bkplus.android.data.local.favorite_database.FILES
+import com.bkplus.android.data.local.favorite_database.FileInfo
+import com.bkplus.android.ultis.GetDataFile
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+
+@HiltViewModel
+class SelectPdfViewModel @Inject constructor(
+    private val getDataFiles: GetDataFile,
+    ) : BaseViewModel() {
+    private val _listFileState: MutableStateFlow<FileInfoState> =
+        MutableStateFlow(FileInfoState.Success(emptyList()))
+    val listFileState: StateFlow<FileInfoState> = _listFileState
+
+    fun fetchAllPdfFiles() {
+        viewModelScope.launch {
+            getDataFiles.getAllFiles(FILES.PDF)
+                .handleLoading()
+                .catch {
+                    _listFileState.value = FileInfoState.Error(it.message.toString())
+                }
+                .collect { currentState ->
+                    _listFileState.value = FileInfoState.Success(currentState)
+                }
+        }
+    }
+
+}
+
+sealed class FileInfoState {
+    data class Success(val fileMergeInfo: List<FileInfo>) : FileInfoState()
+    data class Error(val message: String) : FileInfoState()
+}

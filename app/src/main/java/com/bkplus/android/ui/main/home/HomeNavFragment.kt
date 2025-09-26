@@ -2,6 +2,7 @@ package com.bkplus.android.ui.main.home
 
 import android.util.Log
 import android.view.View
+import androidx.core.content.FileProvider
 import androidx.core.os.bundleOf
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
@@ -19,7 +20,9 @@ import com.bkplus.android.ui.widget.bottomdialog.BottomMore
 import com.bkplus.android.ultis.Constants
 import com.bkplus.android.ultis.checkPermission
 import com.bkplus.android.ultis.gone
+import com.bkplus.android.ultis.shareFile
 import com.bkplus.android.ultis.visible
+import java.io.File
 
 @AndroidEntryPoint
 class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() {
@@ -71,7 +74,11 @@ class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() 
                             }
 
                             override fun onShareFile(path: String) {
-
+                                context?.let { ctx ->
+                                    val file = File(path)
+                                    val uri = FileProvider.getUriForFile(ctx, "${ctx.packageName}.fileprovider", file)
+                                    shareFile(ctx, uri)
+                                }
                             }
 
                             override fun onRename(fileInfo: FileInfo, newName: String) {

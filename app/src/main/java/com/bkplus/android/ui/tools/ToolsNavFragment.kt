@@ -9,8 +9,12 @@ import android.provider.MediaStore
 import android.util.Log
 import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.net.toFile
+import androidx.core.net.toUri
 import com.bkplus.android.common.fragment.BaseFragmentNotRequireVM
 import com.bkplus.android.ui.widget.dialog.FileNameBottomSheetDialog
+import com.bkplus.android.ultis.findNavControllerSafely
+import com.bkplus.android.ultis.getUniqueFile
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.showFileNameDialog
 import com.bkplus.android.ultis.showSuccessDialog
@@ -55,13 +59,13 @@ class ToolsNavFragment : BaseFragmentNotRequireVM<FragmentToolsBinding>() {
                 openScanner()
             }
             btnImagePdf.setOnSingleClickListener {
-
+                findNavControllerSafely()?.navigate(R.id.imageToPdfFragment)
             }
             btnSplitPdf.setOnSingleClickListener {
-
+                findNavControllerSafely()?.navigate(R.id.selectSplitPdfFragment)
             }
             btnMergePdf.setOnSingleClickListener {
-
+                findNavControllerSafely()?.navigate(R.id.selectPdfFragment)
             }
         }
     }
@@ -87,38 +91,38 @@ class ToolsNavFragment : BaseFragmentNotRequireVM<FragmentToolsBinding>() {
         try {
             context?.let { ctx ->
                 val inputStream = ctx.contentResolver.openInputStream(cacheUri)
-
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                val cleanName = if (fileName.endsWith(".pdf", ignoreCase = true)) {
+                    fileName
+                } else {
+                    "$fileName.pdf"
+                }
+                val uri = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                     val values = ContentValues().apply {
-                        put(MediaStore.Downloads.DISPLAY_NAME, fileName)
-                        put(MediaStore.Downloads.MIME_TYPE, "application/pdf")
-                        put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/Scans")
+                        put(MediaStore.Files.FileColumns.DISPLAY_NAME, cleanName)
+                        put(MediaStore.Files.FileColumns.MIME_TYPE, "application/pdf")
+                        put(MediaStore.Files.FileColumns.RELATIVE_PATH, Environment.DIRECTORY_DOCUMENTS)
                     }
 
                     val resolver = ctx.contentResolver
-                    val targetUri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
-
-                    targetUri?.let { uri ->
-                        resolver.openOutputStream(uri)?.use { outputStream ->
+                    resolver.insert(MediaStore.Files.getContentUri("external"), values)?.also { targetUri ->
+                        resolver.openOutputStream(targetUri)?.use { outputStream ->
                             inputStream?.copyTo(outputStream)
                         }
-                        Log.d("---MLKit", "Saved to: $uri")
-                        toast("Saved to: $uri")
+                        Log.d("---MLKit", "Saved to: $targetUri")
+                        toast("Saved to: $targetUri")
                     }
                 } else {
-                    val downloadsDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
-                    val scansDir = File(downloadsDir, "Scans")
-                    if (!scansDir.exists()) scansDir.mkdirs()
-
-                    val file = File(scansDir, fileName)
+                    val documentsDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS)
+                    val baseName = cleanName.removeSuffix(".pdf")
+                    val file = getUniqueFile(documentsDir, baseName, "pdf")
                     FileOutputStream(file).use { outputStream ->
                         inputStream?.copyTo(outputStream)
                     }
-
                     Log.d("---MLKit", "Saved to legacy path: ${file.absolutePath}")
                     toast("Saved to ${file.absolutePath}")
+                    Uri.fromFile(file)
                 }
-                showSuccessDialog(fragmentManager = childFragmentManager, fileName, cacheUri)
+                showSuccessDialog(fragmentManager = childFragmentManager, uri.toString().toUri(), cacheUri)
             }
 
         } catch (e: Exception) {

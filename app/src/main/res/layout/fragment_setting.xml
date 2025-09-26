@@ -3,13 +3,14 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
-
+        <variable
+            name="versionName"
+            type="String" />
     </data>
 
     <LinearLayout
-        android:background="@color/naviColor"
+        android:background="@color/neutral10"
         android:orientation="vertical"
-        android:padding="16dp"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
@@ -21,14 +22,34 @@
             android:textColor="@color/white"
             android:visibility="gone" />
 
-        <TextView
-            android:id="@+id/textSetting"
-            style="@style/headingH1Medium"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingBottom="16dp"
-            android:text="@string/setting" />
+            android:orientation="horizontal"
+            android:padding="16dp"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="16dp"
+            android:background="@color/white"
+            >
 
+            <ImageButton
+                android:id="@+id/btnBack"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@android:color/transparent"
+                android:src="@drawable/ic_back"
+                android:padding="5dp"/>
+
+            <TextView
+                android:id="@+id/textSetting"
+                style="@style/headingH4Medium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/setting"
+                android:textColor="@color/neutral100"
+                android:layout_marginStart="8dp"/>
+
+        </LinearLayout>
 
         <LinearLayout
             android:id="@+id/btnAdReport"
@@ -42,8 +63,8 @@
             android:visibility="gone">
 
             <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
                 android:contentDescription="@string/setting"
                 android:src="@android:drawable/ic_menu_delete" />
 
@@ -76,8 +97,8 @@
             android:visibility="gone">
 
             <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
                 android:contentDescription="@string/setting"
                 android:src="@android:drawable/ic_menu_delete" />
 
@@ -104,24 +125,26 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
             android:background="@drawable/bg_radius_16"
-            android:backgroundTint="@color/naviColor1"
+            android:backgroundTint="@color/white"
             android:orientation="horizontal"
-            android:padding="16dp">
+            android:padding="16dp"
+            android:layout_marginHorizontal="16dp"
+            android:gravity="center">
 
             <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
                 android:contentDescription="@string/setting"
                 android:src="@drawable/ic_language" />
 
             <TextView
-                style="@style/NormalTextButton1Regular"
+                style="@style/NormalTextButton1Medium"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="12dp"
                 android:layout_weight="1"
                 android:text="@string/language"
-                android:textColor="@color/white" />
+                android:textColor="@color/neutral100" />
 
             <ImageView
                 android:layout_width="16dp"
@@ -137,24 +160,27 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
             android:background="@drawable/bg_radius_16"
-            android:backgroundTint="@color/naviColor1"
+            android:backgroundTint="@color/white"
             android:orientation="horizontal"
-            android:padding="16dp">
+            android:padding="16dp"
+            android:layout_marginHorizontal="16dp"
+
+            android:gravity="center">
 
             <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
                 android:contentDescription="@string/setting"
                 android:src="@drawable/ic_rate" />
 
             <TextView
-                style="@style/NormalTextButton1Regular"
+                style="@style/NormalTextButton1Medium"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="12dp"
                 android:layout_weight="1"
                 android:text="@string/rate_app"
-                android:textColor="@color/white" />
+                android:textColor="@color/neutral100" />
 
             <ImageView
                 android:layout_width="16dp"
@@ -163,64 +189,33 @@
                 android:contentDescription="@string/setting"
                 android:src="@drawable/ic_arrow_forward" />
         </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/btn_share"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            android:background="@drawable/bg_radius_16"
-            android:backgroundTint="@color/naviColor1"
-            android:orientation="horizontal"
-            android:padding="16dp">
-
-            <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:contentDescription="@string/setting"
-                android:src="@drawable/ic_share" />
-
-            <TextView
-                style="@style/NormalTextButton1Regular"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
-                android:layout_weight="1"
-                android:text="@string/share_us"
-                android:textColor="@color/white" />
-
-            <ImageView
-                android:layout_width="16dp"
-                android:layout_height="16dp"
-                android:layout_gravity="center_vertical|end"
-                android:contentDescription="@string/setting"
-                android:src="@drawable/ic_arrow_forward" />
-        </LinearLayout>
-
+        
         <LinearLayout
             android:id="@+id/btn_policy"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
             android:background="@drawable/bg_radius_16"
-            android:backgroundTint="@color/naviColor1"
+            android:backgroundTint="@color/white"
             android:orientation="horizontal"
-            android:padding="16dp">
+            android:padding="16dp"
+            android:layout_marginHorizontal="16dp"
+            android:gravity="center">
 
             <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
                 android:contentDescription="@string/setting"
                 android:src="@drawable/ic_policy" />
 
             <TextView
-                style="@style/NormalTextButton1Regular"
+                style="@style/NormalTextButton1Medium"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="12dp"
                 android:layout_weight="1"
                 android:text="@string/privacy_policy"
-                android:textColor="@color/white" />
+                android:textColor="@color/neutral100" />
 
             <ImageView
                 android:layout_width="16dp"
@@ -236,24 +231,26 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
             android:background="@drawable/bg_radius_16"
-            android:backgroundTint="@color/naviColor1"
+            android:backgroundTint="@color/white"
             android:orientation="horizontal"
-            android:padding="16dp">
+            android:padding="16dp"
+            android:layout_marginHorizontal="16dp"
+            android:gravity="center">
 
             <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
                 android:contentDescription="@string/setting"
                 android:src="@drawable/ic_term" />
 
             <TextView
-                style="@style/NormalTextButton1Regular"
+                style="@style/NormalTextButton1Medium"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="12dp"
                 android:layout_weight="1"
                 android:text="@string/term_of_users"
-                android:textColor="@color/white" />
+                android:textColor="@color/neutral100" />
 
             <ImageView
                 android:layout_width="16dp"
@@ -268,34 +265,37 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
             android:background="@drawable/bg_radius_16"
-            android:backgroundTint="@color/naviColor1"
+            android:backgroundTint="@color/white"
             android:orientation="horizontal"
-            android:padding="16dp">
+            android:padding="16dp"
+            android:layout_marginHorizontal="16dp"
+
+            android:gravity="center">
 
             <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
                 android:contentDescription="@string/setting"
                 android:src="@drawable/ic_version" />
 
             <TextView
-                style="@style/NormalTextButton1Regular"
+                style="@style/NormalTextButton1Medium"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="12dp"
                 android:layout_weight="1"
                 android:text="@string/version_app"
-                android:textColor="@color/white" />
+                android:textColor="@color/neutral100" />
 
             <TextView
                 android:id="@+id/tvVersion"
-                style="@style/SubtextCaption1Medium"
+                style="@style/NormalTextButton2Medium"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical|end"
                 android:layout_marginStart="12dp"
-                android:textColor="@color/neutral40"
-                tools:text="Ver 1.0.0" />
+                android:textColor="@color/secondaryInforC"
+                tools:text="@{versionName}" />
         </LinearLayout>
 
     </LinearLayout>

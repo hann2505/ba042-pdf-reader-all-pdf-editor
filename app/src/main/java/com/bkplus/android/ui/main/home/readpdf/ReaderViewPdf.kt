@@ -2,6 +2,8 @@ package com.bkplus.android.ui.main.home.readpdf
 
 
 import android.graphics.Bitmap
+import android.util.Log
+import androidx.core.content.FileProvider
 import androidx.core.view.isVisible
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
@@ -10,6 +12,7 @@ import com.bkplus.android.common.fragment.BaseFragment
 import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.bkplus.android.ui.main.home.ReaderViewModel
 import com.bkplus.android.ui.widget.bottomdialog.BottomMoreViewPDF
+import com.bkplus.android.ultis.shareFile
 
 import com.bkplus.base.R
 import com.bkplus.base.databinding.FragmentReaderViewPdfBinding
@@ -39,6 +42,12 @@ class ReaderViewPdf : BaseFragment<FragmentReaderViewPdfBinding, ReaderViewModel
                 findNavController().popBackStack()
             }
             imgShare.setOnClickListener {
+                context?.let { ctx ->
+                    val file = File(args.fileInfo.storagePath)
+                    Log.d("---ShareFile", "share file ${args.fileInfo.storagePath}")
+                    val uri = FileProvider.getUriForFile(ctx, "${ctx.packageName}.fileprovider", file)
+                    shareFile(ctx, uri)
+                }
 
             }
             imgMore.setOnClickListener {
@@ -53,7 +62,6 @@ class ReaderViewPdf : BaseFragment<FragmentReaderViewPdfBinding, ReaderViewModel
                         }
 
                         override fun onClickFileInfo(fileInfo: FileInfo) {
-                            TODO("Not yet implemented")
                         }
                     }
                     updateSwitchEyeProtected = { protectEyeColorView.isVisible }

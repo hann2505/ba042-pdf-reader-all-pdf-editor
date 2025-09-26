@@ -53,6 +53,12 @@
             app:popUpTo="@id/firstLanguage2Fragment"
             app:popUpToInclusive="true" />
         <argument
+            android:name="selectedGroups"
+            app:argType="string[]" />
+        <argument
+            android:name="indexInGroup"
+            app:argType="integer" />
+        <argument
             android:name="language"
             app:argType="string" />
         <argument
@@ -117,5 +123,56 @@
         android:name="com.bkplus.android.ui.main.favorite.FavoriteNavFragment"
         android:label="FavoriteFragment"
         tools:layout="@layout/fragment_favorite_nav" />
+
+    <fragment
+        android:id="@+id/imageToPdfFragment"
+        android:name="com.bkplus.android.ui.tools.imageToPdf.fragment.ImageToPdfFragment"
+        android:label="ImageToPdfFragment"
+        tools:layout="@layout/fragment_image_to_pdf"/>
+
+    <fragment
+        android:id="@+id/convertImageToPdfFragment"
+        android:name="com.bkplus.android.ui.tools.imageToPdf.fragment.ConvertImageToPdfFragment"
+        android:label="ConvertImageToPdfFragment"
+        tools:layout="@layout/fragment_convert"/>
+
+    <fragment
+        android:id="@+id/selectPdfFragment"
+        android:name="com.bkplus.android.ui.tools.mergePdf.fragment.SelectPdfFragment"
+        android:label="MergeToPdfFragment"
+        tools:layout="@layout/fragment_select_pdf"/>
+
+    <fragment
+        android:id="@+id/mergeFragment"
+        android:name="com.bkplus.android.ui.tools.mergePdf.fragment.MergePdfFragment"
+        android:label="MergeToPdfFragment"
+        tools:layout="@layout/fragment_merge_pdf"/>
+
+    <fragment
+        android:id="@+id/selectSplitPageFragment"
+        android:name="com.bkplus.android.ui.tools.splitPdf.fragment.SelectSplitPageFragment"
+        android:label="SelectSplitPageFragment"
+        tools:layout="@layout/fragment_select_page">
+
+        <argument
+            android:name="storagePath"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/selectSplitPdfFragment"
+        android:name="com.bkplus.android.ui.tools.splitPdf.fragment.SelectSplitPdfFragment"
+        android:label="SelectSplitPdfFragment"
+        tools:layout="@layout/fragment_select_pdf">
+        <action
+            android:id="@+id/action_selectSplitPdfFragment_to_selectSplitPageFragment"
+            app:destination="@id/selectSplitPageFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/splitPdfFragment"
+        android:name="com.bkplus.android.ui.tools.splitPdf.fragment.SplitPdfFragment"
+        android:label="SplitPdfFragment"
+        tools:layout="@layout/fragment_merge_pdf"/>
+
 
 </navigation>

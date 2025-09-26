@@ -3,7 +3,6 @@ package com.bkplus.android.ui.setting.language
 import android.view.View
 import com.bkplus.android.ads.EventTracking
 import com.bkplus.android.ads.tracking
-import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.ultis.Language
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.base.R
@@ -11,10 +10,11 @@ import com.bkplus.base.databinding.LanguageItemBinding
 import com.xwray.groupie.viewbinding.BindableItem
 import timber.log.Timber
 
+
 class LanguageItem(
     private val language: Language,
     private val onLanguageListener: OnLanguageListener,
-    var defaultLocale: String? = null
+    var selectedLanguageCode: String? = null // thay cho defaultLocale
 ) : BindableItem<LanguageItemBinding>() {
 
     interface OnLanguageListener {
@@ -27,19 +27,16 @@ class LanguageItem(
         LanguageItemBinding.bind(view)
 
     override fun bind(viewBinding: LanguageItemBinding, position: Int) {
+        Timber.tag("AdaptLanguageItem = ").d(language.name)
         viewBinding.languageNameTxt.text = language.name
         viewBinding.flagImg.setImageResource(language.image)
 
-        val selectedLocate = BasePrefers.getPrefsInstance().locale
-        val tmpSelected = if (defaultLocale == null) selectedLocate else defaultLocale
-
-        Timber.tag("---${this@LanguageItem.javaClass.simpleName}").i("tmpSelected: $tmpSelected")
-        Timber.tag("---${this@LanguageItem.javaClass.simpleName}").i("language: ${language.code}")
-
-        if (tmpSelected == language.code) {
-            viewBinding.checkbox.setImageResource(R.drawable.ic_seleted)
+        if (selectedLanguageCode == language.code) {
+            viewBinding.checkbox.setImageResource(R.drawable.ic_checked)
+            viewBinding.containerMain.setBackgroundResource(R.drawable.bg_selected_language)
         } else {
             viewBinding.checkbox.setImageResource(R.drawable.ic_unchecked)
+            viewBinding.containerMain.setBackgroundResource(R.drawable.bg_unselected_language)
         }
 
         viewBinding.root.setOnSingleClickListener {
