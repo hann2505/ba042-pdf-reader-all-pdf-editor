@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name" translatable="false">Base App BkPlus</string>
+    <string name="app_name" translatable="false">PDF Reader – All PDF Viewer</string>
     <string name="back_pressed_finish">Please press back again to quit</string>
 
     <!--Setting-->
