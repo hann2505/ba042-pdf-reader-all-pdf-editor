@@ -38,6 +38,7 @@ class SelectSplitPdfFragment : BaseFragment<FragmentSelectPdfBinding, SelectPdfV
         super.setupUI()
         binding?.apply {
             tvDeselect.gone()
+            layoutListItemBottom.gone()
         }
         setupAdapter()
         observeData()
