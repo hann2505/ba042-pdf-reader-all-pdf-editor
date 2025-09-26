@@ -109,7 +109,7 @@ android {
     productFlavors {
         create("dev") {
             applicationIdSuffix = ".bk.dev"
-            resValue("string", "app_name", "My App [DEV]")
+            resValue("string", "app_name", "PDF Reader – All PDF Viewer")
             firebaseAppDistribution {
                 artifactType = "APK"
                 releaseNotesFile = "./app/config/groups/ReleaseNote.txt"
@@ -163,7 +163,6 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
-    implementation(libs.play.services.mlkit.document.scanner)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
@@ -260,9 +259,8 @@ dependencies {
     implementation(libs.pubscale.adapter)
     implementation(libs.premiumads.adapter)
 
-    //ML kit
-    implementation(libs.text.recognition)
-    implementation("com.google.android.gms:play-services-mlkit-document-scanner:16.0.0-beta1")
+    //ML Kit
+    implementation(libs.play.services.mlkit.document.scanner)
 
 }
 tasks.register<GradleBuild>("distributionDev") {
