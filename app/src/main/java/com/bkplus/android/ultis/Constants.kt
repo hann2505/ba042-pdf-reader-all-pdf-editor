@@ -51,7 +51,7 @@ object Constants {
         "https://play.google.com/store/apps/details?id=${BuildConfig.APPLICATION_ID}&hl=en_IE"
     //Moboco
     const val PRIVACY_POLICY_LINK =
-        "https://mobocovietnam.com/Privacy-policy.html"
+        "https://sites.google.com/view/baya-viet-nam-privacy"
     const val TERMS_OF_USE_LINK =
         "https://mobocovietnam.com/Term-of-Use.html"
     //Wolf Brothers Lab
