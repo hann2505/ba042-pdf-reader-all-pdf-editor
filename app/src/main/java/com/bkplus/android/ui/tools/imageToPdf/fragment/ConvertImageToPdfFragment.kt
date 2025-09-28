@@ -72,6 +72,7 @@ class ConvertImageToPdfFragment : BaseFragment<FragmentConvertBinding, ConvertVi
                     title = getString(R.string.file_name),
                     currentName = "PDF reader_${System.currentTimeMillis()}.pdf",
                     childFragmentManager,
+                    true,
                     object : FileNameBottomSheetDialog.FileNameListener {
                         override fun onSaved(fileName: String) {
                             convertImageToPdf(fileName)
@@ -159,7 +160,7 @@ class ConvertImageToPdfFragment : BaseFragment<FragmentConvertBinding, ConvertVi
 
     private fun setupButtonConvert(uriList: ArrayList<Uri>) {
         binding?.apply {
-            btnCovert.isVisible = uriList.isNotEmpty()
+            covertContainer.isVisible = uriList.isNotEmpty()
             val count = uriList.size
             btnCovert.text = getString(R.string.convert_page, count)
         }

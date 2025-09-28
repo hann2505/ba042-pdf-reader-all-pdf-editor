@@ -87,7 +87,11 @@ class SplitPdfFragment : BaseFragment<FragmentMergePdfBinding, SplitPdfViewModel
 
     private fun setupSplitButton() {
         binding?.apply {
-            btnMerge.isVisible = sharedViewModel.listSplitFile.isNotEmpty()
+            isEmpty = sharedViewModel.listSplitFile.isEmpty()
+            btnMerge.apply {
+                isSelected = sharedViewModel.listSplitFile.isNotEmpty()
+                isEnabled = sharedViewModel.listSplitFile.isNotEmpty()
+            }
             btnMerge.text = getString(R.string.split_file, sharedViewModel.listSplitFile.size)
         }
     }

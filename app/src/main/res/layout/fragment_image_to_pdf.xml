@@ -24,13 +24,15 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/white">
+        android:background="@color/neutral10"
+        >
 
         <RelativeLayout
             android:id="@+id/layout_header"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
+            android:background="@color/white"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
@@ -45,11 +47,14 @@
             <TextView
                 android:id="@+id/tv_folder_name"
                 style="@style/headingH4Medium"
-                android:layout_width="wrap_content"
+                android:layout_width="150dp"
+                android:ellipsize="end"
+                android:maxLines="1"
                 android:layout_height="wrap_content"
                 android:layout_centerVertical="true"
                 android:layout_toEndOf="@id/img_back"
                 android:textColor="@color/neutral100"
+                android:layout_marginEnd="10dp"
                 app:drawableEndCompat="@drawable/ic_arrow_drop_down"
                 tools:text="@string/folder_name" />
 
@@ -65,7 +70,8 @@
                 android:textColor="@color/secondaryInforC"
                 android:layout_centerInParent="true"
                 android:enabled="@{isSelectedFile}"
-                android:alpha="@{isSelectedFile ? 1f : 0.5f}" />
+                android:alpha="@{isSelectedFile ? 1f : 0.5f}"
+               />
 
         </RelativeLayout>
 
@@ -80,21 +86,25 @@
             app:layout_constraintBottom_toTopOf="@id/layout_list_item_bottom"
             app:layout_constraintTop_toBottomOf="@id/layout_header"
             app:spanCount="3"
+            tools:itemCount="15"
             tools:listitem="@layout/item_image" />
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rcv_folder"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="0dp"
             android:layout_marginHorizontal="40dp"
+            android:layout_marginBottom="16dp"
             android:background="@drawable/bg_radius_8"
             android:backgroundTint="@color/white"
             android:orientation="vertical"
             android:visibility="@{isSelectedFolder ? View.VISIBLE : View.GONE}"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintBottom_toTopOf="@+id/layout_list_item_bottom"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            tools:itemCount="6"
             app:layout_constraintTop_toBottomOf="@id/layout_header"
+            tools:itemCount="6"
             tools:listitem="@layout/item_folder"
             tools:visibility="visible" />
 
@@ -143,32 +153,17 @@
 
         </LinearLayout>
 
-        <LinearLayout
-            android:id="@+id/emptyFolder"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:gravity="center"
-            android:visibility="@{isEmpty ? View.VISIBLE : View.GONE}"
+        <include
+            android:id="@+id/layoutNoFiles"
+            layout="@layout/layout_no_files"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/layout_header" >
-
-            <ImageView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:src="@drawable/ic_empty_folder"
-                />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/no_image"
-                style="@style/NormalTextButton1Medium"
-                android:textColor="@color/neutral100"/>
-
-        </LinearLayout>
+            app:layout_constraintTop_toTopOf="parent"
+            android:visibility="@{isEmpty ? View.VISIBLE : View.GONE}"
+            />
 
 
         <!--        <FrameLayout-->

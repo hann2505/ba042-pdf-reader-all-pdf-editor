@@ -1,18 +1,23 @@
 package com.bkplus.android.ui.tools.imageToPdf.fragment
 
 import android.net.Uri
+import android.util.Log
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
+import com.bkplus.android.MainActivity
 import com.bkplus.android.SharedViewModel
 import com.bkplus.android.common.fragment.BaseFragment
+import com.bkplus.android.ui.main.home.HomeFragment
 import com.bkplus.android.ui.tools.imageToPdf.adapter.FolderAdapter
 import com.bkplus.android.ui.tools.imageToPdf.adapter.ImageAdapter
 import com.bkplus.android.ui.tools.imageToPdf.viewmodel.ImageToPdfViewModel
 import com.bkplus.android.ui.tools.imageToPdf.viewmodel.LatestNewsFolderState
 import com.bkplus.android.ui.tools.reader.Folder
+import com.bkplus.android.ultis.checkPermission
 import com.bkplus.android.ultis.findNavControllerSafely
 import com.bkplus.android.ultis.gone
+import com.bkplus.android.ultis.requestStoragePermission
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.toArrayList
 import com.bkplus.android.ultis.visible
@@ -31,12 +36,6 @@ class ImageToPdfFragment : BaseFragment<FragmentImageToPdfBinding, ImageToPdfVie
         get() = R.layout.fragment_image_to_pdf
 
     private val shareViewModel: SharedViewModel by activityViewModels()
-
-    override fun setupData() {
-        super.setupData()
-        viewModel.fetchAllFolder()
-        setupListImageAdapter(viewModel.getAlbumHaveAllFile())
-    }
 
     override fun setupUI() {
         super.setupUI()
@@ -69,9 +68,24 @@ class ImageToPdfFragment : BaseFragment<FragmentImageToPdfBinding, ImageToPdfVie
                 shareViewModel.clearListUriSelected()
                 tvSelectedItem.text = getString(R.string.image_selected, 0)
             }
+            layoutNoFiles.btnGoToSet.setOnSingleClickListener {
+                activity.requestStoragePermission(
+                    childFragmentManager,
+                    context,
+                    (activity as? MainActivity)?.storagePermissionResultLauncher,
+                    {
+                        fetchData()
+                    }
+                )
+            }
         }
         folderAdapterListener()
         imageAdapterListener()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        fetchData()
     }
 
     private fun imageAdapterListener() {
@@ -167,6 +181,28 @@ class ImageToPdfFragment : BaseFragment<FragmentImageToPdfBinding, ImageToPdfVie
     private fun enableContinueButton(canContinue: Boolean) {
         binding?.btnContinue?.apply {
             isSelected = canContinue
+        }
+    }
+
+    private fun fetchData() {
+        context?.let {
+            if (checkPermission(it)) {
+                binding?.apply {
+                    layoutNoFiles.root.gone()
+                    tvDeselect.visible()
+                    layoutListItemBottom.visible()
+                    tvFolderName.visible()
+                }
+                viewModel.fetchAllFolder()
+                setupListImageAdapter(viewModel.getAlbumHaveAllFile())
+            } else {
+                binding?.apply {
+                    layoutNoFiles.root.visible()
+                    tvDeselect.gone()
+                    layoutListItemBottom.gone()
+                    tvFolderName.gone()
+                }
+            }
         }
     }
 }

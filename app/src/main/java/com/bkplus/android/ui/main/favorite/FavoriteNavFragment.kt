@@ -121,6 +121,7 @@ class FavoriteNavFragment : BaseFragment<FragmentFavoriteNavBinding, FavoriteVie
             if (list.isNullOrEmpty()) {
                 binding?.layoutNoFiles?.root?.visible()
                 binding?.layoutNoFiles?.tvDescrip?.text = getString(R.string.no_file_yet)
+                binding?.layoutNoFiles?.tvDescrip?.text = getString(R.string.no_file_yet)
                 binding?.layoutNoFilePermission?.root?.gone()
                 binding?.rcvItem?.gone()
             } else {

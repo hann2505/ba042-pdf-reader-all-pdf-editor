@@ -2,12 +2,18 @@ package com.bkplus.android
 
 import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
+import android.os.Environment
+import android.provider.Settings
 import android.widget.Toast
 import androidx.activity.addCallback
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.PermissionChecker
+import androidx.core.net.toUri
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
@@ -26,10 +32,12 @@ import com.bkplus.android.common.FirebaseRemoteConfig
 import com.bkplus.android.common.activity.BaseActivityNotRequireVM
 import com.bkplus.android.notification.ScheduleNotifications
 import com.bkplus.android.ui.widget.NoInternetDialogFragment
+import com.bkplus.android.ui.widget.PermissionDialog
 import com.bkplus.android.ultis.AppManager
 import com.bkplus.android.ultis.NetworkState
 import com.bkplus.android.ultis.observeOnce
 import com.bkplus.android.ultis.observeTrue
+import com.bkplus.android.ultis.requestStoragePermission
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.interstitial.InterstitialAd
 import com.bkplus.base.BuildConfig
@@ -74,6 +82,29 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
 
             false -> {
                 Timber.tag("----").e("Permission notification has been denied")
+            }
+        }
+    }
+    var action = {}
+    val storagePermissionResultLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (Environment.isExternalStorageManager()) {
+                action.invoke()
+            }
+        } else {
+            this.let {
+                if (ContextCompat.checkSelfPermission(it, Manifest.permission.READ_EXTERNAL_STORAGE)
+                    == PackageManager.PERMISSION_GRANTED &&
+                    ContextCompat.checkSelfPermission(
+                        it,
+                        Manifest.permission.WRITE_EXTERNAL_STORAGE
+                    )
+                    == PackageManager.PERMISSION_GRANTED
+                ) {
+                    action.invoke()
+                }
             }
         }
     }

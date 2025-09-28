@@ -119,6 +119,7 @@ class RecentNavFragment : BaseFragment<FragmentRecentNavBinding, ReaderViewModel
         viewModel.fetchPDFFiles().observe(viewLifecycleOwner) { list ->
             if (list.isNullOrEmpty()) {
                 binding?.layoutNoFiles?.root?.visible()
+                binding?.layoutNoFiles?.tvDescrip?.text = getString(R.string.no_recent_files)
                 binding?.layoutNoFilePermission?.root?.gone()
                 binding?.rcvItem?.gone()
             } else {

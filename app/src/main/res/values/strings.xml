@@ -48,7 +48,7 @@
     <string name="rate_app">Rate app</string>
     <string name="share_us">Share Us</string>
     <string name="privacy_policy">Privacy Policy</string>
-    <string name="term_of_users">Term of Users</string>
+    <string name="term_of_users">Term of Use</string>
     <string name="version_app">Version App</string>
     <string name="language">Language</string>
     <string name="uninstall">Uninstall</string>
@@ -137,11 +137,11 @@
     <string name="scan_pdf">Scan PDF</string>
     <string name="image_to_pdf">Image to PDF</string>
     <string name="split_pdf">Split PDF</string>
-    <string name="save_successfully">save Successfully</string>
+    <string name="save_successfully">Save Successfully</string>
     <string name="open_file">Open File</string>
     <string name="recent">Recent</string>
     <string name="favorite">Favorite</string>
-    <string name="tool">Tool</string>
+    <string name="tool">Tools</string>
     <string name="pdf_reader">PDF Reader</string>
     <string name="read_smarter_work_faster">Read Smarter, Work Faster</string>
     <!-- TODO: Remove or change this placeholder text -->
@@ -158,6 +158,7 @@
     <string name="image_selected">%d image selected</string>
     <string name="images_selected">%d images selected</string>
     <string name="select_at_least_1_image">Select at least 1 image</string>
+    <string name="select_at_least_2_image">Select at least 2 image</string>
     <string name="no_image">No Image</string>
     <string name="deselect_all">Deselect All</string>
     <string name="long_press_and_drag_to_reorder">Long press and drag to reorder</string>

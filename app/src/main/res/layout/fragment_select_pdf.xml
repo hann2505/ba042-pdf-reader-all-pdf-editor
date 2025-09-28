@@ -19,45 +19,24 @@
             name="isEmpty"
             type="Boolean" />
 
+        <variable
+            name="canBeDeselected"
+            type="Boolean" />
+
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/white">
-
-        <LinearLayout
-            android:id="@+id/emptyFolder"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:gravity="center"
-            android:visibility="@{isEmpty ? View.VISIBLE : View.GONE}"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/layout_header" >
-
-            <ImageView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:src="@drawable/ic_empty_folder"
-                />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/no_image"
-                style="@style/NormalTextButton1Medium"
-                android:textColor="@color/neutral100"/>
-
-        </LinearLayout>
+        android:background="@color/neutral10"
+        >
 
         <RelativeLayout
             android:id="@+id/layout_header"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
+            android:background="@color/white"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
@@ -92,8 +71,9 @@
                 android:text="@string/deselect_all"
                 android:textColor="@color/secondaryInforC"
                 android:layout_centerInParent="true"
-                android:enabled="@{isSelectedFile}"
-                android:alpha="@{isSelectedFile ? 1f : 0.5f}" />
+                android:enabled="@{canBeDeselected}"
+                android:alpha="@{canBeDeselected ? 1f : 0.5f}"
+                />
 
         </RelativeLayout>
 
@@ -107,6 +87,7 @@
             app:layout_constraintBottom_toTopOf="@id/layout_list_item_bottom"
             app:layout_constraintTop_toBottomOf="@id/layout_header"
             app:spanCount="3"
+            android:visibility="@{isEmpty ? View.GONE : View.VISIBLE}"
             tools:listitem="@layout/item_pdf_2" />
 
         <LinearLayout
@@ -115,7 +96,6 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="8dp"
             app:layout_constraintBottom_toBottomOf="parent"
-            tools:visibility="visible"
             android:orientation="vertical"
             android:paddingHorizontal="16dp"
             android:paddingVertical="12dp"
@@ -133,6 +113,7 @@
                 />
 
             <TextView
+                android:id="@+id/tvGuide"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/select_at_least_1_image"
@@ -148,12 +129,22 @@
                 android:background="@drawable/selector_continue_button"
                 android:text="@string/txt_continue"
                 android:textAllCaps="false"
+                style="@style/NormalTextButton1Medium"
                 android:enabled="@{isSelectedFile}"
                 android:textColor="@color/selector_continue_text_button"
                 android:stateListAnimator="@null"
                 />
 
         </LinearLayout>
+
+
+        <include
+            android:id="@+id/layoutNoFiles"
+            layout="@layout/layout_no_files"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone"
+            />
 
         <!--        <FrameLayout-->
         <!--            android:id="@+id/fr_native_ads_activity"-->

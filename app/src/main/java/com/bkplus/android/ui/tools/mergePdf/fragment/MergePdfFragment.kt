@@ -58,6 +58,7 @@ class MergePdfFragment : BaseFragment<FragmentMergePdfBinding, MergePdfViewModel
                     title = getString(R.string.file_name),
                     currentName = "PDF reader_${System.currentTimeMillis()}.pdf",
                     childFragmentManager,
+                    true,
                     object : FileNameBottomSheetDialog.FileNameListener {
                         override fun onSaved(fileName: String) {
                             mergePdf(fileName)
@@ -101,7 +102,12 @@ class MergePdfFragment : BaseFragment<FragmentMergePdfBinding, MergePdfViewModel
 
     private fun listenToAdapter() {
         binding?.apply {
-            this.isEmpty = sharedViewModel.listFileSelected.isEmpty
+            this.isEmpty = sharedViewModel.listFileSelected.isEmpty()
+            val canBeMerged = sharedViewModel.listFileSelected.size > 1
+            this.btnMerge.apply {
+                isSelected = canBeMerged
+                isEnabled = canBeMerged
+            }
             this.btnMerge.text = getString(R.string.merge_file, sharedViewModel.listFileSelected.size)
         }
     }

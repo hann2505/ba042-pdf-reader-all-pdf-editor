@@ -57,7 +57,6 @@ class BottomMore : BaseBottomSheetDialog<LayoutBottomMoreBinding>() {
                     fileInfo?.let {
                         clickBottomListener?.onFavoriteChanged(it, isFavorites)
                     }
-                    dismiss()
                 } else {
                     FavoriteDialog().apply {
                         listener = object : FavoriteDialog.OnClickListener {
@@ -68,7 +67,6 @@ class BottomMore : BaseBottomSheetDialog<LayoutBottomMoreBinding>() {
                                 fileInfo?.let {
                                     clickBottomListener?.onFavoriteChanged(it, isFavorites)
                                 }
-                                this@BottomMore.dismiss()
                             }
                         }
                     }.show(childFragmentManager)
@@ -134,7 +132,7 @@ class BottomMore : BaseBottomSheetDialog<LayoutBottomMoreBinding>() {
 
                         }
                     })
-                }.show(childFragmentManager)
+                }.show(parentFragmentManager, FileNameBottomSheetDialog::class.java.simpleName)
             }
 
         }

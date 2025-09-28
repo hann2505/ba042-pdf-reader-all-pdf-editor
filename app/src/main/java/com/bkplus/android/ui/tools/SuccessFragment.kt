@@ -125,5 +125,10 @@ class SuccessFragment : BaseFullScreenDialogFragment<FragmentSuccessBinding>() {
 
     }
 
+    interface EventClickListener {
+        fun onBackClick()
+        fun onHomeClick()
+    }
+
 
 }
