@@ -1,5 +1,6 @@
 package com.bkplus.android.common.dialog
 
+import android.content.DialogInterface
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -14,6 +15,7 @@ import androidx.databinding.DataBindingUtil
 import androidx.databinding.ViewDataBinding
 import androidx.fragment.app.FragmentManager
 import com.bkplus.android.common.activity.BaseActivityNotRequireVM
+import com.bkplus.android.ultis.hideKeyboard
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
@@ -109,5 +111,9 @@ abstract class BaseBottomSheetDialog<T : ViewDataBinding> : BottomSheetDialogFra
                 (activity as BaseActivityNotRequireVM<*>?)!!.hiddenLoading()
             }
         }
+    }
+    override fun onDismiss(dialog: DialogInterface) {
+        super.onDismiss(dialog)
+        binding.root.hideKeyboard()
     }
 }

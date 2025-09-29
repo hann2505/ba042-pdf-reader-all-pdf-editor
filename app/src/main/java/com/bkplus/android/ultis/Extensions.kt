@@ -12,6 +12,8 @@ import android.os.Build
 import android.os.Environment
 import android.os.ParcelFileDescriptor
 import android.provider.MediaStore
+import android.view.View
+import android.view.inputmethod.InputMethodManager
 import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
@@ -114,3 +116,10 @@ suspend fun getBitmapFromUri(context: Context, uri: Uri): Bitmap? = withContext(
     }
 }
 
+fun Fragment.hideKeyboard() {
+    view?.hideKeyboard()
+}
+fun View.hideKeyboard() {
+    val imm = context.getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager
+    imm?.hideSoftInputFromWindow(windowToken, 0)
+}

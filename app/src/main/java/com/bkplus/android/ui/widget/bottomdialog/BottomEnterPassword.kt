@@ -41,29 +41,28 @@ class BottomEnterPassword : BaseBottomSheetDialog<LayoutBottomEnterPasswordBindi
                 setOnTouchListener { v, event ->
                     if (event.action == MotionEvent.ACTION_UP) {
                         val drawableEnd = 2
-                        if (event.rawX >= (edtSearch.right - edtSearch.compoundDrawables[drawableEnd].bounds.width())) {
+                        val drawable = compoundDrawables[drawableEnd] ?: return@setOnTouchListener false
+                        val touchX = event.x
+
+                        val clickAreaStart = width - paddingEnd - drawable.bounds.width()
+                        if (touchX >= clickAreaStart) {
                             isPasswordVisible = !isPasswordVisible
 
                             if (isPasswordVisible) {
-                                edtSearch.inputType = InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
-                                edtSearch.setCompoundDrawablesWithIntrinsicBounds(
-                                    0,
-                                    0,
-                                    R.drawable.ic_eye,
-                                    0
+                                inputType = InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+                                setCompoundDrawablesWithIntrinsicBounds(
+                                    0, 0,
+                                    R.drawable.ic_eye, 0
                                 )
                             } else {
-                                edtSearch.inputType =
-                                    InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
-                                edtSearch.setCompoundDrawablesWithIntrinsicBounds(
-                                    0,
-                                    0,
-                                    R.drawable.ic_eye_not,
-                                    0
+                                inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+                                setCompoundDrawablesWithIntrinsicBounds(
+                                    0, 0,
+                                    R.drawable.ic_eye_not, 0
                                 )
                             }
 
-                            edtSearch.setSelection(edtSearch.text?.length ?: 0)
+                            setSelection(text?.length ?: 0)
                             return@setOnTouchListener true
                         }
                     }
@@ -71,18 +70,12 @@ class BottomEnterPassword : BaseBottomSheetDialog<LayoutBottomEnterPasswordBindi
                 }
                 addTextChangedListener(object : TextWatcher {
                     override fun beforeTextChanged(
-                        s: CharSequence?,
-                        start: Int,
-                        count: Int,
-                        after: Int
+                        s: CharSequence?, start: Int, count: Int, after: Int
                     ) {
                     }
 
                     override fun onTextChanged(
-                        s: CharSequence?,
-                        start: Int,
-                        before: Int,
-                        count: Int
+                        s: CharSequence?, start: Int, before: Int, count: Int
                     ) {
                         binding.isValidValue = !s.isNullOrEmpty()
                     }

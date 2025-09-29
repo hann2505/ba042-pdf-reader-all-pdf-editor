@@ -10,6 +10,7 @@ import com.bkplus.android.common.BaseViewModel
 import com.bkplus.android.data.local.dao.DbDao
 import com.bkplus.android.data.local.favorite_database.FILES
 import com.bkplus.android.data.local.favorite_database.FileInfo
+import com.bkplus.android.data.local.favorite_database.FileLog
 import com.bkplus.android.ui.main.recent.FileListItem
 import com.bkplus.android.ultis.GetDataFile
 import com.bkplus.base.R
@@ -44,21 +45,51 @@ class ReaderViewModel @Inject constructor(
 
     fun removeFavourite(fileInfo: FileInfo) {
         viewModelScope.launch {
-            dbDao.deleteFavourite(fileInfo.toEntity().filePath)
+            dbDao.deleteFavourite(fileInfo.toEntity().id)
         }
     }
-    suspend fun updateIsEncrypted(path: String, isEncrypted: Boolean) {
-        dbDao.updateIsEncrypted(path, isEncrypted)
+    suspend fun updateIsEncrypted(id: Long, isEncrypted: Boolean) {
+        dbDao.updateIsEncrypted(id, isEncrypted)
+    }
+
+    fun insertLog(fileInfo: FileInfo , time: Long) {
+        viewModelScope.launch {
+            try {
+                val log = dbDao.getLastOpened(fileInfo.id)
+                val currentTime = time / 1000L
+                if (log == null) {
+                    dbDao.insertLog(FileLog(fileInfo.id, currentTime))
+                } else {
+                    if (log < time) {
+                        dbDao.insertLog(FileLog(fileInfo.id, currentTime))
+                    }
+                }
+            } catch (e: Exception) {
+                Log.e("ReaderViewModel", "Error inserting log: ${e.message}")
+            }
+        }
+    }
+    fun removeLog(fileInfo: FileInfo) {
+        viewModelScope.launch {
+            try {
+                dbDao.deleteLog(fileInfo.id)
+            } catch (e: Exception) {
+                Log.e("ReaderViewModel", "Error deleting log: ${e.message}")
+            }
+        }
     }
     fun groupFilesByDate(context: Context, files: List<FileInfo>): List<FileListItem> {
         val today = Calendar.getInstance()
         val dateFormat = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
-        val grouped = files.groupBy { file ->
+
+        val validFiles = files.filter { it.lastOpen != 0L }
+
+        val grouped = validFiles.groupBy { file ->
             val cal = Calendar.getInstance().apply {
-                val timeMillis = if (file.timeCreated < 10_000_000_000L) {
-                    file.timeCreated * 1000L
+                val timeMillis = if (file.lastOpen < 10_000_000_000L) {
+                    file.lastOpen * 1000L
                 } else {
-                    file.timeCreated
+                    file.lastOpen
                 }
                 timeInMillis = timeMillis
                 set(Calendar.HOUR_OF_DAY, 0)
@@ -89,6 +120,5 @@ class ReaderViewModel @Inject constructor(
         }
         return result
     }
-
 
 }

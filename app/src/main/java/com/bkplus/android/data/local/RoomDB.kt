@@ -8,9 +8,10 @@ import com.bkplus.android.data.local.dao.DbDao
 import com.bkplus.android.data.local.entity.BudgetEntity
 import com.bkplus.android.data.local.entity.ExpendEntity
 import com.bkplus.android.data.local.favorite_database.FavoriteFile
+import com.bkplus.android.data.local.favorite_database.FileLog
 
 @Database(
-    entities = [FavoriteFile::class,],
+    entities = [FavoriteFile::class, FileLog::class],
     exportSchema = false,
     version = 1
 )

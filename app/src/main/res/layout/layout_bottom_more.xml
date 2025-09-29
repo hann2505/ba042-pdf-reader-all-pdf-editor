@@ -43,7 +43,7 @@
 
             <TextView
                 android:id="@+id/tvFileName"
-                style="@style/NormalTextButton2Medium"
+                style="@style/NormalTextButton1Medium"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="FDF reader_20250328.txt"

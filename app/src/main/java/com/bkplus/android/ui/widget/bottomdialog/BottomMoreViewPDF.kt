@@ -35,7 +35,7 @@ class BottomMoreViewPDF : BaseBottomSheetDialog<BottomMoreViewPdfBinding>() {
     override fun setupUI() {
         super.setupUI()
         binding.apply {
-            isFavorites = favouriteViewModel.isFavourite(fileInfo?.storagePath)
+            isFavorites = favouriteViewModel.isFavourite(fileInfo?.id)
             imgHeart.setImageResource(if (isFavorites) R.drawable.ic_heart else R.drawable.ic_empty_heart)
             tvFileName.text = fileInfo?.name
             tvFilePath.text = fileInfo?.storagePath

@@ -92,7 +92,6 @@
             android:padding="4dp"
             android:text="1/10"
             android:textColor="@color/white"
-            android:visibility="gone"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/headerView" />
 

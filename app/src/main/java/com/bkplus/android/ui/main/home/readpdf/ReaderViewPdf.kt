@@ -6,6 +6,7 @@ import android.util.Log
 import androidx.core.content.FileProvider
 import androidx.core.view.isVisible
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import com.bkplus.android.common.fragment.BaseFragment
@@ -20,6 +21,7 @@ import com.example.pdf_lib.viewModel.MagicalPECViewModel
 import com.view.pdf_view.PDFView
 import com.view.pdf_view.scroll.CustomScrollHandle
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.launch
 import java.io.File
 import kotlin.getValue
 
@@ -92,11 +94,14 @@ class ReaderViewPdf : BaseFragment<FragmentReaderViewPdfBinding, ReaderViewModel
                 .scrollHandle(CustomScrollHandle(requireContext()))
                 .onPageChange { page, pageCount ->
                     tvPage.text = "${page + 1}/${pageCount}"
+                    rclPage.scrollToPosition(page)
+                    previewAdapter.updatePositionSelect(page)
                 }
             configurator?.load()
             initAdapter()
             handleObserver()
         }
+        viewModel.insertLog(args.fileInfo, System.currentTimeMillis())
     }
 
     private fun initAdapter() {
@@ -117,14 +122,6 @@ class ReaderViewPdf : BaseFragment<FragmentReaderViewPdfBinding, ReaderViewModel
 
     private fun handleObserver() {
         binding?.apply {
-//            lifecycleScope.launch {
-//                viewModel.getPreviewPages(args.fileInfo.storagePath,pdfView)
-//                viewModel.pdfRenderFLow.collect {
-//                    it?.toArrayList()?.let { data ->
-//                        adapter.updateItems(data)
-//                    }
-//                }
-//            }
             magicalPECViewModel.pecCoreStatus.observe(viewLifecycleOwner) {
                 when (it) {
                     MagicalPECViewModel.PECCoreStatusEnum.IDLE -> {

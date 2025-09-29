@@ -5,6 +5,7 @@ import android.view.View
 import androidx.core.content.FileProvider
 import androidx.core.os.bundleOf
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bkplus.android.common.fragment.BaseFragment
@@ -17,6 +18,7 @@ import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.bkplus.android.ui.main.favorite.FavoriteViewModel
 import com.bkplus.android.ui.widget.bottomdialog.BottomMore
+import com.bkplus.android.ui.widget.dialog.FavoriteDialog
 import com.bkplus.android.ultis.Constants
 import com.bkplus.android.ultis.checkPermission
 import com.bkplus.android.ultis.gone
@@ -69,8 +71,8 @@ class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() 
                                 adapter.updateFavorite(fileInfo, isFavorite)
                             }
 
-                            override fun onClickDelete(path: String) {
-                                adapter.deleteItem(path)
+                            override fun onClickDelete(id: Long) {
+                                adapter.deleteItem(id)
                             }
 
                             override fun onShareFile(path: String) {
@@ -92,13 +94,20 @@ class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() 
                     if (isFavorite) {
                         favouriteViewModel.addFavourite(fileInfo.toEntity())
                     } else {
-                        favouriteViewModel.removeFavourite(fileInfo.toEntity())
+                        FavoriteDialog().apply {
+                            listener = object : FavoriteDialog.OnClickListener{
+                                override fun onClickYes() {
+                                    favouriteViewModel.removeFavourite(fileInfo.toEntity())
+                                    adapter.updateFavorite(fileInfo, false)
+                                }
+                            }
+                        }.show(childFragmentManager)
                     }
                 }
             })
             rcvItem.adapter = adapter
         }
-//        fetchData()
+        fetchData()
     }
 
     override fun setupListener() {
@@ -114,7 +123,7 @@ class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() 
     override fun onResume() {
         super.onResume()
         (binding?.rcvItem?.layoutManager as? LinearLayoutManager)?.scrollToPositionWithOffset(0, 0)
-        fetchData()
+//        fetchData()
     }
 
     private fun fetchData() {

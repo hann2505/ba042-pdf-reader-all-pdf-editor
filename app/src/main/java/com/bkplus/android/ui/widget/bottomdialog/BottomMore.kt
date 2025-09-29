@@ -4,7 +4,9 @@ import android.util.Log
 import androidx.fragment.app.viewModels
 import com.bkplus.android.common.dialog.BaseBottomSheetDialog
 import com.bkplus.android.data.local.favorite_database.FileInfo
+import com.bkplus.android.data.local.favorite_database.FileLog
 import com.bkplus.android.ui.main.favorite.FavoriteViewModel
+import com.bkplus.android.ui.main.home.ReaderViewModel
 import com.bkplus.android.ui.widget.dialog.DeleteDialog
 import com.bkplus.android.ui.widget.dialog.FavoriteDialog
 import com.bkplus.android.ui.widget.dialog.FileNameBottomSheetDialog
@@ -22,6 +24,7 @@ class BottomMore : BaseBottomSheetDialog<LayoutBottomMoreBinding>() {
         get() = R.layout.layout_bottom_more
 
     private val favouriteViewModel: FavoriteViewModel by viewModels()
+    private val readerViewModel: ReaderViewModel by viewModels()
 
     private var fileInfo: FileInfo? = null
     private var isFavorites = false
@@ -96,7 +99,7 @@ class BottomMore : BaseBottomSheetDialog<LayoutBottomMoreBinding>() {
                             favouriteViewModel.removeFavourite(fileInfo?.toEntity())
                             path.deleteFileIfExist()
                             fileInfo?.let {
-                                clickBottomListener?.onClickDelete(it.storagePath)
+                                clickBottomListener?.onClickDelete(it.id)
                             }
                             this@BottomMore.dismiss()
                         }
@@ -114,22 +117,24 @@ class BottomMore : BaseBottomSheetDialog<LayoutBottomMoreBinding>() {
                     setFileNameListener(listener = object :
                         FileNameBottomSheetDialog.FileNameListener {
                         override fun onSaved(fileName: String) {
-                            fileInfo?.let {
-                                val newPath = it.storagePath.renameFile(fileName)
-                                if (it.isFavorite){
-                                    favouriteViewModel.removeFavourite(it.toEntity())
-                                    val newFileInfo = it.copy(name = fileName, storagePath = newPath?:"", isFavorite = true)
-                                    favouriteViewModel.addFavourite(newFileInfo.toEntity())
-                                }
+                            fileInfo?.let { oldInfo ->
+                                val newPath = oldInfo.storagePath.renameFile(fileName)
                                 if (newPath != null) {
-                                    it.storagePath = newPath
-                                    clickBottomListener?.onRename(it, fileName)
-                                } else {
+                                    val newFileInfo = oldInfo.copy(
+                                        name = fileName,
+                                        storagePath = newPath
+                                    )
+                                    readerViewModel.insertLog(newFileInfo, newFileInfo.lastOpen)
+                                    if (oldInfo.isFavorite) {
+                                        favouriteViewModel.addFavourite(newFileInfo.toEntity())
+                                    }
 
+                                    clickBottomListener?.onRename(newFileInfo, fileName)
+                                    this@BottomMore.dismiss()
                                 }
                             }
-                            this@BottomMore.dismiss()
                         }
+
                         override fun onCancel() {
 
                         }
@@ -142,7 +147,7 @@ class BottomMore : BaseBottomSheetDialog<LayoutBottomMoreBinding>() {
 
     interface ClickBottomListener {
         fun onFavoriteChanged(fileInfo: FileInfo, isFavorite: Boolean)
-        fun onClickDelete(path: String)
+        fun onClickDelete(id: Long)
         fun onShareFile(path: String)
         fun onRename(fileInfo: FileInfo, newName: String)
     }

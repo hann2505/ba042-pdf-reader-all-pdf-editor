@@ -14,6 +14,7 @@ import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.bkplus.android.ui.main.home.HomeFragment
 import com.bkplus.android.ui.main.home.ReaderAdapter
 import com.bkplus.android.ui.widget.bottomdialog.BottomMore
+import com.bkplus.android.ui.widget.dialog.FavoriteDialog
 import com.bkplus.android.ultis.Constants
 import com.bkplus.android.ultis.checkPermission
 import com.bkplus.android.ultis.gone
@@ -34,7 +35,7 @@ class FavoriteNavFragment : BaseFragment<FragmentFavoriteNavBinding, FavoriteVie
     override fun onResume() {
         super.onResume()
         (binding?.rcvItem?.layoutManager as? LinearLayoutManager)?.scrollToPositionWithOffset(0, 0)
-        fetchData()
+//        fetchData()
     }
 
     override fun setupUI() {
@@ -70,8 +71,8 @@ class FavoriteNavFragment : BaseFragment<FragmentFavoriteNavBinding, FavoriteVie
                                 adapter.updateFavorite(fileInfo, isFavorite)
                             }
 
-                            override fun onClickDelete(path: String) {
-                                adapter.deleteItem(path)
+                            override fun onClickDelete(id : Long) {
+                                adapter.deleteItem(id)
                             }
 
                             override fun onShareFile(path: String) {
@@ -93,12 +94,20 @@ class FavoriteNavFragment : BaseFragment<FragmentFavoriteNavBinding, FavoriteVie
                     if (isFavorite) {
                         viewModel.addFavourite(fileInfo.toEntity())
                     } else {
-                        viewModel.removeFavourite(fileInfo.toEntity())
+                        FavoriteDialog().apply {
+                            listener = object : FavoriteDialog.OnClickListener{
+                                override fun onClickYes() {
+                                    viewModel.removeFavourite(fileInfo.toEntity())
+                                    adapter.updateFavorite(fileInfo, false)
+                                }
+                            }
+                        }.show(childFragmentManager)
                     }
                 }
             })
             rcvItem.adapter = adapter
         }
+        fetchData()
     }
     override fun setupListener() {
         super.setupListener()
@@ -121,6 +130,7 @@ class FavoriteNavFragment : BaseFragment<FragmentFavoriteNavBinding, FavoriteVie
             if (list.isNullOrEmpty()) {
                 binding?.layoutNoFiles?.root?.visible()
                 binding?.layoutNoFiles?.tvDescrip?.text = getString(R.string.no_file_yet)
+                binding?.layoutNoFiles?.imgNoFile?.setImageResource(R.drawable.ic_emty_favorite)
                 binding?.layoutNoFilePermission?.root?.gone()
                 binding?.rcvItem?.gone()
             } else {
@@ -128,8 +138,6 @@ class FavoriteNavFragment : BaseFragment<FragmentFavoriteNavBinding, FavoriteVie
                 binding?.layoutNoFilePermission?.root?.gone()
                 binding?.rcvItem?.visible()
                 Log.d("-----Fav", "fetchData: favorite list size=${list.size}")
-//                val groupedList = viewModel.groupFilesByDate(requireContext(), list)
-//                adapter.submitList(groupedList)
                 val favoriteList = list.map { it.toModel() }.toMutableList()
                 adapter.submitList(favoriteList)
             }

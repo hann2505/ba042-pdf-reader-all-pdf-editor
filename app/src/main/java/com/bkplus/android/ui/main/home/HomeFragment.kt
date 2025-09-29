@@ -13,6 +13,7 @@ import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
 import androidx.databinding.ViewDataBinding
+import androidx.viewpager2.widget.ViewPager2
 import com.ads.bkplus_ads.core.AdReportManager
 import com.bkplus.android.ads.AdsContainer
 import com.bkplus.android.common.BasePrefers
