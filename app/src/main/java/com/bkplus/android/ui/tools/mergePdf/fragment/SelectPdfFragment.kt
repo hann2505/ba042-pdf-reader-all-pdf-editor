@@ -10,15 +10,18 @@ import androidx.lifecycle.lifecycleScope
 import com.bkplus.android.MainActivity
 import com.bkplus.android.SharedViewModel
 import com.bkplus.android.common.fragment.BaseFragment
+import com.bkplus.android.ui.tools.mergePdf.adapter.FileMergeInfo
 import com.bkplus.android.ui.tools.mergePdf.adapter.MergeToPdfAdapter
 import com.bkplus.android.ui.tools.mergePdf.viewmodel.LatestNewsFileState
 import com.bkplus.android.ui.tools.mergePdf.viewmodel.SelectFileViewModel
 import com.bkplus.android.ultis.checkPermission
 import com.bkplus.android.ultis.findNavControllerSafely
+import com.bkplus.android.ultis.getSamplePdfFile
 import com.bkplus.android.ultis.gone
 import com.bkplus.android.ultis.requestStoragePermission
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.toArrayList
+import com.bkplus.android.ultis.toFileInfo
 import com.bkplus.android.ultis.visible
 import com.bkplus.base.R
 import com.bkplus.base.databinding.FragmentSelectPdfBinding
@@ -119,7 +122,7 @@ class SelectPdfFragment : BaseFragment<FragmentSelectPdfBinding, SelectFileViewM
 
     private fun setupAdapterListener() {
         adapter.setOnItemClickListener { item ->
-            viewModel.toggleFileSelection(item.fileInfo, item.isSelected)
+            viewModel.toggleFileSelection(context, item.fileInfo, item.isSelected)
         }
     }
 
@@ -137,13 +140,15 @@ class SelectPdfFragment : BaseFragment<FragmentSelectPdfBinding, SelectFileViewM
                     layoutNoFiles.root.gone()
                     tvDeselect.visible()
                     layoutListItemBottom.visible()
+                    rcvFile.visible()
                 }
-                viewModel.fetchAllPdfFiles(sharedViewModel.listFileSelected)
+                viewModel.fetchAllPdfFiles(context, sharedViewModel.listFileSelected)
             } else {
                 binding?.apply {
                     layoutNoFiles.root.visible()
                     tvDeselect.gone()
                     layoutListItemBottom.gone()
+                    rcvFile.gone()
                 }
             }
         }

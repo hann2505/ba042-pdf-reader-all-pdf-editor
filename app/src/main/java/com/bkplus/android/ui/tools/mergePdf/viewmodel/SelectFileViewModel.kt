@@ -1,11 +1,14 @@
 package com.bkplus.android.ui.tools.mergePdf.viewmodel
 
+import android.content.Context
 import androidx.lifecycle.viewModelScope
 import com.bkplus.android.common.BaseViewModel
 import com.bkplus.android.data.local.favorite_database.FILES
 import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.bkplus.android.ui.tools.mergePdf.adapter.FileMergeInfo
 import com.bkplus.android.ultis.GetDataFile
+import com.bkplus.android.ultis.getSamplePdfFile
+import com.bkplus.android.ultis.toFileInfo
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -24,7 +27,7 @@ class SelectFileViewModel @Inject constructor(
 
     private var isLock = false
 
-    fun fetchAllPdfFiles(listFileSelected: ArrayList<FileInfo>) {
+    fun fetchAllPdfFiles(context: Context?, listFileSelected: ArrayList<FileInfo>) {
         viewModelScope.launch {
             getDataFiles.getAllFiles(FILES.PDF)
                 .handleLoading()
@@ -36,6 +39,16 @@ class SelectFileViewModel @Inject constructor(
                         !it.isEncrypted
                     }.map {
                         FileMergeInfo(it, listFileSelected.contains(it))
+                    }.toMutableList()
+
+                    if (unlockedFiles.isEmpty()) {
+                        val sampleFile = getSamplePdfFile(context).toFileInfo(context)
+                        unlockedFiles.add(
+                            FileMergeInfo(
+                                sampleFile,
+                                listFileSelected.contains(sampleFile)
+                            )
+                        )
                     }
                     _listFileState.value = LatestNewsFileState.Success(
                         unlockedFiles
@@ -44,7 +57,7 @@ class SelectFileViewModel @Inject constructor(
         }
     }
 
-    fun toggleFileSelection(fileInfo: FileInfo, isSelected: Boolean) {
+    fun toggleFileSelection(context: Context?, fileInfo: FileInfo, isSelected: Boolean) {
         viewModelScope.launch {
             val currentState = _listFileState.value
             if (currentState is LatestNewsFileState.Success) {
@@ -54,6 +67,15 @@ class SelectFileViewModel @Inject constructor(
                     } else {
                         it
                     }
+                }.toMutableList()
+                if (updatedList.isEmpty()) {
+                    val sampleFile = getSamplePdfFile(context).toFileInfo(context)
+                    updatedList.add(
+                        FileMergeInfo(
+                            sampleFile,
+                            !isSelected
+                        )
+                    )
                 }
                 _listFileState.value = LatestNewsFileState.Success(updatedList)
             }

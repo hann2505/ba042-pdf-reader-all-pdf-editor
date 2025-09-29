@@ -135,6 +135,7 @@ class ImageToPdfFragment : BaseFragment<FragmentImageToPdfBinding, ImageToPdfVie
             }
         }
         viewModel.currentFolder.observe(viewLifecycleOwner) {
+            Log.d("---ImageToPdfFragment", "${it.name}")
             binding?.apply {
                 tvFolderName.text = it.name
             }
@@ -157,12 +158,12 @@ class ImageToPdfFragment : BaseFragment<FragmentImageToPdfBinding, ImageToPdfVie
     private fun setupListImageAdapter(it: Folder?) {
         binding?.apply {
             if (it?.photos?.isNotEmpty() == true) {
-                rcvImage.visible()
+//                rcvImage.visible()
                 imageAdapter.updateItems((it.photos ?: ArrayList()))
                 isEmpty = false
             } else {
                 isEmpty = true
-                rcvImage.gone()
+//                rcvImage.gone()
             }
         }
     }
@@ -193,7 +194,7 @@ class ImageToPdfFragment : BaseFragment<FragmentImageToPdfBinding, ImageToPdfVie
                     layoutListItemBottom.visible()
                     tvFolderName.visible()
                 }
-                viewModel.fetchAllFolder()
+                viewModel.fetchAllFolder(context)
                 setupListImageAdapter(viewModel.getAlbumHaveAllFile())
             } else {
                 binding?.apply {

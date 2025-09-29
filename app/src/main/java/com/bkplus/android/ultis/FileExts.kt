@@ -20,8 +20,11 @@ import android.os.Environment
 import android.os.ParcelFileDescriptor
 import android.provider.MediaStore
 import android.provider.OpenableColumns
+import android.text.format.Formatter.formatFileSize
 import android.util.Log
 import androidx.annotation.RequiresApi
+import com.bkplus.android.data.local.favorite_database.FileInfo
+import com.bkplus.android.ui.tools.reader.Folder
 import com.lowagie.text.Document
 import com.lowagie.text.pdf.PdfCopy
 import com.lowagie.text.pdf.PdfReader
@@ -46,6 +49,83 @@ fun String.deleteFileIfExist() {
         Timber.tag("FileException").e(e)
     }
 }
+
+fun getSamplePdfFile(context: Context?): File {
+    val outputFile = File(context?.filesDir, "sample PDF.pdf")
+
+    if (!outputFile.exists()) {
+        context?.assets?.open("sample PDF.pdf").use { input ->
+            FileOutputStream(outputFile).use { output ->
+                input?.copyTo(output)
+            }
+        }
+    }
+
+    return outputFile
+}
+
+fun getSampleImageUri(context: Context?): Uri? {
+    return try {
+        val outFile = File(context?.cacheDir, "All Photos/sample_image.webp")
+        context?.assets?.open("All Photos/sample_image.webp").use { input ->
+            FileOutputStream(outFile).use { output ->
+                input?.copyTo(output)
+            }
+        }
+        Uri.fromFile(outFile)
+    } catch (e: Exception) {
+        e.printStackTrace()
+        null
+    }
+}
+
+fun getAllPhotosFolder(context: Context?): Folder {
+    val folderName = "All Photos"
+    val files = context?.assets?.list(folderName)
+    val uris = ArrayList<Uri>()
+    files?.forEach { fileName ->
+        val fullPath = "$folderName/$fileName"
+        parseAssetFileToUri(context, fullPath)?.let { uris.add(it) }
+    }
+
+    return Folder(
+        id = folderName.hashCode().toString(),
+        name = folderName,
+        count = files?.size?.toLong() ?: 1,
+        uri = parseAssetFileToUri(context, "$folderName/sample_image.webp"),
+        photos = uris
+    )
+}
+
+fun parseAssetFileToUri(context: Context?, assetPath: String): Uri? {
+    return try {
+        val outFile = File(context?.cacheDir, assetPath.substringAfterLast("/"))
+        context?.assets?.open(assetPath).use { input ->
+            FileOutputStream(outFile).use { output ->
+                input?.copyTo(output)
+            }
+        }
+        Uri.fromFile(outFile)
+    } catch (e: Exception) {
+        e.printStackTrace()
+        null
+    }
+}
+
+fun File.toFileInfo(context: Context?): FileInfo {
+    return FileInfo(
+        name = this.name,
+        storagePath = this.absolutePath,
+        lastModified = this.lastModified(),
+        fileSize = this.length(),
+        size = formatFileSize(context, this.length()),
+        timeCreated = this.lastModified(),
+        fileUri = Uri.fromFile(this),
+        isEncrypted = false,
+        isFavorite = false
+    )
+}
+
 fun getDownloadDir(childDir: String? = null): File {
     val downloadDir =
         Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
