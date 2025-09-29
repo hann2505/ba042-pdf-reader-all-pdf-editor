@@ -9,11 +9,14 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.ItemTouchHelper
 import com.bkplus.android.SharedViewModel
 import com.bkplus.android.common.fragment.BaseFragment
+import com.bkplus.android.ui.tools.SuccessFragment
 import com.bkplus.android.ui.tools.imageToPdf.adapter.ConvertAdapter
 import com.bkplus.android.ui.tools.imageToPdf.viewmodel.ConvertViewModel
 import com.bkplus.android.ui.widget.ProcessDialog
 import com.bkplus.android.ui.widget.dialog.FileNameBottomSheetDialog
-import com.bkplus.android.ultis.convertPdfFromImages
+import com.bkplus.android.ultis.convertBitmapsToCacheFiles
+import com.bkplus.android.ultis.createPdfFromImages
+import com.bkplus.android.ultis.deleteCacheFiles
 import com.bkplus.android.ultis.findNavControllerSafely
 import com.bkplus.android.ultis.gone
 import com.bkplus.android.ultis.helper.ItemGridTouchHelperCallback
@@ -21,6 +24,7 @@ import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.showFileNameDialog
 import com.bkplus.android.ultis.showSuccessDialog
 import com.bkplus.android.ultis.toastDebug
+import com.bkplus.android.ultis.uriToBitmap
 import com.bkplus.base.R
 import com.bkplus.base.databinding.FragmentConvertBinding
 import dagger.hilt.android.AndroidEntryPoint
@@ -99,12 +103,28 @@ class ConvertImageToPdfFragment : BaseFragment<FragmentConvertBinding, ConvertVi
         }
 
         lifecycleScope.launch(Dispatchers.IO) {
-            val outputFile = File(ctx.getExternalFilesDir(null), cleanName)
-            val resultUri = convertPdfFromImages(ctx, uris, outputFile)
+            val listBitmap = uris.map { uri ->
+                uriToBitmap(ctx, uri)
+            }
+
+            val listPaths = convertBitmapsToCacheFiles(ctx, listBitmap)
+            val resultUri = createPdfFromImages(ctx, listPaths, cleanName)
             withContext(Dispatchers.Main) {
                 if (resultUri != null) {
-                    sharedViewModel.clearListUriSelected()
-                    showSuccessDialog(childFragmentManager, resultUri, Uri.EMPTY)
+                    deleteCacheFiles(listPaths)
+                    showSuccessDialog(
+                        childFragmentManager,
+                        resultUri,
+                        Uri.EMPTY,
+                        object : SuccessFragment.EventClickListener {
+                            override fun onBackClick() {}
+
+                            override fun onHomeClick() {
+                                sharedViewModel.clearListUriSelected()
+                            }
+
+                        }
+                    )
                     if (processDialog.isAdded || processDialog.isVisible) {
                         processDialog.dismiss()
                     }

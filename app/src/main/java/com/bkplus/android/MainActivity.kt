@@ -117,7 +117,7 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
         val navHostFragment =
             supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as? NavHostFragment
         navController = navHostFragment?.navController
-        checkNetworkState()
+//        checkNetworkState()
         requestPermissionAndroid13()
         //fixme: Ver1 No Ads
 //        remoteConfig.initAdsComplete.observeTrue(this) {

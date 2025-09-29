@@ -156,9 +156,10 @@
     <string name="converting">Converting...</string>
     <string name="folder_name">Folder Name</string>
     <string name="image_selected">%d image selected</string>
+    <string name="file_selected">%d file selected</string>
     <string name="images_selected">%d images selected</string>
     <string name="select_at_least_1_image">Select at least 1 image</string>
-    <string name="select_at_least_2_image">Select at least 2 image</string>
+    <string name="select_at_least_2_files">Select at least 2 files</string>
     <string name="no_image">No Image</string>
     <string name="deselect_all">Deselect All</string>
     <string name="long_press_and_drag_to_reorder">Long press and drag to reorder</string>

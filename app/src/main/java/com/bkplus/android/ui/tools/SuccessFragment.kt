@@ -27,6 +27,8 @@ class SuccessFragment : BaseFullScreenDialogFragment<FragmentSuccessBinding>() {
 
     private val adapter by lazy { SuccessSpitAdapter() }
 
+    private var listener: EventClickListener? = null
+
 
     override fun setupData() {
         super.setupData()
@@ -57,9 +59,11 @@ class SuccessFragment : BaseFullScreenDialogFragment<FragmentSuccessBinding>() {
         super.setupListener()
         binding.apply {
             btnBack.setOnSingleClickListener {
+                listener?.onBackClick()
                 dismiss()
             }
             btnHome.setOnSingleClickListener {
+                listener?.onHomeClick()
                 findNavController().navigate(R.id.homeFragment)
                 dismiss()
             }
@@ -123,6 +127,10 @@ class SuccessFragment : BaseFullScreenDialogFragment<FragmentSuccessBinding>() {
             Log.d("---SuccessFragment", "Selected: $selectedItem")
         }
 
+    }
+
+    fun setEventClickListener(listener: EventClickListener?) {
+        this.listener = listener
     }
 
     interface EventClickListener {

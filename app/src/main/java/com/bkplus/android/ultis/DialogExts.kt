@@ -44,11 +44,13 @@ fun showFileNameDialog(
 fun showSuccessDialog(
     fragmentManager: FragmentManager,
     fileUri: Uri,
-    cacheUri: Uri
+    cacheUri: Uri,
+    listener: SuccessFragment.EventClickListener? = null
 ) {
     SuccessFragment().apply {
         this.fileUri = fileUri
         this.cacheUri = cacheUri
+        setEventClickListener(listener)
     }.show(fragmentManager, SuccessFragment::class.java.simpleName)
 }
 

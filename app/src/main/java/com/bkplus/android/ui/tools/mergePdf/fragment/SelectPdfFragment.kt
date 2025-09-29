@@ -43,7 +43,7 @@ class SelectPdfFragment : BaseFragment<FragmentSelectPdfBinding, SelectFileViewM
         super.setupUI()
         binding?.apply {
             rcvFile.adapter = adapter
-            tvGuide.text = getString(R.string.select_at_least_2_image)
+            tvGuide.text = getString(R.string.select_at_least_2_files)
         }
 
         observeData()
@@ -96,7 +96,7 @@ class SelectPdfFragment : BaseFragment<FragmentSelectPdfBinding, SelectFileViewM
                                 isEmpty = fileInfo.isEmpty()
                                 canBeDeselected = fileInfo.any { it.isSelected }
                                 tvSelectedItem.text = getString(
-                                    R.string.image_selected,
+                                    R.string.file_selected,
                                     fileInfo.count { it.isSelected })
                             }
                             setupContinueButton(fileInfo.filter { it.isSelected }.size > 1)

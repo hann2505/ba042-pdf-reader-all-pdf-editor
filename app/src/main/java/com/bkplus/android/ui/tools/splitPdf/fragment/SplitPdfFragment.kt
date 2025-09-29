@@ -13,12 +13,9 @@ import com.bkplus.android.ui.tools.splitPdf.adapter.SuccessSplitFile
 import com.bkplus.android.ui.tools.splitPdf.viewmodel.SplitPdfViewModel
 import com.bkplus.android.ui.widget.ProcessDialog
 import com.bkplus.android.ultis.findNavControllerSafely
-import com.bkplus.android.ultis.mergePdfsToBytes
 import com.bkplus.android.ultis.saveBitmapsAsPdf
-import com.bkplus.android.ultis.saveMergedPdf
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.showSplitSuccessDialog
-import com.bkplus.android.ultis.showSuccessDialog
 import com.bkplus.android.ultis.toastDebug
 import com.bkplus.base.R
 import com.bkplus.base.databinding.FragmentMergePdfBinding
