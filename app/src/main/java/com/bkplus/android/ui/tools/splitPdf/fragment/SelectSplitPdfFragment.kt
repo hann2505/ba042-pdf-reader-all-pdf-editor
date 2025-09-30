@@ -90,17 +90,9 @@ class SelectSplitPdfFragment : BaseFragment<FragmentSelectPdfBinding, SelectPdfV
                             Log.e("---SelectSplitFragment", "State Error: ${fileState.message}")
                             toast(fileState.message)
                         }
+
                         is FileInfoState.Success -> {
-                            if (fileState.fileInfo.isEmpty()) {
-                                adapter.updateItems(
-                                    arrayListOf(
-                                        getSamplePdfFile(context).toFileInfo(context)
-                                    )
-                                )
-                                Log.e("---SelectSplitFragment", "State Success: ${getSamplePdfFile(context).toFileInfo(context)}")
-                            } else {
-                                adapter.updateItems(ArrayList(fileState.fileInfo))
-                            }
+                            adapter.updateItems(ArrayList(fileState.fileInfo))
                             adapter.notifyDataSetChanged()
                             binding?.isEmpty = fileState.fileInfo.isEmpty()
                         }
@@ -114,7 +106,7 @@ class SelectSplitPdfFragment : BaseFragment<FragmentSelectPdfBinding, SelectPdfV
             if (checkPermission(it)) {
                 binding?.layoutNoFiles?.root.gone()
                 binding?.rcvFile?.visible()
-                viewModel.fetchAllPdfFiles()
+                viewModel.fetchAllPdfFiles(context)
             } else {
                 binding?.rcvFile?.gone()
                 binding?.layoutNoFiles?.root.visible()

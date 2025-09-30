@@ -23,6 +23,7 @@ import android.provider.OpenableColumns
 import android.text.format.Formatter.formatFileSize
 import android.util.Log
 import androidx.annotation.RequiresApi
+import androidx.core.content.FileProvider
 import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.bkplus.android.ui.tools.reader.Folder
 import com.lowagie.text.Document
@@ -59,6 +60,7 @@ fun getSamplePdfFile(context: Context?): File {
                 input?.copyTo(output)
             }
         }
+        Log.d("---FilePath", "${outputFile.path}")
     }
 
     return outputFile
@@ -72,7 +74,13 @@ fun getSampleImageUri(context: Context?): Uri? {
                 input?.copyTo(output)
             }
         }
-        Uri.fromFile(outFile)
+        context?.let {
+            FileProvider.getUriForFile(
+                it,
+                "${context.packageName}.fileprovider",
+                outFile
+            )
+        }
     } catch (e: Exception) {
         e.printStackTrace()
         null
@@ -112,17 +120,18 @@ fun parseAssetFileToUri(context: Context?, assetPath: String): Uri? {
     }
 }
 
-fun File.toFileInfo(context: Context?): FileInfo {
+fun File.toFileInfo(context: Context?, isFavourite: Boolean = false): FileInfo {
+    Log.d("---Filepath","$isFavourite")
     return FileInfo(
         name = this.name,
         storagePath = this.absolutePath,
-        lastModified = this.lastModified(),
+        lastModified = this.lastModified() / 1000,
         fileSize = this.length(),
         size = formatFileSize(context, this.length()),
-        timeCreated = this.lastModified(),
+        timeCreated = this.lastModified() / 1000,
         fileUri = Uri.fromFile(this),
         isEncrypted = false,
-        isFavorite = false
+        isFavorite = isFavourite
     )
 }
 

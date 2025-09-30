@@ -1,10 +1,21 @@
 package com.bkplus.android.ui.main.home
 
+import android.content.ContentValues
+import android.content.Context
+import android.os.Build
+import android.os.Environment
+import android.provider.MediaStore
 import android.util.Log
 import android.view.View
+import android.widget.Toast
 import androidx.core.content.FileProvider
 import androidx.core.os.bundleOf
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.asLiveData
+import androidx.lifecycle.flowWithLifecycle
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bkplus.android.common.fragment.BaseFragment
@@ -19,10 +30,16 @@ import com.bkplus.android.ui.main.favorite.FavoriteViewModel
 import com.bkplus.android.ui.widget.bottomdialog.BottomMore
 import com.bkplus.android.ultis.Constants
 import com.bkplus.android.ultis.checkPermission
+import com.bkplus.android.ultis.getSamplePdfFile
 import com.bkplus.android.ultis.gone
 import com.bkplus.android.ultis.shareFile
+import com.bkplus.android.ultis.toFileInfo
 import com.bkplus.android.ultis.visible
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.launch
 import java.io.File
+import java.io.FileOutputStream
 
 @AndroidEntryPoint
 class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() {
@@ -39,6 +56,7 @@ class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() 
         super.setupUI()
         Timber.tag("HomeNavFragment")
             .d("setupUI: firstPermission=${BasePrefers.getPrefsInstance().isFirstRequestPermission}")
+        observeData()
     }
 
     override fun setupData() {
@@ -116,19 +134,14 @@ class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() 
         (binding?.rcvItem?.layoutManager as? LinearLayoutManager)?.scrollToPositionWithOffset(0, 0)
         fetchData()
     }
-
-    private fun fetchData() {
-        if (!checkPermission(requireContext())) {
-            binding?.layoutNoFilePermission?.root?.visible()
-            binding?.layoutNoFiles?.root?.gone()
-            return
-        }
-        viewModel.fetchPDFFiles().observe(viewLifecycleOwner) { list ->
+    private fun observeData() {
+        viewModel.listFileInfo.asLiveData().observe(viewLifecycleOwner) { list ->
             if (list.isNullOrEmpty()) {
                 binding?.layoutNoFiles?.root?.visible()
                 binding?.layoutNoFiles?.tvDescrip?.text = getString(R.string.no_file_yet)
                 binding?.layoutNoFilePermission?.root?.gone()
                 binding?.rcvItem?.gone()
+
             } else {
                 binding?.layoutNoFiles?.root?.gone()
                 binding?.layoutNoFilePermission?.root?.gone()
@@ -136,6 +149,15 @@ class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() 
                 adapter.submitList(list)
             }
         }
+    }
+
+    private fun fetchData() {
+        if (!checkPermission(requireContext())) {
+            binding?.layoutNoFilePermission?.root?.visible()
+            binding?.layoutNoFiles?.root?.gone()
+            return
+        }
+        viewModel.fetchPDFFiles(context, favouriteViewModel.isFavourite(Constants.SAMPLE_PDF_PATH))
     }
 
 }

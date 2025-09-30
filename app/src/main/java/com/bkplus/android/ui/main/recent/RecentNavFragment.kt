@@ -4,7 +4,11 @@ import android.view.View
 import androidx.core.content.FileProvider
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.flowWithLifecycle
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.ads.bkplus_ads.core.callforward.BkPlusAppOpenAdManager
@@ -23,6 +27,8 @@ import com.bkplus.android.ultis.visible
 import com.bkplus.base.R
 import com.bkplus.base.databinding.FragmentRecentNavBinding
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.onEach
 import java.io.File
 
 @AndroidEntryPoint
@@ -33,6 +39,12 @@ class RecentNavFragment : BaseFragment<FragmentRecentNavBinding, ReaderViewModel
     override val viewModel: ReaderViewModel by viewModels()
     private val adapter by lazy { RecentAdapter() }
     private val favouriteViewModel: FavoriteViewModel by viewModels()
+
+    override fun setupUI() {
+        super.setupUI()
+        observeData()
+    }
+
     override fun setupListener() {
         super.setupListener()
         binding?.layoutNoFilePermission?.btnGoToSet?.setOnClickListener {
@@ -109,6 +121,26 @@ class RecentNavFragment : BaseFragment<FragmentRecentNavBinding, ReaderViewModel
 //        fetchData()
     }
 
+    private fun observeData() {
+        viewModel.listFileInfo
+            .flowWithLifecycle(lifecycle, Lifecycle.State.STARTED)
+            .onEach { list ->
+                if (list.isEmpty()) {
+                    binding?.layoutNoFiles?.root?.visible()
+                    binding?.layoutNoFiles?.tvDescrip?.text = getString(R.string.no_recent_files)
+                    binding?.layoutNoFilePermission?.root?.gone()
+                    binding?.rcvItem?.gone()
+                } else {
+                    binding?.layoutNoFiles?.root?.gone()
+                    binding?.layoutNoFilePermission?.root?.gone()
+                    binding?.rcvItem?.visible()
+                    val groupedList = viewModel.groupFilesByDate(requireContext(), list)
+                    adapter.submitList(groupedList)
+                }
+            }
+            .launchIn(lifecycleScope)
+    }
+
 
     private fun fetchData() {
         if (!checkPermission(requireContext())) {
@@ -116,19 +148,20 @@ class RecentNavFragment : BaseFragment<FragmentRecentNavBinding, ReaderViewModel
             binding?.layoutNoFiles?.root?.gone()
             return
         }
-        viewModel.fetchPDFFiles().observe(viewLifecycleOwner) { list ->
-            if (list.isNullOrEmpty()) {
-                binding?.layoutNoFiles?.root?.visible()
-                binding?.layoutNoFiles?.tvDescrip?.text = getString(R.string.no_recent_files)
-                binding?.layoutNoFilePermission?.root?.gone()
-                binding?.rcvItem?.gone()
-            } else {
-                binding?.layoutNoFiles?.root?.gone()
-                binding?.layoutNoFilePermission?.root?.gone()
-                binding?.rcvItem?.visible()
-                val groupedList = viewModel.groupFilesByDate(requireContext(), list)
-                adapter.submitList(groupedList)
-            }
-        }
+//        viewModel.fetchPDFFiles().observe(viewLifecycleOwner) { list ->
+//            if (list.isNullOrEmpty()) {
+//                binding?.layoutNoFiles?.root?.visible()
+//                binding?.layoutNoFiles?.tvDescrip?.text = getString(R.string.no_recent_files)
+//                binding?.layoutNoFilePermission?.root?.gone()
+//                binding?.rcvItem?.gone()
+//            } else {
+//                binding?.layoutNoFiles?.root?.gone()
+//                binding?.layoutNoFilePermission?.root?.gone()
+//                binding?.rcvItem?.visible()
+//                val groupedList = viewModel.groupFilesByDate(requireContext(), list)
+//                adapter.submitList(groupedList)
+//            }
+//        }
+        viewModel.fetchPDFFiles(context, favouriteViewModel.isFavourite(Constants.SAMPLE_PDF_PATH))
     }
 }
