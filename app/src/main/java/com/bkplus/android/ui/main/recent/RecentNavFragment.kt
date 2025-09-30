@@ -34,6 +34,10 @@ class RecentNavFragment : BaseFragment<FragmentRecentNavBinding, ReaderViewModel
     override val viewModel: ReaderViewModel by viewModels()
     private val adapter by lazy { RecentAdapter() }
     private val favouriteViewModel: FavoriteViewModel by viewModels()
+
+    private var observersRegistered = false
+    private var fileList: List<FileInfo> = emptyList()
+    private var favoriteIdSet: Set<Long> = emptySet()
     override fun setupListener() {
         super.setupListener()
         binding?.layoutNoFilePermission?.btnGoToSet?.setOnClickListener {
@@ -47,8 +51,6 @@ class RecentNavFragment : BaseFragment<FragmentRecentNavBinding, ReaderViewModel
     override fun onResume() {
         super.onResume()
         (binding?.rcvItem?.layoutManager as? LinearLayoutManager)?.scrollToPositionWithOffset(0, 0)
-
-//        fetchData()
     }
 
     override fun setupData() {
@@ -125,18 +127,33 @@ class RecentNavFragment : BaseFragment<FragmentRecentNavBinding, ReaderViewModel
             binding?.layoutNoFiles?.root?.gone()
             return
         }
+        if (observersRegistered) return
+        observersRegistered = true
+
+        favouriteViewModel.getAllFavoriteFiles()
+        favouriteViewModel.favoriteFiles.observe(viewLifecycleOwner) { favs ->
+            favoriteIdSet = (favs ?: emptyList()).map { it.id }.toSet()
+            submitCombined()
+        }
+
         viewModel.fetchPDFFiles().observe(viewLifecycleOwner) { list ->
-            val groupedList = viewModel.groupFilesByDate(requireContext(), list)
-            if (list.isNullOrEmpty() || groupedList.isEmpty()) {
-                binding?.layoutNoFiles?.root?.visible()
-                binding?.layoutNoFilePermission?.root?.gone()
-                binding?.rcvItem?.gone()
-            } else {
-                binding?.layoutNoFiles?.root?.gone()
-                binding?.layoutNoFilePermission?.root?.gone()
-                binding?.rcvItem?.visible()
-                adapter.submitList(groupedList)
-            }
+            fileList = list ?: emptyList()
+            submitCombined()
+        }
+    }
+
+    private fun submitCombined() {
+        val combined = fileList.map { it.copy(isFavorite = favoriteIdSet.contains(it.id)) }
+        val groupedList = viewModel.groupFilesByDate(requireContext(), combined)
+        if (combined.isEmpty() || groupedList.isEmpty()) {
+            binding?.layoutNoFiles?.root?.visible()
+            binding?.layoutNoFilePermission?.root?.gone()
+            binding?.rcvItem?.gone()
+        } else {
+            binding?.layoutNoFiles?.root?.gone()
+            binding?.layoutNoFilePermission?.root?.gone()
+            binding?.rcvItem?.visible()
+            adapter.submitList(groupedList)
         }
     }
 }

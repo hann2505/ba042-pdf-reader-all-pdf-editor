@@ -36,6 +36,9 @@ class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() 
     private val adapter by lazy { ReaderAdapter() }
     private val favouriteViewModel: FavoriteViewModel by viewModels()
 
+    private var observersRegistered = false
+    private var fileList: List<FileInfo> = emptyList()
+    private var favoriteIdSet: Set<Long> = emptySet()
 
     override fun setupUI() {
         super.setupUI()
@@ -123,7 +126,6 @@ class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() 
     override fun onResume() {
         super.onResume()
         (binding?.rcvItem?.layoutManager as? LinearLayoutManager)?.scrollToPositionWithOffset(0, 0)
-//        fetchData()
     }
 
     private fun fetchData() {
@@ -132,18 +134,33 @@ class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() 
             binding?.layoutNoFiles?.root?.gone()
             return
         }
+        if (observersRegistered) return
+        observersRegistered = true
+
+        favouriteViewModel.getAllFavoriteFiles()
+        favouriteViewModel.favoriteFiles.observe(viewLifecycleOwner) { favs ->
+            favoriteIdSet = (favs ?: emptyList()).map { it.id }.toSet()
+            submitCombined()
+        }
+
         viewModel.fetchPDFFiles().observe(viewLifecycleOwner) { list ->
-            if (list.isNullOrEmpty()) {
-                binding?.layoutNoFiles?.root?.visible()
-                binding?.layoutNoFiles?.tvDescrip?.text = getString(R.string.no_file_yet)
-                binding?.layoutNoFilePermission?.root?.gone()
-                binding?.rcvItem?.gone()
-            } else {
-                binding?.layoutNoFiles?.root?.gone()
-                binding?.layoutNoFilePermission?.root?.gone()
-                binding?.rcvItem?.visible()
-                adapter.submitList(list)
-            }
+            fileList = list ?: emptyList()
+            submitCombined()
+        }
+    }
+
+    private fun submitCombined() {
+        val combined = fileList.map { it.copy(isFavorite = favoriteIdSet.contains(it.id)) }
+        if (combined.isEmpty()) {
+            binding?.layoutNoFiles?.root?.visible()
+            binding?.layoutNoFiles?.tvDescrip?.text = getString(R.string.no_file_yet)
+            binding?.layoutNoFilePermission?.root?.gone()
+            binding?.rcvItem?.gone()
+        } else {
+            binding?.layoutNoFiles?.root?.gone()
+            binding?.layoutNoFilePermission?.root?.gone()
+            binding?.rcvItem?.visible()
+            adapter.submitList(combined)
         }
     }
 
