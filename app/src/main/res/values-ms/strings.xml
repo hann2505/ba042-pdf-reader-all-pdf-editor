@@ -48,7 +48,7 @@
     <string name="rate_app">Nilaikan apl</string>
     <string name="share_us">Kongsi Kami</string>
     <string name="privacy_policy">Dasar Privasi</string>
-    <string name="term_of_users">Tempoh Pengguna</string>
+    <string name="term_of_users">Terma Penggunaan</string>
     <string name="version_app">Apl Versi</string>
     <string name="language">Bahasa</string>
     <string name="uninstall">Nyahpasang</string>
@@ -103,7 +103,7 @@
     <string name="gallery">Galeri</string>
     <string name="camera">Kamera</string>
     <string name="calendar">Kalendar</string>
-    <string name="txt_continue">teruskan</string>
+    <string name="txt_continue">Teruskan</string>
     <string name="welcome">Selamat datang</string>
     <string name="choose_your_favorite_categories">Pilih kategori kegemaran anda.</string>
     <string name="an_error_has_occurred_when_install_this_wallpaper_please_try_again_later">Ralat telah berlaku semasa memasang kertas dinding ini, sila cuba sebentar lagi!</string>
@@ -137,11 +137,11 @@
     <string name="scan_pdf">Imbas PDF</string>
     <string name="image_to_pdf">Imej kepada PDF</string>
     <string name="split_pdf">Pisahkan PDF</string>
-    <string name="save_successfully">simpan Berjaya</string>
+    <string name="save_successfully">Berjaya Simpan</string>
     <string name="open_file">Buka Fail</string>
     <string name="recent">Baru-baru ini</string>
     <string name="favorite">Kegemaran</string>
-    <string name="tool">alat</string>
+    <string name="tool">Alatan</string>
     <string name="pdf_reader">Pembaca PDF</string>
     <string name="read_smarter_work_faster">Baca Lebih Bijak, Kerja Lebih Pantas</string>
 
@@ -156,8 +156,10 @@
     <string name="converting">Menukar...</string>
     <string name="folder_name">Nama Folder</string>
     <string name="image_selected">%d imej dipilih</string>
+    <string name="file_selected">%d fail dipilih</string>
     <string name="images_selected">%d imej dipilih</string>
     <string name="select_at_least_1_image">Pilih sekurang-kurangnya 1 imej</string>
+    <string name="select_at_least_2_files">Pilih sekurang-kurangnya 2 fail</string>
     <string name="no_image">Tiada Imej</string>
     <string name="deselect_all">Nyahpilih Semua</string>
     <string name="long_press_and_drag_to_reorder">Tekan lama dan seret untuk menyusun semula</string>
@@ -181,5 +183,9 @@
     <string name="last_modified">Terakhir Diubah Suai</string>
     <string name="file_size">Saiz Fail</string>
     <string name="no_file_yet">Tiada fail lagi</string>
-    <string name="today">Pada hari ini</string>
+    <string name="today">Hari ini</string>
+    <string name="cannot_open_file">Tidak boleh membuka fail</string>
+    <string name="password_is_correct">Kata laluan adalah betul</string>
+    <string name="password_incorrect">Kata laluan tidak betul, sila cuba lagi</string>
+    <string name="file_broken">Fail rosak</string>
 </resources>

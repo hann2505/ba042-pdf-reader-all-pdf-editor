@@ -173,6 +173,9 @@
         android:name="com.bkplus.android.ui.tools.splitPdf.fragment.SplitPdfFragment"
         android:label="SplitPdfFragment"
         tools:layout="@layout/fragment_merge_pdf"/>
+    <action
+        android:id="@+id/action_global_viewPdfFragment"
+        app:destination="@id/readerViewPdfFragment"/>
 
 
 </navigation>

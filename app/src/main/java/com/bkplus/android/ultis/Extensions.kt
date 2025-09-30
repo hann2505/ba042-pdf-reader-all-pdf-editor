@@ -71,12 +71,29 @@ fun Uri.toFileInfo(context: Context, dbDao: DbDao): FileInfo? {
                 fileSize = sizeBytes,
                 timeCreated = timeCreated,
                 isFavorite = isFavorite,
-                isEncrypted = if (mimeType == "application/pdf") checkEncryptedPdf(storagePath) else false,
+                isEncrypted = if (mimeType == "application/pdf") checkEncryptedPdf(storagePath, context) else false,
                 lastOpen = lastOpen
             )
         }
     }
     return null
+}
+
+fun getRealPathFromUri(context: Context, uri: Uri): String? {
+    if ("file".equals(uri.scheme, ignoreCase = true)) {
+        return uri.path
+    }
+    if ("content".equals(uri.scheme, ignoreCase = true)) {
+        val projection = arrayOf(MediaStore.Files.FileColumns.DATA)
+        context.contentResolver.query(uri, projection, null, null, null)?.use { cursor ->
+            val columnIndex = cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.DATA)
+            if (cursor.moveToFirst()) {
+                return cursor.getString(columnIndex)
+            }
+        }
+    }
+
+    return null // Không đổi được
 }
 fun toastDebug(msg: Any, context: Context?) {
     if (BuildConfig.DEBUG && context != null) {
@@ -99,14 +116,30 @@ fun Double?.orZero(): Double = this ?: 0.0
 fun <T> List<T>.toArrayList(): ArrayList<T> { return ArrayList(this) }
 
 
-fun checkEncryptedPdf(filePath: String): Boolean {
+fun checkEncryptedPdf(filePath: String, context: Context): Boolean {
     return try {
-        PdfRenderer(ParcelFileDescriptor.open(File(filePath), ParcelFileDescriptor.MODE_READ_ONLY))
+        val pfd: ParcelFileDescriptor? = if (filePath.startsWith("content://")) {
+            // Trường hợp content:// uri
+            context.contentResolver.openFileDescriptor(Uri.parse(filePath), "r")
+        } else {
+            val file = File(filePath)
+            if (!file.exists()) return false
+            ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY)
+        }
+
+        pfd?.use {
+            PdfRenderer(it).close() // mở thành công => không bị pass
+        }
         false
-    } catch (e: Exception) {
+    } catch (e: SecurityException) {
+        // Trường hợp thật sự bị bảo vệ (password)
         true
+    } catch (e: Exception) {
+        // Các lỗi khác (file không phải PDF, hỏng, path sai...) coi như không phải encrypted
+        false
     }
 }
+
 fun checkPermission(context: Context): Boolean {
     return  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
         Environment.isExternalStorageManager()

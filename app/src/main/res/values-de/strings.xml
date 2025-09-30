@@ -141,7 +141,7 @@
     <string name="open_file">Datei öffnen</string>
     <string name="recent">Jüngste</string>
     <string name="favorite">Favorit</string>
-    <string name="tool">Werkzeug</string>
+    <string name="tool">Werkzeuge</string>
     <string name="pdf_reader">PDF Reader</string>
     <string name="read_smarter_work_faster">Intelligenter lesen, schneller arbeiten</string>
 
@@ -156,8 +156,10 @@
     <string name="converting">Konvertieren...</string>
     <string name="folder_name">Ordnername</string>
     <string name="image_selected">%d Bild ausgewählt</string>
+    <string name="file_selected">%d Datei ausgewählt</string>
     <string name="images_selected">%d Bilder ausgewählt</string>
     <string name="select_at_least_1_image">Wählen Sie mindestens 1 Bild aus</string>
+    <string name="select_at_least_2_files">Wählen Sie mindestens 2 Dateien aus</string>
     <string name="no_image">Kein Bild</string>
     <string name="deselect_all">Auswahl aufheben</string>
     <string name="long_press_and_drag_to_reorder">Zum Neuordnen lange drücken und ziehen</string>
@@ -182,4 +184,8 @@
     <string name="file_size">Dateigröße</string>
     <string name="no_file_yet">Noch keine Dateien</string>
     <string name="today">Heute</string>
+    <string name="cannot_open_file">Datei kann nicht geöffnet werden</string>
+    <string name="password_is_correct">Das Passwort ist korrekt</string>
+    <string name="password_incorrect">Das Passwort ist falsch. Bitte versuchen Sie es erneut.</string>
+    <string name="file_broken">Die Datei ist beschädigt</string>
 </resources>

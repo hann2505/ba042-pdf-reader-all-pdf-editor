@@ -48,7 +48,7 @@
     <string name="rate_app">ایپ کی درجہ بندی کریں۔</string>
     <string name="share_us">ہمیں شیئر کریں۔</string>
     <string name="privacy_policy">رازداری کی پالیسی</string>
-    <string name="term_of_users">صارفین کی مدت</string>
+    <string name="term_of_users">استعمال کی مدت</string>
     <string name="version_app">ورژن ایپ</string>
     <string name="language">زبان</string>
     <string name="uninstall">ان انسٹال کریں۔</string>
@@ -63,7 +63,7 @@
     <string name="ob2_title">وال پیپر تخلیق کو ذاتی بنائیں</string>
     <string name="ob3_title">وال پیپر سیٹ کریں۔</string>
     <string name="ob4_title">بہت سے دلچسپ زمرہ جات</string>
-    <string name="ob1_description">گرم رجحان والے وال پیپرز اور ریئل ٹائم اپ ڈیٹس دریافت کریں۔ اپنی پسند کی تصاویر منتخب کریں اور ڈاؤن لوڈ کریں۔</string>
+    <string name="ob1_description">گرم رجحان والے وال پیپرز اور ریئل ٹائم اپ ڈیٹس دریافت کریں۔ اپنی پسند کی تصاویر کا انتخاب اور ڈاؤن لوڈ کریں۔</string>
     <string name="ob2_description">تخلیق کے منفرد ٹولز کا استعمال کرتے ہوئے اپنے وال پیپر کو حسب ضرورت بنائیں۔ اپنی پسند کے مطابق وال پیپر ڈیزائن کریں۔</string>
     <string name="ob3_description">اپنے فون پر اپنا پسندیدہ وال پیپر آسانی سے سیٹ کریں۔ جب چاہیں اپنا وال پیپر تبدیل کریں۔</string>
     <string name="ob4_description">آئیے اب اپنے گرم تھیمز کے ساتھ 4k وال پیپرز کو دریافت کریں۔</string>
@@ -133,15 +133,15 @@
     <string name="save">محفوظ کریں۔</string>
     <string name="no_files_yet">ابھی تک کوئی فائل نہیں ہے۔</string>
     <string name="grant_permission_to_read_all_files">تمام فائلوں کو پڑھنے کی اجازت دیں۔</string>
-    <string name="no_recent_files">کوئی حالیہ فائلیں نہیں ہیں۔</string>
+    <string name="no_recent_files">کوئی حالیہ فائلز نہیں ہیں۔</string>
     <string name="scan_pdf">پی ڈی ایف اسکین کریں۔</string>
     <string name="image_to_pdf">پی ڈی ایف میں تصویر</string>
     <string name="split_pdf">پی ڈی ایف تقسیم کریں۔</string>
-    <string name="save_successfully">کامیابی سے محفوظ کریں</string>
+    <string name="save_successfully">کامیابی سے محفوظ کریں۔</string>
     <string name="open_file">فائل کھولیں۔</string>
     <string name="recent">حالیہ</string>
     <string name="favorite">پسندیدہ</string>
-    <string name="tool">ٹول</string>
+    <string name="tool">اوزار</string>
     <string name="pdf_reader">پی ڈی ایف ریڈر</string>
     <string name="read_smarter_work_faster">ہوشیار پڑھیں، تیزی سے کام کریں۔</string>
 
@@ -156,8 +156,10 @@
     <string name="converting">تبدیل ہو رہا ہے...</string>
     <string name="folder_name">فولڈر کا نام</string>
     <string name="image_selected">%d تصویر منتخب کی گئی۔</string>
+    <string name="file_selected">%d فائل منتخب کی گئی۔</string>
     <string name="images_selected">%d تصاویر منتخب کی گئیں۔</string>
     <string name="select_at_least_1_image">کم از کم 1 تصویر منتخب کریں۔</string>
+    <string name="select_at_least_2_files">کم از کم 2 فائلیں منتخب کریں۔</string>
     <string name="no_image">کوئی تصویر نہیں۔</string>
     <string name="deselect_all">سبھی کو غیر منتخب کریں۔</string>
     <string name="long_press_and_drag_to_reorder">دوبارہ ترتیب دینے کے لیے دیر تک دبائیں اور گھسیٹیں۔</string>
@@ -181,5 +183,9 @@
     <string name="last_modified">آخری بار ترمیم کی گئی۔</string>
     <string name="file_size">فائل کا سائز</string>
     <string name="no_file_yet">ابھی تک کوئی فائل نہیں ہے۔</string>
-    <string name="today">آج تک</string>
+    <string name="today">آج</string>
+    <string name="cannot_open_file">فائل نہیں کھول سکتا</string>
+    <string name="password_is_correct">پاس ورڈ درست ہے۔</string>
+    <string name="password_incorrect">پاس ورڈ غلط ہے، براہ کرم دوبارہ کوشش کریں۔</string>
+    <string name="file_broken">فائل ٹوٹ گئی ہے۔</string>
 </resources>

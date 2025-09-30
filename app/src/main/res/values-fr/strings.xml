@@ -9,7 +9,7 @@
     <string name="setting_pt_brazilian">brésilien</string>
     <string name="setting_pt_european">européen</string>
     <string name="setting_pt_african">africain</string>
-    <string name="setting_spain_castilian">Castillan</string>
+    <string name="setting_spain_castilian">castillan</string>
     <string name="setting_spain_mexican">mexicain</string>
     <string name="setting_spain_rioplatense">Rioplatense</string>
     <string name="setting_language">Langues</string>
@@ -137,11 +137,11 @@
     <string name="scan_pdf">Numériser un PDF</string>
     <string name="image_to_pdf">Image en PDF</string>
     <string name="split_pdf">Diviser le PDF</string>
-    <string name="save_successfully">enregistrer avec succès</string>
+    <string name="save_successfully">Enregistrer avec succès</string>
     <string name="open_file">Ouvrir le fichier</string>
     <string name="recent">Récent</string>
     <string name="favorite">Préféré</string>
-    <string name="tool">Outil</string>
+    <string name="tool">Outils</string>
     <string name="pdf_reader">Lecteur PDF</string>
     <string name="read_smarter_work_faster">Lisez plus intelligemment, travaillez plus vite</string>
 
@@ -156,8 +156,10 @@
     <string name="converting">Conversion...</string>
     <string name="folder_name">Nom du dossier</string>
     <string name="image_selected">%d image sélectionnée</string>
+    <string name="file_selected">%d fichier sélectionné</string>
     <string name="images_selected">%d images sélectionnées</string>
     <string name="select_at_least_1_image">Sélectionnez au moins 1 image</string>
+    <string name="select_at_least_2_files">Sélectionnez au moins 2 fichiers</string>
     <string name="no_image">Aucune image</string>
     <string name="deselect_all">Désélectionner tout</string>
     <string name="long_press_and_drag_to_reorder">Appuyez longuement et faites glisser pour réorganiser</string>
@@ -182,4 +184,8 @@
     <string name="file_size">Taille du fichier</string>
     <string name="no_file_yet">Pas encore de fichiers</string>
     <string name="today">Aujourd\'hui</string>
+    <string name="cannot_open_file">Impossible d\'ouvrir le fichier</string>
+    <string name="password_is_correct">Le mot de passe est correct</string>
+    <string name="password_incorrect">Le mot de passe est incorrect, veuillez réessayer</string>
+    <string name="file_broken">Le fichier est cassé</string>
 </resources>

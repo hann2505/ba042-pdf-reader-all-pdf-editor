@@ -1,10 +1,12 @@
 package com.bkplus.android.ui.widget.bottomdialog
 
+import androidx.core.net.toUri
 import androidx.fragment.app.viewModels
 import com.bkplus.android.common.dialog.BaseBottomSheetDialog
 import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.bkplus.android.ui.main.favorite.FavoriteViewModel
 import com.bkplus.android.ui.widget.dialog.FavoriteDialog
+import com.bkplus.android.ultis.getRealPathFromUri
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.base.R
 import com.bkplus.base.databinding.BottomMoreViewPdfBinding
@@ -38,7 +40,15 @@ class BottomMoreViewPDF : BaseBottomSheetDialog<BottomMoreViewPdfBinding>() {
             isFavorites = favouriteViewModel.isFavourite(fileInfo?.id)
             imgHeart.setImageResource(if (isFavorites) R.drawable.ic_heart else R.drawable.ic_empty_heart)
             tvFileName.text = fileInfo?.name
-            tvFilePath.text = fileInfo?.storagePath
+            tvFilePath.text = when {
+                fileInfo?.storagePath?.startsWith("content://") == true -> {
+                    fileInfo?.storagePath?.toUri()?.let {
+                        getRealPathFromUri(requireContext(), it) ?: fileInfo?.storagePath
+                    }
+                }
+                else -> fileInfo?.storagePath
+            }
+
             switchEyeProtect.isChecked = updateSwitchEyeProtected()
             switchFullScreen.isChecked = updateSwitchFullScreen()
         }

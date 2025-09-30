@@ -9,7 +9,7 @@
     <string name="setting_pt_brazilian">巴西</string>
     <string name="setting_pt_european">歐洲的</string>
     <string name="setting_pt_african">非洲</string>
-    <string name="setting_spain_castilian">卡斯提爾語</string>
+    <string name="setting_spain_castilian">卡斯提利亞語</string>
     <string name="setting_spain_mexican">墨西哥</string>
     <string name="setting_spain_rioplatense">裡歐普拉坦塞</string>
     <string name="setting_language">語言</string>
@@ -43,12 +43,12 @@
     <string name="setting_ur">巴基斯坦</string>
     <string name="view">看法</string>
     <string name="your_friend">“你的朋友”</string>
-    <string name="visit_app">\“希望您查看我們的應用程式！請訪問：\”</string>
+    <string name="visit_app">\“希望您查看我們的應用程式！請訪問我們：\”</string>
     <string name="choose_way_share">選擇分享方式：</string>
     <string name="rate_app">評價應用程式</string>
     <string name="share_us">分享我們</string>
     <string name="privacy_policy">隱私權政策</string>
-    <string name="term_of_users">使用者期限</string>
+    <string name="term_of_users">使用條款</string>
     <string name="version_app">版本應用</string>
     <string name="language">語言</string>
     <string name="uninstall">解除安裝</string>
@@ -58,7 +58,7 @@
     <string name="connect">連接</string>
 
 
-    <string name="the_action_may_contain_advertising">該動作可能包含廣告</string>
+    <string name="the_action_may_contain_advertising">該操作可能包含廣告</string>
     <string name="ob1_title">時尚壁紙</string>
     <string name="ob2_title">個性化壁紙創作</string>
     <string name="ob3_title">設定壁紙</string>
@@ -156,8 +156,10 @@
     <string name="converting">正在轉換...</string>
     <string name="folder_name">資料夾名稱</string>
     <string name="image_selected">已選擇 %d 張圖片</string>
+    <string name="file_selected">已選擇 %d 個文件</string>
     <string name="images_selected">已選擇 %d 張圖片</string>
     <string name="select_at_least_1_image">至少選擇 1 張圖片</string>
+    <string name="select_at_least_2_files">選擇至少 2 個文件</string>
     <string name="no_image">無影像</string>
     <string name="deselect_all">取消全選</string>
     <string name="long_press_and_drag_to_reorder">長按並拖曳以重新排序</string>
@@ -182,4 +184,8 @@
     <string name="file_size">文件大小</string>
     <string name="no_file_yet">暫無文件</string>
     <string name="today">今天</string>
+    <string name="cannot_open_file">無法開啟文件</string>
+    <string name="password_is_correct">密碼正確</string>
+    <string name="password_incorrect">密碼錯誤，請重試</string>
+    <string name="file_broken">文件已損壞</string>
 </resources>

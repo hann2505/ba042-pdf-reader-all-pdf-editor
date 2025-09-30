@@ -9,6 +9,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Environment
 import android.provider.Settings
+import android.util.Log
 import android.widget.Toast
 import androidx.activity.addCallback
 import androidx.activity.result.contract.ActivityResultContracts
@@ -53,6 +54,7 @@ import com.bkplus.android.ultis.requestStoragePermission
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.interstitial.InterstitialAd
 import com.bkplus.base.BuildConfig
+import com.bkplus.base.MainNavGraphDirections
 import com.bkplus.base.R
 import com.bkplus.base.databinding.ActivityMainBinding
 import dagger.hilt.android.AndroidEntryPoint
@@ -68,8 +70,10 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
 
     @Inject
     lateinit var appManager: AppManager
+
     @Inject
     lateinit var dbDao: DbDao
+
     @Inject
     lateinit var remoteConfig: FirebaseRemoteConfig
 
@@ -123,7 +127,7 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
         }
     }
 
-    override fun setupUI() {
+/*    override fun setupUI() {
         super.setupUI()
         if (intent.data.toString() == "open_from_uninstall") {
             tracking("open_from_uninstall")
@@ -131,6 +135,11 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
         val navHostFragment =
             supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as? NavHostFragment
         navController = navHostFragment?.navController
+        Log.d(
+            "----openFileDirectly",
+            "Current graph=${navController?.graph?.id}, dest=${navController?.currentDestination?.label}"
+        )
+
 //        checkNetworkState()
         requestPermissionAndroid13()
         //fixme: Ver1 No Ads
@@ -145,54 +154,97 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
 //        navController?.navigate(R.id.homeFragment)
 
         registerBackPress()
+    }*/
+override fun setupUI() {
+    super.setupUI()
+    if (intent?.data?.toString() == "open_from_uninstall") {
+        tracking("open_from_uninstall")
     }
+
+    val navHostFragment =
+        supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as? NavHostFragment
+    navController = navHostFragment?.navController
+
+    if (intent?.action == Intent.ACTION_VIEW && intent?.type == "application/pdf") {
+        handleIncomingFile(intent, isFirstLaunch = true)
+    } else {
+        // flow mặc định
+        requestPermissionAndroid13()
+        registerBackPress()
+    }
+}
 
     override fun setupData() {
         super.setupData()
-        handleIncomingFile(intent)
     }
     override fun onNewIntent(intent: Intent, caller: ComponentCaller) {
         super.onNewIntent(intent, caller)
-        handleIncomingFile(intent)
+        lifecycleScope.launchWhenResumed {
+            handleIncomingFile(intent, isFirstLaunch = false)
+        }
     }
-    private fun handleIncomingFile(intent: Intent?) {
+
+
+    private fun handleIncomingFile(intent: Intent?, isFirstLaunch: Boolean = false) {
         if (intent == null) return
 
         if (Intent.ACTION_VIEW == intent.action && intent.type == "application/pdf") {
             val uri: Uri? = intent.data
             val fileInfo = uri?.toFileInfo(this, dbDao)
             if (fileInfo != null) {
-                if (fileInfo.isEncrypted) {
-                    showBottomSheetPassword(fileInfo)
+                if (fileInfo.fileSize < 1024L) {
+                    Toast.makeText(this, getString(R.string.file_broken), Toast.LENGTH_SHORT).show()
+                    return
+                }
+                if (!fileInfo.isEncrypted) {
+                    val action = MainNavGraphDirections.actionGlobalViewPdfFragment(fileInfo, "")
+                    val options = NavOptions.Builder()
+                        .setPopUpTo(R.id.homeFragment, inclusive = false)
+                        .setLaunchSingleTop(true)
+                        .build()
+                    navController?.navigate(action, options)
                 } else {
-                    openFileDirectly(fileInfo)
+                    showBottomSheetPassword(fileInfo)
                 }
             } else {
                 Toast.makeText(this, getString(R.string.cannot_open_file), Toast.LENGTH_SHORT).show()
             }
         }
     }
+
     fun openFileDirectly(file: FileInfo, password: String = "") {
-        navController?.navigate(
-            R.id.readerViewPdfFragment,
-            bundleOf(
-                Constants.PASSWORD to password,
-                Constants.FILE_INFO to file
-            )
-        )
+        lifecycleScope.launchWhenResumed {
+            Log.d("----openFileDirectly", "Navigating to ReaderViewPdf with file=${file.name}")
+            try {
+                val action = MainNavGraphDirections.actionGlobalViewPdfFragment(file, password)
+                navController?.navigate(action)
+            } catch (e: Exception) {
+                Log.e("----openFileDirectly", "Navigate failed: ${e.message}", e)
+            }
+        }
     }
-    fun showBottomSheetPassword(file : FileInfo) {
+    fun showBottomSheetPassword(file: FileInfo) {
         val popupBottomSheet = BottomEnterPassword()
-        popupBottomSheet.clickBottomListener = object : BottomEnterPassword.ClickBottomListener{
+        popupBottomSheet.clickBottomListener = object : BottomEnterPassword.ClickBottomListener {
             override fun onClickOk(password: String) {
                 popupBottomSheet.dismiss()
-                val isCheckPassword = isPdfPasswordValid(this@MainActivity,
-                    File(file.storagePath), password)
-                if(isCheckPassword){
-                    Toast.makeText(this@MainActivity, getString(R.string.password_is_correct), Toast.LENGTH_SHORT).show()
+                val isCheckPassword = isPdfPasswordValid(
+                    this@MainActivity,
+                    File(file.storagePath), password
+                )
+                if (isCheckPassword) {
+                    Toast.makeText(
+                        this@MainActivity,
+                        getString(R.string.password_is_correct),
+                        Toast.LENGTH_SHORT
+                    ).show()
                     openFileDirectly(file, password)
-                }else{
-                    Toast.makeText(this@MainActivity, getString(R.string.password_incorrect), Toast.LENGTH_SHORT).show()
+                } else {
+                    Toast.makeText(
+                        this@MainActivity,
+                        getString(R.string.password_incorrect),
+                        Toast.LENGTH_SHORT
+                    ).show()
 //                    hideKeyboard()
 //                    popupBottomSheet.dismiss()
                 }
@@ -200,6 +252,7 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
         }
         popupBottomSheet.show(supportFragmentManager)
     }
+
     private fun registerBackPress() {
         onBackPressedDispatcher.addCallback(this) {
             when (navController?.currentDestination?.id) {
@@ -219,6 +272,9 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
                             Toast.LENGTH_SHORT
                         ).show()
                     }
+                }
+                R.id.readerViewPdfFragment ->{
+                    navController?.navigate(R.id.homeFragment)
                 }
 
                 else -> navController?.popBackStack()

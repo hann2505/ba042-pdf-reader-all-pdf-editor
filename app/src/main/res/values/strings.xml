@@ -185,6 +185,7 @@
     <string name="no_file_yet">No files yet</string>
     <string name="today">Today</string>
     <string name="cannot_open_file">Can not open file</string>
-    <string name="password_is_correct">Password is incorrect</string>
+    <string name="password_is_correct">Password is correct</string>
     <string name="password_incorrect">Password is incorrect, please try again</string>
+    <string name="file_broken">File is broken</string>
 </resources>

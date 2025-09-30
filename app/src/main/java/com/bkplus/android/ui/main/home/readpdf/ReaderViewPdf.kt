@@ -1,9 +1,13 @@
 package com.bkplus.android.ui.main.home.readpdf
 
 
+import android.content.Context
 import android.graphics.Bitmap
+import android.net.Uri
+import android.provider.MediaStore
 import android.util.Log
 import androidx.core.content.FileProvider
+import androidx.core.net.toUri
 import androidx.core.view.isVisible
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
@@ -13,6 +17,7 @@ import com.bkplus.android.common.fragment.BaseFragment
 import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.bkplus.android.ui.main.home.ReaderViewModel
 import com.bkplus.android.ui.widget.bottomdialog.BottomMoreViewPDF
+import com.bkplus.android.ultis.getRealPathFromUri
 import com.bkplus.android.ultis.shareFile
 
 import com.bkplus.base.R
@@ -35,6 +40,7 @@ class ReaderViewPdf : BaseFragment<FragmentReaderViewPdfBinding, ReaderViewModel
     private val args by navArgs<ReaderViewPdfArgs>()
     private val magicalPECViewModel: MagicalPECViewModel by viewModels()
     private lateinit var previewAdapter: ViewPdfAdapter
+    private var filePath: String? = ""
 
 
     override fun setupListener() {
@@ -45,13 +51,18 @@ class ReaderViewPdf : BaseFragment<FragmentReaderViewPdfBinding, ReaderViewModel
             }
             imgShare.setOnClickListener {
                 context?.let { ctx ->
-                    val file = File(args.fileInfo.storagePath)
-                    Log.d("---ShareFile", "share file ${args.fileInfo.storagePath}")
-                    val uri = FileProvider.getUriForFile(ctx, "${ctx.packageName}.fileprovider", file)
+                    val path = args.fileInfo.storagePath
+                    val uri: Uri = if (path.startsWith("content://")) {
+                        Uri.parse(path)
+                    } else {
+                        val file = File(path)
+                        FileProvider.getUriForFile(ctx, "${ctx.packageName}.fileprovider", file)
+                    }
+
                     shareFile(ctx, uri)
                 }
-
             }
+
             imgMore.setOnClickListener {
                 BottomMoreViewPDF.newInstance(args.fileInfo).apply {
                     clickBottomListener = object : BottomMoreViewPDF.ClickBottomViewPDFListener {
@@ -82,8 +93,13 @@ class ReaderViewPdf : BaseFragment<FragmentReaderViewPdfBinding, ReaderViewModel
 
     override fun setupData() {
         super.setupData()
+         filePath = if (args.fileInfo.storagePath.startsWith("content://") || args.fileInfo.storagePath.startsWith("file://")){
+            getRealPathFromUri(requireContext(), args.fileInfo.storagePath.toUri())
+        } else {
+            args.fileInfo.storagePath
+        }
         binding?.apply {
-            configurator = pdfView.fromFile(File(args.fileInfo.storagePath))
+            configurator = pdfView.fromFile(File(filePath))
                 .password(args.password)
                 .defaultPage(0)
                 .enableAnnotationRendering(true)
@@ -105,12 +121,15 @@ class ReaderViewPdf : BaseFragment<FragmentReaderViewPdfBinding, ReaderViewModel
     }
 
     private fun initAdapter() {
-        previewAdapter = ViewPdfAdapter(
-            requireContext(),
-            args.fileInfo.storagePath,
-            binding?.rclPage ?: return,
-            args.password
-        )
+        filePath?.let {
+            previewAdapter = ViewPdfAdapter(
+                requireContext(),
+                it,
+                binding?.rclPage ?: return,
+                args.password
+            )
+        }
+
         binding?.rclPage?.adapter = previewAdapter
         previewAdapter.setOnClickItemReaderView(object : ViewPdfAdapter.EventClickItemReaderView {
             override fun onClickItem(item: Bitmap, position: Int) {

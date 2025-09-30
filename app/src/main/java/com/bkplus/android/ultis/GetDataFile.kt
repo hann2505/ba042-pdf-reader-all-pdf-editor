@@ -76,7 +76,7 @@ class GetDataFile @Inject constructor(
                             isFavorite = dbDao.getAllFavouriteList()
                                 .any { it.id == id },
                             isEncrypted = if (mimeTypes == extraPdfMimeTypes) checkEncryptedPdf(
-                                filePath
+                                filePath, context
                             ) else false,
                             lastOpen = dbDao.getLastOpened(id) ?: 0L
                         )

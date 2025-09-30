@@ -48,7 +48,7 @@
     <string name="rate_app">Nilai aplikasi</string>
     <string name="share_us">Bagikan Kami</string>
     <string name="privacy_policy">Kebijakan Privasi</string>
-    <string name="term_of_users">Istilah Pengguna</string>
+    <string name="term_of_users">Ketentuan Penggunaan</string>
     <string name="version_app">Versi Aplikasi</string>
     <string name="language">Bahasa</string>
     <string name="uninstall">Copot pemasangan</string>
@@ -137,11 +137,11 @@
     <string name="scan_pdf">Pindai PDF</string>
     <string name="image_to_pdf">Gambar ke PDF</string>
     <string name="split_pdf">Membagi PDF</string>
-    <string name="save_successfully">berhasil disimpan</string>
+    <string name="save_successfully">Berhasil Menyimpan</string>
     <string name="open_file">Buka Berkas</string>
     <string name="recent">Terkini</string>
     <string name="favorite">Favorit</string>
-    <string name="tool">Alat</string>
+    <string name="tool">Peralatan</string>
     <string name="pdf_reader">Pembaca PDF</string>
     <string name="read_smarter_work_faster">Membaca Lebih Cerdas, Bekerja Lebih Cepat</string>
 
@@ -156,8 +156,10 @@
     <string name="converting">Mengonversi...</string>
     <string name="folder_name">Nama Folder</string>
     <string name="image_selected">%d gambar dipilih</string>
+    <string name="file_selected">%d berkas dipilih</string>
     <string name="images_selected">%d gambar dipilih</string>
     <string name="select_at_least_1_image">Pilih setidaknya 1 gambar</string>
+    <string name="select_at_least_2_files">Pilih setidaknya 2 file</string>
     <string name="no_image">Tidak Ada Gambar</string>
     <string name="deselect_all">Batalkan Pilihan Semua</string>
     <string name="long_press_and_drag_to_reorder">Tekan lama dan seret untuk menyusun ulang</string>
@@ -182,4 +184,8 @@
     <string name="file_size">Ukuran Berkas</string>
     <string name="no_file_yet">Belum ada file</string>
     <string name="today">Hari ini</string>
+    <string name="cannot_open_file">Tidak dapat membuka file</string>
+    <string name="password_is_correct">Kata sandinya benar</string>
+    <string name="password_incorrect">Kata sandi salah, silakan coba lagi</string>
+    <string name="file_broken">File rusak</string>
 </resources>
