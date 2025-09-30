@@ -131,53 +131,13 @@ class ReaderViewModel @Inject constructor(
             }
         }
     }
-//    fun groupFilesByDate(context: Context, files: List<FileInfo>): List<FileListItem> {
-//        val today = Calendar.getInstance()
-//        val dateFormat = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
-//
-//        val validFiles = files.filter { it.lastOpen != 0L }
-//
-//        val grouped = validFiles.groupBy { file ->
-//            val cal = Calendar.getInstance().apply {
-//                val timeMillis = if (file.lastOpen < 10_000_000_000L) {
-//                    file.lastOpen * 1000L
-//                } else {
-//                    file.lastOpen
-//                }
-//                timeInMillis = timeMillis
-//                set(Calendar.HOUR_OF_DAY, 0)
-//                set(Calendar.MINUTE, 0)
-//                set(Calendar.SECOND, 0)
-//                set(Calendar.MILLISECOND, 0)
-//            }
-//            cal.timeInMillis
-//        }
-//
-//        val sortedKeys = grouped.keys.sortedDescending()
-//
-//        val result = mutableListOf<FileListItem>()
-//        for (keyMillis in sortedKeys) {
-//            val cal = Calendar.getInstance().apply { timeInMillis = keyMillis }
-//
-//            val headerTitle = if (
-//                cal.get(Calendar.YEAR) == today.get(Calendar.YEAR) &&
-//                cal.get(Calendar.DAY_OF_YEAR) == today.get(Calendar.DAY_OF_YEAR)
-//            ) {
-//                context.getString(R.string.today)
-//            } else {
-//                dateFormat.format(cal.time)
-//            }
-//
-//            result.add(FileListItem.Header(headerTitle))
-//            result.addAll(grouped[keyMillis]!!.map { FileListItem.FileItem(it) })
-//        }
-//        return result
-//    }
-
     fun groupFilesByDate(context: Context, files: List<FileInfo>): List<FileListItem> {
         val today = Calendar.getInstance()
         val dateFormat = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
-        val grouped = files.groupBy { file ->
+
+        val validFiles = files.filter { it.lastOpen != 0L }
+
+        val grouped = validFiles.groupBy { file ->
             val cal = Calendar.getInstance().apply {
                 val timeMillis = if (file.lastOpen < 10_000_000_000L) {
                     file.lastOpen * 1000L

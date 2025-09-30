@@ -180,7 +180,9 @@ class RecentNavFragment : BaseFragment<FragmentRecentNavBinding, ReaderViewModel
             .flowWithLifecycle(lifecycle, Lifecycle.State.STARTED)
             .onEach { list ->
                 Log.d("---SamplePDF", "$list")
-                if (list.isEmpty()) {
+                val groupedList = viewModel.groupFilesByDate(requireContext(), list)
+
+                if (groupedList.isEmpty()) {
                     binding?.layoutNoFiles?.root?.visible()
                     binding?.layoutNoFiles?.tvDescrip?.text = getString(R.string.no_recent_files)
                     binding?.layoutNoFilePermission?.root?.gone()
@@ -191,7 +193,6 @@ class RecentNavFragment : BaseFragment<FragmentRecentNavBinding, ReaderViewModel
                     binding?.layoutNoFilePermission?.root?.gone()
                     binding?.rcvItem?.visible()
                     Log.d("---SamplePDF", "$list")
-                    val groupedList = viewModel.groupFilesByDate(requireContext(), list)
                     adapter.submitList(groupedList)
                     Log.d("---SamplePDF", "RecentView Visible ${adapter.itemCount} and groupList: ${groupedList}")
                 }
