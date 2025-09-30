@@ -7,7 +7,7 @@ import com.bkplus.android.data.local.favorite_database.FILES
 import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.bkplus.android.ultis.GetDataFile
 import com.bkplus.android.ultis.getSamplePdfFile
-import com.bkplus.android.ultis.toFileInfo
+import com.bkplus.android.ultis.toSampleFileInfo
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -35,7 +35,7 @@ class SelectPdfViewModel @Inject constructor(
                         it.isEncrypted.not()
                     }.ifEmpty {
                         listOf(
-                            getSamplePdfFile(context).toFileInfo(context)
+                            getSamplePdfFile(context).toSampleFileInfo(context)
                         )
                     })
                 }

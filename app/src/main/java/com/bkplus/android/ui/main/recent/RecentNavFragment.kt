@@ -1,5 +1,6 @@
 package com.bkplus.android.ui.main.recent
 
+import android.util.Log
 import android.view.View
 import androidx.core.content.FileProvider
 import androidx.core.os.bundleOf
@@ -45,6 +46,12 @@ class RecentNavFragment : BaseFragment<FragmentRecentNavBinding, ReaderViewModel
     private var observersRegistered = false
     private var fileList: List<FileInfo> = emptyList()
     private var favoriteIdSet: Set<Long> = emptySet()
+
+    override fun setupUI() {
+        super.setupUI()
+        observeData()
+    }
+
     override fun setupListener() {
         super.setupListener()
         binding?.layoutNoFilePermission?.btnGoToSet?.setOnClickListener {
@@ -58,6 +65,7 @@ class RecentNavFragment : BaseFragment<FragmentRecentNavBinding, ReaderViewModel
     override fun onResume() {
         super.onResume()
         (binding?.rcvItem?.layoutManager as? LinearLayoutManager)?.scrollToPositionWithOffset(0, 0)
+        fetchData()
     }
 
     override fun setupData() {
@@ -125,7 +133,70 @@ class RecentNavFragment : BaseFragment<FragmentRecentNavBinding, ReaderViewModel
             })
             rcvItem.adapter = adapter
         }
-        fetchData()
+//        fetchData()
+    }
+
+
+//    private fun fetchData() {
+//        if (!checkPermission(requireContext())) {
+//            binding?.layoutNoFilePermission?.root?.visible()
+//            binding?.layoutNoFiles?.root?.gone()
+//            return
+//        }
+//        if (observersRegistered) return
+//        observersRegistered = true
+//
+//        lifecycleScope.launchWhenStarted {
+//            viewModel.filesFlow.collect { list ->
+//                fileList = list
+//                submitCombined()
+//            }
+//        }
+//
+//        favouriteViewModel.getAllFavoriteFiles()
+//        favouriteViewModel.favoriteFiles.observe(viewLifecycleOwner) { favs ->
+//            favoriteIdSet = (favs ?: emptyList()).map { it.id }.toSet()
+//            submitCombined()
+//        }
+//    }
+//
+//    private fun submitCombined() {
+//        val combined = fileList.map { it.copy(isFavorite = favoriteIdSet.contains(it.id)) }
+//        val groupedList = viewModel.groupFilesByDate(requireContext(), combined)
+//        if (combined.isEmpty() || groupedList.isEmpty()) {
+//            binding?.layoutNoFiles?.root?.visible()
+//            binding?.layoutNoFilePermission?.root?.gone()
+//            binding?.rcvItem?.gone()
+//        } else {
+//            binding?.layoutNoFiles?.root?.gone()
+//            binding?.layoutNoFilePermission?.root?.gone()
+//            binding?.rcvItem?.visible()
+//            adapter.submitList(groupedList)
+//        }
+//    }
+
+    private fun observeData() {
+        viewModel.listFileInfo
+            .flowWithLifecycle(lifecycle, Lifecycle.State.STARTED)
+            .onEach { list ->
+                Log.d("---SamplePDF", "$list")
+                if (list.isEmpty()) {
+                    binding?.layoutNoFiles?.root?.visible()
+                    binding?.layoutNoFiles?.tvDescrip?.text = getString(R.string.no_recent_files)
+                    binding?.layoutNoFilePermission?.root?.gone()
+                    binding?.rcvItem?.gone()
+                    Log.d("---SamplePDF", "RecentView Gone")
+                } else {
+                    binding?.layoutNoFiles?.root?.gone()
+                    binding?.layoutNoFilePermission?.root?.gone()
+                    binding?.rcvItem?.visible()
+                    Log.d("---SamplePDF", "$list")
+                    val groupedList = viewModel.groupFilesByDate(requireContext(), list)
+                    adapter.submitList(groupedList)
+                    Log.d("---SamplePDF", "RecentView Visible ${adapter.itemCount} and groupList: ${groupedList}")
+                }
+            }
+            .launchIn(lifecycleScope)
     }
 
 
@@ -135,35 +206,6 @@ class RecentNavFragment : BaseFragment<FragmentRecentNavBinding, ReaderViewModel
             binding?.layoutNoFiles?.root?.gone()
             return
         }
-        if (observersRegistered) return
-        observersRegistered = true
-
-        lifecycleScope.launchWhenStarted {
-            viewModel.filesFlow.collect { list ->
-                fileList = list
-                submitCombined()
-            }
-        }
-
-        favouriteViewModel.getAllFavoriteFiles()
-        favouriteViewModel.favoriteFiles.observe(viewLifecycleOwner) { favs ->
-            favoriteIdSet = (favs ?: emptyList()).map { it.id }.toSet()
-            submitCombined()
-        }
-    }
-
-    private fun submitCombined() {
-        val combined = fileList.map { it.copy(isFavorite = favoriteIdSet.contains(it.id)) }
-        val groupedList = viewModel.groupFilesByDate(requireContext(), combined)
-        if (combined.isEmpty() || groupedList.isEmpty()) {
-            binding?.layoutNoFiles?.root?.visible()
-            binding?.layoutNoFilePermission?.root?.gone()
-            binding?.rcvItem?.gone()
-        } else {
-            binding?.layoutNoFiles?.root?.gone()
-            binding?.layoutNoFilePermission?.root?.gone()
-            binding?.rcvItem?.visible()
-            adapter.submitList(groupedList)
-        }
+        viewModel.fetchPDFFiles(context, favouriteViewModel.isFavourite(Constants.SAMPLE_PDF_ID))
     }
 }

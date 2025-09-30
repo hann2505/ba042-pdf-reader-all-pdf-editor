@@ -1,7 +1,6 @@
 package com.bkplus.android.ui.tools.mergePdf.fragment
 
 import android.util.Log
-import androidx.core.view.isVisible
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
@@ -10,18 +9,15 @@ import androidx.lifecycle.lifecycleScope
 import com.bkplus.android.MainActivity
 import com.bkplus.android.SharedViewModel
 import com.bkplus.android.common.fragment.BaseFragment
-import com.bkplus.android.ui.tools.mergePdf.adapter.FileMergeInfo
 import com.bkplus.android.ui.tools.mergePdf.adapter.MergeToPdfAdapter
 import com.bkplus.android.ui.tools.mergePdf.viewmodel.LatestNewsFileState
 import com.bkplus.android.ui.tools.mergePdf.viewmodel.SelectFileViewModel
 import com.bkplus.android.ultis.checkPermission
 import com.bkplus.android.ultis.findNavControllerSafely
-import com.bkplus.android.ultis.getSamplePdfFile
 import com.bkplus.android.ultis.gone
 import com.bkplus.android.ultis.requestStoragePermission
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.toArrayList
-import com.bkplus.android.ultis.toFileInfo
 import com.bkplus.android.ultis.visible
 import com.bkplus.base.R
 import com.bkplus.base.databinding.FragmentSelectPdfBinding

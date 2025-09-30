@@ -120,9 +120,10 @@ fun parseAssetFileToUri(context: Context?, assetPath: String): Uri? {
     }
 }
 
-fun File.toFileInfo(context: Context?, isFavourite: Boolean = false): FileInfo {
+fun File.toSampleFileInfo(context: Context?, isFavourite: Boolean = false): FileInfo {
     Log.d("---Filepath","$isFavourite")
     return FileInfo(
+        id = Constants.SAMPLE_PDF_ID,
         name = this.name,
         storagePath = this.absolutePath,
         lastModified = this.lastModified() / 1000,
