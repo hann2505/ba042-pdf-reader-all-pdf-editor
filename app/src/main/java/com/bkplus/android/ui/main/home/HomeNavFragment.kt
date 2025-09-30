@@ -36,6 +36,7 @@ class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() 
     override val viewModel: ReaderViewModel by viewModels()
     private val adapter by lazy { ReaderAdapter() }
     private val favouriteViewModel: FavoriteViewModel by viewModels()
+    private var isFirstFetch: Boolean = true
 
     private var observersRegistered = false
     private var fileList: List<FileInfo> = emptyList()
@@ -195,7 +196,8 @@ class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() 
             binding?.layoutNoFiles?.root?.gone()
             return
         }
-        viewModel.fetchPDFFiles(context, favouriteViewModel.isFavourite(Constants.SAMPLE_PDF_ID))
+        viewModel.fetchPDFFiles(context, favouriteViewModel.isFavourite(Constants.SAMPLE_PDF_ID), isFirstFetch)
+        isFirstFetch = false
     }
 
 }

@@ -77,15 +77,26 @@ class ReaderViewModel @Inject constructor(
 
     private val _listFileInfo = MutableStateFlow<List<FileInfo>>(emptyList())
     val listFileInfo: StateFlow<List<FileInfo>> get() = _listFileInfo
-    fun fetchPDFFiles(context: Context?, isSampleFavourite: Boolean = false) {
+    fun fetchPDFFiles(context: Context?, isSampleFavourite: Boolean = false, isFirstFetch: Boolean = false) {
         viewModelScope.launch {
-            getDataFiles.getAllFiles(FILES.PDF).handleLoading().collect {
-                _listFileInfo.value = it.ifEmpty {
-                    listOf(
-                        getSamplePdfFile(context).toSampleFileInfo(context, isSampleFavourite)
-                    )
+            if (isFirstFetch){
+                getDataFiles.getAllFiles(FILES.PDF).handleLoading().collect {
+                    _listFileInfo.value = it.ifEmpty {
+                        listOf(
+                            getSamplePdfFile(context).toSampleFileInfo(context, isSampleFavourite)
+                        )
+                    }
+                }
+            } else {
+                getDataFiles.getAllFiles(FILES.PDF).collect {
+                    _listFileInfo.value = it.ifEmpty {
+                        listOf(
+                            getSamplePdfFile(context).toSampleFileInfo(context, isSampleFavourite)
+                        )
+                    }
                 }
             }
+
         }
     }
 

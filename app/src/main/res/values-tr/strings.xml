@@ -134,9 +134,9 @@
     <string name="no_files_yet">Henüz dosya yok</string>
     <string name="grant_permission_to_read_all_files">Tüm dosyaları okuma izni verin.</string>
     <string name="no_recent_files">Son dosya yok</string>
-    <string name="scan_pdf">PDF'yi tarayın</string>
-    <string name="image_to_pdf">Görüntüyü PDF'e dönüştür</string>
-    <string name="split_pdf">PDF'yi böl</string>
+    <string name="scan_pdf">PDF\'yi tarayın</string>
+    <string name="image_to_pdf">Görüntüyü PDF\'e dönüştür</string>
+    <string name="split_pdf">PDF\'yi böl</string>
     <string name="save_successfully">Başarıyla kaydedildi</string>
     <string name="open_file">Dosyayı Aç</string>
     <string name="recent">Son</string>
@@ -151,7 +151,7 @@
     <string name="you_need_to_enter_the_password_to_open_it">Açmak için şifreyi girmeniz gerekiyor.</string>
     <string name="rename">Yeniden isimlendirmek</string>
     <string name="unfavorite">Favorilerden çıkarılmış</string>
-    <string name="merge_pdf">PDF'yi birleştir</string>
+    <string name="merge_pdf">PDF\'yi birleştir</string>
     <string name="apply">Uygula</string>
     <string name="converting">Dönüştürülüyor...</string>
     <string name="folder_name">Klasör Adı</string>

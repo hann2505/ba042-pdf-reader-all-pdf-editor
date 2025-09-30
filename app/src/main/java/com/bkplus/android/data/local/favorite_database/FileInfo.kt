@@ -30,6 +30,7 @@ data class FileInfo(
         lastModified = lastModified,
         timeCreated = timeCreated,
         isEncrypted = isEncrypted,
+        isFavorite = true,
     )
     override val stableId: Long
         get() = name.hashCode().toLong()

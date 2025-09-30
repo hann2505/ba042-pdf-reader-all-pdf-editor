@@ -1,5 +1,6 @@
 package com.bkplus.android.ui.main.recent
 
+import android.util.Log
 import android.view.View
 import androidx.databinding.ViewDataBinding
 import com.bkplus.android.common.adapter.BaseListAdapterMultiType
@@ -70,7 +71,7 @@ class RecentAdapter : BaseListAdapterMultiType<FileListItem>(FileListItemDiff) {
                     imgHeart.setOnClickListener {
                         val newFavoriteStatus = !item.fileInfo.isFavorite
                         eventClickItemFile?.onClickFavorite(item.fileInfo, newFavoriteStatus)
-                        updateFavorite(item.fileInfo, newFavoriteStatus)
+//                        updateFavorite(item.fileInfo, newFavoriteStatus)
                     }
                 }
             }
@@ -82,8 +83,8 @@ class RecentAdapter : BaseListAdapterMultiType<FileListItem>(FileListItemDiff) {
             it is FileListItem.FileItem && it.fileInfo.id == fileInfo.id
         }
         if (index != -1) {
-            val oldItem = currentList[index] as FileListItem.FileItem
-            val updatedItem = FileListItem.FileItem(oldItem.fileInfo.copy(isFavorite = isFavorite))
+            val updatedItem = FileListItem.FileItem(fileInfo.copy(isFavorite = isFavorite))
+            Log.d("RecentAdapter", "updateFavorite: $updatedItem")
             val newList = currentList.toMutableList()
             newList[index] = updatedItem
             submitList(newList)

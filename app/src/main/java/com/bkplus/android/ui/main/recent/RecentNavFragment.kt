@@ -18,6 +18,7 @@ import com.bkplus.android.common.fragment.BaseFragment
 import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.bkplus.android.ui.main.favorite.FavoriteViewModel
 import com.bkplus.android.ui.main.home.HomeFragment
+import com.bkplus.android.ui.main.home.ReaderAdapter
 
 import com.bkplus.android.ui.main.home.ReaderViewModel
 import com.bkplus.android.ui.widget.bottomdialog.BottomMore
@@ -42,7 +43,7 @@ class RecentNavFragment : BaseFragment<FragmentRecentNavBinding, ReaderViewModel
     override val viewModel: ReaderViewModel by viewModels()
     private val adapter by lazy { RecentAdapter() }
     private val favouriteViewModel: FavoriteViewModel by viewModels()
-
+    private var isFirstFetch: Boolean = true
     private var observersRegistered = false
     private var fileList: List<FileInfo> = emptyList()
     private var favoriteIdSet: Set<Long> = emptySet()
@@ -109,6 +110,7 @@ class RecentNavFragment : BaseFragment<FragmentRecentNavBinding, ReaderViewModel
                                     shareFile(ctx, uri)
                                 }
                             }
+
                             override fun onRename(fileInfo: FileInfo, newName: String) {
                                 adapter.updateName(fileInfo, newName)
                             }
@@ -207,6 +209,7 @@ class RecentNavFragment : BaseFragment<FragmentRecentNavBinding, ReaderViewModel
             binding?.layoutNoFiles?.root?.gone()
             return
         }
-        viewModel.fetchPDFFiles(context, favouriteViewModel.isFavourite(Constants.SAMPLE_PDF_ID))
+        viewModel.fetchPDFFiles(context, favouriteViewModel.isFavourite(Constants.SAMPLE_PDF_ID), isFirstFetch)
+        isFirstFetch = false
     }
 }
