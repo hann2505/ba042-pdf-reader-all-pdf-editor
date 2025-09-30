@@ -182,4 +182,7 @@
     <string name="file_size">File Size</string>
     <string name="no_file_yet">No files yet</string>
     <string name="today">Today</string>
+    <string name="cannot_open_file">Can not open file</string>
+    <string name="password_is_correct">Password is incorrect</string>
+    <string name="password_incorrect">Password is incorrect, please try again</string>
 </resources>

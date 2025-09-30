@@ -1,17 +1,23 @@
 package com.bkplus.android
 
 import android.Manifest
+import android.app.ComponentCaller
 import android.content.Intent
+import android.net.Uri
 import android.os.Build
+import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.addCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.core.content.PermissionChecker
+import androidx.core.os.bundleOf
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
+import androidx.navigation.findNavController
 import androidx.navigation.fragment.NavHostFragment
+import androidx.navigation.fragment.findNavController
 import com.ads.bkplus_ads.core.callback.BkPlusAdmobInterstitialCallback
 import com.ads.bkplus_ads.core.callback.BkPlusAdmobInterstitialSplashCallback
 import com.ads.bkplus_ads.core.callback.BkPlusNativeAdCallback
@@ -24,12 +30,19 @@ import com.bkplus.android.ads.tracking
 import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.common.FirebaseRemoteConfig
 import com.bkplus.android.common.activity.BaseActivityNotRequireVM
+import com.bkplus.android.data.local.dao.DbDao
+import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.bkplus.android.notification.ScheduleNotifications
 import com.bkplus.android.ui.widget.NoInternetDialogFragment
+import com.bkplus.android.ui.widget.bottomdialog.BottomEnterPassword
 import com.bkplus.android.ultis.AppManager
+import com.bkplus.android.ultis.Constants
+import com.bkplus.android.ultis.GetDataFile
 import com.bkplus.android.ultis.NetworkState
+import com.bkplus.android.ultis.isPdfPasswordValid
 import com.bkplus.android.ultis.observeOnce
 import com.bkplus.android.ultis.observeTrue
+import com.bkplus.android.ultis.toFileInfo
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.interstitial.InterstitialAd
 import com.bkplus.base.BuildConfig
@@ -39,6 +52,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import timber.log.Timber
+import java.io.File
 import javax.inject.Inject
 import kotlin.system.exitProcess
 
@@ -47,7 +61,8 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
 
     @Inject
     lateinit var appManager: AppManager
-
+    @Inject
+    lateinit var dbDao: DbDao
     @Inject
     lateinit var remoteConfig: FirebaseRemoteConfig
 
@@ -102,6 +117,59 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
         registerBackPress()
     }
 
+    override fun setupData() {
+        super.setupData()
+        handleIncomingFile(intent)
+    }
+    override fun onNewIntent(intent: Intent, caller: ComponentCaller) {
+        super.onNewIntent(intent, caller)
+        handleIncomingFile(intent)
+    }
+    private fun handleIncomingFile(intent: Intent?) {
+        if (intent == null) return
+
+        if (Intent.ACTION_VIEW == intent.action && intent.type == "application/pdf") {
+            val uri: Uri? = intent.data
+            val fileInfo = uri?.toFileInfo(this, dbDao)
+            if (fileInfo != null) {
+                if (fileInfo.isEncrypted) {
+                    showBottomSheetPassword(fileInfo)
+                } else {
+                    openFileDirectly(fileInfo)
+                }
+            } else {
+                Toast.makeText(this, getString(R.string.cannot_open_file), Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+    fun openFileDirectly(file: FileInfo, password: String = "") {
+        navController?.navigate(
+            R.id.readerViewPdfFragment,
+            bundleOf(
+                Constants.PASSWORD to password,
+                Constants.FILE_INFO to file
+            )
+        )
+    }
+    fun showBottomSheetPassword(file : FileInfo) {
+        val popupBottomSheet = BottomEnterPassword()
+        popupBottomSheet.clickBottomListener = object : BottomEnterPassword.ClickBottomListener{
+            override fun onClickOk(password: String) {
+                popupBottomSheet.dismiss()
+                val isCheckPassword = isPdfPasswordValid(this@MainActivity,
+                    File(file.storagePath), password)
+                if(isCheckPassword){
+                    Toast.makeText(this@MainActivity, getString(R.string.password_is_correct), Toast.LENGTH_SHORT).show()
+                    openFileDirectly(file, password)
+                }else{
+                    Toast.makeText(this@MainActivity, getString(R.string.password_incorrect), Toast.LENGTH_SHORT).show()
+//                    hideKeyboard()
+//                    popupBottomSheet.dismiss()
+                }
+            }
+        }
+        popupBottomSheet.show(supportFragmentManager)
+    }
     private fun registerBackPress() {
         onBackPressedDispatcher.addCallback(this) {
             when (navController?.currentDestination?.id) {

@@ -1,7 +1,11 @@
 package com.bkplus.android.ui.main.home
 
 import android.content.Context
+import android.database.ContentObserver
 import android.graphics.Bitmap
+import android.os.Handler
+import android.os.Looper
+import android.provider.MediaStore
 import android.util.Log
 import androidx.lifecycle.asLiveData
 import androidx.lifecycle.viewModelScope
@@ -15,6 +19,7 @@ import com.bkplus.android.ui.main.recent.FileListItem
 import com.bkplus.android.ultis.GetDataFile
 import com.bkplus.base.R
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -29,7 +34,40 @@ import javax.inject.Inject
 class ReaderViewModel @Inject constructor(
     private val getDataFiles: GetDataFile,
     private val dbDao: DbDao,
+    @ApplicationContext private val context: Context
 ) : BaseViewModel() {
+    private val _filesFlow = MutableStateFlow<List<FileInfo>>(emptyList())
+    val filesFlow: StateFlow<List<FileInfo>> = _filesFlow
+
+    private val contentObserver = object : ContentObserver(Handler(Looper.getMainLooper())) {
+        override fun onChange(selfChange: Boolean) {
+            super.onChange(selfChange)
+            refreshFiles()
+        }
+    }
+
+    init {
+        context.contentResolver.registerContentObserver(
+            MediaStore.Files.getContentUri("external"),
+            true,
+            contentObserver
+        )
+        refreshFiles()
+    }
+
+    fun refreshFiles() {
+        viewModelScope.launch {
+            getDataFiles.getAllFiles(FILES.PDF).collect { list ->
+                _filesFlow.value = list
+            }
+        }
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        context.contentResolver.unregisterContentObserver(contentObserver)
+    }
+
     private val _pdfRendererFLow = MutableSharedFlow<ArrayList<Bitmap>?>()
     val pdfRenderFLow: SharedFlow<ArrayList<Bitmap>?> = _pdfRendererFLow
 

@@ -76,6 +76,8 @@ class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() 
 
                             override fun onClickDelete(id: Long) {
                                 adapter.deleteItem(id)
+                                viewModel.removeLog(item)
+                                favouriteViewModel.removeFavourite(item.toEntity())
                             }
 
                             override fun onShareFile(path: String) {
@@ -137,14 +139,16 @@ class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() 
         if (observersRegistered) return
         observersRegistered = true
 
+        lifecycleScope.launchWhenStarted {
+            viewModel.filesFlow.collect { list ->
+                fileList = list
+                submitCombined()
+            }
+        }
+
         favouriteViewModel.getAllFavoriteFiles()
         favouriteViewModel.favoriteFiles.observe(viewLifecycleOwner) { favs ->
             favoriteIdSet = (favs ?: emptyList()).map { it.id }.toSet()
-            submitCombined()
-        }
-
-        viewModel.fetchPDFFiles().observe(viewLifecycleOwner) { list ->
-            fileList = list ?: emptyList()
             submitCombined()
         }
     }

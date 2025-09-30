@@ -5,6 +5,7 @@ import androidx.core.content.FileProvider
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.ads.bkplus_ads.core.callforward.BkPlusAppOpenAdManager
@@ -84,6 +85,7 @@ class RecentNavFragment : BaseFragment<FragmentRecentNavBinding, ReaderViewModel
                             override fun onClickDelete(id: Long) {
                                 adapter.deleteItem(id)
                                 viewModel.removeLog(item)
+                                favouriteViewModel.removeFavourite(item.toEntity())
                             }
 
                             override fun onShareFile(path: String) {
@@ -130,14 +132,16 @@ class RecentNavFragment : BaseFragment<FragmentRecentNavBinding, ReaderViewModel
         if (observersRegistered) return
         observersRegistered = true
 
+        lifecycleScope.launchWhenStarted {
+            viewModel.filesFlow.collect { list ->
+                fileList = list
+                submitCombined()
+            }
+        }
+
         favouriteViewModel.getAllFavoriteFiles()
         favouriteViewModel.favoriteFiles.observe(viewLifecycleOwner) { favs ->
             favoriteIdSet = (favs ?: emptyList()).map { it.id }.toSet()
-            submitCombined()
-        }
-
-        viewModel.fetchPDFFiles().observe(viewLifecycleOwner) { list ->
-            fileList = list ?: emptyList()
             submitCombined()
         }
     }

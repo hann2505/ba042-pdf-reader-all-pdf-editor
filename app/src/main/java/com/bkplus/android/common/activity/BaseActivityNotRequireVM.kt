@@ -119,4 +119,5 @@ abstract class BaseActivityNotRequireVM<DB : ViewDataBinding> : BkPlusActivity()
     fun hiddenLoading() {
         LoadingDialog.getInstance(this)?.hidden()
     }
+
 }
