@@ -141,7 +141,7 @@
     <string name="open_file">فتح الملف</string>
     <string name="recent">مؤخرًا</string>
     <string name="favorite">مفضل</string>
-    <string name="tool">أداة</string>
+    <string name="tool">أدوات</string>
     <string name="pdf_reader">قارئ PDF</string>
     <string name="read_smarter_work_faster">اقرأ بذكاء، واعمل بشكل أسرع</string>
 
@@ -156,8 +156,10 @@
     <string name="converting">جاري التحويل...</string>
     <string name="folder_name">اسم المجلد</string>
     <string name="image_selected">تم اختيار %d صورة</string>
+    <string name="file_selected">تم تحديد %d ملف</string>
     <string name="images_selected">تم تحديد %d صورة</string>
     <string name="select_at_least_1_image">حدد صورة واحدة على الأقل</string>
+    <string name="select_at_least_2_files">حدد ملفين على الأقل</string>
     <string name="no_image">لا يوجد صورة</string>
     <string name="deselect_all">إلغاء تحديد الكل</string>
     <string name="long_press_and_drag_to_reorder">اضغط لفترة طويلة واسحب لإعادة الترتيب</string>
@@ -182,4 +184,8 @@
     <string name="file_size">حجم الملف</string>
     <string name="no_file_yet">لا يوجد ملفات حتى الآن</string>
     <string name="today">اليوم</string>
+    <string name="cannot_open_file">لا يمكن فتح الملف</string>
+    <string name="password_is_correct">كلمة المرور صحيحة</string>
+    <string name="password_incorrect">كلمة المرور غير صحيحة، يرجى المحاولة مرة أخرى</string>
+    <string name="file_broken">الملف مكسور</string>
 </resources>

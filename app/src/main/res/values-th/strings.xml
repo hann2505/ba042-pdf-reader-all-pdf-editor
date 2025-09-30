@@ -48,7 +48,7 @@
     <string name="rate_app">ให้คะแนนแอป</string>
     <string name="share_us">แบ่งปันกับเรา</string>
     <string name="privacy_policy">นโยบายความเป็นส่วนตัว</string>
-    <string name="term_of_users">ข้อกำหนดการใช้งาน</string>
+    <string name="term_of_users">เงื่อนไขการใช้งาน</string>
     <string name="version_app">เวอร์ชันแอป</string>
     <string name="language">ภาษา</string>
     <string name="uninstall">ถอนการติดตั้ง</string>
@@ -119,7 +119,7 @@
     <string name="lock_screen">ล็อคหน้าจอ</string>
     <string name="set_wallpaper_btn">ตั้งค่าวอลเปเปอร์</string>
     <string name="galaxy">กาแล็กซี่</string>
-    <string name="wallpapers">" วอลเปเปอร์ "</string>
+    <string name="wallpapers">"วอลเปเปอร์"</string>
     <string name="watch_an_ads">ดูโฆษณา</string>
     <string name="load_ads_fail">โหลดโฆษณาล้มเหลว</string>
     <string name="you_can_view_and_set">คุณสามารถดูและตั้งค่าวอลเปเปอร์นี้ได้ด้วยการดูโฆษณา! พร้อมหรือยัง?</string>
@@ -137,7 +137,7 @@
     <string name="scan_pdf">สแกน PDF</string>
     <string name="image_to_pdf">รูปภาพเป็น PDF</string>
     <string name="split_pdf">แยก PDF</string>
-    <string name="save_successfully">บันทึกสำเร็จ</string>
+    <string name="save_successfully">บันทึกสำเร็จแล้ว</string>
     <string name="open_file">เปิดไฟล์</string>
     <string name="recent">ล่าสุด</string>
     <string name="favorite">ที่ชื่นชอบ</string>
@@ -156,8 +156,10 @@
     <string name="converting">กำลังแปลง...</string>
     <string name="folder_name">ชื่อโฟลเดอร์</string>
     <string name="image_selected">เลือกรูปภาพ %d รูป</string>
+    <string name="file_selected">เลือกไฟล์ %d ไฟล์</string>
     <string name="images_selected">เลือกรูปภาพ %d รูป</string>
     <string name="select_at_least_1_image">เลือกอย่างน้อย 1 ภาพ</string>
+    <string name="select_at_least_2_files">เลือกไฟล์อย่างน้อย 2 ไฟล์</string>
     <string name="no_image">ไม่มีรูปภาพ</string>
     <string name="deselect_all">ยกเลิกการเลือกทั้งหมด</string>
     <string name="long_press_and_drag_to_reorder">กดค้างแล้วลากเพื่อเรียงลำดับใหม่</string>
@@ -182,4 +184,8 @@
     <string name="file_size">ขนาดไฟล์</string>
     <string name="no_file_yet">ยังไม่มีไฟล์</string>
     <string name="today">วันนี้</string>
+    <string name="cannot_open_file">ไม่สามารถเปิดไฟล์ได้</string>
+    <string name="password_is_correct">รหัสผ่านถูกต้อง</string>
+    <string name="password_incorrect">รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง</string>
+    <string name="file_broken">ไฟล์เสียหาย</string>
 </resources>

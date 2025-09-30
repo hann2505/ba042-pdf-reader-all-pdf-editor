@@ -141,7 +141,7 @@
     <string name="open_file">Abrir archivo</string>
     <string name="recent">Reciente</string>
     <string name="favorite">Favorito</string>
-    <string name="tool">Herramienta</string>
+    <string name="tool">Herramientas</string>
     <string name="pdf_reader">Lector de PDF</string>
     <string name="read_smarter_work_faster">Lea de forma más inteligente, trabaje más rápido</string>
 
@@ -156,8 +156,10 @@
     <string name="converting">Mudado...</string>
     <string name="folder_name">Nombre de la carpeta</string>
     <string name="image_selected">%d imagen seleccionada</string>
+    <string name="file_selected">%d archivo seleccionado</string>
     <string name="images_selected">%d imágenes seleccionadas</string>
     <string name="select_at_least_1_image">Seleccione al menos 1 imagen</string>
+    <string name="select_at_least_2_files">Seleccione al menos 2 archivos</string>
     <string name="no_image">Sin imagen</string>
     <string name="deselect_all">Deseleccionar todo</string>
     <string name="long_press_and_drag_to_reorder">Mantenga pulsado y arrastre para reordenar</string>
@@ -182,4 +184,8 @@
     <string name="file_size">Tamaño del archivo</string>
     <string name="no_file_yet">No hay archivos todavía</string>
     <string name="today">Hoy</string>
+    <string name="cannot_open_file">No se puede abrir el archivo</string>
+    <string name="password_is_correct">La contraseña es correcta</string>
+    <string name="password_incorrect">La contraseña es incorrecta, inténtelo nuevamente</string>
+    <string name="file_broken">El archivo está roto</string>
 </resources>

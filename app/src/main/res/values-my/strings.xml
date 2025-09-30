@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="back_pressed_finish">ထွက်ရန် နောက်တစ်ကြိမ်ပြန်နှိပ်ပါ။</string>
+    <string name="back_pressed_finish">ထွက်ရန် ကျေးဇူးပြု၍ ပြန်နှိပ်ပါ။</string>
 
 
     <string name="setting_en_uk">အင်္ဂလိပ် (ယူကေ)</string>
@@ -48,7 +48,7 @@
     <string name="rate_app">အက်ပ်ကို အဆင့်သတ်မှတ်ပါ။</string>
     <string name="share_us">ကျွန်ုပ်တို့ကို မျှဝေပါ။</string>
     <string name="privacy_policy">ကိုယ်ရေးအချက်အလက်မူဝါဒ</string>
-    <string name="term_of_users">အသုံးပြုသူများ၏ သက်တမ်း</string>
+    <string name="term_of_users">အသုံးပြုမှု သက်တမ်း</string>
     <string name="version_app">ဗားရှင်းအက်ပ်</string>
     <string name="language">ဘာသာစကား</string>
     <string name="uninstall">ဖြုတ်လိုက်ပါ။</string>
@@ -59,7 +59,7 @@
 
 
     <string name="the_action_may_contain_advertising">လုပ်ဆောင်ချက်တွင် ကြော်ငြာပါဝင်နိုင်သည်။</string>
-    <string name="ob1_title">ခေတ်မှီနောက်ခံပုံများ</string>
+    <string name="ob1_title">ခေတ်မီနောက်ခံပုံများ</string>
     <string name="ob2_title">နောက်ခံပုံဖန်တီးမှုကို စိတ်ကြိုက်ပြင်ဆင်ပါ။</string>
     <string name="ob3_title">Wallpaper သတ်မှတ်ပါ။</string>
     <string name="ob4_title">စိတ်ဝင်စားစရာကောင်းတဲ့ Categories တွေအများကြီးပါ။</string>
@@ -75,10 +75,10 @@
     <string name="normal">ပုံမှန်</string>
     <string name="danger">အန္တရာယ်</string>
     <string name="is_plugged">ပလပ်</string>
-    <string name="strong">ခိုင်မာတယ်။</string>
+    <string name="strong">ခိုင်တယ်။</string>
     <string name="weak">အားနည်းတယ်။</string>
     <string name="health">ကျန်းမာရေး</string>
-    <string name="capacity">စွမ်းဆောင်ရည်</string>
+    <string name="capacity">စွမ်းရည်</string>
     <string name="good">ကောင်းတယ်။</string>
     <string name="unplugged">ပလပ်ဖြုတ်ထားသည်။</string>
 
@@ -137,11 +137,11 @@
     <string name="scan_pdf">PDF ကိုစကင်န်ဖတ်ပါ။</string>
     <string name="image_to_pdf">ပုံကို PDF သို့</string>
     <string name="split_pdf">PDF ကို ခွဲလိုက်ပါ။</string>
-    <string name="save_successfully">အောင်မြင်စွာကယ်တင်ပါ။</string>
+    <string name="save_successfully">အောင်မြင်စွာသိမ်းဆည်းပါ။</string>
     <string name="open_file">ဖိုင်ကိုဖွင့်ပါ။</string>
     <string name="recent">မကြာမှီ</string>
     <string name="favorite">အကြိုက်ဆုံး</string>
-    <string name="tool">ကိရိယာ</string>
+    <string name="tool">ကိရိယာများ</string>
     <string name="pdf_reader">PDF Reader</string>
     <string name="read_smarter_work_faster">ပိုထက်မြက်အောင်ဖတ်ပါ၊ အလုပ်ပိုမြန်ပါ။</string>
 
@@ -156,8 +156,10 @@
     <string name="converting">ပြောင်းလဲနေသည်...</string>
     <string name="folder_name">ဖိုဒါအမည်</string>
     <string name="image_selected">ပုံ %d ပုံ ရွေးထားသည်။</string>
+    <string name="file_selected">%d ဖိုင်ကို ရွေးထားသည်။</string>
     <string name="images_selected">%d ပုံများကို ရွေးထားသည်။</string>
     <string name="select_at_least_1_image">အနည်းဆုံး ပုံ 1 ပုံ ရွေးပါ။</string>
+    <string name="select_at_least_2_files">အနည်းဆုံး ဖိုင် 2 ခု ရွေးပါ။</string>
     <string name="no_image">ပုံမရှိပါ။</string>
     <string name="deselect_all">အားလုံးကို ဖြုတ်လိုက်ပါ။</string>
     <string name="long_press_and_drag_to_reorder">ပြန်စီရန် ကြာကြာဖိပြီး ဆွဲယူပါ။</string>
@@ -181,5 +183,9 @@
     <string name="last_modified">နောက်ဆုံးပြင်ဆင်ထားသည်။</string>
     <string name="file_size">ဖိုင်အရွယ်အစား</string>
     <string name="no_file_yet">ဖိုင်များ မရှိသေးပါ။</string>
-    <string name="today">ဒီနေ့အထိ</string>
+    <string name="today">ဒီနေ့</string>
+    <string name="cannot_open_file">ဖိုင်ကိုဖွင့်၍မရပါ။</string>
+    <string name="password_is_correct">စကားဝှက်မှန်ပါသည်။</string>
+    <string name="password_incorrect">စကားဝှက် မမှန်ပါ၊ ကျေးဇူးပြု၍ ထပ်စမ်းကြည့်ပါ။</string>
+    <string name="file_broken">ဖိုင်ပျက်နေတယ်။</string>
 </resources>

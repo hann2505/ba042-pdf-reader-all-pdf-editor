@@ -48,7 +48,7 @@
     <string name="rate_app">Valuta l\'app</string>
     <string name="share_us">Condividici</string>
     <string name="privacy_policy">politica sulla riservatezza</string>
-    <string name="term_of_users">Termini degli utenti</string>
+    <string name="term_of_users">Termini di utilizzo</string>
     <string name="version_app">Versione App</string>
     <string name="language">Lingua</string>
     <string name="uninstall">Disinstallare</string>
@@ -141,7 +141,7 @@
     <string name="open_file">Apri file</string>
     <string name="recent">Recente</string>
     <string name="favorite">Preferito</string>
-    <string name="tool">Attrezzo</string>
+    <string name="tool">Utensili</string>
     <string name="pdf_reader">Lettore PDF</string>
     <string name="read_smarter_work_faster">Leggi in modo più intelligente, lavora più velocemente</string>
 
@@ -156,8 +156,10 @@
     <string name="converting">Conversione in corso...</string>
     <string name="folder_name">Nome cartella</string>
     <string name="image_selected">%d immagine selezionata</string>
+    <string name="file_selected">%d file selezionato</string>
     <string name="images_selected">%d immagini selezionate</string>
     <string name="select_at_least_1_image">Seleziona almeno 1 immagine</string>
+    <string name="select_at_least_2_files">Seleziona almeno 2 file</string>
     <string name="no_image">Nessuna immagine</string>
     <string name="deselect_all">Deseleziona tutto</string>
     <string name="long_press_and_drag_to_reorder">Premi a lungo e trascina per riordinare</string>
@@ -182,4 +184,8 @@
     <string name="file_size">Dimensione del file</string>
     <string name="no_file_yet">Nessun file ancora</string>
     <string name="today">Oggi</string>
+    <string name="cannot_open_file">Impossibile aprire il file</string>
+    <string name="password_is_correct">La password è corretta</string>
+    <string name="password_incorrect">La password non è corretta, riprova</string>
+    <string name="file_broken">Il file è danneggiato</string>
 </resources>

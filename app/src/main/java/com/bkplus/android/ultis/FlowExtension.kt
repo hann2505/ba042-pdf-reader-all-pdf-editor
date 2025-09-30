@@ -1,6 +1,5 @@
 package com.bkplus.android.ultis
 
-import androidx.lifecycle.MutableLiveData
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -9,6 +8,14 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 
 fun <T> MutableStateFlow<ArrayList<T>>.remove(item: T) {
+    val newList = ArrayList(this.value)
+    if (newList.remove(item)) {
+        this.value = newList
+    }
+}
+
+
+fun <T> MutableStateFlow<List<T>>.removeFromList(item: T) {
     val newList = ArrayList(this.value)
     if (newList.remove(item)) {
         this.value = newList

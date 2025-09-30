@@ -4,6 +4,7 @@ import com.ads.bkplus_ads.common.BaseRecyclerViewAdapter
 import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.bkplus.android.ultis.getDateTime
 import com.bkplus.android.ultis.gone
+import com.bkplus.android.ultis.invisible
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.visible
 import com.bkplus.base.R
@@ -24,7 +25,7 @@ class SelectPdfAdapter : BaseRecyclerViewAdapter<FileInfo, ItemPdf2Binding>() {
         val currentItem = items[position]
         holder.binding.apply {
             imgCheck.gone()
-            imgClose.gone()
+            imgClose.invisible()
             imgArrow.visible()
             imgDragHandle.gone()
             tvFileName.text = currentItem.name

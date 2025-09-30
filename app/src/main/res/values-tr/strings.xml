@@ -48,7 +48,7 @@
     <string name="rate_app">Uygulamayı derecelendir</string>
     <string name="share_us">Bizi Paylaşın</string>
     <string name="privacy_policy">Gizlilik Politikası</string>
-    <string name="term_of_users">Kullanıcı Sözleşmesi</string>
+    <string name="term_of_users">Kullanım Şartları</string>
     <string name="version_app">Sürüm Uygulaması</string>
     <string name="language">Dil</string>
     <string name="uninstall">Kaldır</string>
@@ -121,7 +121,7 @@
     <string name="galaxy">Gökada</string>
     <string name="wallpapers">"duvar kağıtları"</string>
     <string name="watch_an_ads">Bir reklam izleyin</string>
-    <string name="load_ads_fail">reklam yükleme başarısız oldu</string>
+    <string name="load_ads_fail">reklam yükleme başarısız</string>
     <string name="you_can_view_and_set">Bu duvar kağıdını reklam izleyerek görüntüleyebilir ve ayarlayabilirsiniz! Hazır mısınız?</string>
     <string name="delete_dialog">Silmek ?</string>
     <string name="are_you_sure_you_want_to_delete_file">Dosyayı silmek istediğinizden emin misiniz?</string>
@@ -137,11 +137,11 @@
     <string name="scan_pdf">PDF\'yi tarayın</string>
     <string name="image_to_pdf">Görüntüyü PDF\'e dönüştür</string>
     <string name="split_pdf">PDF\'yi böl</string>
-    <string name="save_successfully">başarıyla kaydedildi</string>
+    <string name="save_successfully">Başarıyla kaydedildi</string>
     <string name="open_file">Dosyayı Aç</string>
     <string name="recent">Son</string>
     <string name="favorite">Favori</string>
-    <string name="tool">Alet</string>
+    <string name="tool">Aletler</string>
     <string name="pdf_reader">PDF Okuyucu</string>
     <string name="read_smarter_work_faster">Daha Akıllı Okuyun, Daha Hızlı Çalışın</string>
 
@@ -156,8 +156,10 @@
     <string name="converting">Dönüştürülüyor...</string>
     <string name="folder_name">Klasör Adı</string>
     <string name="image_selected">%d görüntü seçildi</string>
+    <string name="file_selected">%d dosya seçildi</string>
     <string name="images_selected">%d resim seçildi</string>
     <string name="select_at_least_1_image">En az 1 resim seçin</string>
+    <string name="select_at_least_2_files">En az 2 dosya seçin</string>
     <string name="no_image">Görüntü Yok</string>
     <string name="deselect_all">Tümünü Seçimden Çıkar</string>
     <string name="long_press_and_drag_to_reorder">Yeniden sıralamak için uzun basın ve sürükleyin</string>
@@ -182,4 +184,8 @@
     <string name="file_size">Dosya Boyutu</string>
     <string name="no_file_yet">Henüz dosya yok</string>
     <string name="today">Bugün</string>
+    <string name="cannot_open_file">Dosya açılamıyor</string>
+    <string name="password_is_correct">Şifre doğru</string>
+    <string name="password_incorrect">Şifre yanlış, lütfen tekrar deneyin</string>
+    <string name="file_broken">Dosya bozuk</string>
 </resources>

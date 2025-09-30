@@ -5,6 +5,7 @@ import android.view.View
 import androidx.core.content.FileProvider
 import androidx.core.os.bundleOf
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.asLiveData
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -35,6 +36,7 @@ class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() 
     override val viewModel: ReaderViewModel by viewModels()
     private val adapter by lazy { ReaderAdapter() }
     private val favouriteViewModel: FavoriteViewModel by viewModels()
+    private var isFirstFetch: Boolean = true
 
     private var observersRegistered = false
     private var fileList: List<FileInfo> = emptyList()
@@ -44,6 +46,7 @@ class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() 
         super.setupUI()
         Timber.tag("HomeNavFragment")
             .d("setupUI: firstPermission=${BasePrefers.getPrefsInstance().isFirstRequestPermission}")
+        observeData()
     }
 
     override fun setupData() {
@@ -112,7 +115,7 @@ class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() 
             })
             rcvItem.adapter = adapter
         }
-        fetchData()
+//        fetchData()
     }
 
     override fun setupListener() {
@@ -128,6 +131,63 @@ class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() 
     override fun onResume() {
         super.onResume()
         (binding?.rcvItem?.layoutManager as? LinearLayoutManager)?.scrollToPositionWithOffset(0, 0)
+        fetchData()
+    }
+//
+//    private fun fetchData() {
+//        if (!checkPermission(requireContext())) {
+//            binding?.layoutNoFilePermission?.root?.visible()
+//            binding?.layoutNoFiles?.root?.gone()
+//            return
+//        }
+//        if (observersRegistered) return
+//        observersRegistered = true
+//
+//        lifecycleScope.launchWhenStarted {
+//            viewModel.filesFlow.collect { list ->
+//                fileList = list
+//                submitCombined()
+//            }
+//        }
+//
+//        favouriteViewModel.getAllFavoriteFiles()
+//        favouriteViewModel.favoriteFiles.observe(viewLifecycleOwner) { favs ->
+//            favoriteIdSet = (favs ?: emptyList()).map { it.id }.toSet()
+//            submitCombined()
+//        }
+//    }
+
+//    private fun submitCombined() {
+//        val combined = fileList.map { it.copy(isFavorite = favoriteIdSet.contains(it.id)) }
+//        if (combined.isEmpty()) {
+//            binding?.layoutNoFiles?.root?.visible()
+//            binding?.layoutNoFiles?.tvDescrip?.text = getString(R.string.no_file_yet)
+//            binding?.layoutNoFilePermission?.root?.gone()
+//            binding?.rcvItem?.gone()
+//        } else {
+//            binding?.layoutNoFiles?.root?.gone()
+//            binding?.layoutNoFilePermission?.root?.gone()
+//            binding?.rcvItem?.visible()
+//            adapter.submitList(combined)
+//        }
+//    }
+
+    private fun observeData() {
+        viewModel.listFileInfo.asLiveData().observe(viewLifecycleOwner) { list ->
+            Log.d("---SamplePDF", "$list")
+            if (list.isNullOrEmpty()) {
+                binding?.layoutNoFiles?.root?.visible()
+                binding?.layoutNoFiles?.tvDescrip?.text = getString(R.string.no_file_yet)
+                binding?.layoutNoFilePermission?.root?.gone()
+                binding?.rcvItem?.gone()
+
+            } else {
+                binding?.layoutNoFiles?.root?.gone()
+                binding?.layoutNoFilePermission?.root?.gone()
+                binding?.rcvItem?.visible()
+                adapter.submitList(list)
+            }
+        }
     }
 
     private fun fetchData() {
@@ -136,36 +196,8 @@ class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() 
             binding?.layoutNoFiles?.root?.gone()
             return
         }
-        if (observersRegistered) return
-        observersRegistered = true
-
-        lifecycleScope.launchWhenStarted {
-            viewModel.filesFlow.collect { list ->
-                fileList = list
-                submitCombined()
-            }
-        }
-
-        favouriteViewModel.getAllFavoriteFiles()
-        favouriteViewModel.favoriteFiles.observe(viewLifecycleOwner) { favs ->
-            favoriteIdSet = (favs ?: emptyList()).map { it.id }.toSet()
-            submitCombined()
-        }
-    }
-
-    private fun submitCombined() {
-        val combined = fileList.map { it.copy(isFavorite = favoriteIdSet.contains(it.id)) }
-        if (combined.isEmpty()) {
-            binding?.layoutNoFiles?.root?.visible()
-            binding?.layoutNoFiles?.tvDescrip?.text = getString(R.string.no_file_yet)
-            binding?.layoutNoFilePermission?.root?.gone()
-            binding?.rcvItem?.gone()
-        } else {
-            binding?.layoutNoFiles?.root?.gone()
-            binding?.layoutNoFilePermission?.root?.gone()
-            binding?.rcvItem?.visible()
-            adapter.submitList(combined)
-        }
+        viewModel.fetchPDFFiles(context, favouriteViewModel.isFavourite(Constants.SAMPLE_PDF_ID), isFirstFetch)
+        isFirstFetch = false
     }
 
 }

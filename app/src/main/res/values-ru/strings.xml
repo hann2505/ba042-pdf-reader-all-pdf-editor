@@ -48,7 +48,7 @@
     <string name="rate_app">Оценить приложение</string>
     <string name="share_us">Поделитесь с нами</string>
     <string name="privacy_policy">политика конфиденциальности</string>
-    <string name="term_of_users">Срок действия прав пользователей</string>
+    <string name="term_of_users">Срок использования</string>
     <string name="version_app">Версия приложения</string>
     <string name="language">Язык</string>
     <string name="uninstall">Удалить</string>
@@ -137,11 +137,11 @@
     <string name="scan_pdf">Сканировать PDF</string>
     <string name="image_to_pdf">Изображение в PDF</string>
     <string name="split_pdf">Разделить PDF</string>
-    <string name="save_successfully">сохранить успешно</string>
+    <string name="save_successfully">Сохранить успешно</string>
     <string name="open_file">Открыть файл</string>
     <string name="recent">Недавний</string>
     <string name="favorite">Любимый</string>
-    <string name="tool">Инструмент</string>
+    <string name="tool">Инструменты</string>
     <string name="pdf_reader">PDF-ридер</string>
     <string name="read_smarter_work_faster">Читайте умнее, работайте быстрее</string>
 
@@ -156,8 +156,10 @@
     <string name="converting">Преобразование...</string>
     <string name="folder_name">Имя папки</string>
     <string name="image_selected">Выбрано %d изображение</string>
+    <string name="file_selected">Выбран файл %d</string>
     <string name="images_selected">Выбрано %d изображений</string>
     <string name="select_at_least_1_image">Выберите хотя бы 1 изображение</string>
+    <string name="select_at_least_2_files">Выберите как минимум 2 файла</string>
     <string name="no_image">Нет изображения</string>
     <string name="deselect_all">Отменить выбор всех</string>
     <string name="long_press_and_drag_to_reorder">Нажмите и перетащите, чтобы изменить порядок.</string>
@@ -182,4 +184,8 @@
     <string name="file_size">Размер файла</string>
     <string name="no_file_yet">Файлов пока нет</string>
     <string name="today">Сегодня</string>
+    <string name="cannot_open_file">Невозможно открыть файл</string>
+    <string name="password_is_correct">Пароль правильный</string>
+    <string name="password_incorrect">Пароль неверный, попробуйте еще раз.</string>
+    <string name="file_broken">Файл поврежден</string>
 </resources>

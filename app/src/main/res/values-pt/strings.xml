@@ -137,11 +137,11 @@
     <string name="scan_pdf">Digitalizar PDF</string>
     <string name="image_to_pdf">Imagem para PDF</string>
     <string name="split_pdf">Dividir PDF</string>
-    <string name="save_successfully">salvo com sucesso</string>
+    <string name="save_successfully">Salvar com sucesso</string>
     <string name="open_file">Abrir arquivo</string>
     <string name="recent">Recente</string>
     <string name="favorite">Favorito</string>
-    <string name="tool">Ferramenta</string>
+    <string name="tool">Ferramentas</string>
     <string name="pdf_reader">Leitor de PDF</string>
     <string name="read_smarter_work_faster">Leia com mais inteligência, trabalhe mais rápido</string>
 
@@ -156,8 +156,10 @@
     <string name="converting">Convertendo...</string>
     <string name="folder_name">Nome da pasta</string>
     <string name="image_selected">%d imagem selecionada</string>
+    <string name="file_selected">%d arquivo selecionado</string>
     <string name="images_selected">%d imagens selecionadas</string>
     <string name="select_at_least_1_image">Selecione pelo menos 1 imagem</string>
+    <string name="select_at_least_2_files">Selecione pelo menos 2 arquivos</string>
     <string name="no_image">Sem imagem</string>
     <string name="deselect_all">Desmarcar tudo</string>
     <string name="long_press_and_drag_to_reorder">Pressione e arraste para reordenar</string>
@@ -182,4 +184,8 @@
     <string name="file_size">Tamanho do arquivo</string>
     <string name="no_file_yet">Nenhum arquivo ainda</string>
     <string name="today">Hoje</string>
+    <string name="cannot_open_file">Não é possível abrir o arquivo</string>
+    <string name="password_is_correct">A senha está correta</string>
+    <string name="password_incorrect">A senha está incorreta, tente novamente</string>
+    <string name="file_broken">O arquivo está quebrado</string>
 </resources>

@@ -48,7 +48,7 @@
     <string name="rate_app">Đánh giá ứng dụng</string>
     <string name="share_us">Chia sẻ chúng tôi</string>
     <string name="privacy_policy">Chính sách bảo mật</string>
-    <string name="term_of_users">Điều khoản của người sử dụng</string>
+    <string name="term_of_users">Điều khoản sử dụng</string>
     <string name="version_app">Phiên bản ứng dụng</string>
     <string name="language">Ngôn ngữ</string>
     <string name="uninstall">Gỡ cài đặt</string>
@@ -137,11 +137,11 @@
     <string name="scan_pdf">Quét PDF</string>
     <string name="image_to_pdf">Chuyển hình ảnh sang PDF</string>
     <string name="split_pdf">Tách PDF</string>
-    <string name="save_successfully">lưu thành công</string>
+    <string name="save_successfully">Lưu thành công</string>
     <string name="open_file">Mở tập tin</string>
     <string name="recent">Gần đây</string>
     <string name="favorite">Yêu thích</string>
-    <string name="tool">Dụng cụ</string>
+    <string name="tool">Công cụ</string>
     <string name="pdf_reader">Trình đọc PDF</string>
     <string name="read_smarter_work_faster">Đọc thông minh hơn, làm việc nhanh hơn</string>
 
@@ -156,8 +156,10 @@
     <string name="converting">Đang chuyển đổi...</string>
     <string name="folder_name">Tên thư mục</string>
     <string name="image_selected">%d hình ảnh đã chọn</string>
+    <string name="file_selected">%d tệp đã chọn</string>
     <string name="images_selected">%d hình ảnh đã chọn</string>
     <string name="select_at_least_1_image">Chọn ít nhất 1 hình ảnh</string>
+    <string name="select_at_least_2_files">Chọn ít nhất 2 tệp</string>
     <string name="no_image">Không có hình ảnh</string>
     <string name="deselect_all">Bỏ chọn tất cả</string>
     <string name="long_press_and_drag_to_reorder">Nhấn và kéo lâu để sắp xếp lại</string>
@@ -182,4 +184,8 @@
     <string name="file_size">Kích thước tập tin</string>
     <string name="no_file_yet">Chưa có tập tin nào</string>
     <string name="today">Hôm nay</string>
+    <string name="cannot_open_file">Không thể mở tập tin</string>
+    <string name="password_is_correct">Mật khẩu đúng</string>
+    <string name="password_incorrect">Mật khẩu không đúng, vui lòng thử lại</string>
+    <string name="file_broken">Tệp bị hỏng</string>
 </resources>

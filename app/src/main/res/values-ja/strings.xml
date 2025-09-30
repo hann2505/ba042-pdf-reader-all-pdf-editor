@@ -48,7 +48,7 @@
     <string name="rate_app">アプリを評価する</string>
     <string name="share_us">シェアする</string>
     <string name="privacy_policy">プライバシーポリシー</string>
-    <string name="term_of_users">ユーザーの利用規約</string>
+    <string name="term_of_users">利用規約</string>
     <string name="version_app">バージョンアプリ</string>
     <string name="language">言語</string>
     <string name="uninstall">アンインストール</string>
@@ -141,7 +141,7 @@
     <string name="open_file">ファイルを開く</string>
     <string name="recent">最近の</string>
     <string name="favorite">お気に入り</string>
-    <string name="tool">道具</string>
+    <string name="tool">ツール</string>
     <string name="pdf_reader">PDFリーダー</string>
     <string name="read_smarter_work_faster">よりスマートに読み、より速く作業</string>
 
@@ -156,8 +156,10 @@
     <string name="converting">変換中...</string>
     <string name="folder_name">フォルダ名</string>
     <string name="image_selected">%d 枚の画像が選択されました</string>
+    <string name="file_selected">%d 個のファイルを選択しました</string>
     <string name="images_selected">%d 枚の画像が選択されました</string>
     <string name="select_at_least_1_image">少なくとも1枚の画像を選択してください</string>
+    <string name="select_at_least_2_files">少なくとも2つのファイルを選択してください</string>
     <string name="no_image">画像なし</string>
     <string name="deselect_all">すべて選択解除</string>
     <string name="long_press_and_drag_to_reorder">長押ししてドラッグすると並べ替えられます</string>
@@ -182,4 +184,8 @@
     <string name="file_size">ファイルサイズ</string>
     <string name="no_file_yet">まだファイルはありません</string>
     <string name="today">今日</string>
+    <string name="cannot_open_file">ファイルを開けません</string>
+    <string name="password_is_correct">パスワードは正しいです</string>
+    <string name="password_incorrect">パスワードが間違っています。もう一度お試しください。</string>
+    <string name="file_broken">ファイルが壊れています</string>
 </resources>

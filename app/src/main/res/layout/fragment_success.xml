@@ -99,7 +99,8 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tvSaveSuccessfully"
             tools:itemCount="4"
-            tools:listitem="@layout/item_pdf_2" />
+            tools:listitem="@layout/item_pdf_2"
+            android:layout_marginBottom="20dp"/>
 
         <LinearLayout
             android:id="@+id/btnShare"
