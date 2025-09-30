@@ -22,7 +22,7 @@
 
         <TextView
             android:textColor="@color/neutral80"
-            style="@style/SubtextCaption1Regular"
+            style="@style/SubtextCaption1Medium"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
@@ -30,6 +30,7 @@
 
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnGoToSet"
+            style="@style/NormalTextButton1Medium"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"

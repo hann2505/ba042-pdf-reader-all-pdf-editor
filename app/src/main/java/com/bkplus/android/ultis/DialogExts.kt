@@ -1,10 +1,15 @@
 package com.bkplus.android.ultis
 
+import android.app.Activity
 import android.net.Uri
 import android.os.Environment
+import android.view.View
+import android.view.inputmethod.InputMethodManager
+import androidx.core.content.getSystemService
 import androidx.fragment.app.FragmentManager
 import com.bkplus.android.ui.tools.SuccessFragment
 import com.bkplus.android.ui.tools.splitPdf.adapter.SuccessSplitFile
+import com.bkplus.android.ui.widget.PermissionDialog
 import com.bkplus.android.ui.widget.dialog.FileNameBottomSheetDialog
 import java.io.File
 
@@ -12,12 +17,15 @@ fun showFileNameDialog(
     title: String,
     currentName: String,
     fragmentManager: FragmentManager,
+    isCancelable: Boolean = true,
     listener: FileNameBottomSheetDialog.FileNameListener
 ) {
     FileNameBottomSheetDialog.newInstance(title, currentName).apply {
         setFileNameListener(listener)
+        this.isCancelable = isCancelable
     }.show(fragmentManager, FileNameBottomSheetDialog::class.java.simpleName)
 }
+
 
 //fun showSuccessDialog(
 //    fragmentManager: FragmentManager,
@@ -36,13 +44,16 @@ fun showFileNameDialog(
 fun showSuccessDialog(
     fragmentManager: FragmentManager,
     fileUri: Uri,
-    cacheUri: Uri
+    cacheUri: Uri,
+    listener: SuccessFragment.EventClickListener? = null
 ) {
     SuccessFragment().apply {
         this.fileUri = fileUri
         this.cacheUri = cacheUri
+        setEventClickListener(listener)
     }.show(fragmentManager, SuccessFragment::class.java.simpleName)
 }
+
 
 fun showSplitSuccessDialog(
     fragmentManager: FragmentManager,
@@ -52,3 +63,13 @@ fun showSplitSuccessDialog(
         this.listFile = listFileUri
     }.show(fragmentManager, SuccessFragment::class.java.simpleName)
 }
+
+fun showPermissionDialog(
+    fragmentManager: FragmentManager,
+    listener: PermissionDialog.EventDialogConfirm
+) {
+    PermissionDialog().apply {
+        setEvent(listener)
+    }.show(fragmentManager, PermissionDialog::class.java.simpleName)
+}
+

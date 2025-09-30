@@ -58,7 +58,7 @@ class RecentAdapter : BaseListAdapterMultiType<FileListItem>(FileListItemDiff) {
                 binding.apply {
                     tvFileName.text = fileItem.fileInfo.name
                     tvTimeAndSize.text =
-                        "${item.fileInfo.timeCreated.getDateTime()} ${item.fileInfo.size}"
+                        "${item.fileInfo.timeCreated.getDateTime()}  ${item.fileInfo.size}"
                     root.setOnClickListener {
                         eventClickItemFile?.onClickItem(fileItem.fileInfo)
                     }
@@ -79,7 +79,7 @@ class RecentAdapter : BaseListAdapterMultiType<FileListItem>(FileListItemDiff) {
 
     fun updateFavorite(fileInfo: FileInfo, isFavorite: Boolean) {
         val index = currentList.indexOfFirst {
-            it is FileListItem.FileItem && it.fileInfo.storagePath == fileInfo.storagePath
+            it is FileListItem.FileItem && it.fileInfo.id == fileInfo.id
         }
         if (index != -1) {
             val oldItem = currentList[index] as FileListItem.FileItem
@@ -92,7 +92,7 @@ class RecentAdapter : BaseListAdapterMultiType<FileListItem>(FileListItemDiff) {
 
     fun updateName(fileInfo: FileInfo, newName: String) {
         val index = currentList.indexOfFirst {
-            it is FileListItem.FileItem && it.fileInfo.storagePath == fileInfo.storagePath
+            it is FileListItem.FileItem && it.fileInfo.id == fileInfo.id
         }
         if (index != -1) {
             val oldItem = currentList[index] as FileListItem.FileItem
@@ -106,10 +106,10 @@ class RecentAdapter : BaseListAdapterMultiType<FileListItem>(FileListItemDiff) {
         }
     }
 
-    fun deleteItem(path: String) {
+    fun deleteItem(id: Long) {
         val newList = currentList.toMutableList()
         val index = newList.indexOfFirst {
-            it is FileListItem.FileItem && it.fileInfo.storagePath == path
+            it is FileListItem.FileItem && it.fileInfo.id == id
         }
 
         if (index != -1) {

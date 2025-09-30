@@ -68,9 +68,9 @@ class FavoriteViewModel @Inject constructor(
         }
     }
 
-    fun isFavourite(path: String?): Boolean {
-        if (path == null) return false
-        return dbDao.getFavourite(path) != null
+    fun isFavourite(id :Long?): Boolean {
+        if (id == null) return false
+        return dbDao.getFavourite(id) != null
     }
 
     fun addFavourite(FavoriteFile: FavoriteFile?) {
@@ -93,7 +93,7 @@ class FavoriteViewModel @Inject constructor(
     fun removeFavourite(FavoriteFile: FavoriteFile?) {
         if (FavoriteFile == null) return
         viewModelScope.launch(Dispatchers.IO) {
-            dbDao.deleteFavourite(FavoriteFile.filePath)
+            dbDao.deleteFavourite(FavoriteFile.id)
             Timber.tag("---TAG").d("deleteFavourite: $FavoriteFile")
         }
     }

@@ -50,17 +50,17 @@ class SettingFragment : BaseFragmentNotRequireVM<FragmentSettingBinding>() {
             btnLanguage.setOnSingleClickListener {
                 findNavController().navigate(R.id.languageFragment)
             }
-            btnRate.setOnSingleClickListener {
-                BkPlusAppOpenAdManager.disableAdResume()
-                activity.showInAppReview()
-            }
+//            btnRate.setOnSingleClickListener {
+//                BkPlusAppOpenAdManager.disableAdResume()
+//                activity.showInAppReview()
+//            }
             btnPolicy.setOnSingleClickListener {
                 BkPlusAppOpenAdManager.disableAdResume()
                 openWebView(Constants.PRIVACY_POLICY_LINK)
             }
             btnTerm.setOnSingleClickListener {
                 BkPlusAppOpenAdManager.disableAdResume()
-                openWebView(Constants.TERMS_OF_USE_LINK)
+                openWebView(Constants.PRIVACY_POLICY_LINK)
             }
             var count = 0
             textSetting.setOnSingleClickListener {

@@ -37,7 +37,7 @@ class GetDataFile @Inject constructor(
             MediaStore.Files.FileColumns._ID
         )
 
-        queryCursor(context, uri, projection){ cursor ->
+        queryCursor(context, uri, projection) { cursor ->
             try {
                 val mimeType =
                     cursor.getString(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.MIME_TYPE))
@@ -51,8 +51,9 @@ class GetDataFile @Inject constructor(
 
                 val fileSize =
                     cursor.getLong(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.SIZE))
-                if (fileSize == 0L) return@queryCursor // Skip empty files
-
+                if (fileSize < 1024L) return@queryCursor // Skip empty files
+                val id =
+                    cursor.getLong(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns._ID))
                 val lastModified =
                     cursor.getLong(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.DATE_MODIFIED))
 
@@ -62,9 +63,10 @@ class GetDataFile @Inject constructor(
                     FILES.PDF -> extraPdfMimeTypes
                 }
 
-                if (mimeTypes.contains(mimeType)){
+                if (mimeTypes.contains(mimeType)) {
                     pdfList.add(
                         FileInfo(
+                            id = id,
                             storagePath = filePath,
                             name = fileName,
                             size = Formatter.formatFileSize(context, fileSize),
@@ -72,10 +74,11 @@ class GetDataFile @Inject constructor(
                             fileSize = fileSize,
                             timeCreated = timeCreated,
                             isFavorite = dbDao.getAllFavouriteList()
-                                .any { it.filePath == filePath },
+                                .any { it.id == id },
                             isEncrypted = if (mimeTypes == extraPdfMimeTypes) checkEncryptedPdf(
                                 filePath
-                            ) else false
+                            ) else false,
+                            lastOpen = dbDao.getLastOpened(id) ?: 0L
                         )
                     )
                 }

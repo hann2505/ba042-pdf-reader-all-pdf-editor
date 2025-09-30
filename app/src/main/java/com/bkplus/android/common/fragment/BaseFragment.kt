@@ -30,7 +30,7 @@ abstract class BaseFragment<DB : ViewDataBinding, VM : BaseViewModel> :
                 val isCheckPassword = isPdfPasswordValid(requireContext(),
                     File(file.storagePath), password)
                 if(isCheckPassword){
-                    toast("Password is correct")
+                    toast(getString(R.string.password_is_correct))
                     findNavController().navigate(
                         R.id.readerViewPdfFragment,
                         bundleOf(
@@ -39,7 +39,7 @@ abstract class BaseFragment<DB : ViewDataBinding, VM : BaseViewModel> :
                         )
                     )
                 }else{
-                    toast("Password is incorrect, please try again")
+                    toast(getString(R.string.password_incorrect))
 //                    hideKeyboard()
 //                    popupBottomSheet.dismiss()
                 }

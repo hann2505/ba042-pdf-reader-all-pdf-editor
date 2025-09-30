@@ -1,5 +1,6 @@
 package com.bkplus.android.ui.tools.imageToPdf.viewmodel
 
+import android.content.Context
 import android.net.Uri
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
@@ -7,6 +8,7 @@ import androidx.lifecycle.viewModelScope
 import com.bkplus.android.common.BaseViewModel
 import com.bkplus.android.ui.tools.reader.Folder
 import com.bkplus.android.ui.tools.reader.QueryData
+import com.bkplus.android.ultis.getAllPhotosFolder
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -48,7 +50,7 @@ class ImageToPdfViewModel@Inject constructor(
     fun setCurrentAlbum(folder: Folder){
         _currentFolder.value = folder
     }
-    fun fetchAllFolder(){
+    fun fetchAllFolder(context: Context?){
         viewModelScope.launch {
             queryData.getImageFolders()
                 .handleLoading()
@@ -56,6 +58,13 @@ class ImageToPdfViewModel@Inject constructor(
                     _listFolder.value = LatestNewsFolderState.Error(ex)
                 }
                 .collect{
+                    if (it.isEmpty()) {
+                        _listFolder.value = LatestNewsFolderState.Success(
+                            listOf(
+                                getAllPhotosFolder(context)
+                            )
+                        )
+                    }
                     _listFolder.value = LatestNewsFolderState.Success(it)
                     if(_currentFolder.value == null){
                         _currentFolder.value = it.firstOrNull { first ->

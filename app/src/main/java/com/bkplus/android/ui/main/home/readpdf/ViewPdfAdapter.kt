@@ -297,6 +297,12 @@ class ViewPdfAdapter(
             throw t
         }
     }
+    fun updatePositionSelect(position: Int) {
+        val oldPos = positionSelected
+        positionSelected = position
+        notifyItemChanged(oldPos, "payload_select")
+        notifyItemChanged(positionSelected, "payload_select")
+    }
 
     interface EventClickItemReaderView {
         fun onClickItem(item: Bitmap, position: Int)

@@ -2,6 +2,7 @@ package com.bkplus.android.ultis
 
 import android.Manifest
 import android.app.Activity
+import android.content.ContentUris
 import android.content.Context
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
@@ -12,9 +13,14 @@ import android.os.Build
 import android.os.Environment
 import android.os.ParcelFileDescriptor
 import android.provider.MediaStore
+import android.text.format.Formatter
+import android.view.View
+import android.view.inputmethod.InputMethodManager
 import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
+import com.bkplus.android.data.local.dao.DbDao
+import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.bkplus.base.BuildConfig
 import com.lowagie.text.pdf.PdfReader
 import com.shockwave.pdfium.PdfPasswordException
@@ -26,6 +32,52 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
+fun Uri.toFileInfo(context: Context, dbDao: DbDao): FileInfo? {
+    val projection = arrayOf(
+        MediaStore.Files.FileColumns._ID,
+        MediaStore.Files.FileColumns.DISPLAY_NAME,
+        MediaStore.Files.FileColumns.SIZE,
+        MediaStore.Files.FileColumns.DATE_MODIFIED,
+        MediaStore.Files.FileColumns.DATE_ADDED,
+        MediaStore.Files.FileColumns.MIME_TYPE,
+        MediaStore.Files.FileColumns.DATA
+    )
+
+    context.contentResolver.query(this, projection, null, null, null)?.use { cursor ->
+        if (cursor.moveToFirst()) {
+            val id = cursor.getLong(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns._ID))
+            val name = cursor.getString(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.DISPLAY_NAME))
+            val sizeBytes = cursor.getLong(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.SIZE))
+            val lastModified = cursor.getLong(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.DATE_MODIFIED))
+            val timeCreated = cursor.getLong(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.DATE_ADDED))
+            val mimeType = cursor.getString(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.MIME_TYPE))
+                ?: "application/pdf"
+
+            val storagePath = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                ContentUris.withAppendedId(MediaStore.Files.getContentUri("external"), id).toString()
+            } else {
+                cursor.getString(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.DATA))
+            }
+
+
+            val isFavorite = dbDao.getAllFavouriteList().any { it.id == id }
+            val lastOpen = dbDao.getLastOpened(id) ?: 0L
+            return FileInfo(
+                id = id,
+                storagePath = storagePath,
+                name = name,
+                size = Formatter.formatFileSize(context, sizeBytes),
+                lastModified = lastModified,
+                fileSize = sizeBytes,
+                timeCreated = timeCreated,
+                isFavorite = isFavorite,
+                isEncrypted = if (mimeType == "application/pdf") checkEncryptedPdf(storagePath) else false,
+                lastOpen = lastOpen
+            )
+        }
+    }
+    return null
+}
 fun toastDebug(msg: Any, context: Context?) {
     if (BuildConfig.DEBUG && context != null) {
         Toast.makeText(context, msg.toString(), Toast.LENGTH_SHORT).show()
@@ -114,3 +166,10 @@ suspend fun getBitmapFromUri(context: Context, uri: Uri): Bitmap? = withContext(
     }
 }
 
+fun Fragment.hideKeyboard() {
+    view?.hideKeyboard()
+}
+fun View.hideKeyboard() {
+    val imm = context.getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager
+    imm?.hideSoftInputFromWindow(windowToken, 0)
+}

@@ -8,6 +8,7 @@ import kotlin.hashCode
 
 @Parcelize
 data class FileInfo(
+    val id: Long = 0,
     val name: String,
     var storagePath: String,
     val lastModified: Long,
@@ -16,17 +17,19 @@ data class FileInfo(
     val timeCreated: Long,
     val fileUri: Uri? = null,
     var isEncrypted: Boolean = false,
-    var isFavorite: Boolean = false
+    var isFavorite: Boolean = false,
+    var lastOpen: Long = 0L
 ): Parcelable, HasStableId {
 
     fun toEntity() = FavoriteFile(
-        filePath = storagePath,
-        fileName = name,
+        id = id,
+        storagePath = storagePath,
+        name = name,
         fileSize = fileSize,
         size = size,
         lastModified = lastModified,
         timeCreated = timeCreated,
-        isEncrypted = isEncrypted
+        isEncrypted = isEncrypted,
     )
     override val stableId: Long
         get() = name.hashCode().toLong()

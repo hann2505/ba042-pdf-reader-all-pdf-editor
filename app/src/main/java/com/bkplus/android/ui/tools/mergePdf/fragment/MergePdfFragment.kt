@@ -15,8 +15,7 @@ import com.bkplus.android.ui.widget.ProcessDialog
 import com.bkplus.android.ui.widget.dialog.FileNameBottomSheetDialog
 import com.bkplus.android.ultis.findNavControllerSafely
 import com.bkplus.android.ultis.helper.ItemGridTouchHelperCallback
-import com.bkplus.android.ultis.mergePdfsToBytes
-import com.bkplus.android.ultis.saveMergedPdf
+import com.bkplus.android.ultis.mergePdfFiles
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.showFileNameDialog
 import com.bkplus.android.ultis.showSuccessDialog
@@ -58,6 +57,7 @@ class MergePdfFragment : BaseFragment<FragmentMergePdfBinding, MergePdfViewModel
                     title = getString(R.string.file_name),
                     currentName = "PDF reader_${System.currentTimeMillis()}.pdf",
                     childFragmentManager,
+                    true,
                     object : FileNameBottomSheetDialog.FileNameListener {
                         override fun onSaved(fileName: String) {
                             mergePdf(fileName)
@@ -101,7 +101,12 @@ class MergePdfFragment : BaseFragment<FragmentMergePdfBinding, MergePdfViewModel
 
     private fun listenToAdapter() {
         binding?.apply {
-            this.isEmpty = sharedViewModel.listFileSelected.isEmpty
+            this.isEmpty = sharedViewModel.listFileSelected.isEmpty()
+            val canBeMerged = sharedViewModel.listFileSelected.size > 1
+            this.btnMerge.apply {
+                isSelected = canBeMerged
+                isEnabled = canBeMerged
+            }
             this.btnMerge.text = getString(R.string.merge_file, sharedViewModel.listFileSelected.size)
         }
     }
@@ -122,8 +127,9 @@ class MergePdfFragment : BaseFragment<FragmentMergePdfBinding, MergePdfViewModel
         }
 
         lifecycleScope.launch(Dispatchers.IO) {
-            val byteArray = mergePdfsToBytes(paths)
-            val resultUri = saveMergedPdf(ctx, cleanName, byteArray)
+//            val byteArray = mergePdfsToBytes(paths)
+//            val resultUri = saveMergedPdf(ctx, cleanName, byteArray)
+            val resultUri = mergePdfFiles(ctx, paths, cleanName)
             withContext(Dispatchers.Main) {
                 if (resultUri != null) {
                     sharedViewModel.clearListUriSelected()

@@ -8,6 +8,7 @@
         android:orientation="vertical">
 
         <ImageView
+            android:id="@+id/imgNoFile"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:src="@drawable/ic_no_recent_files" />
@@ -18,6 +19,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
+            android:textColor="@color/neutral100"
             android:text="@string/no_recent_files" />
 
     </LinearLayout>

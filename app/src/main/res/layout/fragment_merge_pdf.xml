@@ -16,7 +16,7 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/white">
+        android:background="@color/neutral10">
 
         <RelativeLayout
             android:id="@+id/layout_header"
@@ -24,7 +24,8 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
+            app:layout_constraintTop_toTopOf="parent"
+            android:background="@color/white">
 
             <ImageView
                 android:id="@+id/img_back"
@@ -82,7 +83,6 @@
             android:padding="16dp"
             android:background="@drawable/bg_radius_16_tlr"
             android:backgroundTint="@color/white"
-            android:visibility="@{isEmpty ? View.GONE : View.VISIBLE}"
             >
 
             <TextView
@@ -91,11 +91,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                android:background="@drawable/bg_radius_8"
-                android:backgroundTint="@color/primary60"
+                android:background="@drawable/selector_continue_button"
                 android:paddingVertical="10dp"
                 android:textAlignment="center"
-                android:textColor="@color/white"
+                android:textColor="@color/selector_continue_text_button"
                 tools:text="Convert (4 pages)" />
         </FrameLayout>
 
@@ -120,7 +119,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/no_image"
+                android:text="@string/no_file_yet"
                 style="@style/NormalTextButton1Medium"
                 android:textColor="@color/neutral100"/>
 

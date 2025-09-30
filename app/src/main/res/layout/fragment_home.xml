@@ -27,7 +27,7 @@
 
             <TextView
                 android:id="@+id/tvDescrip"
-                style="@style/SubtextCaption1Medium"
+                style="@style/NormalTextButton2Medium"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="16dp"
@@ -88,7 +88,6 @@
 
                 <com.google.android.material.bottomnavigation.BottomNavigationView
                     android:id="@+id/bottomNavigationView"
-                    style="@style/SubtextCaption1Medium"
                     android:layout_width="match_parent"
                     android:layout_height="72dp"
                     android:layout_marginEnd="16dp"
@@ -97,7 +96,9 @@
                     app:elevation="0dp"
                     app:itemTextColor="@color/selector_icon"
                     app:labelVisibilityMode="labeled"
-                    app:menu="@menu/home_menu" />
+                    app:menu="@menu/home_menu"
+                    app:itemTextAppearanceActive="@style/SubtextCaption1Medium"
+                    app:itemTextAppearanceInactive="@style/SubtextCaption1Medium"/>
 
             </com.google.android.material.bottomappbar.BottomAppBar>
         </androidx.coordinatorlayout.widget.CoordinatorLayout>
