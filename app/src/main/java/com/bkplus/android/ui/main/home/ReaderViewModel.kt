@@ -7,10 +7,7 @@ import android.os.Handler
 import android.os.Looper
 import android.provider.MediaStore
 import android.util.Log
-import androidx.lifecycle.LiveData
-import androidx.lifecycle.asLiveData
 import androidx.lifecycle.viewModelScope
-import com.bkplus.android.api.ApiService
 import com.bkplus.android.common.BaseViewModel
 import com.bkplus.android.data.local.dao.DbDao
 import com.bkplus.android.data.local.favorite_database.FILES
@@ -19,7 +16,8 @@ import com.bkplus.android.data.local.favorite_database.FileLog
 import com.bkplus.android.ui.main.recent.FileListItem
 import com.bkplus.android.ultis.GetDataFile
 import com.bkplus.android.ultis.getSamplePdfFile
-import com.bkplus.android.ultis.toFileInfo
+import com.bkplus.android.ultis.removeFromList
+import com.bkplus.android.ultis.toSampleFileInfo
 import com.bkplus.base.R
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -27,7 +25,6 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -85,7 +82,7 @@ class ReaderViewModel @Inject constructor(
             getDataFiles.getAllFiles(FILES.PDF).handleLoading().collect {
                 _listFileInfo.value = it.ifEmpty {
                     listOf(
-                        getSamplePdfFile(context).toFileInfo(context, isSampleFavourite)
+                        getSamplePdfFile(context).toSampleFileInfo(context, isSampleFavourite)
                     )
                 }
             }
@@ -128,6 +125,7 @@ class ReaderViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 dbDao.deleteLog(fileInfo.id)
+                _listFileInfo.removeFromList(fileInfo)
             } catch (e: Exception) {
                 Log.e("ReaderViewModel", "Error deleting log: ${e.message}")
             }

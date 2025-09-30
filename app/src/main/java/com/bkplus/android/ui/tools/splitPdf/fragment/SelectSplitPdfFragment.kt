@@ -7,17 +7,14 @@ import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.bkplus.android.MainActivity
 import com.bkplus.android.common.fragment.BaseFragment
-import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.bkplus.android.ui.tools.splitPdf.adapter.SelectPdfAdapter
 import com.bkplus.android.ui.tools.splitPdf.viewmodel.FileInfoState
 import com.bkplus.android.ui.tools.splitPdf.viewmodel.SelectPdfViewModel
 import com.bkplus.android.ultis.checkPermission
 import com.bkplus.android.ultis.findNavControllerSafely
-import com.bkplus.android.ultis.getSamplePdfFile
 import com.bkplus.android.ultis.gone
 import com.bkplus.android.ultis.requestStoragePermission
 import com.bkplus.android.ultis.setOnSingleClickListener
-import com.bkplus.android.ultis.toFileInfo
 import com.bkplus.android.ultis.visible
 import com.bkplus.base.R
 import com.bkplus.base.databinding.FragmentSelectPdfBinding

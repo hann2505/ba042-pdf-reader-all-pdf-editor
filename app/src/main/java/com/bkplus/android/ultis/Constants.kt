@@ -23,6 +23,7 @@ object Constants {
     const val FILE_INFO = "fileInfo"
 
     const val SAMPLE_PDF_PATH = "/data/user/0/com.bkplus.base.bk.dev/files/sample PDF.pdf"
+    const val SAMPLE_PDF_ID = -1L
 
     const val appopen_resume = "appopen_resume"
     const val native_splash = "native_splash"

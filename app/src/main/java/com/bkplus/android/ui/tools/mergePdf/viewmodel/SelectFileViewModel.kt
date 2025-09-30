@@ -8,7 +8,7 @@ import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.bkplus.android.ui.tools.mergePdf.adapter.FileMergeInfo
 import com.bkplus.android.ultis.GetDataFile
 import com.bkplus.android.ultis.getSamplePdfFile
-import com.bkplus.android.ultis.toFileInfo
+import com.bkplus.android.ultis.toSampleFileInfo
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -42,7 +42,7 @@ class SelectFileViewModel @Inject constructor(
                     }.toMutableList()
 
                     if (unlockedFiles.isEmpty()) {
-                        val sampleFile = getSamplePdfFile(context).toFileInfo(context)
+                        val sampleFile = getSamplePdfFile(context).toSampleFileInfo(context)
                         unlockedFiles.add(
                             FileMergeInfo(
                                 sampleFile,
@@ -69,7 +69,7 @@ class SelectFileViewModel @Inject constructor(
                     }
                 }.toMutableList()
                 if (updatedList.isEmpty()) {
-                    val sampleFile = getSamplePdfFile(context).toFileInfo(context)
+                    val sampleFile = getSamplePdfFile(context).toSampleFileInfo(context)
                     updatedList.add(
                         FileMergeInfo(
                             sampleFile,
