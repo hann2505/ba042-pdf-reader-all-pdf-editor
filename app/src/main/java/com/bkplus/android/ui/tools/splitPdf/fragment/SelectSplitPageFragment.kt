@@ -1,7 +1,6 @@
 package com.bkplus.android.ui.tools.splitPdf.fragment
 
 import android.util.Log
-import androidx.core.view.isVisible
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
@@ -12,9 +11,9 @@ import com.bkplus.android.SharedViewModel
 import com.bkplus.android.common.fragment.BaseFragment
 import com.bkplus.android.ui.tools.splitPdf.adapter.SplitFile
 import com.bkplus.android.ui.tools.splitPdf.adapter.SplitPageAdapter
+import com.bkplus.android.ui.tools.splitPdf.viewmodel.BitMapState
 import com.bkplus.android.ui.tools.splitPdf.viewmodel.SelectPageViewModel
 import com.bkplus.android.ultis.findNavControllerSafely
-import com.bkplus.android.ultis.gone
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.toArrayList
 import com.bkplus.base.R
@@ -93,18 +92,28 @@ class SelectSplitPageFragment : BaseFragment<FragmentSelectPageBinding, SelectPa
 
     private fun observeData() {
         lifecycleScope.launch {
-            viewModel.listBitMap
+            viewModel.listBitMapState
                 .flowWithLifecycle(lifecycle, Lifecycle.State.STARTED)
-                .onEach { selectPageItems ->
-                    adapter.updateItems(ArrayList(selectPageItems))
-                    adapter.notifyDataSetChanged()
-                    sharedViewModel.listItemPageSelect = selectPageItems.filter {
-                        it.isSelected
-                    }.toArrayList()
-                    val isSelected = sharedViewModel.listItemPageSelect.isNotEmpty()
-                    binding?.isSelectedFile = isSelected
-                    binding?.btnContinue?.isSelected = isSelected
-                    Log.e("---SelectPageFragment", "listBitMap: ${sharedViewModel.listItemPageSelect}")
+                .onEach { bitmapState ->
+                    when (bitmapState) {
+                        is BitMapState.Success -> {
+                            val listSelectPageItems = bitmapState.selectPageItem
+                            adapter.updateItems(ArrayList(listSelectPageItems))
+                            adapter.notifyDataSetChanged()
+                            sharedViewModel.listItemPageSelect = listSelectPageItems.filter {
+                                it.isSelected
+                            }.toArrayList()
+                            val isSelected = sharedViewModel.listItemPageSelect.isNotEmpty()
+                            binding?.isSelectedFile = isSelected
+                            binding?.btnContinue?.isSelected = isSelected
+                            Log.e("---SelectPageFragment", "listBitMap: ${sharedViewModel.listItemPageSelect}")
+                        }
+                        is BitMapState.Error -> {
+                            Log.e("---MergeToPdf", "State Error: ${bitmapState.message}")
+                            toast(bitmapState.message)
+                        }
+                    }
+
 
                 }
                 .launchIn(lifecycleScope)

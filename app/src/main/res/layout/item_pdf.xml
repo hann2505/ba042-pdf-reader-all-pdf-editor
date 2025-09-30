@@ -43,17 +43,23 @@
             <TextView
                 android:id="@+id/tvFileName"
                 style="@style/NormalTextButton2Medium"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="FDF reader_20250328.txt"
+                android:maxLines="1"
+                android:scrollHorizontally="false"
+                android:ellipsize="end"
+                android:text="FDF reader_202503283892890321ffsfs38.txt"
                 android:textColor="@color/neutral100" />
 
             <TextView
                 android:id="@+id/tvTimeAndSize"
                 style="@style/SubtextCaption1Regular"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:scrollHorizontally="false"
                 android:text="02/01/2025 231.6 KB"
                 android:textColor="@color/neutral60" />
         </androidx.appcompat.widget.LinearLayoutCompat>

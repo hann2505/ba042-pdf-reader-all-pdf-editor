@@ -1,12 +1,28 @@
 package com.bkplus.android.ultis
 
+import android.Manifest
 import android.app.Activity
 import android.content.ActivityNotFoundException
+import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.net.wifi.WifiManager
+import android.os.Build
+import android.os.Environment
 import android.provider.Settings
 import android.util.Log
+import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.RequiresApi
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
+import androidx.core.net.toUri
+import androidx.fragment.app.FragmentManager
+import com.bkplus.android.MainActivity
+import com.bkplus.android.common.BasePrefers
+import com.bkplus.android.ui.widget.PermissionDialog
+import com.bkplus.base.BuildConfig
 import com.google.android.play.core.review.ReviewException
 import com.google.android.play.core.review.ReviewManagerFactory
 import com.google.android.play.core.review.model.ReviewErrorCode
@@ -123,5 +139,85 @@ fun Activity?.openSettings() {
         this?.startActivity(Intent(Settings.ACTION_SETTINGS))
     } catch (e: Exception) {
         e.printStackTrace()
+    }
+}
+
+fun Activity?.requestStoragePermission(
+    fragmentManager: FragmentManager,
+    context: Context?,
+    storagePermissionResultLauncher: ActivityResultLauncher<Intent>?,
+    actionAllow: () -> Unit
+) {
+    if (this is MainActivity) {
+        this.action = actionAllow
+    }
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        if (Environment.isExternalStorageManager()) {
+            actionAllow.invoke()
+        } else {
+            showPermissionDialog(fragmentManager, object : PermissionDialog.EventDialogConfirm {
+                @RequiresApi(Build.VERSION_CODES.R)
+                override fun goToSet() {
+                    try {
+                        val intent =
+                            Intent().setAction(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION)
+                                .setData(("package:" + BuildConfig.APPLICATION_ID).toUri())
+                        storagePermissionResultLauncher?.launch(intent)
+                    } catch (e: Exception) {
+                        val intent =
+                            Intent().setAction(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION)
+                        storagePermissionResultLauncher?.launch(intent)
+                    }
+                }
+            })
+        }
+    } else {
+        this?.let {
+            if (ContextCompat.checkSelfPermission(it, Manifest.permission.READ_EXTERNAL_STORAGE)
+                == PackageManager.PERMISSION_GRANTED &&
+                ContextCompat.checkSelfPermission(
+                    it,
+                    Manifest.permission.WRITE_EXTERNAL_STORAGE
+                )
+                == PackageManager.PERMISSION_GRANTED
+            ) {
+                actionAllow.invoke()
+            } else {
+                if (!shouldShowRequestPermissionRationale(Manifest.permission.READ_EXTERNAL_STORAGE)
+                    && !BasePrefers.getPrefsInstance().isFirstRequestPermission
+                    && ContextCompat.checkSelfPermission(
+                        it,
+                        Manifest.permission.READ_EXTERNAL_STORAGE
+                    ) != PackageManager.PERMISSION_GRANTED
+                ) {
+                    showPermissionDialog(fragmentManager, object : PermissionDialog.EventDialogConfirm {
+                        @RequiresApi(Build.VERSION_CODES.R)
+                        override fun goToSet() {
+                            try {
+                                val intent =
+                                    Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION).apply {
+                                        data = "package:${context?.packageName}".toUri()
+                                    }
+                                context?.startActivity(intent)
+                            } catch (ex: Exception) {
+                                val intent =
+                                    Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION)
+                                context?.startActivity(intent)
+                            }
+                        }
+                    })
+                    return@let
+                }
+                BasePrefers.getPrefsInstance().isFirstRequestPermission = false
+                ActivityCompat.requestPermissions(
+                    it,
+                    arrayOf(
+                        Manifest.permission.READ_EXTERNAL_STORAGE,
+                        Manifest.permission.WRITE_EXTERNAL_STORAGE
+                    ),
+                    10
+                )
+            }
+        }
     }
 }

@@ -13,6 +13,7 @@ import com.bkplus.android.common.fragment.BaseFragment
 import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.bkplus.android.ui.main.home.HomeFragment
 import com.bkplus.android.ui.main.home.ReaderAdapter
+import com.bkplus.android.ui.main.home.ReaderViewModel
 import com.bkplus.android.ui.widget.bottomdialog.BottomMore
 import com.bkplus.android.ui.widget.dialog.FavoriteDialog
 import com.bkplus.android.ultis.Constants
@@ -31,6 +32,7 @@ class FavoriteNavFragment : BaseFragment<FragmentFavoriteNavBinding, FavoriteVie
         get() = R.layout.fragment_favorite_nav
 
     override val viewModel: FavoriteViewModel by viewModels()
+    private val readerViewModel: ReaderViewModel by viewModels()
     private val adapter by lazy { ReaderAdapter() }
     override fun onResume() {
         super.onResume()
@@ -73,6 +75,8 @@ class FavoriteNavFragment : BaseFragment<FragmentFavoriteNavBinding, FavoriteVie
 
                             override fun onClickDelete(id : Long) {
                                 adapter.deleteItem(id)
+                                readerViewModel.removeLog(item)
+                                viewModel.removeFavourite(item.toEntity())
                             }
 
                             override fun onShareFile(path: String) {

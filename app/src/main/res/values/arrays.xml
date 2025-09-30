@@ -91,8 +91,8 @@
     </string-array>
 
     <string-array name="group_locales_name_english">
-        <item>@string/setting_en_uk</item>
         <item>@string/setting_en_us</item>
+        <item>@string/setting_en_uk</item>
         <item>@string/setting_en_india</item>
     </string-array>
 

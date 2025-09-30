@@ -1,9 +1,12 @@
 package com.bkplus.android.ui.widget.dialog
 
+import android.content.DialogInterface
 import android.text.Editable
 import android.text.TextWatcher
+import android.view.inputmethod.InputMethodManager
 import com.bkplus.android.common.dialog.BaseBottomSheetDialog
 import com.bkplus.android.ultis.gone
+import com.bkplus.android.ultis.invisible
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.visible
 import com.bkplus.base.R
@@ -75,7 +78,7 @@ class FileNameBottomSheetDialog : BaseBottomSheetDialog<DialogFileNameBinding>()
                     isEnabled = false
                     alpha = 0.5f
                 }
-                btnClearText.gone()
+                btnClearText.invisible()
             }
         }    }
 
@@ -89,6 +92,10 @@ class FileNameBottomSheetDialog : BaseBottomSheetDialog<DialogFileNameBinding>()
         fun onSaved(fileName: String)
         fun onCancel()
 
+    }
+
+    override fun onDismiss(dialog: DialogInterface) {
+        super.onDismiss(dialog)
     }
 
 }

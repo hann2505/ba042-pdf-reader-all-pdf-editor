@@ -2,6 +2,7 @@ package com.bkplus.android.ui.tools.imageToPdf.adapter
 
 import com.ads.bkplus_ads.common.BaseRecyclerViewAdapter
 import com.bkplus.android.ui.tools.reader.Folder
+import com.bkplus.android.ultis.invisible
 import com.bkplus.base.R
 import com.bkplus.base.databinding.ItemFolderBinding
 
@@ -20,6 +21,10 @@ class FolderAdapter : BaseRecyclerViewAdapter<Folder, ItemFolderBinding>() {
         val item = items.getOrNull(position)
         holder.binding.apply {
             tvFolderName.text = item?.name ?: "default"
+
+            if (position == items.lastIndex) {
+                divider.invisible()
+            }
         }
         holder.itemView.setOnClickListener {
             item?.let { it1 -> clickFolderNameListener?.onClickFolderName(it1) }

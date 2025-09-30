@@ -3,4 +3,8 @@
     <external-path name="documents" path="Documents/" />
     <external-path name="external_files" path="." />
     <external-path name="shared_files" path="." />
+    <files-path
+        name="internal_files"
+        path="." />
+
 </paths>

@@ -40,6 +40,7 @@ class ToolsNavFragment : BaseFragmentNotRequireVM<FragmentToolsBinding>() {
                         title = getString(R.string.file_name),
                         currentName = "PDF reader_${System.currentTimeMillis()}.pdf",
                         childFragmentManager,
+                        false,
                         object : FileNameBottomSheetDialog.FileNameListener {
                             override fun onSaved(fileName: String) {
                                 saveMlKitFileToDownloads(cacheUri = pdf.uri, fileName)

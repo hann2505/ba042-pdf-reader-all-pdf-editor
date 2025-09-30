@@ -7,7 +7,7 @@
         android:orientation="vertical"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingVertical="8dp">
+        android:paddingTop="8dp">
 
         <TextView
             android:id="@+id/tv_folder_name"
@@ -17,5 +17,14 @@
             android:textAlignment="textStart"
             android:textColor="@color/neutral100"
             tools:text="Folder name" />
+
+
+        <com.google.android.material.divider.MaterialDivider
+            android:id="@+id/divider"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="8dp"
+            android:background="@color/neutral20"
+            />
     </LinearLayout>
 </layout>

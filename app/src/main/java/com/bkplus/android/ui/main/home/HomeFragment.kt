@@ -1,12 +1,15 @@
 package com.bkplus.android.ui.main.home
 
 import android.Manifest
+import android.content.ContentValues
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
+import android.provider.MediaStore
 import android.provider.Settings
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.app.ActivityCompat
@@ -34,6 +37,8 @@ import com.bkplus.base.R
 import com.bkplus.base.databinding.FragmentHomeBinding
 import com.qrcode.ai.app.ui.main.widget.OptionUpdateDialog
 import dagger.hilt.android.AndroidEntryPoint
+import java.io.File
+import java.io.FileOutputStream
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -284,6 +289,42 @@ class HomeFragment : BaseFragmentNotRequireVM<FragmentHomeBinding>() {
         binding?.apply {
             btnSetting.setOnSingleClickListener {
                 findNavControllerSafely()?.navigate(R.id.settingFragment)
+            }
+        }
+    }
+
+    fun saveSamplePdfToDownloads(context: Context) {
+        val resolver = context.contentResolver
+        val fileName = "sample PDF.pdf"
+
+        val values = ContentValues().apply {
+            put(MediaStore.Files.FileColumns.DISPLAY_NAME, fileName)
+            put(MediaStore.Files.FileColumns.MIME_TYPE, "application/pdf")
+            put(
+                MediaStore.Files.FileColumns.RELATIVE_PATH,
+                Environment.DIRECTORY_DOCUMENTS + "/MyAppPdfs"
+            )
+        }
+
+        val uri = resolver.insert(MediaStore.Files.getContentUri("external"), values)
+
+        if (uri != null) {
+            resolver.openOutputStream(uri)?.use { output ->
+                context.assets.open("sample PDF.pdf").use { input ->
+                    input.copyTo(output)
+                }
+            }
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    fun saveSamplePdfLegacy(context: Context) {
+        val downloads = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS)
+        val outFile = File(downloads, "sample.pdf")
+
+        context.assets.open("sample PDF.pdf").use { input ->
+            FileOutputStream(outFile).use { output ->
+                input.copyTo(output)
             }
         }
     }

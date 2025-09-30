@@ -154,42 +154,42 @@
                 android:src="@drawable/ic_arrow_forward" />
         </LinearLayout>
 
-        <LinearLayout
-            android:id="@+id/btn_rate"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            android:background="@drawable/bg_radius_16"
-            android:backgroundTint="@color/white"
-            android:orientation="horizontal"
-            android:padding="16dp"
-            android:layout_marginHorizontal="16dp"
+<!--        <LinearLayout-->
+<!--            android:id="@+id/btn_rate"-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:layout_marginBottom="12dp"-->
+<!--            android:background="@drawable/bg_radius_16"-->
+<!--            android:backgroundTint="@color/white"-->
+<!--            android:orientation="horizontal"-->
+<!--            android:padding="16dp"-->
+<!--            android:layout_marginHorizontal="16dp"-->
 
-            android:gravity="center">
+<!--            android:gravity="center">-->
 
-            <ImageView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:contentDescription="@string/setting"
-                android:src="@drawable/ic_rate" />
+<!--            <ImageView-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:contentDescription="@string/setting"-->
+<!--                android:src="@drawable/ic_rate" />-->
 
-            <TextView
-                style="@style/NormalTextButton1Medium"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
-                android:layout_weight="1"
-                android:text="@string/rate_app"
-                android:textColor="@color/neutral100" />
+<!--            <TextView-->
+<!--                style="@style/NormalTextButton1Medium"-->
+<!--                android:layout_width="0dp"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:layout_marginStart="12dp"-->
+<!--                android:layout_weight="1"-->
+<!--                android:text="@string/rate_app"-->
+<!--                android:textColor="@color/neutral100" />-->
 
-            <ImageView
-                android:layout_width="16dp"
-                android:layout_height="16dp"
-                android:layout_gravity="center_vertical|end"
-                android:contentDescription="@string/setting"
-                android:src="@drawable/ic_arrow_forward" />
-        </LinearLayout>
-        
+<!--            <ImageView-->
+<!--                android:layout_width="16dp"-->
+<!--                android:layout_height="16dp"-->
+<!--                android:layout_gravity="center_vertical|end"-->
+<!--                android:contentDescription="@string/setting"-->
+<!--                android:src="@drawable/ic_arrow_forward" />-->
+<!--        </LinearLayout>-->
+<!--        -->
         <LinearLayout
             android:id="@+id/btn_policy"
             android:layout_width="match_parent"
