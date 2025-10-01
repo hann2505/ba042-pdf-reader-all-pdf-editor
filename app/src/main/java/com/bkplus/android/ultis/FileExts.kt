@@ -222,6 +222,7 @@ fun openSavedFile(context: Context, fileUri: Uri) {
     }
 }
 
+
 fun oldFilePath.renameFile(newName: String): String? {
     val newFilePath = this.substringBeforeLast('/') + "/" + newName + "." + this.substringAfterLast('.')
     val oldFile = File(this)

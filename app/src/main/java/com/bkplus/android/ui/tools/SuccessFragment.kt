@@ -2,6 +2,7 @@ package com.bkplus.android.ui.tools
 
 import android.net.Uri
 import android.util.Log
+import androidx.core.content.FileProvider
 import androidx.navigation.fragment.findNavController
 import com.bkplus.android.common.dialog.BaseFullScreenDialogFragment
 import com.bkplus.android.ui.tools.splitPdf.adapter.SuccessSplitFile
@@ -71,6 +72,7 @@ class SuccessFragment : BaseFullScreenDialogFragment<FragmentSuccessBinding>() {
                 if (::fileUri.isInitialized && ::cacheUri.isInitialized) {
                     context?.let { ctx ->
                         shareFile(ctx, fileUri)
+                        Log.d("---SuccessFragment", "file uri: $fileUri")
                     }
                 } else if (::listFile.isInitialized) {
                     context?.let { ctx ->
@@ -85,6 +87,8 @@ class SuccessFragment : BaseFullScreenDialogFragment<FragmentSuccessBinding>() {
             btnOpenFile.setOnSingleClickListener {
                 if (::fileUri.isInitialized && ::cacheUri.isInitialized) {
                     context?.let { ctx ->
+                        val filePath = File(fileUri.path ?: "").absolutePath
+                        Log.d("---SuccessFragment", "filepath: $filePath")
                         openSavedFile(ctx, fileUri)
                     }
                 } else if (::listFile.isInitialized) {

@@ -1,5 +1,6 @@
 package com.bkplus.android.ui.tools.splitPdf.viewmodel
 
+import android.util.Log
 import androidx.lifecycle.viewModelScope
 import com.bkplus.android.common.BaseViewModel
 import com.bkplus.android.ui.tools.splitPdf.adapter.SelectPageItem
@@ -54,6 +55,11 @@ class SelectPageViewModel @Inject constructor() : BaseViewModel() {
                             selectPageItem
                         }
                     }
+                val selectedItem = listSelectPageItems.filter {
+                    it.isSelected
+                }
+                Log.d("---FetchSelectedItem", "$selectedItem")
+                Log.d("---FetchSelectedItem", "$listSelectPageItems")
                 _listBitMapState.value = BitMapState.Success(listSelectPageItems)
             }
         }
