@@ -77,9 +77,13 @@ class ReaderViewModel @Inject constructor(
 
     private val _listFileInfo = MutableStateFlow<List<FileInfo>>(emptyList())
     val listFileInfo: StateFlow<List<FileInfo>> get() = _listFileInfo
-    fun fetchPDFFiles(context: Context?, isSampleFavourite: Boolean = false, isFirstFetch: Boolean = false) {
+    fun fetchPDFFiles(
+        context: Context?,
+        isSampleFavourite: Boolean = false,
+        isFirstFetch: Boolean = false
+    ) {
         viewModelScope.launch {
-            if (isFirstFetch){
+            if (isFirstFetch) {
                 getDataFiles.getAllFiles(FILES.PDF).handleLoading().collect {
                     _listFileInfo.value = it.ifEmpty {
                         listOf(
@@ -111,11 +115,12 @@ class ReaderViewModel @Inject constructor(
             dbDao.deleteFavourite(fileInfo.toEntity().id)
         }
     }
+
     suspend fun updateIsEncrypted(id: Long, isEncrypted: Boolean) {
         dbDao.updateIsEncrypted(id, isEncrypted)
     }
 
-    fun insertLog(fileInfo: FileInfo , time: Long) {
+    fun insertLog(fileInfo: FileInfo, time: Long) {
         viewModelScope.launch {
             try {
                 val log = dbDao.getLastOpened(fileInfo.id)
@@ -132,6 +137,7 @@ class ReaderViewModel @Inject constructor(
             }
         }
     }
+
     fun removeLog(fileInfo: FileInfo) {
         viewModelScope.launch {
             try {
@@ -142,18 +148,23 @@ class ReaderViewModel @Inject constructor(
             }
         }
     }
+
     fun groupFilesByDate(context: Context, files: List<FileInfo>): List<FileListItem> {
         val today = Calendar.getInstance()
         val dateFormat = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
 
-        val validFiles = files.filter { it.lastOpen != 0L }
+        val validFiles = files.filter { it.lastOpen != 0L || it.id == -1L }
 
         val grouped = validFiles.groupBy { file ->
             val cal = Calendar.getInstance().apply {
-                val timeMillis = if (file.lastOpen < 10_000_000_000L) {
-                    file.lastOpen * 1000L
+                val timeMillis = if (file.id == -1L) {
+                    getSampleLastOpened() * 1000L
                 } else {
-                    file.lastOpen
+                    if (file.lastOpen < 10_000_000_000L) {
+                        file.lastOpen * 1000L
+                    } else {
+                        file.lastOpen
+                    }
                 }
                 timeInMillis = timeMillis
                 set(Calendar.HOUR_OF_DAY, 0)
@@ -180,9 +191,20 @@ class ReaderViewModel @Inject constructor(
             }
 
             result.add(FileListItem.Header(headerTitle))
-            result.addAll(grouped[keyMillis]!!.map { FileListItem.FileItem(it) })
+            result.addAll(
+                grouped[keyMillis]!!
+                    .sortedWith(compareByDescending<FileInfo> { file ->
+                        if (file.id == -1L) Long.MAX_VALUE else file.lastOpen
+                    })
+                    .map { FileListItem.FileItem(it) }
+            )
+
         }
         return result
+    }
+
+    fun getSampleLastOpened(): Long {
+        return dbDao.getLastOpened(-1) ?: 0L
     }
 
 }

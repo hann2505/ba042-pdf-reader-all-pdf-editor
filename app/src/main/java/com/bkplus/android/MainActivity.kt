@@ -194,6 +194,8 @@ override fun setupUI() {
                         .build()
                     navController?.navigate(action, options)
                 } else {
+                    Timber.tag("----openFileDirectly")
+                        .d("File is encrypted, showing password dialog for file=${fileInfo.storagePath}")
                     showBottomSheetPassword(fileInfo)
                 }
             } else {
