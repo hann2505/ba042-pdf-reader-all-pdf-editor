@@ -16,6 +16,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bkplus.base.R
 import com.bkplus.base.databinding.ItemPdfBinding
 import com.bkplus.base.databinding.ItemViewPdfBinding
+import com.shockwave.pdfium.PdfPasswordException
 import java.io.File
 import java.util.Collections
 import java.util.concurrent.ConcurrentHashMap
@@ -47,7 +48,7 @@ class ViewPdfAdapter(
     ) {
         override fun sizeOf(key: Int, value: Bitmap): Int = value.byteCount / 1024
     }
-    private var engine: RenderEngine
+    private var engine: RenderEngine ?= null
     private var clickItemReaderView: EventClickItemReaderView? = null
     fun setOnClickItemReaderView(clickItemReaderView: EventClickItemReaderView) {
         this.clickItemReaderView = clickItemReaderView
@@ -57,7 +58,9 @@ class ViewPdfAdapter(
 
     init {
         engine = createEngine(context, uri, password)
-        previewList.addAll(0 until engine.pageCount)
+        engine?.let { engine ->
+            previewList.addAll(0 until engine.pageCount)
+        }
 
         recyclerView.addOnScrollListener(object : RecyclerView.OnScrollListener() {
             override fun onScrollStateChanged(rv: RecyclerView, newState: Int) {
@@ -154,7 +157,7 @@ class ViewPdfAdapter(
                 val columnWidth = (displayMetrics.widthPixels / spanCount * scaleFactor)
                     .toInt().coerceAtLeast(1)
 
-                val bitmap = engine.render(index, columnWidth)
+                val bitmap = engine?.render(index, columnWidth)
 
                 mainHandler.post {
                     inFlight.remove(index)
@@ -174,7 +177,7 @@ class ViewPdfAdapter(
                             notifyItemChanged(adapterPos)
                         }
                     } else {
-                        if (!bitmap.isRecycled) bitmap.recycle()
+                        bitmap?.isRecycled?.let { if (!it) bitmap.recycle() }
                     }
                 }
             } catch (_: InterruptedException) {
@@ -291,8 +294,7 @@ class ViewPdfAdapter(
         return try {
             PdfiumEngine(context, openPdfFileDescriptor(context, input)!!, password)
         } catch (e: com.shockwave.pdfium.PdfPasswordException) {
-            onPasswordInvalid?.invoke()
-            throw IllegalArgumentException("Invalid PDF password")
+            throw PdfPasswordException("Invalid PDF password")
         } catch (t: Throwable) {
             throw t
         }

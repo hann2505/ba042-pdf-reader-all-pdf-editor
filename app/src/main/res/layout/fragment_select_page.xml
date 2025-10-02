@@ -89,6 +89,7 @@
             >
 
             <androidx.appcompat.widget.AppCompatButton
+                style="@style/NormalTextButton1Medium"
                 android:id="@+id/btnContinue"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

@@ -14,6 +14,7 @@ import androidx.activity.addCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.core.content.PermissionChecker
+import androidx.core.net.toUri
 import androidx.core.os.bundleOf
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavController
@@ -217,6 +218,7 @@ override fun setupUI() {
     }
     fun showBottomSheetPassword(file: FileInfo) {
         val popupBottomSheet = BottomEnterPassword()
+        Log.d("---lockPdf", "${file.storagePath}")
         popupBottomSheet.clickBottomListener = object : BottomEnterPassword.ClickBottomListener {
             override fun onClickOk(password: String) {
                 popupBottomSheet.dismiss()
