@@ -2,11 +2,14 @@ package com.bkplus.android.ui.tools.splitPdf.fragment
 
 import android.net.Uri
 import android.util.Log
+import android.view.View
 import androidx.core.view.isVisible
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import com.bkplus.android.SharedViewModel
+import com.bkplus.android.ads.AdsContainer
+import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.common.fragment.BaseFragment
 import com.bkplus.android.ui.tools.SuccessFragment
 import com.bkplus.android.ui.tools.splitPdf.adapter.SplitAdapter
@@ -18,16 +21,28 @@ import com.bkplus.android.ultis.saveBitmapsAsPdf
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.showSplitSuccessDialog
 import com.bkplus.android.ultis.toastDebug
+import com.bkplus.base.BuildConfig
 import com.bkplus.base.R
 import com.bkplus.base.databinding.FragmentMergePdfBinding
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import javax.inject.Inject
 import kotlin.getValue
+import kotlin.io.path.Path
 
+@AndroidEntryPoint
 class SplitPdfFragment : BaseFragment<FragmentMergePdfBinding, SplitPdfViewModel>() {
     override val viewModel: SplitPdfViewModel by viewModels()
     override val layoutId = R.layout.fragment_merge_pdf
+
+    @Inject
+    lateinit var basePrefers: BasePrefers
+
+    @Inject
+    lateinit var adsContainer: AdsContainer
+
 
     private val sharedViewModel: SharedViewModel by activityViewModels()
 
@@ -43,6 +58,11 @@ class SplitPdfFragment : BaseFragment<FragmentMergePdfBinding, SplitPdfViewModel
         binding?.apply {
             tvAdd.text = getString(R.string.more_page)
             tvFolderName.text = getString(R.string.split_pdf)
+            imgReward.visibility = if (basePrefers.reward_inside) {
+                View.VISIBLE
+            } else {
+                View.GONE
+            }
         }
         setupAdapter()
     }
@@ -60,7 +80,15 @@ class SplitPdfFragment : BaseFragment<FragmentMergePdfBinding, SplitPdfViewModel
                 findNavControllerSafely()?.popBackStack()
             }
             btnMerge.setOnSingleClickListener {
-                splitPdf()
+                adsContainer.loadAndShowReward(
+                    requireActivity(),
+                    basePrefers.reward_inside,
+                    BuildConfig.reward_inside,
+                    BuildConfig.reward_inside_highfloor,
+                ) {
+                    splitPdf()
+                }
+
             }
         }
         setupAdapterListener()
@@ -104,14 +132,16 @@ class SplitPdfFragment : BaseFragment<FragmentMergePdfBinding, SplitPdfViewModel
                 Log.d("---SplitPdfFragment", "splitPdf: $listBitmap")
                 val targetUri = saveBitmapsAsPdf(ctx, listBitmap, item.name)
                 targetUri?.let {
-                    listUri.add(SuccessSplitFile(
-                        name = item.name,
-                        uri = it,
-                        isSelected = if (sharedViewModel.listSplitFile.indexOf(item) == 0) {
-                            true
-                        } else
-                            false
-                    ))
+                    listUri.add(
+                        SuccessSplitFile(
+                            name = item.name,
+                            uri = it,
+                            isSelected = if (sharedViewModel.listSplitFile.indexOf(item) == 0) {
+                                true
+                            } else
+                                false
+                        )
+                    )
                 }
                 Log.d("---SplitPdfFragment", "splitPdf: $targetUri")
             }

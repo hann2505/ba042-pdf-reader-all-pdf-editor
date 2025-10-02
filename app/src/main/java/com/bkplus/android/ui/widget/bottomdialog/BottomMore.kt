@@ -111,7 +111,8 @@ class BottomMore : BaseBottomSheetDialog<LayoutBottomMoreBinding>() {
             btnRename.setOnSingleClickListener {
                 FileNameBottomSheetDialog.newInstance(
                     getString(R.string.rename_file),
-                    fileInfo?.name ?: ""
+                    fileInfo?.name ?: "",
+                    isRename = true
                 ).apply {
                     setFileNameListener(listener = object :
                         FileNameBottomSheetDialog.FileNameListener {

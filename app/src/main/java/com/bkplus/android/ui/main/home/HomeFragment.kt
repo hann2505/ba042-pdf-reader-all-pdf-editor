@@ -19,6 +19,9 @@ import androidx.core.net.toUri
 import androidx.databinding.ViewDataBinding
 import androidx.viewpager2.widget.ViewPager2
 import com.ads.bkplus_ads.core.AdReportManager
+import com.ads.bkplus_ads.core.callback.BkPlusBannerCallback
+import com.ads.bkplus_ads.core.callback.BkPlusBannerHighFloorCallback
+import com.ads.bkplus_ads.core.callforward.BkPlusBannerAd
 import com.bkplus.android.ads.AdsContainer
 import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.common.adapter.BaseViewPagerAdapter
@@ -31,8 +34,10 @@ import com.bkplus.android.ui.tools.ToolsNavFragment
 import com.bkplus.android.ui.widget.ForceUpdateDialog
 import com.bkplus.android.ui.widget.PermissionDialog
 import com.bkplus.android.ultis.findNavControllerSafely
+import com.bkplus.android.ultis.gone
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.setupShowForceUpdate
+import com.bkplus.android.ultis.visible
 import com.bkplus.base.BuildConfig
 import com.bkplus.base.R
 import com.bkplus.base.databinding.FragmentHomeBinding
@@ -51,6 +56,9 @@ class HomeFragment : BaseFragmentNotRequireVM<FragmentHomeBinding>() {
 
     @Inject
     lateinit var adsContainer: AdsContainer
+
+    @Inject
+    lateinit var basePrefers: BasePrefers
     override val layoutId: Int
         get() = R.layout.fragment_home
     private var homeNavFragment: HomeNavFragment? = null
@@ -211,6 +219,7 @@ class HomeFragment : BaseFragmentNotRequireVM<FragmentHomeBinding>() {
         requestPermissionAndroid13()
         setupBottomNavView()
         setupViewPager()
+        loadAndShowBanner()
     }
 
     private fun setupBottomNavView() {
@@ -219,21 +228,51 @@ class HomeFragment : BaseFragmentNotRequireVM<FragmentHomeBinding>() {
             itemTextColor = null
             setOnItemSelectedListener { item ->
                 when (item.itemId) {
-                    R.id.homeFragment -> {
-                        binding?.viewPagerHome?.currentItem = 0
-                        true
-                    }
-                    R.id.recentFragment -> {
-                        binding?.viewPagerHome?.currentItem = 1
-                        true
-                    }
-                    R.id.favoriteFragment ->{
-                        binding?.viewPagerHome?.currentItem = 2
+                    R.id.homeNavFragment -> {
+                        adsContainer.loadAndShowInter(
+                            requireActivity(),
+                            basePrefers.inter_inside,
+                            BuildConfig.inter_inside,
+                            BuildConfig.inter_inside_highfloor,
+                        ) {
+                            binding?.viewPagerHome?.currentItem = 0
+                        }
                         true
                     }
 
-                    R.id.toolsFragment -> {
-                        binding?.viewPagerHome?.currentItem = 3
+                    R.id.recentNavFragment -> {
+                        adsContainer.loadAndShowInter(
+                            requireActivity(),
+                            basePrefers.inter_inside,
+                            BuildConfig.inter_inside,
+                            BuildConfig.inter_inside_highfloor,
+                        ) {
+                            binding?.viewPagerHome?.currentItem = 1
+                        }
+                        true
+                    }
+
+                    R.id.favoriteNavFragment -> {
+                        adsContainer.loadAndShowInter(
+                            requireActivity(),
+                            basePrefers.inter_inside,
+                            BuildConfig.inter_inside,
+                            BuildConfig.inter_inside_highfloor,
+                        ) {
+                            binding?.viewPagerHome?.currentItem = 2
+                        }
+                        true
+                    }
+
+                    R.id.toolsNavFragment -> {
+                        adsContainer.loadAndShowInter(
+                            requireActivity(),
+                            basePrefers.inter_inside,
+                            BuildConfig.inter_inside,
+                            BuildConfig.inter_inside_highfloor,
+                        ) {
+                            binding?.viewPagerHome?.currentItem = 3
+                        }
                         true
                     }
 //
@@ -249,16 +288,17 @@ class HomeFragment : BaseFragmentNotRequireVM<FragmentHomeBinding>() {
             }
             setOnItemReselectedListener { item ->
                 when (item.itemId) {
-                    R.id.homeFragment -> {
+                    R.id.homeNavFragment -> {
                     }
 
-                    R.id.recentFragment -> {
+                    R.id.recentNavFragment -> {
                     }
-                    R.id.favoriteFragment ->{
+
+                    R.id.favoriteNavFragment -> {
 
                     }
 
-                    R.id.toolsFragment -> {
+                    R.id.toolsNavFragment -> {
                     }
 
                     else -> {
@@ -317,40 +357,54 @@ class HomeFragment : BaseFragmentNotRequireVM<FragmentHomeBinding>() {
             }
         }
     }
-
-    fun saveSamplePdfToDownloads(context: Context) {
-        val resolver = context.contentResolver
-        val fileName = "sample PDF.pdf"
-
-        val values = ContentValues().apply {
-            put(MediaStore.Files.FileColumns.DISPLAY_NAME, fileName)
-            put(MediaStore.Files.FileColumns.MIME_TYPE, "application/pdf")
-            put(
-                MediaStore.Files.FileColumns.RELATIVE_PATH,
-                Environment.DIRECTORY_DOCUMENTS + "/MyAppPdfs"
-            )
-        }
-
-        val uri = resolver.insert(MediaStore.Files.getContentUri("external"), values)
-
-        if (uri != null) {
-            resolver.openOutputStream(uri)?.use { output ->
-                context.assets.open("sample PDF.pdf").use { input ->
-                    input.copyTo(output)
+    private fun loadAndShowBanner() {
+        Timber.tag("---Ads Log").e("Load banner home: ${basePrefers.banner_home}  banner inside: ${basePrefers.banner_inside}")
+        if (basePrefers.banner_home && basePrefers.banner_inside) {
+            binding?.apply {
+                banner.visible()
+                Timber.tag("---Ads Log").e("Load banner is collapsible: ${basePrefers.enable_collapsilbe}")
+                if (!basePrefers.enable_collapsilbe){
+                    BkPlusBannerAd.showAdBanner(
+                        requireActivity(),
+                        BuildConfig.banner_inside,
+                        BuildConfig.banner_inside_highfloor,
+                        banner,
+                        object : BkPlusBannerCallback(){
+                            override fun onAdFailedToLoad(
+                                tag: String,
+                                errorCode: String,
+                                errorMessage: String
+                            ) {
+                                super.onAdFailedToLoad(tag, errorCode, errorMessage)
+                                banner.gone()
+                                Timber.tag("---Ads Log").e("Banner load failed: $errorMessage")
+                            }
+                        },
+                        null
+                    )
+                } else {
+                    BkPlusBannerAd.showAdCollapsibleBanner(
+                        requireActivity(),
+                        BuildConfig.banner_inside,
+                        BuildConfig.banner_inside_highfloor,
+                        banner,
+                        object : BkPlusBannerCallback(){
+                            override fun onAdFailedToLoad(
+                                tag: String,
+                                errorCode: String,
+                                errorMessage: String
+                            ) {
+                                super.onAdFailedToLoad(tag, errorCode, errorMessage)
+                                Timber.tag("---Ads Log").e("Banner load failed: $errorMessage")
+                                banner.gone()
+                            }
+                        },
+                        null
+                    )
                 }
             }
-        }
-    }
-
-    @Suppress("DEPRECATION")
-    fun saveSamplePdfLegacy(context: Context) {
-        val downloads = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS)
-        val outFile = File(downloads, "sample.pdf")
-
-        context.assets.open("sample PDF.pdf").use { input ->
-            FileOutputStream(outFile).use { output ->
-                input.copyTo(output)
-            }
+        } else {
+            binding?.banner?.gone()
         }
     }
 }

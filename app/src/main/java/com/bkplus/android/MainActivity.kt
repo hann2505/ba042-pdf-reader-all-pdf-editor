@@ -134,6 +134,20 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
 
             registerBackPress()
         }*/
+    private var skipInterAtFirstHome = false
+    private val adAllowedDestinations =
+        setOf(
+            R.id.homeFragment,
+            R.id.readerViewPdfFragment,
+            R.id.mergeFragment,
+            R.id.selectPdfFragment,
+            R.id.selectSplitPdfFragment,
+            R.id.splitPdfFragment,
+            R.id.convertImageToPdfFragment,
+            R.id.imageToPdfFragment,
+        )
+
+
     override fun setupUI() {
         super.setupUI()
         if (intent?.data?.toString() == "open_from_uninstall") {
@@ -144,6 +158,25 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
         val navHostFragment =
             supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as? NavHostFragment
         navController = navHostFragment?.navController
+        navController?.addOnDestinationChangedListener { _, destination, _ ->
+            Timber.d("Destination changed: ${destination.label} (ID: ${destination.id})")
+            if (destination.id in adAllowedDestinations) {
+                if (destination.id == R.id.homeFragment) {
+                    if (skipInterAtFirstHome) {
+                        Timber.d("Skip inter at Home after Splash")
+                        skipInterAtFirstHome = false
+                        return@addOnDestinationChangedListener
+                    }
+                }
+
+                adsContainer.showInterstitialIfReady(
+                    this,
+                    basePrefers.inter_inside,
+                    BuildConfig.inter_splash,
+                    BuildConfig.inter_inside_highfloor
+                )
+            }
+        }
 
         if (intent?.action == Intent.ACTION_VIEW && intent?.type == "application/pdf") {
             handleIncomingFile(intent, isFirstLaunch = true)
@@ -391,16 +424,19 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
                     object : BkPlusAdmobInterstitialSplashCallback() {
                         override fun onNextAction(tag: String, message: String) {
                             super.onNextAction(tag, message)
+                            skipInterAtFirstHome = true
                             navigateNextScreen()
                         }
 
                         override fun onInterstitialSplashLoaded(tag: String, message: String) {
                             super.onInterstitialSplashLoaded(tag, message)
+                            skipInterAtFirstHome = true
                             navigateNextScreen()
                         }
 
                         override fun onInterstitialSplashShowed(tag: String, message: String) {
                             super.onInterstitialSplashShowed(tag, message)
+                            skipInterAtFirstHome = true
                             navigateNextScreen()
                         }
                     })

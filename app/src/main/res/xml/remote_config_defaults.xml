@@ -112,4 +112,13 @@
         <key>banner_inside_highfloor</key>
         <value>true</value>
     </entry>
+    <entry>
+        <key>enable_onboard_flow</key>
+        <value>true</value>
+    </entry>
+
+    <entry>
+        <key>enable_collapsilbe</key>
+        <value>true</value>
+    </entry>
 </defaults>
