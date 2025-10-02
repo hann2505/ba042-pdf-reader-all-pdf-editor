@@ -51,7 +51,7 @@ class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() 
         super.setupUI()
         Timber.tag("HomeNavFragment")
             .d("setupUI: firstPermission=${BasePrefers.getPrefsInstance().isFirstRequestPermission}")
-        observeData()
+//        observeData()
     }
 
     override fun setupData() {
@@ -125,6 +125,7 @@ class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() 
             })
             rcvItem.adapter = adapter
         }
+        fetchData()
     }
 
     override fun setupListener() {
@@ -175,6 +176,7 @@ class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() 
             favouriteViewModel.isFavourite(Constants.SAMPLE_PDF_ID),
             isFirstFetch
         )
+        observeData()
         isFirstFetch = false
     }
 
