@@ -11,8 +11,8 @@ import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.common.fragment.BaseFragment
 import com.bkplus.android.ui.setting.GroupLanguageItem
 import com.bkplus.android.ultis.setOnSingleClickListener
-import com.bkplus.base.R
-import com.bkplus.base.databinding.FragmentLanguageBinding
+import com.pdf.reader.all.editor.R
+import com.pdf.reader.all.editor.databinding.FragmentLanguageBinding
 import com.bkplus.android.ultis.ContextUtils
 import com.bkplus.android.ultis.GroupLanguage
 import com.bkplus.android.ultis.Language

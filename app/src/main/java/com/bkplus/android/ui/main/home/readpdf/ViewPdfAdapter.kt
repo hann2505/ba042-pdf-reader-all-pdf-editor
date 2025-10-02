@@ -13,9 +13,9 @@ import androidx.core.net.toUri
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.bkplus.base.R
-import com.bkplus.base.databinding.ItemPdfBinding
-import com.bkplus.base.databinding.ItemViewPdfBinding
+import com.pdf.reader.all.editor.R
+import com.pdf.reader.all.editor.databinding.ItemPdfBinding
+import com.pdf.reader.all.editor.databinding.ItemViewPdfBinding
 import com.shockwave.pdfium.PdfPasswordException
 import java.io.File
 import java.util.Collections

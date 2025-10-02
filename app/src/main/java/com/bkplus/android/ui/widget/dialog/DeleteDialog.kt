@@ -1,8 +1,8 @@
 package com.bkplus.android.ui.widget.dialog
 
 import com.bkplus.android.common.dialog.BaseDialogFragment
-import com.bkplus.base.R
-import com.bkplus.base.databinding.DialogDeleteBinding
+import com.pdf.reader.all.editor.R
+import com.pdf.reader.all.editor.databinding.DialogDeleteBinding
 
 class DeleteDialog : BaseDialogFragment<DialogDeleteBinding>() {
     override val layoutId: Int

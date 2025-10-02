@@ -16,8 +16,8 @@ import com.bkplus.android.ultis.gone
 import com.bkplus.android.ultis.playAnimation
 import com.bkplus.android.ultis.randomAnimIn
 import com.bkplus.android.ultis.visible
-import com.bkplus.base.R
-import com.bkplus.base.databinding.FragmentSplashBinding
+import com.pdf.reader.all.editor.R
+import com.pdf.reader.all.editor.databinding.FragmentSplashBinding
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 import androidx.core.graphics.toColorInt

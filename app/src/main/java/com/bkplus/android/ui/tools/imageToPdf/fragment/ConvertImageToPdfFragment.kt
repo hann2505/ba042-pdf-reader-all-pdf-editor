@@ -25,8 +25,8 @@ import com.bkplus.android.ultis.showFileNameDialog
 import com.bkplus.android.ultis.showSuccessDialog
 import com.bkplus.android.ultis.toastDebug
 import com.bkplus.android.ultis.uriToBitmap
-import com.bkplus.base.R
-import com.bkplus.base.databinding.FragmentConvertBinding
+import com.pdf.reader.all.editor.R
+import com.pdf.reader.all.editor.databinding.FragmentConvertBinding
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch

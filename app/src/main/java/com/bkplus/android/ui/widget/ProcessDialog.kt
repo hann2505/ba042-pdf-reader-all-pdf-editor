@@ -5,8 +5,8 @@ import android.animation.ValueAnimator
 import android.view.animation.LinearInterpolator
 import androidx.core.animation.doOnEnd
 import com.bkplus.android.common.dialog.BaseDialogFragment
-import com.bkplus.base.R
-import com.bkplus.base.databinding.LayoutLoadingBinding
+import com.pdf.reader.all.editor.R
+import com.pdf.reader.all.editor.databinding.LayoutLoadingBinding
 
 class ProcessDialog : BaseDialogFragment<LayoutLoadingBinding>() {
     override val layoutId = R.layout.layout_loading

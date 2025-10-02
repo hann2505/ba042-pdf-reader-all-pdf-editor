@@ -44,10 +44,10 @@ import com.bkplus.android.ultis.observeTrue
 import com.bkplus.android.ultis.toFileInfo
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.interstitial.InterstitialAd
-import com.bkplus.base.BuildConfig
-import com.bkplus.base.MainNavGraphDirections
-import com.bkplus.base.R
-import com.bkplus.base.databinding.ActivityMainBinding
+import com.pdf.reader.all.editor.BuildConfig
+import com.pdf.reader.all.editor.MainNavGraphDirections
+import com.pdf.reader.all.editor.R
+import com.pdf.reader.all.editor.databinding.ActivityMainBinding
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch

@@ -9,9 +9,9 @@ import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.visible
 import com.google.android.gms.ads.LoadAdError
 import com.bkplus.android.common.dialog.BaseDialogFragment
-import com.bkplus.base.BuildConfig
-import com.bkplus.base.R
-import com.bkplus.base.databinding.LayoutDialogExitBinding
+import com.pdf.reader.all.editor.BuildConfig
+import com.pdf.reader.all.editor.R
+import com.pdf.reader.all.editor.databinding.LayoutDialogExitBinding
 
 class PopupExitDialogFragment : BaseDialogFragment<LayoutDialogExitBinding>() {
 

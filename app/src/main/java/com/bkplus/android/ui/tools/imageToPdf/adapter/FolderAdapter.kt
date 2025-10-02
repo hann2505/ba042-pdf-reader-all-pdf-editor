@@ -3,8 +3,8 @@ package com.bkplus.android.ui.tools.imageToPdf.adapter
 import com.ads.bkplus_ads.common.BaseRecyclerViewAdapter
 import com.bkplus.android.ui.tools.reader.Folder
 import com.bkplus.android.ultis.invisible
-import com.bkplus.base.R
-import com.bkplus.base.databinding.ItemFolderBinding
+import com.pdf.reader.all.editor.R
+import com.pdf.reader.all.editor.databinding.ItemFolderBinding
 
 class FolderAdapter : BaseRecyclerViewAdapter<Folder, ItemFolderBinding>() {
 

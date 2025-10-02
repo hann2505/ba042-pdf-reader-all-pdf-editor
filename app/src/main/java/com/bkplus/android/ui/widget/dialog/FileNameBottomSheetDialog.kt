@@ -11,9 +11,9 @@ import com.bkplus.android.ultis.gone
 import com.bkplus.android.ultis.invisible
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.visible
-import com.bkplus.base.BuildConfig
-import com.bkplus.base.R
-import com.bkplus.base.databinding.DialogFileNameBinding
+import com.pdf.reader.all.editor.BuildConfig
+import com.pdf.reader.all.editor.R
+import com.pdf.reader.all.editor.databinding.DialogFileNameBinding
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 

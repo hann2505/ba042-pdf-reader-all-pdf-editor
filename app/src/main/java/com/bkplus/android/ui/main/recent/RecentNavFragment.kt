@@ -30,8 +30,8 @@ import com.bkplus.android.ultis.gone
 import com.bkplus.android.ultis.shareFile
 import com.bkplus.android.ultis.toSampleFileInfo
 import com.bkplus.android.ultis.visible
-import com.bkplus.base.R
-import com.bkplus.base.databinding.FragmentRecentNavBinding
+import com.pdf.reader.all.editor.R
+import com.pdf.reader.all.editor.databinding.FragmentRecentNavBinding
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach

@@ -6,7 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.BatteryManager
 import android.util.Log
-import com.bkplus.base.R
+import com.pdf.reader.all.editor.R
 
 
 class ChargeStateReceiver : BroadcastReceiver() {

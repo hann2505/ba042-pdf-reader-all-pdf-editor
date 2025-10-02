@@ -7,6 +7,25 @@
   "client": [
     {
       "client_info": {
+        "mobilesdk_app_id": "1:61450081935:android:5704489bed436aecac42fa",
+        "android_client_info": {
+          "package_name": "com.pdf.reader.all.editor"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAp_g4SpxA0C6mOmtlIH45DG6cx_8CtGK4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:61450081935:android:021b7441644b494fac42fa",
         "android_client_info": {
           "package_name": "com.pdf.reader.all.editor.dev"

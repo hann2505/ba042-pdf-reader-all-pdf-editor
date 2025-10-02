@@ -10,9 +10,12 @@ import com.ads.bkplus_ads.core.callforward.BkPlusAppOpenAdManager
 import com.bkplus.android.MainActivity
 import com.bkplus.android.ads.AdsContainer
 import com.bkplus.android.ultis.timber.MyDebugTree
-import com.bkplus.base.BuildConfig
+import com.pdf.reader.all.editor.BuildConfig
+import com.facebook.drawee.backends.pipeline.Fresco
 import com.google.firebase.crashlytics.FirebaseCrashlytics
+import com.pubscale.admob_adapter.PubscaleAdmobAdapter
 import dagger.hilt.android.HiltAndroidApp
+import net.premiumads.sdk.PremiumAdSDK
 import timber.log.Timber
 import javax.inject.Inject
 import kotlin.system.exitProcess
@@ -26,7 +29,7 @@ class BaseApplication : BkPlusAdmobApplication() {
     lateinit var adsContainer: AdsContainer
     override fun onCreate() {
         super.onCreate()
-//        Fresco.initialize(this)
+        Fresco.initialize(this)
         BasePrefers.initPrefs(applicationContext)
         firebaseRemoteConfig.initRemoteConfig()
         setupTimber()
@@ -38,8 +41,8 @@ class BaseApplication : BkPlusAdmobApplication() {
     }
 
     private fun setupMediation() {
-//        PremiumAdSDK.setDebug(BuildConfig.DEBUG)
-//        PubscaleAdmobAdapter.enableDebugLogs = BuildConfig.DEBUG
+        PremiumAdSDK.setDebug(BuildConfig.DEBUG)
+        PubscaleAdmobAdapter.enableDebugLogs = BuildConfig.DEBUG
     }
 
     override fun getAppOpenWhiteList(): List<Class<*>> {

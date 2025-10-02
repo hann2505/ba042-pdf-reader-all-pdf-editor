@@ -18,7 +18,7 @@ import com.bkplus.android.ultis.GetDataFile
 import com.bkplus.android.ultis.getSamplePdfFile
 import com.bkplus.android.ultis.removeFromList
 import com.bkplus.android.ultis.toSampleFileInfo
-import com.bkplus.base.R
+import com.pdf.reader.all.editor.R
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableSharedFlow

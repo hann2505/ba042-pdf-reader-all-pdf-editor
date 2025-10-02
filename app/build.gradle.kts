@@ -30,7 +30,7 @@ plugins {
 }
 
 android {
-    namespace = "com.bkplus.base"
+    namespace = "com.pdf.reader.all.editor"
     compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {

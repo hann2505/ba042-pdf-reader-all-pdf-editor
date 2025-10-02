@@ -9,7 +9,7 @@ import com.bkplus.android.ultis.gone
 import com.bkplus.android.ultis.loadImage
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.visible
-import com.bkplus.base.databinding.ItemConvertImageToPdfBinding
+import com.pdf.reader.all.editor.databinding.ItemConvertImageToPdfBinding
 
 class ConvertAdapter(
     private val items: MutableList<Uri> = mutableListOf()

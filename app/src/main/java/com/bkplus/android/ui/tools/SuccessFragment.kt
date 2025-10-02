@@ -16,9 +16,9 @@ import com.bkplus.android.ultis.gone
 import com.bkplus.android.ultis.openSavedFile
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.shareFile
-import com.bkplus.base.BuildConfig
-import com.bkplus.base.R
-import com.bkplus.base.databinding.FragmentSuccessBinding
+import com.pdf.reader.all.editor.BuildConfig
+import com.pdf.reader.all.editor.R
+import com.pdf.reader.all.editor.databinding.FragmentSuccessBinding
 import dagger.hilt.android.AndroidEntryPoint
 import java.io.File
 import javax.inject.Inject

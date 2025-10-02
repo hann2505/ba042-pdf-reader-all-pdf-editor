@@ -1,6 +1,6 @@
 package com.bkplus.android.ultis
 
-import com.bkplus.base.BuildConfig
+import com.pdf.reader.all.editor.BuildConfig
 
 
 object Constants {
