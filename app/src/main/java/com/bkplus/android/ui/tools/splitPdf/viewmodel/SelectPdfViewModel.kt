@@ -25,12 +25,9 @@ class SelectPdfViewModel @Inject constructor(
 
     fun fetchAllPdfFiles(context: Context?) {
         viewModelScope.launch {
-            getDataFiles.getAllFiles(FILES.PDF)
-                .handleLoading()
-                .catch {
-                    _listFileState.value = FileInfoState.Error(it.message.toString())
-                }
-                .collect { currentState ->
+            getDataFiles.getAllFiles(FILES.PDF).catch {
+                _listFileState.value = FileInfoState.Error(it.message.toString())
+            }.collect { currentState ->
                     _listFileState.value = FileInfoState.Success(currentState.filter {
                         it.isEncrypted.not()
                     }.ifEmpty {
@@ -38,7 +35,20 @@ class SelectPdfViewModel @Inject constructor(
                             getSamplePdfFile(context).toSampleFileInfo(context)
                         )
                     })
-                }
+            }
+//                .handleLoading()
+//                .catch {
+//                    _listFileState.value = FileInfoState.Error(it.message.toString())
+//                }
+//                .collect { currentState ->
+//                    _listFileState.value = FileInfoState.Success(currentState.filter {
+//                        it.isEncrypted.not()
+//                    }.ifEmpty {
+//                        listOf(
+//                            getSamplePdfFile(context).toSampleFileInfo(context)
+//                        )
+//                    })
+//                }
         }
     }
 

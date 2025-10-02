@@ -12,8 +12,8 @@ import com.bkplus.base.databinding.ItemPdfBinding
 
 class ReaderAdapter : BaseListAdapterSingleType<FileInfo, ItemPdfBinding>(
     createDiffCallback(
-        areItemsTheSame = { old, new -> old.storagePath == new.storagePath },
-        areContentsTheSame = { old, new -> old.isFavorite == new.isFavorite }
+        areItemsTheSame = { old, new -> old.stableId == new.stableId },
+        areContentsTheSame = { old, new -> old == new }
     )
 ) {
     override val layoutResId: Int
@@ -65,7 +65,6 @@ class ReaderAdapter : BaseListAdapterSingleType<FileInfo, ItemPdfBinding>(
             imgHeart.setOnClickListener {
                 val newFavoriteStatus = !item.isFavorite
                 eventClickReaderPDF?.onClickFavorite(item, newFavoriteStatus)
-//                updateFavorite(item, newFavoriteStatus)
             }
         }
     }

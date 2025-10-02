@@ -67,6 +67,7 @@ class SelectSplitPageFragment : BaseFragment<FragmentSelectPageBinding, SelectPa
                 findNavControllerSafely()?.navigate(R.id.splitPdfFragment)
             }
             imgBack.setOnClickListener {
+                sharedViewModel.listSplitFile.clear()
                 sharedViewModel.listItemPageSelect.clear()
                 findNavControllerSafely()?.popBackStack()
             }
@@ -86,6 +87,7 @@ class SelectSplitPageFragment : BaseFragment<FragmentSelectPageBinding, SelectPa
 
     private fun setupAdapterListener() {
         adapter.setItemClickListener { selectPageItem ->
+            Log.d("---FetchSelectedItem", "touch item ")
             viewModel.toggleSelection(selectPageItem)
         }
     }
@@ -98,15 +100,15 @@ class SelectSplitPageFragment : BaseFragment<FragmentSelectPageBinding, SelectPa
                     when (bitmapState) {
                         is BitMapState.Success -> {
                             val listSelectPageItems = bitmapState.selectPageItem
-                            adapter.updateItems(ArrayList(listSelectPageItems))
-                            adapter.notifyDataSetChanged()
+                            adapter.submitList(ArrayList(listSelectPageItems))
+//                            adapter.notifyDataSetChanged()
                             sharedViewModel.listItemPageSelect = listSelectPageItems.filter {
                                 it.isSelected
                             }.toArrayList()
                             val isSelected = sharedViewModel.listItemPageSelect.isNotEmpty()
                             binding?.isSelectedFile = isSelected
                             binding?.btnContinue?.isSelected = isSelected
-                            Log.e("---SelectPageFragment", "listBitMap: ${sharedViewModel.listItemPageSelect}")
+                            Log.e("---SelectPageFragment", "listBitMap: ${bitmapState.selectPageItem.size}")
                         }
                         is BitMapState.Error -> {
                             Log.e("---MergeToPdf", "State Error: ${bitmapState.message}")

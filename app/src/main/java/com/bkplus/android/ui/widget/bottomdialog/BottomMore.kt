@@ -16,6 +16,7 @@ import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.base.R
 import com.bkplus.base.databinding.LayoutBottomMoreBinding
 import dagger.hilt.android.AndroidEntryPoint
+import timber.log.Timber
 import kotlin.getValue
 
 @AndroidEntryPoint
