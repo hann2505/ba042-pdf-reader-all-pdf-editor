@@ -10,7 +10,6 @@ import com.bkplus.android.SharedViewModel
 import com.bkplus.android.ads.AdsContainer
 import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.common.fragment.BaseFragment
-import com.bkplus.android.ui.main.home.HomeFragment
 import com.bkplus.android.ui.tools.imageToPdf.adapter.FolderAdapter
 import com.bkplus.android.ui.tools.imageToPdf.adapter.ImageAdapter
 import com.bkplus.android.ui.tools.imageToPdf.viewmodel.ImageToPdfViewModel
@@ -126,6 +125,7 @@ class ImageToPdfFragment : BaseFragment<FragmentImageToPdfBinding, ImageToPdfVie
                 binding?.apply {
                     tvFolderName.text = item.name
                     isSelectedFolder = false
+                    imageAdapter.clearAllSelectedItem()
                     shareViewModel.clearListUriSelected()
                 }
             }
@@ -170,12 +170,10 @@ class ImageToPdfFragment : BaseFragment<FragmentImageToPdfBinding, ImageToPdfVie
     private fun setupListImageAdapter(it: Folder?) {
         binding?.apply {
             if (it?.photos?.isNotEmpty() == true) {
-//                rcvImage.visible()
                 imageAdapter.updateItems((it.photos ?: ArrayList()))
                 isEmpty = false
             } else {
                 isEmpty = true
-//                rcvImage.gone()
             }
         }
     }
@@ -205,9 +203,9 @@ class ImageToPdfFragment : BaseFragment<FragmentImageToPdfBinding, ImageToPdfVie
                     tvDeselect.visible()
                     layoutListItemBottom.visible()
                     tvFolderName.visible()
+                    rcvImage.visible()
                 }
                 viewModel.fetchAllFolder(context)
-                setupListImageAdapter(viewModel.getAlbumHaveAllFile())
             } else {
                 binding?.apply {
                     layoutNoFiles.root.visible()

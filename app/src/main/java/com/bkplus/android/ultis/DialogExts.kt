@@ -58,10 +58,12 @@ fun showSuccessDialog(
 
 fun showSplitSuccessDialog(
     fragmentManager: FragmentManager,
-    listFileUri: ArrayList<SuccessSplitFile>
+    listFileUri: ArrayList<SuccessSplitFile>,
+    listener: SuccessFragment.EventClickListener? = null
 ) {
     SuccessFragment().apply {
         this.listFile = listFileUri
+        setEventClickListener(listener)
     }.show(fragmentManager, SuccessFragment::class.java.simpleName)
 }
 
