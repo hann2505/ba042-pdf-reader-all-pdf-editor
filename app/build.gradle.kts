@@ -63,10 +63,11 @@ android {
 
     signingConfigs {
         create("release") {
-            storeFile = file(getLocalProps("KEYSTORE_PATH"))
-            storePassword = "bkplus@123"
-            keyAlias = "4k_wallpaper"
-            keyPassword = "bkplus@123"
+            //Keystore for testing
+            storeFile = file("D:\\Key\\keystore_bokho_studio.jks")
+            storePassword = "bokhostudio"
+            keyAlias = "testing"
+            keyPassword = "bokhostudio"
         }
     }
 
