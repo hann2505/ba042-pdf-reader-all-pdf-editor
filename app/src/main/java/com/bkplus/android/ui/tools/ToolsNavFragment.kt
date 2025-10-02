@@ -11,6 +11,8 @@ import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.net.toFile
 import androidx.core.net.toUri
+import com.bkplus.android.ads.AdsContainer
+import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.common.fragment.BaseFragmentNotRequireVM
 import com.bkplus.android.ui.widget.dialog.FileNameBottomSheetDialog
 import com.bkplus.android.ultis.findNavControllerSafely
@@ -18,17 +20,25 @@ import com.bkplus.android.ultis.getUniqueFile
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.showFileNameDialog
 import com.bkplus.android.ultis.showSuccessDialog
+import com.bkplus.base.BuildConfig
 import com.bkplus.base.R
 import com.bkplus.base.databinding.FragmentToolsBinding
 import com.google.mlkit.vision.documentscanner.GmsDocumentScannerOptions
 import com.google.mlkit.vision.documentscanner.GmsDocumentScanning
 import com.google.mlkit.vision.documentscanner.GmsDocumentScanningResult
+import dagger.hilt.android.AndroidEntryPoint
 import java.io.File
 import java.io.FileOutputStream
+import javax.inject.Inject
 
+@AndroidEntryPoint
 class ToolsNavFragment : BaseFragmentNotRequireVM<FragmentToolsBinding>() {
     override val layoutId = R.layout.fragment_tools
+    @Inject
+    lateinit var basePrefers: BasePrefers
 
+    @Inject
+    lateinit var adsContainer: AdsContainer
     private val scannerLauncher =
         registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { result ->
             if (result.resultCode == Activity.RESULT_OK) {
@@ -41,6 +51,7 @@ class ToolsNavFragment : BaseFragmentNotRequireVM<FragmentToolsBinding>() {
                         currentName = "PDF reader_${System.currentTimeMillis()}.pdf",
                         childFragmentManager,
                         false,
+                        isRename = false,
                         object : FileNameBottomSheetDialog.FileNameListener {
                             override fun onSaved(fileName: String) {
                                 saveMlKitFileToDownloads(cacheUri = pdf.uri, fileName)
@@ -59,7 +70,14 @@ class ToolsNavFragment : BaseFragmentNotRequireVM<FragmentToolsBinding>() {
         super.setupUI()
         binding?.apply {
             btnScanPDF.setOnSingleClickListener {
-                openScanner()
+                adsContainer.loadAndShowInterWithIntent(
+                    requireActivity(),
+                    basePrefers.inter_inside,
+                    BuildConfig.inter_inside,
+                    BuildConfig.inter_inside_highfloor
+                ){
+                    openScanner()
+                }
             }
             btnImagePdf.setOnSingleClickListener {
                 findNavControllerSafely()?.navigate(R.id.imageToPdfFragment)

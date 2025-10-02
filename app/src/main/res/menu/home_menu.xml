@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
-        android:id="@+id/homeFragment"
+        android:id="@+id/homeNavFragment"
         android:icon="@drawable/selector_home"
         android:title="@string/home" />
     <item
-        android:id="@+id/recentFragment"
+        android:id="@+id/recentNavFragment"
         android:icon="@drawable/selector_recent"
         android:title="@string/recent" />
     <item
-        android:id="@+id/favoriteFragment"
+        android:id="@+id/favoriteNavFragment"
         android:icon="@drawable/selector_favorite"
         android:title="@string/favorite" />
     <item
-        android:id="@+id/toolsFragment"
+        android:id="@+id/toolsNavFragment"
         android:icon="@drawable/selector_tool"
         android:title="@string/tool" />
 </menu>

@@ -4,6 +4,8 @@ import android.net.Uri
 import android.util.Log
 import androidx.core.content.FileProvider
 import androidx.navigation.fragment.findNavController
+import com.bkplus.android.ads.AdsContainer
+import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.common.dialog.BaseFullScreenDialogFragment
 import com.bkplus.android.ui.tools.splitPdf.adapter.SuccessSplitFile
 import com.bkplus.android.ui.tools.splitPdf.adapter.SuccessSpitAdapter
@@ -14,13 +16,20 @@ import com.bkplus.android.ultis.gone
 import com.bkplus.android.ultis.openSavedFile
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.shareFile
+import com.bkplus.base.BuildConfig
 import com.bkplus.base.R
 import com.bkplus.base.databinding.FragmentSuccessBinding
+import dagger.hilt.android.AndroidEntryPoint
 import java.io.File
+import javax.inject.Inject
 
+@AndroidEntryPoint
 class SuccessFragment : BaseFullScreenDialogFragment<FragmentSuccessBinding>() {
     override val layoutId = R.layout.fragment_success
-
+    @Inject
+    lateinit var sharedPrefers: BasePrefers
+    @Inject
+    lateinit var adsContainer: AdsContainer
     lateinit var fileUri: Uri
     lateinit var cacheUri: Uri
 
@@ -105,6 +114,11 @@ class SuccessFragment : BaseFullScreenDialogFragment<FragmentSuccessBinding>() {
         }
     }
 
+    override fun onStart() {
+        super.onStart()
+        showNativeAd()
+    }
+
     private fun setupAdapter() {
         binding.apply {
             rcvSplitFiles.adapter = adapter
@@ -131,6 +145,20 @@ class SuccessFragment : BaseFullScreenDialogFragment<FragmentSuccessBinding>() {
             Log.d("---SuccessFragment", "Selected: $selectedItem")
         }
 
+    }
+    private fun showNativeAd(){
+        binding.apply {
+            adsContainer.loadAndShowNative(
+                this@SuccessFragment,
+                sharedPrefers.native_successfully && sharedPrefers.native_inside,
+                BuildConfig.native_inside,
+                BuildConfig.native_inside_highfloor,
+                frNativeAds,
+                shimmerContainerNative1,
+                flAdplaceholderActivity,
+                R.layout.native_large_2,
+            )
+        }
     }
 
     fun setEventClickListener(listener: EventClickListener?) {

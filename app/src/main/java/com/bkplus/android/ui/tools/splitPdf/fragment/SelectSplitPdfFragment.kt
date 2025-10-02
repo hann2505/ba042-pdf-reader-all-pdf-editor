@@ -6,6 +6,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.bkplus.android.MainActivity
+import com.bkplus.android.ads.AdsContainer
+import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.common.fragment.BaseFragment
 import com.bkplus.android.ui.tools.splitPdf.adapter.SelectPdfAdapter
 import com.bkplus.android.ui.tools.splitPdf.viewmodel.FileInfoState
@@ -16,20 +18,29 @@ import com.bkplus.android.ultis.gone
 import com.bkplus.android.ultis.requestStoragePermission
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.visible
+import com.bkplus.base.BuildConfig
 import com.bkplus.base.R
 import com.bkplus.base.databinding.FragmentSelectPdfBinding
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class SelectSplitPdfFragment : BaseFragment<FragmentSelectPdfBinding, SelectPdfViewModel>() {
     override val viewModel: SelectPdfViewModel by viewModels()
     override val layoutId = R.layout.fragment_select_pdf
-
+    @Inject
+    lateinit var adsContainer: AdsContainer
+    @Inject
+    lateinit var basePrefers: BasePrefers
     private val adapter by lazy {
         SelectPdfAdapter()
+    }
+    override fun onStart() {
+        super.onStart()
+        showNativeAd()
     }
 
     override fun setupUI() {
@@ -108,6 +119,20 @@ class SelectSplitPdfFragment : BaseFragment<FragmentSelectPdfBinding, SelectPdfV
                 binding?.rcvFile?.gone()
                 binding?.layoutNoFiles?.root.visible()
             }
+        }
+    }
+    private fun showNativeAd(){
+        binding?.apply {
+            adsContainer.loadAndShowNative(
+                this@SelectSplitPdfFragment,
+                basePrefers.native_split_pdf && basePrefers.native_inside,
+                BuildConfig.native_inside,
+                BuildConfig.native_inside_highfloor,
+                frNativeAdsActivity,
+                shimmerContainerNative1,
+                flAdplaceholderActivity,
+                R.layout.native_medium,
+            )
         }
     }
 }

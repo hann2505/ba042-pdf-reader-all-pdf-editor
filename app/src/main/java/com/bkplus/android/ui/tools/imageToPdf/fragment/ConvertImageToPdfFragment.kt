@@ -77,6 +77,7 @@ class ConvertImageToPdfFragment : BaseFragment<FragmentConvertBinding, ConvertVi
                     currentName = "PDF reader_${System.currentTimeMillis()}.pdf",
                     childFragmentManager,
                     true,
+                    isRename = false,
                     object : FileNameBottomSheetDialog.FileNameListener {
                         override fun onSaved(fileName: String) {
                             convertImageToPdf(fileName)

@@ -58,6 +58,7 @@ class MergePdfFragment : BaseFragment<FragmentMergePdfBinding, MergePdfViewModel
                     currentName = "PDF reader_${System.currentTimeMillis()}.pdf",
                     childFragmentManager,
                     true,
+                    isRename = false,
                     object : FileNameBottomSheetDialog.FileNameListener {
                         override fun onSaved(fileName: String) {
                             mergePdf(fileName)

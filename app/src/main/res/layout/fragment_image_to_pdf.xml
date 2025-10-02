@@ -24,15 +24,14 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/neutral10"
-        >
+        android:background="@color/neutral10">
 
         <RelativeLayout
             android:id="@+id/layout_header"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
             android:background="@color/white"
+            android:orientation="horizontal"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
@@ -48,13 +47,13 @@
                 android:id="@+id/tv_folder_name"
                 style="@style/headingH4Medium"
                 android:layout_width="150dp"
-                android:ellipsize="end"
-                android:maxLines="1"
                 android:layout_height="wrap_content"
                 android:layout_centerVertical="true"
-                android:layout_toEndOf="@id/img_back"
-                android:textColor="@color/neutral100"
                 android:layout_marginEnd="10dp"
+                android:layout_toEndOf="@id/img_back"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/neutral100"
                 app:drawableEndCompat="@drawable/ic_arrow_drop_down"
                 tools:text="@string/folder_name" />
 
@@ -63,15 +62,14 @@
                 style="@style/NormalTextButton1Medium"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="16dp"
-                android:layout_alignParentEnd="true"
                 android:layout_alignParentTop="true"
-                android:text="@string/deselect_all"
-                android:textColor="@color/secondaryInforC"
+                android:layout_alignParentEnd="true"
                 android:layout_centerInParent="true"
-                android:enabled="@{isSelectedFile}"
+                android:layout_marginEnd="16dp"
                 android:alpha="@{isSelectedFile ? 1f : 0.5f}"
-               />
+                android:enabled="@{isSelectedFile}"
+                android:text="@string/deselect_all"
+                android:textColor="@color/secondaryInforC" />
 
         </RelativeLayout>
 
@@ -113,43 +111,41 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="8dp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            tools:visibility="visible"
+            android:background="@drawable/bg_radius_16_tlr"
+            android:backgroundTint="@color/white"
             android:orientation="vertical"
             android:paddingHorizontal="16dp"
             android:paddingVertical="12dp"
-            android:background="@drawable/bg_radius_16_tlr"
-            android:backgroundTint="@color/white">
+            app:layout_constraintBottom_toTopOf="@id/fr_native_ads_activity"
+            tools:visibility="visible">
 
 
             <TextView
                 android:id="@+id/tvSelectedItem"
+                style="@style/NormalTextButton2Medium"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/image_selected"
-                style="@style/NormalTextButton2Medium"
-                android:textColor="@color/neutral100"
-                />
+                android:textColor="@color/neutral100" />
 
             <TextView
+                style="@style/SubtextCaption1Regular"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/select_at_least_1_image"
-                style="@style/SubtextCaption1Regular"
                 android:layout_marginBottom="16dp"
-                android:textColor="@color/neutral60"
-                />
+                android:text="@string/select_at_least_1_image"
+                android:textColor="@color/neutral60" />
 
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnContinue"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/selector_continue_button"
+                android:enabled="@{isSelectedFile}"
+                android:stateListAnimator="@null"
                 android:text="@string/txt_continue"
                 android:textAllCaps="false"
-                android:enabled="@{isSelectedFile}"
-                android:textColor="@color/selector_continue_text_button"
-                android:stateListAnimator="@null"/>
+                android:textColor="@color/selector_continue_text_button" />
 
         </LinearLayout>
 
@@ -161,39 +157,38 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            />
+            app:layout_constraintTop_toTopOf="parent" />
 
 
-        <!--        <FrameLayout-->
-<!--            android:id="@+id/fr_native_ads_activity"-->
-<!--            android:layout_width="match_parent"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:layout_marginHorizontal="8dp"-->
-<!--            android:orientation="vertical"-->
-<!--            android:visibility="gone"-->
-<!--            app:layout_constraintBottom_toBottomOf="parent"-->
-<!--            app:layout_constraintEnd_toEndOf="parent"-->
-<!--            app:layout_constraintStart_toStartOf="parent">-->
+        <LinearLayout
+            android:id="@+id/fr_native_ads_activity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="8dp"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
 
-<!--            <FrameLayout-->
-<!--                android:id="@+id/fl_adplaceholder_activity"-->
-<!--                android:layout_width="match_parent"-->
-<!--                android:layout_height="wrap_content"-->
-<!--                android:orientation="vertical"-->
-<!--                android:visibility="gone"/>-->
+            <FrameLayout
+                android:id="@+id/fl_adplaceholder_activity"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone" />
 
-<!--            <com.facebook.shimmer.ShimmerFrameLayout-->
-<!--                android:id="@+id/shimmer_container_native_1"-->
-<!--                android:layout_width="match_parent"-->
-<!--                android:layout_height="wrap_content"-->
-<!--                app:shimmer_auto_start="true"-->
-<!--                app:shimmer_base_color="#333333">-->
-<!--                <include layout="@layout/native_medium"/>-->
+            <com.facebook.shimmer.ShimmerFrameLayout
+                android:id="@+id/shimmer_container_native_1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:shimmer_auto_start="true"
+                app:shimmer_base_color="#333333">
 
-<!--            </com.facebook.shimmer.ShimmerFrameLayout>-->
+                <include layout="@layout/native_medium" />
 
-<!--        </FrameLayout>-->
+            </com.facebook.shimmer.ShimmerFrameLayout>
+
+        </LinearLayout>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>
