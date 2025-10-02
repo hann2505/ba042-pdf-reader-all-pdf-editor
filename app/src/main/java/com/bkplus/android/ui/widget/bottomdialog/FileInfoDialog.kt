@@ -27,7 +27,7 @@ class FileInfoDialog : BaseBottomSheetDialog<DialogFileInfoBinding>() {
         super.setupData()
         binding.apply {
             tvFileName.text = fileInfo?.name
-            tvStoragePath.text = getStoragePath()
+            tvStoragePath.text = fileInfo?.storagePath
             tvLastModified.text = fileInfo?.lastModified?.getDateTime()
             tvFileSize.text = fileInfo?.size
         }
@@ -42,17 +42,5 @@ class FileInfoDialog : BaseBottomSheetDialog<DialogFileInfoBinding>() {
         }
     }
 
-
-
-    private fun getStoragePath(): String? {
-        return if (fileInfo?.storagePath?.contains("content") == true
-            || fileInfo?.storagePath?.contains("file") == true
-            ) {
-            getDisplayPath(context, fileInfo?.storagePath?.toUri() ?: Uri.EMPTY)
-
-        } else {
-            fileInfo?.storagePath
-        }
-    }
 
 }

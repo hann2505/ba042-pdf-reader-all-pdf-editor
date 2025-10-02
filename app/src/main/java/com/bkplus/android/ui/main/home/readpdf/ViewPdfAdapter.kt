@@ -60,7 +60,6 @@ class ViewPdfAdapter(
         engine = createEngine(context, uri, password)
         engine?.let { engine ->
             previewList.addAll(0 until engine.pageCount)
-
         }
 
         recyclerView.addOnScrollListener(object : RecyclerView.OnScrollListener() {
@@ -287,7 +286,7 @@ class ViewPdfAdapter(
         }
     }
 
-    private fun createEngine(context: Context, input: String, password: String?): RenderEngine? {
+    private fun createEngine(context: Context, input: String, password: String?): RenderEngine {
         val pfd = openPdfFileDescriptor(context, input) ?: error("Cannot open file: $input")
         runCatching { PdfRenderer(pfd).apply { close() } }.onSuccess {
             return SystemPdfRendererEngine(openPdfFileDescriptor(context, input)!!)
@@ -295,9 +294,7 @@ class ViewPdfAdapter(
         return try {
             PdfiumEngine(context, openPdfFileDescriptor(context, input)!!, password)
         } catch (e: com.shockwave.pdfium.PdfPasswordException) {
-            onPasswordInvalid?.invoke()
-//            throw PdfPasswordException("Invalid PDF password")
-            null
+            throw PdfPasswordException("Invalid PDF password")
         } catch (t: Throwable) {
             throw t
         }
