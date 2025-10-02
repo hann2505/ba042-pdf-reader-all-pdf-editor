@@ -65,14 +65,18 @@ class QueryData @Inject constructor(
                 }
             }
         }
-        val allFolder = Folder(
-            id = "all",
-            name = "All Photos",
-            count = allPhotos.size.toLong(),
-            uri = allPhotos.first(),
-            photos = allPhotos
-        )
-        emit(listOf(allFolder) + folders.values)
+        if (allPhotos.isEmpty()) {
+            emit(emptyList())
+        } else {
+            val allFolder = Folder(
+                id = "all",
+                name = "All Photos",
+                count = allPhotos.size.toLong(),
+                uri = allPhotos.firstOrNull(),
+                photos = allPhotos
+            )
+            emit(listOf(allFolder) + folders.values)
+        }
     }
 
 

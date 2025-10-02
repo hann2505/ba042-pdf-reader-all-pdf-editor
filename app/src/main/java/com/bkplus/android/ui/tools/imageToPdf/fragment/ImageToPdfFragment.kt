@@ -158,12 +158,10 @@ class ImageToPdfFragment : BaseFragment<FragmentImageToPdfBinding, ImageToPdfVie
     private fun setupListImageAdapter(it: Folder?) {
         binding?.apply {
             if (it?.photos?.isNotEmpty() == true) {
-//                rcvImage.visible()
                 imageAdapter.updateItems((it.photos ?: ArrayList()))
                 isEmpty = false
             } else {
                 isEmpty = true
-//                rcvImage.gone()
             }
         }
     }
@@ -193,6 +191,7 @@ class ImageToPdfFragment : BaseFragment<FragmentImageToPdfBinding, ImageToPdfVie
                     tvDeselect.visible()
                     layoutListItemBottom.visible()
                     tvFolderName.visible()
+                    rcvImage.visible()
                 }
                 viewModel.fetchAllFolder(context)
                 setupListImageAdapter(viewModel.getAlbumHaveAllFile())
