@@ -71,13 +71,13 @@ class FirstLanguage2Fragment : BaseFragment<FragmentFirstLanguageBinding, Langua
         groupLanguage.clear()
         viewModel.groupLocales.clear()
         initLanguage()
-//        showNativeAdIfReady()
+        showNativeAdIfReady()
     }
 
     override fun onStart() {
         super.onStart()
         if (basePrefers.native_language_2 && canReloadAd) {
-//            reloadNativeAd()
+            reloadNativeAd()
         }
         canReloadAd = true
     }
@@ -168,79 +168,79 @@ class FirstLanguage2Fragment : BaseFragment<FragmentFirstLanguageBinding, Langua
         groupLanguage.notifyDataSetChanged()
     }
 
-//    private fun reloadNativeAd() {
-//        if (basePrefers.native_language_2) {
-//            Timber.d("reload native ad")
-//            binding?.flAdplaceholderActivity?.removeAllViews()
-//            binding?.shimmerContainerNative1?.startShimmer()
-//            binding?.shimmerContainerNative1?.visibility = View.VISIBLE
-//            BkPlusNativeAd.loadNativeAd(
-//                activity,
-//                BuildConfig.native_language_2,
-//                BuildConfig.native_language_2_highfloor,
-//                R.layout.native_large_1,
-//                object : BkPlusNativeAdCallback() {
-//                    override fun onNativeAdLoaded(nativeAd: BkNativeAd) {
-//                        super.onNativeAdLoaded(nativeAd)
-//                        adsContainer.nativeFirstLanguage2.postValue(Pair(true, nativeAd))
-//                    }
-//
-//                    override fun onAdFailedToLoad(error: LoadAdError) {
-//                        super.onAdFailedToLoad(error)
-//                        adsContainer.nativeFirstLanguage2.postValue(Pair(false, null))
-//                    }
-//
-//                    override fun onAdClicked() {
-//                        super.onAdClicked()
-//                        tracking(EventTracking.click_ads_native_language)
-//                    }
-//                },
-//                object : BkPlusNativeAdHighFloorCallback() {
-//                    override fun onNativeAdHighFloorLoaded(nativeAd: BkNativeAd) {
-//                        super.onNativeAdHighFloorLoaded(nativeAd)
-//                        adsContainer.nativeFirstLanguage2.postValue(Pair(true, nativeAd))
-//                    }
-//                    override fun onAdHighFloorClicked() {
-//                        super.onAdHighFloorClicked()
-//                        tracking(EventTracking.click_ads_native_language)
-//                    }
-//                }
-//            )
-//        }
-//    }
-//
-//    private fun showNativeAdIfReady() {
-//        if (basePrefers.native_language_2) {
-//            adsContainer.nativeFirstLanguage2.observe(viewLifecycleOwner) {
-//                if (it.first) {
-//                    populateNativeAd(it.second)
-//                } else {
-//                    removeNativeAd()
-//                }
-//            }
-//        } else {
-//            removeNativeAd()
-//        }
-//    }
-//
-//    private fun populateNativeAd(nativeAd: BkNativeAd?) {
-//        binding?.apply {
-//            shimmerContainerNative1.gone()
-//            shimmerContainerNative1.stopShimmer()
-//            flAdplaceholderActivity.visible()
-//            BkPlusNativeAd.populateNativeAd(
-//                this@FirstLanguage2Fragment,
-//                nativeAd,
-//                flAdplaceholderActivity
-//            )
-//        }
-//    }
-//
-//    private fun removeNativeAd() {
-//        binding?.apply {
-//            shimmerContainerNative1.stopShimmer()
-//            shimmerContainerNative1.gone()
-//            frNativeAdsActivity.gone()
-//        }
-//    }
+    private fun reloadNativeAd() {
+        if (basePrefers.native_language_2) {
+            Timber.d("reload native ad")
+            binding?.flAdplaceholderActivity?.removeAllViews()
+            binding?.shimmerContainerNative1?.startShimmer()
+            binding?.shimmerContainerNative1?.visibility = View.VISIBLE
+            BkPlusNativeAd.loadNativeAd(
+                activity,
+                BuildConfig.native_language_2,
+                BuildConfig.native_language_2_highfloor,
+                R.layout.native_medium,
+                object : BkPlusNativeAdCallback() {
+                    override fun onNativeAdLoaded(nativeAd: BkNativeAd) {
+                        super.onNativeAdLoaded(nativeAd)
+                        adsContainer.nativeFirstLanguage2.postValue(Pair(true, nativeAd))
+                    }
+
+                    override fun onAdFailedToLoad(error: LoadAdError) {
+                        super.onAdFailedToLoad(error)
+                        adsContainer.nativeFirstLanguage2.postValue(Pair(false, null))
+                    }
+
+                    override fun onAdClicked() {
+                        super.onAdClicked()
+                        tracking(EventTracking.click_ads_native_language)
+                    }
+                },
+                object : BkPlusNativeAdHighFloorCallback() {
+                    override fun onNativeAdHighFloorLoaded(nativeAd: BkNativeAd) {
+                        super.onNativeAdHighFloorLoaded(nativeAd)
+                        adsContainer.nativeFirstLanguage2.postValue(Pair(true, nativeAd))
+                    }
+                    override fun onAdHighFloorClicked() {
+                        super.onAdHighFloorClicked()
+                        tracking(EventTracking.click_ads_native_language)
+                    }
+                }
+            )
+        }
+    }
+
+    private fun showNativeAdIfReady() {
+        if (basePrefers.native_language_2) {
+            adsContainer.nativeFirstLanguage2.observe(viewLifecycleOwner) {
+                if (it.first) {
+                    populateNativeAd(it.second)
+                } else {
+                    removeNativeAd()
+                }
+            }
+        } else {
+            removeNativeAd()
+        }
+    }
+
+    private fun populateNativeAd(nativeAd: BkNativeAd?) {
+        binding?.apply {
+            shimmerContainerNative1.gone()
+            shimmerContainerNative1.stopShimmer()
+            flAdplaceholderActivity.visible()
+            BkPlusNativeAd.populateNativeAd(
+                this@FirstLanguage2Fragment,
+                nativeAd,
+                flAdplaceholderActivity
+            )
+        }
+    }
+
+    private fun removeNativeAd() {
+        binding?.apply {
+            shimmerContainerNative1.stopShimmer()
+            shimmerContainerNative1.gone()
+            frNativeAds.gone()
+        }
+    }
 }

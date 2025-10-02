@@ -10,7 +10,7 @@ import javax.inject.Singleton
 @Singleton
 class AdsContainer @Inject constructor() {
     companion object {
-        const val PRELOAD_NATIVE_ONBOARD = 4
+        const val PRELOAD_NATIVE_ONBOARD = 3
     }
     private var lastTimeShownInterAd = 0L
     private var interCoolDownInMillis = 15000L
@@ -20,6 +20,8 @@ class AdsContainer @Inject constructor() {
     val nativeFirstLanguage2 = MutableLiveData<Pair<Boolean, BkNativeAd?>>()
     val nativeOnboard = MutableLiveData<Stack<Pair<Boolean, BkNativeAd?>>>()
     val nativeOnboardFullScreen = MutableLiveData<BkNativeAd?>()
+    val isShowShimmerAndTextAdsSplash = MutableLiveData<Boolean>()
+
 
     private val stack = Stack<Pair<Boolean, BkNativeAd?>>()
     fun pushStack(pair: Pair<Boolean, BkNativeAd?>) {

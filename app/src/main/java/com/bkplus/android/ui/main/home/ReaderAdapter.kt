@@ -22,6 +22,7 @@ class ReaderAdapter : BaseListAdapterSingleType<FileInfo, ItemPdfBinding>(
     fun setonClickListener(eventClickReaderPDF: EventClickReader) {
         this.eventClickReaderPDF = eventClickReaderPDF
     }
+
     fun updateFavorite(fileInfo: FileInfo, isFavorite: Boolean) {
         val index = currentList.indexOfFirst { it.id == fileInfo.id }
         if (index != -1) {

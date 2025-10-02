@@ -14,6 +14,7 @@ import android.provider.Settings
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.core.content.PermissionChecker
 import androidx.core.net.toUri
 import androidx.databinding.ViewDataBinding
 import androidx.viewpager2.widget.ViewPager2
@@ -37,6 +38,7 @@ import com.bkplus.base.R
 import com.bkplus.base.databinding.FragmentHomeBinding
 import com.qrcode.ai.app.ui.main.widget.OptionUpdateDialog
 import dagger.hilt.android.AndroidEntryPoint
+import timber.log.Timber
 import java.io.File
 import java.io.FileOutputStream
 import javax.inject.Inject
@@ -59,7 +61,19 @@ class HomeFragment : BaseFragmentNotRequireVM<FragmentHomeBinding>() {
 
     private val permissionDialog by lazy { PermissionDialog() }
     private var action = {}
+    private val requestPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) {
+        when (it) {
+            true -> {
+                Timber.tag("----").d("Permission has been granted by user")
+            }
 
+            false -> {
+                Timber.tag("----").e("Permission notification has been denied")
+            }
+        }
+    }
     private val storagePermissionResultLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) {
@@ -79,6 +93,16 @@ class HomeFragment : BaseFragmentNotRequireVM<FragmentHomeBinding>() {
                 ) {
                     action.invoke()
                 }
+            }
+        }
+    }
+    private fun requestPermissionAndroid13() {
+        if (Build.VERSION.SDK_INT >= 33) {
+            if (ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.POST_NOTIFICATIONS)
+                == PermissionChecker.PERMISSION_DENIED &&
+                !shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS)
+            ) {
+                requestPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
             }
         }
     }
@@ -184,6 +208,7 @@ class HomeFragment : BaseFragmentNotRequireVM<FragmentHomeBinding>() {
                 }
             }
         )
+        requestPermissionAndroid13()
         setupBottomNavView()
         setupViewPager()
     }

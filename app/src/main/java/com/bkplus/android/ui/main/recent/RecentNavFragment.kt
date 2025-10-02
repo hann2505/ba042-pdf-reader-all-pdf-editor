@@ -25,8 +25,10 @@ import com.bkplus.android.ui.widget.bottomdialog.BottomMore
 import com.bkplus.android.ui.widget.dialog.FavoriteDialog
 import com.bkplus.android.ultis.Constants
 import com.bkplus.android.ultis.checkPermission
+import com.bkplus.android.ultis.getSamplePdfFile
 import com.bkplus.android.ultis.gone
 import com.bkplus.android.ultis.shareFile
+import com.bkplus.android.ultis.toSampleFileInfo
 import com.bkplus.android.ultis.visible
 import com.bkplus.base.R
 import com.bkplus.base.databinding.FragmentRecentNavBinding
@@ -71,7 +73,7 @@ class RecentNavFragment : BaseFragment<FragmentRecentNavBinding, ReaderViewModel
     override fun setupData() {
         super.setupData()
         binding?.apply {
-            adapter.setOnClickListener(object : RecentAdapter.EventClickFileItem{
+            adapter.setOnClickListener(object : RecentAdapter.EventClickFileItem {
                 override fun onClickItem(fileInfo: FileInfo) {
                     if (!fileInfo.isEncrypted) {
                         findNavController().navigate(
@@ -105,7 +107,11 @@ class RecentNavFragment : BaseFragment<FragmentRecentNavBinding, ReaderViewModel
                             override fun onShareFile(path: String) {
                                 context?.let { ctx ->
                                     val file = File(path)
-                                    val uri = FileProvider.getUriForFile(ctx, "${ctx.packageName}.fileprovider", file)
+                                    val uri = FileProvider.getUriForFile(
+                                        ctx,
+                                        "${ctx.packageName}.fileprovider",
+                                        file
+                                    )
                                     shareFile(ctx, uri)
                                 }
                             }
@@ -123,7 +129,7 @@ class RecentNavFragment : BaseFragment<FragmentRecentNavBinding, ReaderViewModel
                         favouriteViewModel.addFavourite(fileInfo.toEntity())
                     } else {
                         FavoriteDialog().apply {
-                            listener = object : FavoriteDialog.OnClickListener{
+                            listener = object : FavoriteDialog.OnClickListener {
                                 override fun onClickYes() {
                                     favouriteViewModel.removeFavourite(fileInfo.toEntity())
                                     adapter.updateFavorite(fileInfo, false)
