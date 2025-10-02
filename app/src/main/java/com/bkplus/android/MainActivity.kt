@@ -263,6 +263,7 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
                         ).show()
                     }
                 }
+
                 R.id.readerViewPdfFragment -> {
                     navController?.navigate(R.id.homeFragment)
                 }
@@ -305,18 +306,15 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
         if (newUser) {
             navController?.navigate(R.id.firstLanguageFragment, null, navOption)
         } else {
-            if (!basePrefers.doneOnboard) {
+            if (!basePrefers.doneOnboard && false) {
                 navController?.navigate(R.id.onboardFragment, null, navOption)
             } else {
-                if (!basePrefers.doneWelcome) {
-                    navController?.navigate(R.id.welcomeFragment, null, navOption)
-                } else {
-                    navController?.navigate(R.id.homeFragment, null, navOption)
+                navController?.navigate(R.id.homeFragment, null, navOption)
 //                    navController?.navigate(R.id.toolsFragment, null, navOption)
-                }
             }
         }
     }
+
 
     private fun loadNativeSplash() {
         if (basePrefers.native_splash) {
@@ -499,7 +497,8 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
                         super.onAdFailedToLoad(error)
                         val pair = Pair(false, null)
                         adsContainer.pushStack(pair)
-                        Timber.tag("---Ads Log").e("Load native onboard $i failed: ${error.message}")
+                        Timber.tag("---Ads Log")
+                            .e("Load native onboard $i failed: ${error.message}")
                     }
                 },
                 object : BkPlusNativeAdHighFloorCallback() {
@@ -509,7 +508,7 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
                         adsContainer.pushStack(pair)
                     }
                 }
-                )
+            )
         }
     }
 
@@ -528,7 +527,8 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
                 override fun onAdFailedToLoad(error: LoadAdError) {
                     super.onAdFailedToLoad(error)
                     adsContainer.nativeOnboardFullScreen.postValue(null)
-                    Timber.tag("---Ads Log").e("Load native onboard full screen failed: ${error.message}")
+                    Timber.tag("---Ads Log")
+                        .e("Load native onboard full screen failed: ${error.message}")
 
                 }
             }, object : BkPlusNativeAdHighFloorCallback() {

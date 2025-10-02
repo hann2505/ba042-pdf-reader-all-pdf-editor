@@ -117,7 +117,9 @@ class FirstLanguage2Fragment : BaseFragment<FragmentFirstLanguageBinding, Langua
 
     private fun gotoOnboard() {
         basePrefers.newUser = false
-        findNavController().navigate(R.id.onboardFragment)
+        if (basePrefers.enable_onboard_flow)
+            findNavController().navigate(R.id.onboardFragment)
+        else findNavController().navigate(R.id.homeFragment)
     }
 
     private fun initLanguage() {
@@ -200,6 +202,7 @@ class FirstLanguage2Fragment : BaseFragment<FragmentFirstLanguageBinding, Langua
                         super.onNativeAdHighFloorLoaded(nativeAd)
                         adsContainer.nativeFirstLanguage2.postValue(Pair(true, nativeAd))
                     }
+
                     override fun onAdHighFloorClicked() {
                         super.onAdHighFloorClicked()
                         tracking(EventTracking.click_ads_native_language)

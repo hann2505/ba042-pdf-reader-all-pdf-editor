@@ -9,7 +9,7 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/naviColor">
+        android:background="@color/white">
 
         <androidx.viewpager2.widget.ViewPager2
             android:id="@+id/viewpager_onboard"
@@ -22,7 +22,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
             app:dampingRatio="0.5"
-            app:dotsColor="@color/naviColor2"
+            app:dotsColor="@color/primary20"
             app:dotsCornerRadius="16dp"
             app:dotsSize="8dp"
             app:dotsSpacing="4dp"
@@ -31,18 +31,23 @@
             app:layout_constraintBottom_toBottomOf="@+id/continue_button"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="@+id/continue_button"
-            app:selectedDotColor="@color/primaryBlue10"
+            app:selectedDotColor="@color/primary60"
             app:stiffness="300" />
 
         <androidx.appcompat.widget.AppCompatTextView
+            android:paddingVertical="6dp"
+            android:paddingHorizontal="19dp"
+            android:backgroundTint="@color/primary60"
+            android:background="@drawable/bg_radius_8"
+            app:textAllCaps="false"
             android:id="@+id/continue_button"
-            style="@style/headingH4Medium"
+            style="@style/NormalTextButton1Medium"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="16dp"
             android:layout_marginBottom="8dp"
             android:textAllCaps="true"
-            android:textColor="@color/primaryBlue10"
+            android:textColor="@color/white"
             android:text="@string/next"
             app:layout_constraintBottom_toTopOf="@id/fr_native_ads"
             app:layout_constraintEnd_toEndOf="parent" />

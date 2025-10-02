@@ -125,7 +125,7 @@ class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() 
             })
             rcvItem.adapter = adapter
         }
-        fetchData()
+//        fetchData()
     }
 
     override fun setupListener() {

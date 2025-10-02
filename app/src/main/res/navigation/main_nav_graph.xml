@@ -75,8 +75,8 @@
         android:label="OnboardFragment"
         tools:layout="@layout/fragment_onboard">
         <action
-            android:id="@+id/action_onboardFragment_to_welcomeFragment"
-            app:destination="@id/welcomeFragment"
+            android:id="@+id/action_onboardFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
             app:popUpTo="@id/onboardFragment"
             app:popUpToInclusive="true" />
     </fragment>
