@@ -2,6 +2,7 @@ package com.bkplus.android.ui.tools.imageToPdf.viewmodel
 
 import android.content.Context
 import android.net.Uri
+import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
@@ -55,9 +56,11 @@ class ImageToPdfViewModel@Inject constructor(
             queryData.getImageFolders()
                 .handleLoading()
                 .catch { ex->
+                    Log.d("---ImageToPdf", "folders: $ex")
                     _listFolder.value = LatestNewsFolderState.Error(ex)
                 }
                 .collect{
+                    Log.d("---ImageToPdf", "folders: $it")
                     if (it.isEmpty()) {
                         _listFolder.value = LatestNewsFolderState.Success(
                             listOf(
@@ -65,11 +68,13 @@ class ImageToPdfViewModel@Inject constructor(
                             )
                         )
                     }
-                    _listFolder.value = LatestNewsFolderState.Success(it)
-                    if(_currentFolder.value == null){
+                    else {
+                        _listFolder.value = LatestNewsFolderState.Success(it)
+                    }
+                    if (_currentFolder.value == null) {
                         _currentFolder.value = it.firstOrNull { first ->
                             first.id == "all"
-                        }
+                        } ?: getAllPhotosFolder(context)
                     }
             }
         }
