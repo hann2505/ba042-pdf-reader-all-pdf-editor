@@ -1,8 +1,13 @@
 package com.bkplus.android.ui.widget.bottomdialog
 
+import android.content.Context
+import android.net.Uri
+import android.provider.MediaStore
+import androidx.core.net.toUri
 import com.bkplus.android.common.dialog.BaseBottomSheetDialog
 import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.bkplus.android.ultis.getDateTime
+import com.bkplus.android.ultis.getDisplayPath
 import com.bkplus.base.R
 import com.bkplus.base.databinding.DialogFileInfoBinding
 
@@ -36,4 +41,6 @@ class FileInfoDialog : BaseBottomSheetDialog<DialogFileInfoBinding>() {
             }
         }
     }
+
+
 }

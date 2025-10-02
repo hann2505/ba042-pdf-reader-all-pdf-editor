@@ -85,12 +85,11 @@
             android:backgroundTint="@color/white"
             >
 
-            <TextView
+            <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnMerge"
                 style="@style/NormalTextButton1Medium"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
                 android:background="@drawable/selector_continue_button"
                 android:paddingVertical="10dp"
                 android:textAlignment="center"

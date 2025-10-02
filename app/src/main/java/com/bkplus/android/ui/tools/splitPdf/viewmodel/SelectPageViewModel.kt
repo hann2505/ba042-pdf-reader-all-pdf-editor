@@ -1,5 +1,6 @@
 package com.bkplus.android.ui.tools.splitPdf.viewmodel
 
+import android.util.Log
 import androidx.lifecycle.viewModelScope
 import com.bkplus.android.common.BaseViewModel
 import com.bkplus.android.ui.tools.splitPdf.adapter.SelectPageItem
@@ -8,6 +9,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import java.io.File
 import javax.inject.Inject
@@ -25,7 +27,7 @@ class SelectPageViewModel @Inject constructor() : BaseViewModel() {
                 .handleLoading()
                 .catch {
                     _listBitMapState.value = BitMapState.Error(it.message.toString())
-                }.collect { listBitMap ->
+                }.collectLatest { listBitMap ->
                     _listBitMapState.value = BitMapState.Success(
                         listBitMap.map { bitmap ->
                             val index = listBitMap.indexOf(bitmap)
@@ -54,6 +56,11 @@ class SelectPageViewModel @Inject constructor() : BaseViewModel() {
                             selectPageItem
                         }
                     }
+                val selectedItem = listSelectPageItems.filter {
+                    it.isSelected
+                }
+                Log.d("---FetchSelectedItem", "$selectedItem")
+                Log.d("---FetchSelectedItem", "$listSelectPageItems")
                 _listBitMapState.value = BitMapState.Success(listSelectPageItems)
             }
         }

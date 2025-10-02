@@ -66,7 +66,6 @@ class ReaderAdapter : BaseListAdapterSingleType<FileInfo, ItemPdfBinding>(
             imgHeart.setOnClickListener {
                 val newFavoriteStatus = !item.isFavorite
                 eventClickReaderPDF?.onClickFavorite(item, newFavoriteStatus)
-//                updateFavorite(item, newFavoriteStatus)
             }
         }
     }

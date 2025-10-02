@@ -126,7 +126,10 @@ class ReaderViewPdf : BaseFragment<FragmentReaderViewPdfBinding, ReaderViewModel
                 requireContext(),
                 it,
                 binding?.rclPage ?: return,
-                args.password
+                args.password,
+                {
+                    toast("PDF password invalide")
+                }
             )
         }
 

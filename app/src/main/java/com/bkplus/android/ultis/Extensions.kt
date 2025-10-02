@@ -13,6 +13,7 @@ import android.os.Build
 import android.os.Environment
 import android.os.ParcelFileDescriptor
 import android.provider.MediaStore
+import android.provider.OpenableColumns
 import android.text.format.Formatter
 import android.view.View
 import android.view.inputmethod.InputMethodManager
@@ -28,6 +29,7 @@ import com.shockwave.pdfium.PdfiumCore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.io.FileOutputStream
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -53,11 +55,8 @@ fun Uri.toFileInfo(context: Context, dbDao: DbDao): FileInfo? {
             val mimeType = cursor.getString(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.MIME_TYPE))
                 ?: "application/pdf"
 
-            val storagePath = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                ContentUris.withAppendedId(MediaStore.Files.getContentUri("external"), id).toString()
-            } else {
-                cursor.getString(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.DATA))
-            }
+            val realPath = getRealPathFromUri(context, this)
+            val storagePath = realPath ?: (getFileFromUri(context, this)?.absolutePath ?: this.toString())
 
 
             val isFavorite = dbDao.getAllFavouriteList().any { it.id == id }
@@ -79,22 +78,48 @@ fun Uri.toFileInfo(context: Context, dbDao: DbDao): FileInfo? {
     return null
 }
 
+
 fun getRealPathFromUri(context: Context, uri: Uri): String? {
-    if ("file".equals(uri.scheme, ignoreCase = true)) {
-        return uri.path
-    }
-    if ("content".equals(uri.scheme, ignoreCase = true)) {
+    var filePath: String? = null
+    if (uri.scheme == "content") {
         val projection = arrayOf(MediaStore.Files.FileColumns.DATA)
         context.contentResolver.query(uri, projection, null, null, null)?.use { cursor ->
-            val columnIndex = cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.DATA)
             if (cursor.moveToFirst()) {
-                return cursor.getString(columnIndex)
+                val columnIndex = cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.DATA)
+                filePath = cursor.getString(columnIndex)
             }
         }
+    } else if (uri.scheme == "file") {
+        filePath = uri.path
     }
-
-    return null // Không đổi được
+    return filePath
 }
+fun getFileFromUri(context: Context, uri: Uri): File? {
+    return try {
+        val fileName = queryName(context, uri) ?: "temp_${System.currentTimeMillis()}.pdf"
+        val tempFile = File(context.cacheDir, fileName)
+        context.contentResolver.openInputStream(uri)?.use { input ->
+            FileOutputStream(tempFile).use { output ->
+                input.copyTo(output)
+            }
+        }
+        tempFile
+    } catch (e: Exception) {
+        e.printStackTrace()
+        null
+    }
+}
+
+private fun queryName(context: Context, uri: Uri): String? {
+    val returnCursor = context.contentResolver.query(uri, null, null, null, null)
+    returnCursor?.use { cursor ->
+        val nameIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+        cursor.moveToFirst()
+        return cursor.getString(nameIndex)
+    }
+    return null
+}
+
 fun toastDebug(msg: Any, context: Context?) {
     if (BuildConfig.DEBUG && context != null) {
         Toast.makeText(context, msg.toString(), Toast.LENGTH_SHORT).show()

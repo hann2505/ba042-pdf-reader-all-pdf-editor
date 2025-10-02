@@ -118,7 +118,8 @@ class RecentNavFragment : BaseFragment<FragmentRecentNavBinding, ReaderViewModel
                             }
 
                             override fun onRename(fileInfo: FileInfo, newName: String) {
-                                adapter.updateName(fileInfo, newName)
+//                                adapter.updateName(fileInfo, newName)
+                                fetchData()
                             }
                         }
                     }.show(childFragmentManager)
@@ -141,47 +142,7 @@ class RecentNavFragment : BaseFragment<FragmentRecentNavBinding, ReaderViewModel
             })
             rcvItem.adapter = adapter
         }
-//        fetchData()
     }
-
-
-//    private fun fetchData() {
-//        if (!checkPermission(requireContext())) {
-//            binding?.layoutNoFilePermission?.root?.visible()
-//            binding?.layoutNoFiles?.root?.gone()
-//            return
-//        }
-//        if (observersRegistered) return
-//        observersRegistered = true
-//
-//        lifecycleScope.launchWhenStarted {
-//            viewModel.filesFlow.collect { list ->
-//                fileList = list
-//                submitCombined()
-//            }
-//        }
-//
-//        favouriteViewModel.getAllFavoriteFiles()
-//        favouriteViewModel.favoriteFiles.observe(viewLifecycleOwner) { favs ->
-//            favoriteIdSet = (favs ?: emptyList()).map { it.id }.toSet()
-//            submitCombined()
-//        }
-//    }
-//
-//    private fun submitCombined() {
-//        val combined = fileList.map { it.copy(isFavorite = favoriteIdSet.contains(it.id)) }
-//        val groupedList = viewModel.groupFilesByDate(requireContext(), combined)
-//        if (combined.isEmpty() || groupedList.isEmpty()) {
-//            binding?.layoutNoFiles?.root?.visible()
-//            binding?.layoutNoFilePermission?.root?.gone()
-//            binding?.rcvItem?.gone()
-//        } else {
-//            binding?.layoutNoFiles?.root?.gone()
-//            binding?.layoutNoFilePermission?.root?.gone()
-//            binding?.rcvItem?.visible()
-//            adapter.submitList(groupedList)
-//        }
-//    }
 
     private fun observeData() {
         viewModel.listFileInfo
@@ -202,6 +163,7 @@ class RecentNavFragment : BaseFragment<FragmentRecentNavBinding, ReaderViewModel
                     binding?.rcvItem?.visible()
                     Log.d("---SamplePDF", "$list")
                     adapter.submitList(groupedList)
+                    Log.d("---SamplePDF", "Recent Nav has any encrypted: ${list.any { it.isEncrypted }}")
                     Log.d("---SamplePDF", "RecentView Visible ${adapter.itemCount} and groupList: ${groupedList}")
                 }
             }
@@ -215,7 +177,11 @@ class RecentNavFragment : BaseFragment<FragmentRecentNavBinding, ReaderViewModel
             binding?.layoutNoFiles?.root?.gone()
             return
         }
-        viewModel.fetchPDFFiles(context, favouriteViewModel.isFavourite(Constants.SAMPLE_PDF_ID), isFirstFetch)
+        viewModel.fetchPDFFiles(
+            context,
+            favouriteViewModel.isFavourite(Constants.SAMPLE_PDF_ID),
+            isFirstFetch
+        )
         isFirstFetch = false
     }
 }
