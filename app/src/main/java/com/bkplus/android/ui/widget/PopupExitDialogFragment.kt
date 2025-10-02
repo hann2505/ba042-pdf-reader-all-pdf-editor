@@ -44,8 +44,8 @@ class PopupExitDialogFragment : BaseDialogFragment<LayoutDialogExitBinding>() {
     }
 
     private fun loadNativeAd() {
-        if (BasePrefers.getPrefsInstance().native_exit) {
-            BuildConfig.native_exit.let {
+        if (BasePrefers.getPrefsInstance().native_inside) {
+            BuildConfig.native_inside.let {
                 BkPlusNativeAd.loadNativeAd(
                     this,
                     it,

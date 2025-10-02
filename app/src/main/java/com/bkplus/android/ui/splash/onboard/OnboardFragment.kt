@@ -44,6 +44,7 @@ class OnboardFragment : BaseFragmentNotRequireVM<FragmentOnboardBinding>() {
                 R.string.ob2_title,
                 R.string.ob2_description
             ),
+            NativeFullScreenFragment(),
             OnboardChildFragment.newInstance(
                 2,
                 R.drawable.ob3,

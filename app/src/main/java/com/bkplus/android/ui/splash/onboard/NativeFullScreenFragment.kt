@@ -58,9 +58,9 @@ class NativeFullScreenFragment : BaseFragmentNotRequireVM<FragmentNativeFullScre
     }
 
     private fun reloadNativeFullScreen() {
-        if (BasePrefers.getPrefsInstance().native_onboarding_fullscreen) {
+        if (BasePrefers.getPrefsInstance().native_onboard_fullscreen) {
             BkPlusNativeAd.loadNativeFullScreen(this,
-                BuildConfig.native_onboarding_fullscreen,
+                BuildConfig.native_onboard_full_screen,
                 R.layout.native_full_screen,
                 object : BkPlusNativeAdCallback() {
                     override fun onNativeAdLoaded(nativeAd: BkNativeAd) {
