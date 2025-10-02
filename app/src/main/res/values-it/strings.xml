@@ -58,14 +58,14 @@
     <string name="connect">Collegare</string>
 
 
-    <string name="the_action_may_contain_advertising">L\'azione può contenere pubblicità</string>
-    <string name="ob1_title">Sfondi alla moda</string>
-    <string name="ob2_title">Creazione di sfondi personalizzati</string>
-    <string name="ob3_title">Imposta sfondo</string>
+    <string name="the_action_may_contain_advertising">L\razione può contenere pubblicità</string>
+    <string name="ob1_title">Benvenuti in PDF Reader</string>
+    <string name="ob2_title">Leggi e organizza</string>
+    <string name="ob3_title">Potenti strumenti PDF</string>
     <string name="ob4_title">Molte categorie interessanti</string>
-    <string name="ob1_description">Esplora sfondi di tendenza e aggiornamenti in tempo reale. Scegli e scarica le immagini che preferisci.</string>
-    <string name="ob2_description">Personalizza il tuo sfondo utilizzando strumenti di creazione unici. Progetta sfondi a tuo piacimento.</string>
-    <string name="ob3_description">Imposta facilmente il tuo sfondo preferito sul tuo telefono. Cambia sfondo quando vuoi.</string>
+    <string name="ob1_description">Il tuo strumento completo per leggere, gestire e modificare i PDF.</string>
+    <string name="ob2_description">Apri qualsiasi PDF all\ristante. Tieni i file recenti e i preferiti a portata di mano.</string>
+    <string name="ob3_description">Scansiona, converti, dividi e unisci i PDF con un solo tocco.</string>
     <string name="ob4_description">Ora esploriamo gli sfondi 4k con i nostri temi più gettonati.</string>
     <string name="next">Prossimo</string>
     <string name="get_started_btn">Per iniziare</string>

@@ -59,13 +59,13 @@
 
 
     <string name="the_action_may_contain_advertising">قد يحتوي الإجراء على إعلانات</string>
-    <string name="ob1_title">خلفيات عصرية</string>
-    <string name="ob2_title">تخصيص إنشاء ورق الحائط</string>
-    <string name="ob3_title">تعيين خلفية الشاشة</string>
+    <string name="ob1_title">مرحباً بكم في قارئ PDF</string>
+    <string name="ob2_title">اقرأ ونظم</string>
+    <string name="ob3_title">أدوات PDF قوية</string>
     <string name="ob4_title">العديد من الفئات المثيرة للاهتمام</string>
-    <string name="ob1_description">استكشف أحدث الخلفيات والتحديثات الفورية. اختر وحمّل الصور التي تعجبك.</string>
-    <string name="ob2_description">خصّص خلفياتك باستخدام أدوات تصميم فريدة. صمّم خلفيات تناسب ذوقك.</string>
-    <string name="ob3_description">عيّن خلفية هاتفك المفضلة بسهولة. غيّرها في أي وقت.</string>
+    <string name="ob1_description">أداة شاملة لقراءة ملفات PDF وإدارتها وتحريرها.</string>
+    <string name="ob2_description">افتح أي ملف PDF فورًا. احتفظ بالملفات الحديثة والمفضلة في متناول يدك.</string>
+    <string name="ob3_description">قم بمسح ملفات PDF وتحويلها وتقسيمها ودمجها بنقرة واحدة فقط.</string>
     <string name="ob4_description">دعنا نستكشف خلفيات 4K مع موضوعاتنا الرائعة الآن.</string>
     <string name="next">التالي</string>
     <string name="get_started_btn">البدء</string>

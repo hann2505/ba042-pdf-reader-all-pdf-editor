@@ -59,13 +59,13 @@
 
 
     <string name="the_action_may_contain_advertising">该操作可能包含广告</string>
-    <string name="ob1_title">时尚壁纸</string>
-    <string name="ob2_title">个性化壁纸创作</string>
-    <string name="ob3_title">设置壁纸</string>
+    <string name="ob1_title">欢迎使用 PDF 阅读器</string>
+    <string name="ob2_title">阅读与整理</string>
+    <string name="ob3_title">强大的 PDF 工具</string>
     <string name="ob4_title">许多有趣的类别</string>
-    <string name="ob1_description">探索热门潮流壁纸，实时更新。选择并下载您喜欢的图片。</string>
-    <string name="ob2_description">使用独特的创作工具自定义您的壁纸。根据自己的喜好设计壁纸。</string>
-    <string name="ob3_description">轻松在手机上设置您喜欢的壁纸。随时更换壁纸。</string>
+    <string name="ob1_description">用于阅读、管理和编辑 PDF 的一体化工具。</string>
+    <string name="ob2_description">立即打开任何 PDF。最近使用的文件和收藏夹触手可及。</string>
+    <string name="ob3_description">只需轻轻一按即可扫描、转换、拆分和合并 PDF。</string>
     <string name="ob4_description">现在让我们探索具有我们热门主题的 4k 壁纸。</string>
     <string name="next">下一个</string>
     <string name="get_started_btn">开始</string>

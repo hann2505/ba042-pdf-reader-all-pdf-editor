@@ -59,13 +59,13 @@
 
 
     <string name="the_action_may_contain_advertising">Die Aktion kann Werbung enthalten</string>
-    <string name="ob1_title">Trendige Tapeten</string>
-    <string name="ob2_title">Personalisieren Sie die Erstellung von Hintergrundbildern</string>
-    <string name="ob3_title">Hintergrundbild festlegen</string>
+    <string name="ob1_title">Willkommen beim PDF Reader</string>
+    <string name="ob2_title">Lesen und Organisieren</string>
+    <string name="ob3_title">Leistungsstarke PDF-Tools</string>
     <string name="ob4_title">Viele interessante Kategorien</string>
-    <string name="ob1_description">Entdecken Sie angesagte Trend-Hintergrundbilder und Echtzeit-Updates. Wählen Sie die Bilder aus, die Ihnen gefallen, und laden Sie sie herunter.</string>
-    <string name="ob2_description">Passen Sie Ihr Hintergrundbild mit einzigartigen Gestaltungstools an. Gestalten Sie Hintergrundbilder nach Ihren Wünschen.</string>
-    <string name="ob3_description">Legen Sie ganz einfach Ihr Lieblings-Hintergrundbild auf Ihrem Telefon fest. Ändern Sie Ihr Hintergrundbild, wann immer Sie möchten.</string>
+    <string name="ob1_description">Ihr All-in-One-Tool zum Lesen, Verwalten und Bearbeiten von PDFs.</string>
+    <string name="ob2_description">Öffnen Sie jedes PDF sofort. Behalten Sie aktuelle Dateien und Favoriten immer zur Hand.</string>
+    <string name="ob3_description">Scannen, konvertieren, teilen und führen Sie PDFs mit nur einem Fingertipp zusammen.</string>
     <string name="ob4_description">Lassen Sie uns jetzt 4K-Hintergrundbilder mit unseren heißen Themen erkunden.</string>
     <string name="next">Nächste</string>
     <string name="get_started_btn">Erste Schritte</string>

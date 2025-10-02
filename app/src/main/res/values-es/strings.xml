@@ -59,13 +59,13 @@
 
 
     <string name="the_action_may_contain_advertising">La acción puede contener publicidad.</string>
-    <string name="ob1_title">Fondos de pantalla de moda</string>
-    <string name="ob2_title">Personalizar la creación de fondos de pantalla</string>
-    <string name="ob3_title">Establecer fondo de pantalla</string>
+    <string name="ob1_title">Bienvenido a PDF Reader</string>
+    <string name="ob2_title">Leer y organizar</string>
+    <string name="ob3_title">Potentes herramientas PDF</string>
     <string name="ob4_title">Muchas categorías interesantes</string>
-    <string name="ob1_description">Explora los fondos de pantalla más populares y actualizaciones en tiempo real. Elige y descarga las imágenes que más te gusten.</string>
-    <string name="ob2_description">Personaliza tu fondo de pantalla con herramientas de creación únicas. Diseña fondos de pantalla a tu gusto.</string>
-    <string name="ob3_description">Configura fácilmente tu fondo de pantalla favorito en tu teléfono. Cámbialo cuando quieras.</string>
+    <string name="ob1_description">Su herramienta todo en uno para leer, administrar y editar archivos PDF.</string>
+    <string name="ob2_description">Abre cualquier PDF al instante. Mantén tus archivos recientes y favoritos a mano.</string>
+    <string name="ob3_description">Escanee, convierta, divida y fusione archivos PDF con solo un toque.</string>
     <string name="ob4_description">Exploremos ahora los fondos de pantalla 4k con nuestros temas más populares.</string>
     <string name="next">Próximo</string>
     <string name="get_started_btn">Empezar</string>
