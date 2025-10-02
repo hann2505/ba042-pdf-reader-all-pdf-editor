@@ -8,7 +8,6 @@ import androidx.lifecycle.lifecycleScope
 import com.bkplus.android.MainActivity
 import com.bkplus.android.SharedViewModel
 import com.bkplus.android.common.fragment.BaseFragment
-import com.bkplus.android.ui.main.home.HomeFragment
 import com.bkplus.android.ui.tools.imageToPdf.adapter.FolderAdapter
 import com.bkplus.android.ui.tools.imageToPdf.adapter.ImageAdapter
 import com.bkplus.android.ui.tools.imageToPdf.viewmodel.ImageToPdfViewModel
@@ -114,6 +113,7 @@ class ImageToPdfFragment : BaseFragment<FragmentImageToPdfBinding, ImageToPdfVie
                 binding?.apply {
                     tvFolderName.text = item.name
                     isSelectedFolder = false
+                    imageAdapter.clearAllSelectedItem()
                     shareViewModel.clearListUriSelected()
                 }
             }
@@ -194,7 +194,6 @@ class ImageToPdfFragment : BaseFragment<FragmentImageToPdfBinding, ImageToPdfVie
                     rcvImage.visible()
                 }
                 viewModel.fetchAllFolder(context)
-                setupListImageAdapter(viewModel.getAlbumHaveAllFile())
             } else {
                 binding?.apply {
                     layoutNoFiles.root.visible()
