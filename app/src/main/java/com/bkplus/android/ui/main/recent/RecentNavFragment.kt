@@ -52,7 +52,6 @@ class RecentNavFragment : BaseFragment<FragmentRecentNavBinding, ReaderViewModel
 
     override fun setupUI() {
         super.setupUI()
-        observeData()
     }
 
     override fun setupListener() {
@@ -182,6 +181,7 @@ class RecentNavFragment : BaseFragment<FragmentRecentNavBinding, ReaderViewModel
             favouriteViewModel.isFavourite(Constants.SAMPLE_PDF_ID),
             isFirstFetch
         )
+        observeData()
         isFirstFetch = false
     }
 }

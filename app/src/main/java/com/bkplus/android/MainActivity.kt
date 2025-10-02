@@ -12,6 +12,7 @@ import android.util.Log
 import android.widget.Toast
 import androidx.activity.addCallback
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.PermissionChecker
 import androidx.core.net.toUri
@@ -35,6 +36,7 @@ import com.bkplus.android.common.activity.BaseActivityNotRequireVM
 import com.bkplus.android.data.local.dao.DbDao
 import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.bkplus.android.ui.widget.NoInternetDialogFragment
+import com.bkplus.android.ui.widget.PermissionDialog
 import com.bkplus.android.ui.widget.bottomdialog.BottomEnterPassword
 import com.bkplus.android.ultis.AppManager
 import com.bkplus.android.ultis.Constants
@@ -81,6 +83,7 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
     private var navController: NavController? = null
     override val layoutId: Int
         get() = R.layout.activity_main
+    private val permissionDialog by lazy { PermissionDialog() }
 
 
     var action = {}
@@ -179,6 +182,35 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
 
         if (Intent.ACTION_VIEW == intent.action && intent.type == "application/pdf") {
             val uri: Uri? = intent.data
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                if (!Environment.isExternalStorageManager()) {
+                    navController?.navigate(
+                        R.id.homeFragment,
+                        null,
+                        NavOptions.Builder()
+                            .setPopUpTo(R.id.homeFragment, inclusive = true)
+                            .setLaunchSingleTop(true)
+                            .build()
+                    )
+                    return
+                }
+            } else {
+                if (ContextCompat.checkSelfPermission(
+                        this,
+                        Manifest.permission.READ_EXTERNAL_STORAGE
+                    ) != PackageManager.PERMISSION_GRANTED
+                ) {
+                    navController?.navigate(
+                        R.id.homeFragment,
+                        null,
+                        NavOptions.Builder()
+                            .setPopUpTo(R.id.homeFragment, inclusive = true)
+                            .setLaunchSingleTop(true)
+                            .build()
+                    )
+                    return
+                }
+            }
             val fileInfo = uri?.toFileInfo(this, dbDao)
             if (fileInfo != null) {
                 if (fileInfo.fileSize < 1024L) {
