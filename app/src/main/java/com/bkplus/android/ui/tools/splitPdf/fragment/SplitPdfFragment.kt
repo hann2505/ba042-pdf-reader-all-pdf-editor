@@ -8,6 +8,7 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import com.bkplus.android.SharedViewModel
 import com.bkplus.android.common.fragment.BaseFragment
+import com.bkplus.android.ui.tools.SuccessFragment
 import com.bkplus.android.ui.tools.splitPdf.adapter.SplitAdapter
 import com.bkplus.android.ui.tools.splitPdf.adapter.SuccessSplitFile
 import com.bkplus.android.ui.tools.splitPdf.viewmodel.SplitPdfViewModel
@@ -117,7 +118,19 @@ class SplitPdfFragment : BaseFragment<FragmentMergePdfBinding, SplitPdfViewModel
             withContext(Dispatchers.Main) {
                 if (listUri.isNotEmpty()) {
                     sharedViewModel.clearListUriSelected()
-                    showSplitSuccessDialog(childFragmentManager, listUri)
+                    showSplitSuccessDialog(
+                        childFragmentManager,
+                        listUri,
+                        object : SuccessFragment.EventClickListener {
+                            override fun onBackClick() {}
+
+                            override fun onHomeClick() {
+                                sharedViewModel.listSplitFile.clear()
+                                sharedViewModel.listItemPageSelect.clear()
+                            }
+
+                        }
+                    )
                     if (processDialog.isAdded || processDialog.isVisible) {
                         processDialog.dismiss()
                     }
