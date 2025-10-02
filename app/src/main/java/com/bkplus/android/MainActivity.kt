@@ -363,175 +363,175 @@ override fun setupUI() {
             }
         }
     }
+//
+//    private fun loadNativeSplash() {
+//        if (basePrefers.native_splash) {
+//            BkPlusNativeAd.loadNativeAd(
+//                this,
+//                BuildConfig.native_splash,
+//                R.layout.native_medium,
+//                object : BkPlusNativeAdCallback() {
+//                    override fun onNativeAdLoaded(nativeAd: BkNativeAd) {
+//                        super.onNativeAdLoaded(nativeAd)
+//                        adsContainer.nativeSplash.postValue(nativeAd)
+//                        lifecycleScope.launch {
+//                            delay(3000)
+//                            showInterSplash()
+//                        }
+//                    }
+//
+//                    override fun onAdFailedToLoad(error: LoadAdError) {
+//                        super.onAdFailedToLoad(error)
+//                        adsContainer.nativeSplash.postValue(null)
+//                        showInterSplash()
+//                    }
+//                })
+//        }
+//    }
+//
+//    private fun loadInterSplash() {
+//        if (basePrefers.inter_splash) {
+//            BkPlusInterstitialAd.loadAdInterstitial(
+//                this,
+//                BuildConfig.inter_splash,
+//                object : BkPlusAdmobInterstitialCallback() {
+//                    override fun onAdLoaded(interstitialAd: InterstitialAd) {
+//                        super.onAdLoaded(interstitialAd)
+//                        adsContainer.interSplash.postValue(interstitialAd)
+//                    }
+//
+//                    override fun onAdFailed(tag: String, errorMessage: String) {
+//                        super.onAdFailed(tag, errorMessage)
+//                        adsContainer.interSplash.postValue(null)
+//                    }
+//                }
+//            )
+//        }
+//    }
+//
+//    private fun showInterSplash() {
+//        if (basePrefers.inter_splash) {
+//            adsContainer.interSplash.observeOnce(this) { interSplash ->
+//                BkPlusInterstitialAd.showAdInterstitialSplash(
+//                    this,
+//                    interSplash,
+//                    object : BkPlusAdmobInterstitialSplashCallback() {
+//                        override fun onNextAction(tag: String, message: String) {
+//                            super.onNextAction(tag, message)
+//                            navigateNextScreen()
+//                        }
+//
+//                        override fun onInterstitialSplashLoaded(tag: String, message: String) {
+//                            super.onInterstitialSplashLoaded(tag, message)
+//                            navigateNextScreen()
+//                        }
+//
+//                        override fun onInterstitialSplashShowed(tag: String, message: String) {
+//                            super.onInterstitialSplashShowed(tag, message)
+//                            navigateNextScreen()
+//                        }
+//                    })
+//            }
+//        } else {
+//            navigateNextScreen()
+//        }
+//    }
 
-    private fun loadNativeSplash() {
-        if (basePrefers.native_splash) {
-            BkPlusNativeAd.loadNativeAd(
-                this,
-                BuildConfig.native_splash,
-                R.layout.native_medium,
-                object : BkPlusNativeAdCallback() {
-                    override fun onNativeAdLoaded(nativeAd: BkNativeAd) {
-                        super.onNativeAdLoaded(nativeAd)
-                        adsContainer.nativeSplash.postValue(nativeAd)
-                        lifecycleScope.launch {
-                            delay(3000)
-                            showInterSplash()
-                        }
-                    }
+//    private fun preloadNativeAds() {
+//        if (basePrefers.native_language && basePrefers.newUser) {
+//            preloadNativeLanguage()
+//            preloadNativeLanguage2()
+//        }
+//        if (!basePrefers.doneOnboard && basePrefers.native_onboarding) {
+//            preloadNativeOnboarding()
+//        }
+//
+//        if (!basePrefers.doneOnboard && basePrefers.native_onboarding_fullscreen) {
+//            preloadNativeOnboardFullScreen()
+//        }
+//    }
 
-                    override fun onAdFailedToLoad(error: LoadAdError) {
-                        super.onAdFailedToLoad(error)
-                        adsContainer.nativeSplash.postValue(null)
-                        showInterSplash()
-                    }
-                })
-        }
-    }
+//    private fun preloadNativeLanguage() {
+//        BkPlusNativeAd.loadNativeAd(
+//            this,
+//            BuildConfig.native_language,
+//            R.layout.native_large_1,
+//            object : BkPlusNativeAdCallback() {
+//                override fun onNativeAdLoaded(nativeAd: BkNativeAd) {
+//                    super.onNativeAdLoaded(nativeAd)
+//                    adsContainer.nativeFirstLanguage.postValue(Pair(true, nativeAd))
+//                }
+//
+//                override fun onAdFailedToLoad(error: LoadAdError) {
+//                    super.onAdFailedToLoad(error)
+//                    adsContainer.nativeFirstLanguage.postValue(Pair(false, null))
+//                }
+//            })
+//    }
 
-    private fun loadInterSplash() {
-        if (basePrefers.inter_splash) {
-            BkPlusInterstitialAd.loadAdInterstitial(
-                this,
-                BuildConfig.inter_splash,
-                object : BkPlusAdmobInterstitialCallback() {
-                    override fun onAdLoaded(interstitialAd: InterstitialAd) {
-                        super.onAdLoaded(interstitialAd)
-                        adsContainer.interSplash.postValue(interstitialAd)
-                    }
-
-                    override fun onAdFailed(tag: String, errorMessage: String) {
-                        super.onAdFailed(tag, errorMessage)
-                        adsContainer.interSplash.postValue(null)
-                    }
-                }
-            )
-        }
-    }
-
-    private fun showInterSplash() {
-        if (basePrefers.inter_splash) {
-            adsContainer.interSplash.observeOnce(this) { interSplash ->
-                BkPlusInterstitialAd.showAdInterstitialSplash(
-                    this,
-                    interSplash,
-                    object : BkPlusAdmobInterstitialSplashCallback() {
-                        override fun onNextAction(tag: String, message: String) {
-                            super.onNextAction(tag, message)
-                            navigateNextScreen()
-                        }
-
-                        override fun onInterstitialSplashLoaded(tag: String, message: String) {
-                            super.onInterstitialSplashLoaded(tag, message)
-                            navigateNextScreen()
-                        }
-
-                        override fun onInterstitialSplashShowed(tag: String, message: String) {
-                            super.onInterstitialSplashShowed(tag, message)
-                            navigateNextScreen()
-                        }
-                    })
-            }
-        } else {
-            navigateNextScreen()
-        }
-    }
-
-    private fun preloadNativeAds() {
-        if (basePrefers.native_language && basePrefers.newUser) {
-            preloadNativeLanguage()
-            preloadNativeLanguage2()
-        }
-        if (!basePrefers.doneOnboard && basePrefers.native_onboarding) {
-            preloadNativeOnboarding()
-        }
-
-        if (!basePrefers.doneOnboard && basePrefers.native_onboarding_fullscreen) {
-            preloadNativeOnboardFullScreen()
-        }
-    }
-
-    private fun preloadNativeLanguage() {
-        BkPlusNativeAd.loadNativeAd(
-            this,
-            BuildConfig.native_language,
-            R.layout.native_large_1,
-            object : BkPlusNativeAdCallback() {
-                override fun onNativeAdLoaded(nativeAd: BkNativeAd) {
-                    super.onNativeAdLoaded(nativeAd)
-                    adsContainer.nativeFirstLanguage.postValue(Pair(true, nativeAd))
-                }
-
-                override fun onAdFailedToLoad(error: LoadAdError) {
-                    super.onAdFailedToLoad(error)
-                    adsContainer.nativeFirstLanguage.postValue(Pair(false, null))
-                }
-            })
-    }
-
-    private fun preloadNativeLanguage2() {
-        BkPlusNativeAd.loadNativeAd(
-            this,
-            BuildConfig.native_language_2,
-            R.layout.native_large_1,
-            object : BkPlusNativeAdCallback() {
-                override fun onNativeAdLoaded(nativeAd: BkNativeAd) {
-                    super.onNativeAdLoaded(nativeAd)
-                    adsContainer.nativeFirstLanguage2.postValue(Pair(true, nativeAd))
-                }
-
-                override fun onAdFailedToLoad(error: LoadAdError) {
-                    super.onAdFailedToLoad(error)
-                    adsContainer.nativeFirstLanguage2.postValue(Pair(false, null))
-                }
-            })
-    }
-
-    private fun preloadNativeOnboarding() {
-        for (i in 0 until AdsContainer.PRELOAD_NATIVE_ONBOARD) {
-            BkPlusNativeAd.loadNativeAd(
-                this,
-                BuildConfig.native_onboarding,
-                R.layout.native_large_2,
-                object : BkPlusNativeAdCallback() {
-                    override fun onNativeAdLoaded(nativeAd: BkNativeAd) {
-                        super.onNativeAdLoaded(nativeAd)
-                        val pair = Pair(true, nativeAd)
-                        adsContainer.pushStack(pair)
-                    }
-
-                    override fun onAdFailedToLoad(error: LoadAdError) {
-                        super.onAdFailedToLoad(error)
-                        val pair = Pair(false, null)
-                        adsContainer.pushStack(pair)
-                    }
-                })
-        }
-    }
-
-    private fun preloadNativeOnboardFullScreen() {
-        BkPlusNativeAd.loadNativeAd(
-            this,
-            BuildConfig.native_onboarding,
-            BuildConfig.native_onboarding_fullscreen,
-            R.layout.native_full_screen,
-            object : BkPlusNativeAdCallback() {
-                override fun onNativeAdLoaded(nativeAd: BkNativeAd) {
-                    super.onNativeAdLoaded(nativeAd)
-                    adsContainer.nativeOnboardFullScreen.postValue(nativeAd)
-                }
-
-                override fun onAdFailedToLoad(error: LoadAdError) {
-                    super.onAdFailedToLoad(error)
-                    adsContainer.nativeOnboardFullScreen.postValue(null)
-
-                }
-            }, object : BkPlusNativeAdHighFloorCallback() {
-                override fun onNativeAdHighFloorLoaded(nativeAd: BkNativeAd) {
-                    super.onNativeAdHighFloorLoaded(nativeAd)
-                    adsContainer.nativeOnboardFullScreen.postValue(nativeAd)
-
-                }
-            })
-    }
+//    private fun preloadNativeLanguage2() {
+//        BkPlusNativeAd.loadNativeAd(
+//            this,
+//            BuildConfig.native_language_2,
+//            R.layout.native_large_1,
+//            object : BkPlusNativeAdCallback() {
+//                override fun onNativeAdLoaded(nativeAd: BkNativeAd) {
+//                    super.onNativeAdLoaded(nativeAd)
+//                    adsContainer.nativeFirstLanguage2.postValue(Pair(true, nativeAd))
+//                }
+//
+//                override fun onAdFailedToLoad(error: LoadAdError) {
+//                    super.onAdFailedToLoad(error)
+//                    adsContainer.nativeFirstLanguage2.postValue(Pair(false, null))
+//                }
+//            })
+//    }
+//
+//    private fun preloadNativeOnboarding() {
+//        for (i in 0 until AdsContainer.PRELOAD_NATIVE_ONBOARD) {
+//            BkPlusNativeAd.loadNativeAd(
+//                this,
+//                BuildConfig.native_onboarding,
+//                R.layout.native_large_2,
+//                object : BkPlusNativeAdCallback() {
+//                    override fun onNativeAdLoaded(nativeAd: BkNativeAd) {
+//                        super.onNativeAdLoaded(nativeAd)
+//                        val pair = Pair(true, nativeAd)
+//                        adsContainer.pushStack(pair)
+//                    }
+//
+//                    override fun onAdFailedToLoad(error: LoadAdError) {
+//                        super.onAdFailedToLoad(error)
+//                        val pair = Pair(false, null)
+//                        adsContainer.pushStack(pair)
+//                    }
+//                })
+//        }
+//    }
+//
+//    private fun preloadNativeOnboardFullScreen() {
+//        BkPlusNativeAd.loadNativeAd(
+//            this,
+//            BuildConfig.native_onboarding,
+//            BuildConfig.native_onboarding_fullscreen,
+//            R.layout.native_full_screen,
+//            object : BkPlusNativeAdCallback() {
+//                override fun onNativeAdLoaded(nativeAd: BkNativeAd) {
+//                    super.onNativeAdLoaded(nativeAd)
+//                    adsContainer.nativeOnboardFullScreen.postValue(nativeAd)
+//                }
+//
+//                override fun onAdFailedToLoad(error: LoadAdError) {
+//                    super.onAdFailedToLoad(error)
+//                    adsContainer.nativeOnboardFullScreen.postValue(null)
+//
+//                }
+//            }, object : BkPlusNativeAdHighFloorCallback() {
+//                override fun onNativeAdHighFloorLoaded(nativeAd: BkNativeAd) {
+//                    super.onNativeAdHighFloorLoaded(nativeAd)
+//                    adsContainer.nativeOnboardFullScreen.postValue(nativeAd)
+//
+//                }
+//            })
+//    }
 }

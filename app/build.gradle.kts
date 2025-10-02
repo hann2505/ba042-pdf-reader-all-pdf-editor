@@ -250,15 +250,15 @@ dependencies {
     implementation(libs.play.services.appset)*/
 
     //Mediation Ads
-    releaseImplementation(libs.applovin)
-    releaseImplementation(libs.inmobi)
-    releaseImplementation(libs.vungle)
-    implementation(libs.facebook)
-    releaseImplementation(libs.mintegral)
-    releaseImplementation(libs.pangle)
-    implementation(libs.fresco)
-    implementation(libs.pubscale.adapter)
-    implementation(libs.premiumads.adapter)
+//    releaseImplementation(libs.applovin)
+//    releaseImplementation(libs.inmobi)
+//    releaseImplementation(libs.vungle)
+//    implementation(libs.facebook)
+//    releaseImplementation(libs.mintegral)
+//    releaseImplementation(libs.pangle)
+//    implementation(libs.fresco)
+//    implementation(libs.pubscale.adapter)
+//    implementation(libs.premiumads.adapter)
 
     //ML Kit
     implementation(libs.play.services.mlkit.document.scanner)
