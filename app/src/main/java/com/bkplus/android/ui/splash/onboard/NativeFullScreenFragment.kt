@@ -12,9 +12,9 @@ import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.common.fragment.BaseFragmentNotRequireVM
 import com.bkplus.android.ultis.Constants
 import com.bumptech.glide.Glide
-import com.bkplus.base.BuildConfig
-import com.bkplus.base.R
-import com.bkplus.base.databinding.FragmentNativeFullScreenBinding
+import com.pdf.reader.all.editor.BuildConfig
+import com.pdf.reader.all.editor.R
+import com.pdf.reader.all.editor.databinding.FragmentNativeFullScreenBinding
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 

@@ -10,7 +10,7 @@ import com.ads.bkplus_ads.core.callforward.BkPlusAppOpenAdManager
 import com.bkplus.android.MainActivity
 import com.bkplus.android.ads.AdsContainer
 import com.bkplus.android.ultis.timber.MyDebugTree
-import com.bkplus.base.BuildConfig
+import com.pdf.reader.all.editor.BuildConfig
 import com.facebook.drawee.backends.pipeline.Fresco
 import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.pubscale.admob_adapter.PubscaleAdmobAdapter

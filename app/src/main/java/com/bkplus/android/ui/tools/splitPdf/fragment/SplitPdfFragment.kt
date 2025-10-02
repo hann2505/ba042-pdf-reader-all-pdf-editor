@@ -21,9 +21,9 @@ import com.bkplus.android.ultis.saveBitmapsAsPdf
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.showSplitSuccessDialog
 import com.bkplus.android.ultis.toastDebug
-import com.bkplus.base.BuildConfig
-import com.bkplus.base.R
-import com.bkplus.base.databinding.FragmentMergePdfBinding
+import com.pdf.reader.all.editor.BuildConfig
+import com.pdf.reader.all.editor.R
+import com.pdf.reader.all.editor.databinding.FragmentMergePdfBinding
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch

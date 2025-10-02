@@ -16,8 +16,8 @@ import com.bkplus.android.ui.tools.splitPdf.viewmodel.SelectPageViewModel
 import com.bkplus.android.ultis.findNavControllerSafely
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.toArrayList
-import com.bkplus.base.R
-import com.bkplus.base.databinding.FragmentSelectPageBinding
+import com.pdf.reader.all.editor.R
+import com.pdf.reader.all.editor.databinding.FragmentSelectPageBinding
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach

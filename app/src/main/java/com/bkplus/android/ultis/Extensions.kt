@@ -22,7 +22,7 @@ import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import com.bkplus.android.data.local.dao.DbDao
 import com.bkplus.android.data.local.favorite_database.FileInfo
-import com.bkplus.base.BuildConfig
+import com.pdf.reader.all.editor.BuildConfig
 import com.lowagie.text.pdf.PdfReader
 import com.shockwave.pdfium.PdfPasswordException
 import com.shockwave.pdfium.PdfiumCore

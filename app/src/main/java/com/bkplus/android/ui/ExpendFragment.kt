@@ -5,8 +5,8 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bkplus.android.common.fragment.BaseFragmentNotRequireVM
 import com.bkplus.android.data.local.entity.ExpendEntity
-import com.bkplus.base.R
-import com.bkplus.base.databinding.FragmentExpendBinding
+import com.pdf.reader.all.editor.R
+import com.pdf.reader.all.editor.databinding.FragmentExpendBinding
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import javax.inject.Inject

@@ -3,7 +3,7 @@ package com.bkplus.android.ultis
 import android.content.Context
 import android.content.pm.PackageManager
 import com.bkplus.android.common.BasePrefers
-import com.bkplus.base.BuildConfig
+import com.pdf.reader.all.editor.BuildConfig
 import kotlin.math.max
 
 private fun compareVersions(versionA: String): Int {

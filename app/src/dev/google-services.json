@@ -1,36 +1,45 @@
 {
   "project_info": {
-    "project_number": "661363074553",
-    "project_id": "base-project-a641e",
-    "storage_bucket": "base-project-a641e.firebasestorage.app"
+    "project_number": "61450081935",
+    "project_id": "ba042-pdf-reader-all",
+    "storage_bucket": "ba042-pdf-reader-all.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:661363074553:android:1fe32f5c3eca787bcb4928",
+        "mobilesdk_app_id": "1:61450081935:android:5704489bed436aecac42fa",
         "android_client_info": {
-          "package_name": "com.bkplus.base.bk.dev"
+          "package_name": "com.pdf.reader.all.editor"
         }
       },
-      "oauth_client": [
-        {
-          "client_id": "661363074553-m76fhml0aabk3eb0hvpgt6sfclgc8fq7.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
+      "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyDHlgNDVcOnzVhyiLhtiHRfPubcA_T9lIw"
+          "current_key": "AIzaSyAp_g4SpxA0C6mOmtlIH45DG6cx_8CtGK4"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "661363074553-m76fhml0aabk3eb0hvpgt6sfclgc8fq7.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:61450081935:android:021b7441644b494fac42fa",
+        "android_client_info": {
+          "package_name": "com.pdf.reader.all.editor.dev"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAp_g4SpxA0C6mOmtlIH45DG6cx_8CtGK4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
         }
       }
     }

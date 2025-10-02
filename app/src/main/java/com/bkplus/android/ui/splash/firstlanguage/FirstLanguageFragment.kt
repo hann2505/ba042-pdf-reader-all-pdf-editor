@@ -27,9 +27,9 @@ import com.bkplus.android.ultis.findNavControllerSafely
 import com.bkplus.android.ultis.gone
 import com.bkplus.android.ultis.visible
 import com.google.android.gms.ads.LoadAdError
-import com.bkplus.base.BuildConfig
-import com.bkplus.base.R
-import com.bkplus.base.databinding.FragmentFirstLanguageBinding
+import com.pdf.reader.all.editor.BuildConfig
+import com.pdf.reader.all.editor.R
+import com.pdf.reader.all.editor.databinding.FragmentFirstLanguageBinding
 import com.xwray.groupie.GroupAdapter
 import com.xwray.groupie.GroupieViewHolder
 import dagger.hilt.android.AndroidEntryPoint

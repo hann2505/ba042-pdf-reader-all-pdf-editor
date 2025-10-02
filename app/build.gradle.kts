@@ -30,11 +30,11 @@ plugins {
 }
 
 android {
-    namespace = "com.bkplus.base"
+    namespace = "com.pdf.reader.all.editor"
     compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {
-        applicationId = "com.bkplus.base"
+        applicationId = "com.pdf.reader.all.editor"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = 1
@@ -109,7 +109,7 @@ android {
 
     productFlavors {
         create("dev") {
-            applicationIdSuffix = ".bk.dev"
+            applicationIdSuffix = ".dev"
             resValue("string", "app_name", "PDF Reader – All PDF Viewer")
             firebaseAppDistribution {
                 artifactType = "APK"

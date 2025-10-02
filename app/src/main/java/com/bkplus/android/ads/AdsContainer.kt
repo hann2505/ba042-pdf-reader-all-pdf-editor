@@ -16,7 +16,7 @@ import com.ads.bkplus_ads.core.callforward.BkPlusRewardAd
 import com.ads.bkplus_ads.core.model.BkNativeAd
 import com.bkplus.android.ultis.gone
 import com.bkplus.android.ultis.visible
-import com.bkplus.base.R
+import com.pdf.reader.all.editor.R
 import com.facebook.shimmer.ShimmerFrameLayout
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.interstitial.InterstitialAd

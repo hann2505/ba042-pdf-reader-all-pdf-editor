@@ -6,7 +6,7 @@ import android.app.AlertDialog
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.view.LayoutInflater
-import com.bkplus.base.R
+import com.pdf.reader.all.editor.R
 
 class LoadingDialog private constructor(private var mActivity: Activity?) {
 

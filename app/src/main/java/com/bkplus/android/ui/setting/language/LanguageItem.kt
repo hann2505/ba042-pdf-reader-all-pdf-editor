@@ -5,8 +5,8 @@ import com.bkplus.android.ads.EventTracking
 import com.bkplus.android.ads.tracking
 import com.bkplus.android.ultis.Language
 import com.bkplus.android.ultis.setOnSingleClickListener
-import com.bkplus.base.R
-import com.bkplus.base.databinding.LanguageItemBinding
+import com.pdf.reader.all.editor.R
+import com.pdf.reader.all.editor.databinding.LanguageItemBinding
 import com.xwray.groupie.viewbinding.BindableItem
 import timber.log.Timber
 

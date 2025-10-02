@@ -8,8 +8,8 @@ import com.bkplus.android.common.dialog.BaseBottomSheetDialog
 import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.bkplus.android.ultis.getDateTime
 import com.bkplus.android.ultis.getDisplayPath
-import com.bkplus.base.R
-import com.bkplus.base.databinding.DialogFileInfoBinding
+import com.pdf.reader.all.editor.R
+import com.pdf.reader.all.editor.databinding.DialogFileInfoBinding
 
 
 class FileInfoDialog : BaseBottomSheetDialog<DialogFileInfoBinding>() {

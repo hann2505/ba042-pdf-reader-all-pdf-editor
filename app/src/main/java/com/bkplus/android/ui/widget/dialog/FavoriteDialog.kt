@@ -1,8 +1,8 @@
 package com.bkplus.android.ui.widget.dialog
 
 import com.bkplus.android.common.dialog.BaseDialogFragment
-import com.bkplus.base.R
-import com.bkplus.base.databinding.LayoutDialogFavoriteBinding
+import com.pdf.reader.all.editor.R
+import com.pdf.reader.all.editor.databinding.LayoutDialogFavoriteBinding
 
 class FavoriteDialog : BaseDialogFragment<LayoutDialogFavoriteBinding>() {
     override val layoutId: Int
