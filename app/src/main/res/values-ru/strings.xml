@@ -59,13 +59,13 @@
 
 
     <string name="the_action_may_contain_advertising">Акция может содержать рекламу</string>
-    <string name="ob1_title">Модные обои</string>
-    <string name="ob2_title">Создание персонализированных обоев</string>
-    <string name="ob3_title">Установить обои</string>
+    <string name="ob1_title">Добро пожаловать в PDF-ридер</string>
+    <string name="ob2_title">Читать и организовывать</string>
+    <string name="ob3_title">Мощные PDF-инструменты</string>
     <string name="ob4_title">Много интересных категорий</string>
-    <string name="ob1_description">Ознакомьтесь с самыми популярными обоями и обновлениями в режиме реального времени. Выбирайте и скачивайте понравившиеся изображения.</string>
-    <string name="ob2_description">Персонализируйте свои обои с помощью уникальных инструментов. Создавайте обои по своему вкусу.</string>
-    <string name="ob3_description">Легко установите любимые обои на свой телефон. Меняйте обои в любое время.</string>
+    <string name="ob1_description">Ваш универсальный инструмент для чтения, управления и редактирования PDF-файлов.</string>
+    <string name="ob2_description">Открывайте любые PDF-файлы мгновенно. Держите недавние файлы и избранное под рукой.</string>
+    <string name="ob3_description">Сканируйте, конвертируйте, разделяйте и объединяйте PDF-файлы одним касанием.</string>
     <string name="ob4_description">Давайте прямо сейчас изучим 4k-обои с нашими популярными темами.</string>
     <string name="next">Следующий</string>
     <string name="get_started_btn">Начать</string>

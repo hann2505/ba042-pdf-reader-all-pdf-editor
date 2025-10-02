@@ -59,13 +59,13 @@
 
 
     <string name="the_action_may_contain_advertising">A ação pode conter publicidade</string>
-    <string name="ob1_title">Papéis de parede da moda</string>
-    <string name="ob2_title">Criação de papel de parede personalizado</string>
-    <string name="ob3_title">Definir papel de parede</string>
+    <string name="ob1_title">Bem-vindo ao Leitor de PDF</string>
+    <string name="ob2_title">Ler e organizar</string>
+    <string name="ob3_title">Ferramentas poderosas de PDF</string>
     <string name="ob4_title">Muitas categorias interessantes</string>
-    <string name="ob1_description">Explore papéis de parede que estão bombando e atualizações em tempo real. Escolha e baixe as imagens que você ama.</string>
-    <string name="ob2_description">Personalize seu papel de parede usando ferramentas de criação exclusivas. Crie papéis de parede ao seu gosto.</string>
-    <string name="ob3_description">Defina facilmente seu papel de parede favorito no seu celular. Altere seu papel de parede quando quiser.</string>
+    <string name="ob1_description">Sua ferramenta completa para ler, gerenciar e editar PDFs.</string>
+    <string name="ob2_description">Abra qualquer PDF instantaneamente. Mantenha arquivos recentes e favoritos sempre à mão.</string>
+    <string name="ob3_description">Digitalize, converta, divida e mescle PDFs com apenas um toque.</string>
     <string name="ob4_description">Vamos explorar papéis de parede 4k com nossos temas populares agora.</string>
     <string name="next">Próximo</string>
     <string name="get_started_btn">Começar</string>

@@ -59,13 +59,13 @@
 
 
     <string name="the_action_may_contain_advertising">このアクションには広告が含まれている可能性があります</string>
-    <string name="ob1_title">トレンディな壁紙</string>
-    <string name="ob2_title">壁紙作成をカスタマイズ</string>
-    <string name="ob3_title">壁紙を設定する</string>
+    <string name="ob1_title">PDFリーダーへようこそ</string>
+    <string name="ob2_title">読む＆整理する</string>
+    <string name="ob3_title">強力なPDFツール</string>
     <string name="ob4_title">多くの興味深いカテゴリー</string>
-    <string name="ob1_description">話題の壁紙やリアルタイムアップデートをチェック。お気に入りの画像を選んでダウンロードしましょう。</string>
-    <string name="ob2_description">独自の作成ツールを使って壁紙をカスタマイズしましょう。お好みに合わせて壁紙をデザインしましょう。</string>
-    <string name="ob3_description">お気に入りの壁紙を携帯電話に簡単に設定できます。いつでも好きなときに壁紙を変更できます。</string>
+    <string name="ob1_description">PDF の読み取り、管理、編集を行うオールインワン ツールです。</string>
+    <string name="ob2_description">あらゆるPDFを瞬時に開きます。最近開いたファイルやお気に入りをすぐに確認できます。</string>
+    <string name="ob3_description">タップするだけで PDF をスキャン、変換、分割、結合できます。</string>
     <string name="ob4_description">今すぐ、人気のテーマの 4k 壁紙を探索してみましょう。</string>
     <string name="next">次</string>
     <string name="get_started_btn">始める</string>

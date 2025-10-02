@@ -59,13 +59,13 @@
 
 
     <string name="the_action_may_contain_advertising">해당 작업에는 광고가 포함될 수 있습니다.</string>
-    <string name="ob1_title">트렌디한 배경화면</string>
-    <string name="ob2_title">개인화된 배경화면 만들기</string>
-    <string name="ob3_title">배경화면 설정</string>
+    <string name="ob1_title">PDF Reader에 오신 것을 환영합니다</string>
+    <string name="ob2_title">읽고 정리하기</string>
+    <string name="ob3_title">강력한 PDF 도구</string>
     <string name="ob4_title">흥미로운 카테고리가 많습니다</string>
-    <string name="ob1_description">인기 트렌드 배경화면과 실시간 업데이트를 살펴보세요. 마음에 드는 이미지를 골라 다운로드하세요.</string>
-    <string name="ob2_description">독특한 제작 도구를 사용하여 배경화면을 맞춤 설정하세요. 원하는 대로 배경화면을 디자인하세요.</string>
-    <string name="ob3_description">좋아하는 배경화면을 휴대폰에 간편하게 설정하세요. 언제든 원할 때 배경화면을 변경하세요.</string>
+    <string name="ob1_description">PDF를 읽고, 관리하고, 편집할 수 있는 올인원 도구입니다.</string>
+    <string name="ob2_description">모든 PDF를 즉시 열어보세요. 최근 파일과 즐겨찾기를 간편하게 관리할 수 있습니다.</string>
+    <string name="ob3_description">탭 한 번으로 PDF를 스캔, 변환, 분할, 병합하세요.</string>
     <string name="ob4_description">이제 인기 테마로 4K 배경화면을 살펴보겠습니다.</string>
     <string name="next">다음</string>
     <string name="get_started_btn">시작하기</string>

@@ -58,13 +58,13 @@
 
 
     <string name="the_action_may_contain_advertising">The action may contain advertising</string>
-    <string name="ob1_title">Trendy Wallpapers</string>
-    <string name="ob2_title">Personalize Wallpaper Creation</string>
-    <string name="ob3_title">Set Wallpaper</string>
+    <string name="ob1_title">Welcome to PDF Reader</string>
+    <string name="ob2_title">Read &amp; Organize</string>
+    <string name="ob3_title">Powerful PDF Tools</string>
     <string name="ob4_title">Many interesting Categories</string>
-    <string name="ob1_description">Explore hot trend wallpapers and real-time updates. Choose and download images you love.</string>
-    <string name="ob2_description">Customize your wallpaper using unique creation tools. Design wallpapers to your liking.</string>
-    <string name="ob3_description">Easily set your favorite wallpaper on your phone. Change your wallpaper anytime you want.</string>
+    <string name="ob1_description">Your all-in-one tool to read, manage, and edit PDFs.</string>
+    <string name="ob2_description">Open any PDF instantly. Keep recent files and favorites at your fingertips.</string>
+    <string name="ob3_description">Scan, convert, split, and merge PDFs with just a tap.</string>
     <string name="ob4_description">Let\'s explore 4k wallpapers with our hot themes now.</string>
     <string name="next">Next</string>
     <string name="get_started_btn">Get Started</string>

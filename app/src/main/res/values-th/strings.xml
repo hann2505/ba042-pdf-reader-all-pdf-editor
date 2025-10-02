@@ -59,13 +59,13 @@
 
 
     <string name="the_action_may_contain_advertising">การกระทำดังกล่าวอาจมีการโฆษณา</string>
-    <string name="ob1_title">วอลเปเปอร์สุดเทรนด์</string>
-    <string name="ob2_title">ปรับแต่งการสร้างวอลเปเปอร์</string>
-    <string name="ob3_title">ตั้งค่าวอลเปเปอร์</string>
+    <string name="ob1_title">ยินดีต้อนรับสู่ PDF Reader</string>
+    <string name="ob2_title">อ่านและจัดระเบียบ</string>
+    <string name="ob3_title">เครื่องมือ PDF อันทรงพลัง</string>
     <string name="ob4_title">หมวดหมู่ที่น่าสนใจมากมาย</string>
-    <string name="ob1_description">สำรวจวอลเปเปอร์เทรนด์ฮิตและอัปเดตแบบเรียลไทม์ เลือกและดาวน์โหลดรูปภาพที่คุณชื่นชอบ</string>
-    <string name="ob2_description">ปรับแต่งวอลเปเปอร์ของคุณด้วยเครื่องมือสร้างสรรค์อันเป็นเอกลักษณ์ ออกแบบวอลเปเปอร์ได้ตามใจชอบ</string>
-    <string name="ob3_description">ตั้งวอลล์เปเปอร์ที่คุณชื่นชอบบนโทรศัพท์ของคุณได้ง่ายๆ เปลี่ยนวอลล์เปเปอร์ได้ทุกเมื่อที่ต้องการ</string>
+    <string name="ob1_description">เครื่องมืออเนกประสงค์สำหรับการอ่าน จัดการ และแก้ไข PDF</string>
+    <string name="ob2_description">เปิดไฟล์ PDF ใดๆ ได้ทันที เก็บไฟล์ล่าสุดและไฟล์โปรดไว้ใกล้มือคุณ</string>
+    <string name="ob3_description">สแกน แปลง แยก และรวมไฟล์ PDF เพียงแค่แตะ</string>
     <string name="ob4_description">มาสำรวจวอลเปเปอร์ 4K ที่มีธีมสุดฮิตของเราตอนนี้</string>
     <string name="next">ต่อไป</string>
     <string name="get_started_btn">เริ่มต้นใช้งาน</string>

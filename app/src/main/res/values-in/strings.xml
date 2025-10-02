@@ -59,13 +59,13 @@
 
 
     <string name="the_action_may_contain_advertising">Tindakan tersebut mungkin berisi iklan</string>
-    <string name="ob1_title">Wallpaper Trendi</string>
-    <string name="ob2_title">Personalisasi Pembuatan Wallpaper</string>
-    <string name="ob3_title">Atur Wallpaper</string>
+    <string name="ob1_title">Selamat datang di Pembaca PDF</string>
+    <string name="ob2_title">Baca &amp; Atur</string>
+    <string name="ob3_title">Alat PDF yang Kuat</string>
     <string name="ob4_title">Banyak Kategori menarik</string>
-    <string name="ob1_description">Jelajahi wallpaper tren terkini dan pembaruan terkini. Pilih dan unduh gambar favorit Anda.</string>
-    <string name="ob2_description">Sesuaikan wallpaper Anda menggunakan alat kreasi unik. Rancang wallpaper sesuai keinginan Anda.</string>
-    <string name="ob3_description">Atur wallpaper favorit Anda dengan mudah di ponsel. Ganti wallpaper kapan pun Anda mau.</string>
+    <string name="ob1_description">Alat lengkap untuk membaca, mengelola, dan mengedit PDF.</string>
+    <string name="ob2_description">Buka PDF apa pun secara instan. Simpan file terbaru dan favorit di ujung jari Anda.</string>
+    <string name="ob3_description">Pindai, konversi, pisahkan, dan gabungkan PDF hanya dengan satu ketukan.</string>
     <string name="ob4_description">Mari jelajahi wallpaper 4k dengan tema-tema menarik kami sekarang.</string>
     <string name="next">Berikutnya</string>
     <string name="get_started_btn">Memulai</string>
