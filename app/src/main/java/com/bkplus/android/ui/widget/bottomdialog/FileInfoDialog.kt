@@ -7,6 +7,7 @@ import androidx.core.net.toUri
 import com.bkplus.android.common.dialog.BaseBottomSheetDialog
 import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.bkplus.android.ultis.getDateTime
+import com.bkplus.android.ultis.getDisplayPath
 import com.bkplus.base.R
 import com.bkplus.base.databinding.DialogFileInfoBinding
 
@@ -41,23 +42,7 @@ class FileInfoDialog : BaseBottomSheetDialog<DialogFileInfoBinding>() {
         }
     }
 
-    private fun getDisplayPath(context: Context?, uri: Uri): String? {
-        val projection = arrayOf(
-            MediaStore.Files.FileColumns.DISPLAY_NAME,
-            MediaStore.Files.FileColumns.RELATIVE_PATH
-        )
-        context?.contentResolver?.query(uri, projection, null, null, null)?.use { cursor ->
-            if (cursor.moveToFirst()) {
-                val nameIndex = cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.DISPLAY_NAME)
-                val pathIndex = cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.RELATIVE_PATH)
 
-                val name = cursor.getString(nameIndex)
-                val relPath = cursor.getString(pathIndex) ?: ""
-                return "/storage/emulated/0/$relPath$name"
-            }
-        }
-        return null
-    }
 
     private fun getStoragePath(): String? {
         return if (fileInfo?.storagePath?.contains("content") == true

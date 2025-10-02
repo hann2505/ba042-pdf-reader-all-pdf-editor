@@ -88,7 +88,7 @@ class FavoriteNavFragment : BaseFragment<FragmentFavoriteNavBinding, FavoriteVie
                             }
 
                             override fun onRename(fileInfo: FileInfo, newName: String) {
-                                adapter.updateName(fileInfo, newName)
+                                fetchData()
                             }
                         }
                     }.show(childFragmentManager)

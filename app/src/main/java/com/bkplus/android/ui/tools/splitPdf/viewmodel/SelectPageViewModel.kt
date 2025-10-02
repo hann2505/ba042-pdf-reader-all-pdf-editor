@@ -9,6 +9,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import java.io.File
 import javax.inject.Inject
@@ -26,7 +27,7 @@ class SelectPageViewModel @Inject constructor() : BaseViewModel() {
                 .handleLoading()
                 .catch {
                     _listBitMapState.value = BitMapState.Error(it.message.toString())
-                }.collect { listBitMap ->
+                }.collectLatest { listBitMap ->
                     _listBitMapState.value = BitMapState.Success(
                         listBitMap.map { bitmap ->
                             val index = listBitMap.indexOf(bitmap)

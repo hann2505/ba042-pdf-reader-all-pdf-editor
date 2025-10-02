@@ -325,6 +325,24 @@ fun uriToBitmap(context: Context, uri: Uri): Bitmap? {
     }
 }
 
+fun getDisplayPath(context: Context?, uri: Uri): String? {
+    val projection = arrayOf(
+        MediaStore.Files.FileColumns.DISPLAY_NAME,
+        MediaStore.Files.FileColumns.RELATIVE_PATH
+    )
+    context?.contentResolver?.query(uri, projection, null, null, null)?.use { cursor ->
+        if (cursor.moveToFirst()) {
+            val nameIndex = cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.DISPLAY_NAME)
+            val pathIndex = cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.RELATIVE_PATH)
+
+            val name = cursor.getString(nameIndex)
+            val relPath = cursor.getString(pathIndex) ?: ""
+            return "/storage/emulated/0/$relPath$name"
+        }
+    }
+    return null
+}
+
 suspend fun convertBitmapsToCacheFiles(context: Context, bitmaps: List<Bitmap?>): List<String> {
     return withContext(Dispatchers.IO) {
         val cacheDir = File(context.cacheDir, "pdf_images_cache")

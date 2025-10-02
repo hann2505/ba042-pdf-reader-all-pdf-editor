@@ -5,7 +5,9 @@ import android.view.View
 import androidx.core.content.FileProvider
 import androidx.core.os.bundleOf
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.asLiveData
+import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -21,10 +23,13 @@ import com.bkplus.android.ui.main.favorite.FavoriteViewModel
 import com.bkplus.android.ui.widget.bottomdialog.BottomMore
 import com.bkplus.android.ui.widget.dialog.FavoriteDialog
 import com.bkplus.android.ultis.Constants
+import com.bkplus.android.ultis.Constants.it
 import com.bkplus.android.ultis.checkPermission
 import com.bkplus.android.ultis.gone
 import com.bkplus.android.ultis.shareFile
 import com.bkplus.android.ultis.visible
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.onEach
 import java.io.File
 
 @AndroidEntryPoint
@@ -86,13 +91,18 @@ class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() 
                             override fun onShareFile(path: String) {
                                 context?.let { ctx ->
                                     val file = File(path)
-                                    val uri = FileProvider.getUriForFile(ctx, "${ctx.packageName}.fileprovider", file)
+                                    val uri = FileProvider.getUriForFile(
+                                        ctx,
+                                        "${ctx.packageName}.fileprovider",
+                                        file
+                                    )
                                     shareFile(ctx, uri)
                                 }
                             }
 
                             override fun onRename(fileInfo: FileInfo, newName: String) {
-                                adapter.updateName(fileInfo, newName)
+//                                adapter.updateName(fileInfo, newName)
+                                fetchData()
                             }
                         }
                     }.show(childFragmentManager)
@@ -103,7 +113,7 @@ class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() 
                         favouriteViewModel.addFavourite(fileInfo.toEntity())
                     } else {
                         FavoriteDialog().apply {
-                            listener = object : FavoriteDialog.OnClickListener{
+                            listener = object : FavoriteDialog.OnClickListener {
                                 override fun onClickYes() {
                                     favouriteViewModel.removeFavourite(fileInfo.toEntity())
                                     adapter.updateFavorite(fileInfo, false)
@@ -115,7 +125,6 @@ class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() 
             })
             rcvItem.adapter = adapter
         }
-//        fetchData()
     }
 
     override fun setupListener() {
@@ -130,64 +139,29 @@ class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() 
 
     override fun onResume() {
         super.onResume()
+        Log.d("---HomeNavFragment", "OnResume")
         (binding?.rcvItem?.layoutManager as? LinearLayoutManager)?.scrollToPositionWithOffset(0, 0)
         fetchData()
     }
-//
-//    private fun fetchData() {
-//        if (!checkPermission(requireContext())) {
-//            binding?.layoutNoFilePermission?.root?.visible()
-//            binding?.layoutNoFiles?.root?.gone()
-//            return
-//        }
-//        if (observersRegistered) return
-//        observersRegistered = true
-//
-//        lifecycleScope.launchWhenStarted {
-//            viewModel.filesFlow.collect { list ->
-//                fileList = list
-//                submitCombined()
-//            }
-//        }
-//
-//        favouriteViewModel.getAllFavoriteFiles()
-//        favouriteViewModel.favoriteFiles.observe(viewLifecycleOwner) { favs ->
-//            favoriteIdSet = (favs ?: emptyList()).map { it.id }.toSet()
-//            submitCombined()
-//        }
-//    }
-
-//    private fun submitCombined() {
-//        val combined = fileList.map { it.copy(isFavorite = favoriteIdSet.contains(it.id)) }
-//        if (combined.isEmpty()) {
-//            binding?.layoutNoFiles?.root?.visible()
-//            binding?.layoutNoFiles?.tvDescrip?.text = getString(R.string.no_file_yet)
-//            binding?.layoutNoFilePermission?.root?.gone()
-//            binding?.rcvItem?.gone()
-//        } else {
-//            binding?.layoutNoFiles?.root?.gone()
-//            binding?.layoutNoFilePermission?.root?.gone()
-//            binding?.rcvItem?.visible()
-//            adapter.submitList(combined)
-//        }
-//    }
 
     private fun observeData() {
-        viewModel.listFileInfo.asLiveData().observe(viewLifecycleOwner) { list ->
-            Log.d("---SamplePDF", "$list")
-            if (list.isNullOrEmpty()) {
-                binding?.layoutNoFiles?.root?.visible()
-                binding?.layoutNoFiles?.tvDescrip?.text = getString(R.string.no_file_yet)
-                binding?.layoutNoFilePermission?.root?.gone()
-                binding?.rcvItem?.gone()
+        viewModel.listFileInfo
+            .flowWithLifecycle(lifecycle, Lifecycle.State.STARTED)
+            .onEach { list ->
+                if (list.isEmpty()) {
+                    binding?.layoutNoFiles?.root?.visible()
+                    binding?.layoutNoFiles?.tvDescrip?.text = getString(R.string.no_file_yet)
+                    binding?.layoutNoFilePermission?.root?.gone()
+                    binding?.rcvItem?.gone()
 
-            } else {
-                binding?.layoutNoFiles?.root?.gone()
-                binding?.layoutNoFilePermission?.root?.gone()
-                binding?.rcvItem?.visible()
-                adapter.submitList(list)
-            }
-        }
+                } else {
+                    binding?.layoutNoFiles?.root?.gone()
+                    binding?.layoutNoFilePermission?.root?.gone()
+                    binding?.rcvItem?.visible()
+                    Log.d("---SamplePDF", "Home Nav has any encrypted: ${list.any { it.isEncrypted }}")
+                    adapter.submitList(list)
+                }
+            }.launchIn(lifecycleScope)
     }
 
     private fun fetchData() {
@@ -196,7 +170,11 @@ class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() 
             binding?.layoutNoFiles?.root?.gone()
             return
         }
-        viewModel.fetchPDFFiles(context, favouriteViewModel.isFavourite(Constants.SAMPLE_PDF_ID), isFirstFetch)
+        viewModel.fetchPDFFiles(
+            context,
+            favouriteViewModel.isFavourite(Constants.SAMPLE_PDF_ID),
+            isFirstFetch
+        )
         isFirstFetch = false
     }
 
