@@ -33,10 +33,18 @@
 
             <TextView
                 style="@style/NormalTextButton2Medium"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:layout_marginBottom="24dp"
+                android:gravity="center"
+                android:maxLines="1"
+                android:layout_marginHorizontal="10dp"
+                android:marqueeRepeatLimit="marquee_forever"
+                android:ellipsize="marquee"
+                android:focusable="true"
+                android:focusableInTouchMode="true"
+                android:scrollHorizontally="true"
                 android:text="@string/scan_pdf"
                 android:textColor="@color/neutral100"/>
 
@@ -66,10 +74,18 @@
 
             <TextView
                 style="@style/NormalTextButton2Medium"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:layout_marginBottom="24dp"
+                android:gravity="center"
+                android:maxLines="1"
+                android:layout_marginHorizontal="10dp"
+                android:marqueeRepeatLimit="marquee_forever"
+                android:ellipsize="marquee"
+                android:focusable="true"
+                android:focusableInTouchMode="true"
+                android:scrollHorizontally="true"
                 android:text="@string/image_to_pdf"
                 android:textColor="@color/neutral100"/>
 
@@ -101,10 +117,18 @@
 
             <TextView
                 style="@style/NormalTextButton2Medium"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:layout_marginBottom="24dp"
+                android:gravity="center"
+                android:layout_marginHorizontal="10dp"
+                android:marqueeRepeatLimit="marquee_forever"
+                android:ellipsize="marquee"
+                android:focusable="true"
+                android:focusableInTouchMode="true"
+                android:scrollHorizontally="true"
+                android:maxLines="1"
                 android:text="@string/split_pdf"
                 android:textColor="@color/neutral100"/>
 
@@ -136,10 +160,18 @@
 
             <TextView
                 style="@style/NormalTextButton2Medium"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:layout_marginBottom="24dp"
+                android:gravity="center"
+                android:layout_marginHorizontal="10dp"
+                android:marqueeRepeatLimit="marquee_forever"
+                android:ellipsize="marquee"
+                android:focusable="true"
+                android:focusableInTouchMode="true"
+                android:scrollHorizontally="true"
+                android:maxLines="1"
                 android:text="@string/merge_pdf"
                 android:textColor="@color/neutral100"/>
 

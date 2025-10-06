@@ -1,5 +1,6 @@
 package com.bkplus.android.ultis
 
+import android.util.Log
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
@@ -33,13 +34,19 @@ fun <T> MutableLiveData<ArrayList<T>>.remove(item: T) {
 }
 
 fun <T> MutableLiveData<ArrayList<T>>.reOrderItems(fromPosition: Int, toPosition: Int) {
+    Log.d("---ReOrder", "begin")
     val currentList = this.value?: return
     if (fromPosition !in currentList.indices || toPosition !in currentList.indices) return
-
+    Log.d("---ReOrder", "start")
+    currentList.forEachIndexed { index, item ->
+        Log.d("---ReOrder", "before: $index, $item")
+    }
     val item = currentList.removeAt(fromPosition)
-    val newIndex = if (fromPosition < toPosition) toPosition else toPosition + 1
-    currentList.add(newIndex, item)
+    currentList.add(toPosition, item)
 
+    currentList.forEachIndexed { index, item ->
+        Log.d("---ReOrder", "after: $index, $item")
+    }
     this.postValue(currentList)
 }
 

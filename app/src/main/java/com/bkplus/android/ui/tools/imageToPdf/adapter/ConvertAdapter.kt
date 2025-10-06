@@ -105,7 +105,8 @@ class ConvertAdapter(
     }
 
     fun onDragFinished() {
-        if (draggedFrom != 1 && draggedTo != -1) {
+        Log.d("---ReOrderAdapter", "$draggedFrom $draggedTo")
+        if (draggedFrom != -1 && draggedTo != -1) {
             clickItemConvertListener?.moveItem(draggedFrom, draggedTo)
             notifyDataSetChanged()
         }

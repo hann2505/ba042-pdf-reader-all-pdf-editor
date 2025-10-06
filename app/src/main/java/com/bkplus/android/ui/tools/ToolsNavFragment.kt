@@ -11,6 +11,10 @@ import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.net.toFile
 import androidx.core.net.toUri
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.lifecycle.withStarted
 import com.bkplus.android.ads.AdsContainer
 import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.common.fragment.BaseFragmentNotRequireVM
@@ -27,6 +31,7 @@ import com.google.mlkit.vision.documentscanner.GmsDocumentScannerOptions
 import com.google.mlkit.vision.documentscanner.GmsDocumentScanning
 import com.google.mlkit.vision.documentscanner.GmsDocumentScanningResult
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.launch
 import java.io.File
 import java.io.FileOutputStream
 import javax.inject.Inject
@@ -101,7 +106,11 @@ class ToolsNavFragment : BaseFragmentNotRequireVM<FragmentToolsBinding>() {
         scanner.getStartScanIntent(requireActivity())
             .addOnSuccessListener { intentSender ->
                 val request = IntentSenderRequest.Builder(intentSender).build()
-                scannerLauncher.launch(request)
+                viewLifecycleOwner.lifecycleScope.launch {
+                    lifecycle.withStarted {
+                        scannerLauncher.launch(request)
+                    }
+                }
             }
             .addOnFailureListener { e ->
                 Log.e("MLKit", "Failed to open scanner", e)
