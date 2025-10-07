@@ -87,6 +87,7 @@ class FirstLanguageFragment : BaseFragment<FragmentFirstLanguageBinding, Languag
                 adapter = groupLanguage
             }
             btnApply.gone()
+            handClick1.gone()
         }
     }
 
