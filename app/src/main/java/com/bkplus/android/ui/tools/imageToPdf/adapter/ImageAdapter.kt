@@ -43,8 +43,8 @@ class ImageAdapter : BaseRecyclerViewAdapter<Uri, ItemImageBinding>() {
                 listItemSelected.run {
                     if (contains(it)) remove(it) else add(it)
                 }
-                notifyDataSetChanged()
                 clickImageListener?.onClickImage(listItemSelected)
+                notifyDataSetChanged()
             }
         }
     }
