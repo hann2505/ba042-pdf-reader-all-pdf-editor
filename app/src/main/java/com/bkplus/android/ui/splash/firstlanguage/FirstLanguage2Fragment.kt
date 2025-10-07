@@ -96,6 +96,8 @@ class FirstLanguage2Fragment : BaseFragment<FragmentFirstLanguageBinding, Langua
                 val layoutManager2 = this.layoutManager as LinearLayoutManager
                 layoutManager2.scrollToPositionWithOffset(args.positionRcv, args.offset)
             }
+            handClick2.gone()
+            handClick1.visible()
         }
     }
 
