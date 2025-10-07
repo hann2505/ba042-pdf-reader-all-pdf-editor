@@ -221,6 +221,7 @@ class AdsContainer @Inject constructor() {
         idInterHighFloor: String,
         action: () -> Unit
     ) {
+        Timber.tag("---Ads Log").e("Load inter: ${checkShowInterAd()}")
         if (isShowInter && checkShowInterAd()) {
             BkPlusInterstitialAd.showAdInterstitial(
                 fragmentActivity,

@@ -17,6 +17,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.PermissionChecker
 import androidx.core.net.toUri
 import androidx.core.os.bundleOf
+import androidx.documentfile.provider.DocumentFile
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
@@ -25,6 +26,7 @@ import com.ads.bkplus_ads.core.callback.BkPlusAdmobInterstitialCallback
 import com.ads.bkplus_ads.core.callback.BkPlusAdmobInterstitialSplashCallback
 import com.ads.bkplus_ads.core.callback.BkPlusNativeAdCallback
 import com.ads.bkplus_ads.core.callback.BkPlusNativeAdHighFloorCallback
+import com.ads.bkplus_ads.core.callforward.BkPlusAppOpenAdManager
 import com.ads.bkplus_ads.core.callforward.BkPlusInterstitialAd
 import com.ads.bkplus_ads.core.callforward.BkPlusNativeAd
 import com.ads.bkplus_ads.core.model.BkNativeAd
@@ -110,34 +112,15 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
         }
     }
 
-    /*    override fun setupUI() {
-            super.setupUI()
-            if (intent.data.toString() == "open_from_uninstall") {
-                tracking("open_from_uninstall")
-            }
-            val navHostFragment =
-                supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as? NavHostFragment
-            navController = navHostFragment?.navController
-            Log.d(
-                "----openFileDirectly",
-                "Current graph=${navController?.graph?.id}, dest=${navController?.currentDestination?.label}"
-            )
+    override fun onResume() {
+        super.onResume()
+        if (BasePrefers.getPrefsInstance().ad_resume) {
+            BkPlusAppOpenAdManager.enableAdResume()
+        } else {
+            BkPlusAppOpenAdManager.disableAdResume()
+        }
+    }
 
-    //        checkNetworkState()
-            requestPermissionAndroid13()
-            //fixme: Ver1 No Ads
-    //        remoteConfig.initAdsComplete.observeTrue(this) {
-    //            loadAndShowCMP {
-    //                loadNativeSplash()
-    //                loadInterSplash()
-    //                preloadNativeAds()
-    //            }
-    //        }
-    //        navigateNextScreen()
-    //        navController?.navigate(R.id.homeFragment)
-
-            registerBackPress()
-        }*/
     private var skipInterAtFirstHome = false
     private val adAllowedDestinations =
         setOf(
@@ -181,11 +164,10 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
                 )
             }
         }
-
+        checkNetworkState()
         if (intent?.action == Intent.ACTION_VIEW && intent?.type == "application/pdf") {
             handleIncomingFile(intent, isFirstLaunch = true)
         } else {
-            checkNetworkState()
             remoteConfig.initAdsComplete.observeTrue(this) {
                 loadAndShowCMP {
                     adsContainer.isShowShimmerAndTextAdsSplash.postValue(true)
@@ -318,8 +300,8 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
                 R.id.splashFragment,
                 R.id.homeFragment,
                 R.id.firstLanguageFragment,
+                R.id.firstLanguage2Fragment,
                 R.id.onboardFragment,
-                R.id.welcomeFragment
                     -> {
                     if (appManager.isBackPressFinish) {
                         finishAffinity()
@@ -375,7 +357,7 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
         if (newUser) {
             navController?.navigate(R.id.firstLanguageFragment, null, navOption)
         } else {
-            if (!basePrefers.doneOnboard && false) {
+            if (!basePrefers.doneOnboard && basePrefers.enable_onboard_flow) {
                 navController?.navigate(R.id.onboardFragment, null, navOption)
             } else {
                 navController?.navigate(R.id.homeFragment, null, navOption)
@@ -421,6 +403,12 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
                 }
 
             )
+        } else {
+            adsContainer.nativeSplash.postValue(null)
+            lifecycleScope.launch {
+                delay(3000)
+                showInterSplash()
+            }
         }
     }
 
@@ -448,6 +436,8 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
                     }
                 }
             )
+        } else {
+            adsContainer.interSplash.postValue(null)
         }
     }
 
@@ -501,7 +491,7 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
             this,
             BuildConfig.native_language,
             BuildConfig.native_language_highfloor,
-            R.layout.native_medium,
+            R.layout.native_large_2,
             object : BkPlusNativeAdCallback() {
                 override fun onNativeAdLoaded(nativeAd: BkNativeAd) {
                     super.onNativeAdLoaded(nativeAd)
@@ -529,7 +519,7 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
             this,
             BuildConfig.native_language_2,
             BuildConfig.native_language_2_highfloor,
-            R.layout.native_medium,
+            R.layout.native_large_2,
             object : BkPlusNativeAdCallback() {
                 override fun onNativeAdLoaded(nativeAd: BkNativeAd) {
                     super.onNativeAdLoaded(nativeAd)

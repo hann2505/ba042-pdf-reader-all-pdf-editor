@@ -180,7 +180,7 @@ class FirstLanguage2Fragment : BaseFragment<FragmentFirstLanguageBinding, Langua
                 activity,
                 BuildConfig.native_language_2,
                 BuildConfig.native_language_2_highfloor,
-                R.layout.native_medium,
+                R.layout.native_large_2,
                 object : BkPlusNativeAdCallback() {
                     override fun onNativeAdLoaded(nativeAd: BkNativeAd) {
                         super.onNativeAdLoaded(nativeAd)
