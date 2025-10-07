@@ -86,6 +86,7 @@ class FirstLanguageFragment : BaseFragment<FragmentFirstLanguageBinding, Languag
                 layoutManager = LinearLayoutManager(context, RecyclerView.VERTICAL, false)
                 adapter = groupLanguage
             }
+            btnApply.gone()
         }
     }
 
@@ -162,7 +163,7 @@ class FirstLanguageFragment : BaseFragment<FragmentFirstLanguageBinding, Languag
                 activity,
                 BuildConfig.native_language,
                 BuildConfig.native_language_highfloor,
-                R.layout.native_medium,
+                R.layout.native_large_2,
                 object : BkPlusNativeAdCallback() {
                     override fun onNativeAdLoaded(nativeAd: BkNativeAd) {
                         super.onNativeAdLoaded(nativeAd)

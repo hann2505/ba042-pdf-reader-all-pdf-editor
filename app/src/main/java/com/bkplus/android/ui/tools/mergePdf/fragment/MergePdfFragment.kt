@@ -7,6 +7,8 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.ItemTouchHelper
 import com.bkplus.android.SharedViewModel
+import com.bkplus.android.ads.AdsContainer
+import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.common.fragment.BaseFragment
 import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.bkplus.android.ui.tools.mergePdf.adapter.MergePdfAdapter
@@ -20,11 +22,13 @@ import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.showFileNameDialog
 import com.bkplus.android.ultis.showSuccessDialog
 import com.bkplus.android.ultis.toastDebug
+import com.pdf.reader.all.editor.BuildConfig
 import com.pdf.reader.all.editor.R
 import com.pdf.reader.all.editor.databinding.FragmentMergePdfBinding
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import javax.inject.Inject
 
 class MergePdfFragment : BaseFragment<FragmentMergePdfBinding, MergePdfViewModel>() {
 
@@ -36,11 +40,22 @@ class MergePdfFragment : BaseFragment<FragmentMergePdfBinding, MergePdfViewModel
     private val adapter by lazy { MergePdfAdapter() }
 
     private val processDialog: ProcessDialog by lazy { ProcessDialog() }
+    @Inject
+    lateinit var basePrefers: BasePrefers
+
+    @Inject
+    lateinit var adsContainer: AdsContainer
+
 
     override fun setupUI() {
         super.setupUI()
         setupAdapter()
         listenToAdapter()
+    }
+
+    override fun onStart() {
+        super.onStart()
+        showAdNative()
     }
 
     override fun setupListener() {
@@ -155,4 +170,18 @@ class MergePdfFragment : BaseFragment<FragmentMergePdfBinding, MergePdfViewModel
         }.show(childFragmentManager, ProcessDialog::class.java.simpleName)
     }
 
+    private fun showAdNative(){
+        binding?.apply {
+            adsContainer.loadAndShowNative(
+                this@MergePdfFragment,
+                basePrefers.native_merge_pdf && basePrefers.native_inside,
+                BuildConfig.native_inside,
+                BuildConfig.native_inside_highfloor,
+                frNativeAdsActivity,
+                shimmerContainerNative1,
+                flAdplaceholderActivity,
+                R.layout.native_medium,
+            )
+        }
+    }
 }

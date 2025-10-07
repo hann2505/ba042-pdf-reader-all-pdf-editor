@@ -67,6 +67,11 @@ class SplitPdfFragment : BaseFragment<FragmentMergePdfBinding, SplitPdfViewModel
         setupAdapter()
     }
 
+    override fun onStart() {
+        super.onStart()
+        showNativeAd()
+    }
+
     override fun setupListener() {
         super.setupListener()
         binding?.apply {
@@ -178,5 +183,19 @@ class SplitPdfFragment : BaseFragment<FragmentMergePdfBinding, SplitPdfViewModel
         processDialog.apply {
             isCancelable = false
         }.show(childFragmentManager, ProcessDialog::class.java.simpleName)
+    }
+    private fun showNativeAd(){
+        binding?.apply {
+            adsContainer.loadAndShowNative(
+                this@SplitPdfFragment,
+                basePrefers.native_split_pdf && basePrefers.native_inside,
+                BuildConfig.native_inside,
+                BuildConfig.native_inside_highfloor,
+                frNativeAdsActivity,
+                shimmerContainerNative1,
+                flAdplaceholderActivity,
+                R.layout.native_medium,
+            )
+        }
     }
 }

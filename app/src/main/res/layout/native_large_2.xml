@@ -72,7 +72,7 @@
                     android:alpha="0.8"
                     android:ellipsize="end"
                     android:maxLines="2"
-                    android:textColor="@color/neutral100"
+                    android:textColor="@color/neutral50"
                     android:textSize="12sp"
                     tools:text="The easiest way to create professional livestream. Get started today. " />
             </LinearLayout>

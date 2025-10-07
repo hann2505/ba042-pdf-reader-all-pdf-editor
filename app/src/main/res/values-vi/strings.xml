@@ -128,9 +128,9 @@
     <string name="delete">Xóa bỏ</string>
     <string name="permission_required">Có cần xin phép không?</string>
     <string name="please_grant_permission_to_read_all_files">Vui lòng cấp quyền đọc tất cả các tệp.</string>
-    <string name="go_to_set">Đi đến bộ</string>
+    <string name="go_to_set">Đi đến cài đặt</string>
     <string name="file_name">Tên tệp</string>
-    <string name="save">Cứu</string>
+    <string name="save">Lưu</string>
     <string name="no_files_yet">Chưa có tập tin nào</string>
     <string name="grant_permission_to_read_all_files">Cấp quyền đọc tất cả các tệp.</string>
     <string name="no_recent_files">Không có tập tin gần đây</string>

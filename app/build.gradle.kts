@@ -257,9 +257,6 @@ dependencies {
     implementation(libs.play.services.appset)*/
 
     //Mediation Ads
-    releaseImplementation(libs.applovin)
-    releaseImplementation(libs.inmobi)
-    releaseImplementation(libs.vungle)
     implementation(libs.facebook)
     releaseImplementation(libs.mintegral)
     releaseImplementation(libs.pangle)
