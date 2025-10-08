@@ -16,6 +16,7 @@ import com.bkplus.android.ui.tools.mergePdf.viewmodel.MergePdfViewModel
 import com.bkplus.android.ui.widget.ProcessDialog
 import com.bkplus.android.ui.widget.dialog.FileNameBottomSheetDialog
 import com.bkplus.android.ultis.findNavControllerSafely
+import com.bkplus.android.ultis.gone
 import com.bkplus.android.ultis.helper.ItemGridTouchHelperCallback
 import com.bkplus.android.ultis.mergePdfFiles
 import com.bkplus.android.ultis.setOnSingleClickListener
@@ -25,10 +26,12 @@ import com.bkplus.android.ultis.toastDebug
 import com.pdf.reader.all.editor.BuildConfig
 import com.pdf.reader.all.editor.R
 import com.pdf.reader.all.editor.databinding.FragmentMergePdfBinding
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
+@AndroidEntryPoint
 
 class MergePdfFragment : BaseFragment<FragmentMergePdfBinding, MergePdfViewModel>() {
 
@@ -51,6 +54,7 @@ class MergePdfFragment : BaseFragment<FragmentMergePdfBinding, MergePdfViewModel
         super.setupUI()
         setupAdapter()
         listenToAdapter()
+        binding?.imgReward.gone()
     }
 
     override fun onStart() {

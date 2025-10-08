@@ -5,6 +5,7 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.lifecycleScope
+import com.ads.bkplus_ads.core.callforward.BkPlusAppOpenAdManager
 import com.bkplus.android.MainActivity
 import com.bkplus.android.ads.AdsContainer
 import com.bkplus.android.common.BasePrefers
@@ -60,6 +61,7 @@ class SelectSplitPdfFragment : BaseFragment<FragmentSelectPdfBinding, SelectPdfV
                 findNavControllerSafely()?.popBackStack()
             }
             layoutNoFiles.btnGoToSet.setOnSingleClickListener {
+                BkPlusAppOpenAdManager.disableAdResume()
                 activity.requestStoragePermission(
                     childFragmentManager,
                     context,

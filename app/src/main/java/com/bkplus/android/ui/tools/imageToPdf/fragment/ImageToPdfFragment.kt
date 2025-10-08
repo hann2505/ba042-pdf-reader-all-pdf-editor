@@ -5,6 +5,7 @@ import android.util.Log
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
+import com.ads.bkplus_ads.core.callforward.BkPlusAppOpenAdManager
 import com.bkplus.android.MainActivity
 import com.bkplus.android.SharedViewModel
 import com.bkplus.android.ads.AdsContainer
@@ -76,6 +77,7 @@ class ImageToPdfFragment : BaseFragment<FragmentImageToPdfBinding, ImageToPdfVie
                 tvSelectedItem.text = getString(R.string.image_selected, 0)
             }
             layoutNoFiles.btnGoToSet.setOnSingleClickListener {
+                BkPlusAppOpenAdManager.disableAdResume()
                 activity.requestStoragePermission(
                     childFragmentManager,
                     context,
