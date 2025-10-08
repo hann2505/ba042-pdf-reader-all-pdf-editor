@@ -6,7 +6,9 @@ import android.content.Intent
 import android.net.Uri
 import android.content.pm.PackageManager
 import android.os.Build
+import android.os.Bundle
 import android.os.Environment
+import android.os.PersistableBundle
 import android.provider.Settings
 import android.util.Log
 import android.widget.Toast
@@ -18,6 +20,7 @@ import androidx.core.content.PermissionChecker
 import androidx.core.net.toUri
 import androidx.core.os.bundleOf
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.withResumed
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import androidx.navigation.fragment.NavHostFragment
@@ -182,6 +185,8 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
             }
         }
 
+        Log.d("----OpenIntent", "onCreate: ${intent?.action}, data=${intent?.data}")
+
         if (intent?.action == Intent.ACTION_VIEW && intent?.type == "application/pdf") {
             handleIncomingFile(intent, isFirstLaunch = true)
         } else {
@@ -204,17 +209,37 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
 
     override fun onNewIntent(intent: Intent, caller: ComponentCaller) {
         super.onNewIntent(intent, caller)
-        lifecycleScope.launchWhenResumed {
-            handleIncomingFile(intent, isFirstLaunch = false)
+        Log.d("---OpenIntent", "OpenIntent ComponentCaller")
+//        lifecycleScope.launch {
+//            withResumed {
+//                handleIncomingFile(intent, isFirstLaunch = false)
+//            }
+//        }
+    }
+
+    override fun onNewIntent(intent: Intent?) {
+        super.onNewIntent(intent)
+        Log.d("---OpenIntent", "OpenIntent")
+        lifecycleScope.launch {
+            withResumed {
+                handleIncomingFile(intent, isFirstLaunch = false)
+            }
         }
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?, persistentState: PersistableBundle?) {
+        super.onCreate(savedInstanceState, persistentState)
+        Log.d("---OpenIntent", "savedInstanceState")
     }
 
 
     private fun handleIncomingFile(intent: Intent?, isFirstLaunch: Boolean = false) {
+        Log.d("---OpenIntent", "open file")
         if (intent == null) return
 
         if (Intent.ACTION_VIEW == intent.action && intent.type == "application/pdf") {
             val uri: Uri? = intent.data
+            Log.d("---OpenIntent", "open file: $uri")
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                 if (!Environment.isExternalStorageManager()) {
                     navController?.navigate(
