@@ -3,7 +3,9 @@ package com.bkplus.android.ui.widget.dialog
 import android.content.DialogInterface
 import android.text.Editable
 import android.text.TextWatcher
+import android.view.View
 import android.view.inputmethod.InputMethodManager
+import com.ads.bkplus_ads.core.callforward.BkPlusAppOpenAdManager
 import com.bkplus.android.ads.AdsContainer
 import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.common.dialog.BaseBottomSheetDialog
@@ -46,6 +48,7 @@ class FileNameBottomSheetDialog : BaseBottomSheetDialog<DialogFileNameBinding>()
         binding.tvTitle.text = title
         binding.edtName.setText(currentName)
         binding.isRename = isMyRename
+        binding.imgReward.visibility = if (basePrefers.reward_save_file && basePrefers.reward_inside) View.VISIBLE else View.GONE
     }
 
     override fun setupListener() {
