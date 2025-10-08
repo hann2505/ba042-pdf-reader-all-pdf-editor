@@ -6,6 +6,7 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.lifecycleScope
+import com.ads.bkplus_ads.core.callforward.BkPlusAppOpenAdManager
 import com.bkplus.android.MainActivity
 import com.bkplus.android.SharedViewModel
 import com.bkplus.android.ads.AdsContainer
@@ -71,6 +72,7 @@ class SelectPdfFragment : BaseFragment<FragmentSelectPdfBinding, SelectFileViewM
                 findNavControllerSafely()?.navigate(R.id.mergeFragment)
             }
             layoutNoFiles.btnGoToSet.setOnSingleClickListener {
+                BkPlusAppOpenAdManager.disableAdResume()
                 activity.requestStoragePermission(
                     childFragmentManager,
                     context,

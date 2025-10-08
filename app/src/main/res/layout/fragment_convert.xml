@@ -96,7 +96,7 @@
             android:id="@+id/covertContainer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintBottom_toTopOf="@id/fr_native_ads_activity"
             android:padding="16dp"
             android:background="@drawable/bg_radius_16_tlr"
             android:backgroundTint="@color/white"
@@ -116,35 +116,35 @@
                 tools:text="Convert (4 pages)" />
         </FrameLayout>
 
-<!--        <FrameLayout-->
-<!--            android:id="@+id/fr_native_ads_activity"-->
-<!--            android:layout_width="match_parent"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:layout_marginHorizontal="8dp"-->
-<!--            android:orientation="vertical"-->
-<!--            tools:visibility="gone"-->
-<!--            app:layout_constraintBottom_toBottomOf="parent"-->
-<!--            app:layout_constraintEnd_toEndOf="parent"-->
-<!--            app:layout_constraintStart_toStartOf="parent">-->
+        <LinearLayout
+            android:id="@+id/fr_native_ads_activity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="8dp"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
 
-<!--            <FrameLayout-->
-<!--                android:id="@+id/fl_adplaceholder_activity"-->
-<!--                android:layout_width="match_parent"-->
-<!--                android:layout_height="wrap_content"-->
-<!--                android:orientation="vertical"-->
-<!--                android:visibility="gone"/>-->
+            <FrameLayout
+                android:id="@+id/fl_adplaceholder_activity"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone" />
 
-<!--            <com.facebook.shimmer.ShimmerFrameLayout-->
-<!--                android:id="@+id/shimmer_container_native_1"-->
-<!--                android:layout_width="match_parent"-->
-<!--                android:layout_height="wrap_content"-->
-<!--                app:shimmer_auto_start="true"-->
-<!--                app:shimmer_base_color="#333333">-->
-<!--                <include layout="@layout/native_medium"/>-->
+            <com.facebook.shimmer.ShimmerFrameLayout
+                android:id="@+id/shimmer_container_native_1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:shimmer_auto_start="true"
+                app:shimmer_base_color="#333333">
 
-<!--            </com.facebook.shimmer.ShimmerFrameLayout>-->
+                <include layout="@layout/native_medium" />
 
-<!--        </FrameLayout>-->
+            </com.facebook.shimmer.ShimmerFrameLayout>
+
+        </LinearLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </layout>

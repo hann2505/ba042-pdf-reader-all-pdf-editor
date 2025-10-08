@@ -71,10 +71,6 @@
                 <data android:scheme="file" />
                 <data android:scheme="content" />
             </intent-filter>
-
-            <meta-data
-                android:name="android.app.shortcuts"
-                android:resource="@xml/shortcuts" />
         </activity>
 
         <receiver
