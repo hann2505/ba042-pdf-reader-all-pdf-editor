@@ -6,7 +6,9 @@ import android.content.Intent
 import android.net.Uri
 import android.content.pm.PackageManager
 import android.os.Build
+import android.os.Bundle
 import android.os.Environment
+import android.os.PersistableBundle
 import android.provider.Settings
 import android.util.Log
 import android.widget.Toast
@@ -19,6 +21,7 @@ import androidx.core.net.toUri
 import androidx.core.os.bundleOf
 import androidx.documentfile.provider.DocumentFile
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.withResumed
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import androidx.navigation.fragment.NavHostFragment
@@ -186,8 +189,21 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
 
     override fun onNewIntent(intent: Intent, caller: ComponentCaller) {
         super.onNewIntent(intent, caller)
-        lifecycleScope.launchWhenResumed {
-            handleIncomingFile(intent, isFirstLaunch = false)
+        Log.d("---OpenIntent", "OpenIntent ComponentCaller")
+//        lifecycleScope.launch {
+//            withResumed {
+//                handleIncomingFile(intent, isFirstLaunch = false)
+//            }
+//        }
+    }
+
+    override fun onNewIntent(intent: Intent?) {
+        super.onNewIntent(intent)
+        Log.d("---OpenIntent", "OpenIntent")
+        lifecycleScope.launch {
+            withResumed {
+                handleIncomingFile(intent, isFirstLaunch = false)
+            }
         }
     }
 

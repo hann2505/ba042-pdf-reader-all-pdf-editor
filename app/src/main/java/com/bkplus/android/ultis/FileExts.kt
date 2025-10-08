@@ -214,14 +214,16 @@ fun openSavedFile(context: Context, fileUri: Uri) {
             setDataAndType(fileUri, "application/pdf")
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
+
         context.startActivity(Intent.createChooser(intent, "Open with"))
 
     } catch (e: ActivityNotFoundException) {
         e.printStackTrace()
         Log.e("OpenFile", "No activity found to open the file.")
+    } catch (e: Exception) {
+        Log.e("OpenFile", "Unexpected error opening file: ${e.message}")
     }
 }
-
 
 fun oldFilePath.renameFile(newName: String): String? {
     val newFilePath = this.substringBeforeLast('/') + "/" + newName + "." + this.substringAfterLast('.')
