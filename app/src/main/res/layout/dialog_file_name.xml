@@ -109,7 +109,7 @@
         </LinearLayout>
 
         <ImageView
-            android:visibility="@{isRename ? View.GONE : View.VISIBLE}"
+            android:visibility="visible"
             android:id="@+id/imgReward"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

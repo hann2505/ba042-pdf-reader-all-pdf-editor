@@ -17,6 +17,7 @@ import com.pdf.reader.all.editor.BuildConfig
 import com.pdf.reader.all.editor.R
 import com.pdf.reader.all.editor.databinding.DialogFileNameBinding
 import dagger.hilt.android.AndroidEntryPoint
+import timber.log.Timber
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -48,7 +49,7 @@ class FileNameBottomSheetDialog : BaseBottomSheetDialog<DialogFileNameBinding>()
         binding.tvTitle.text = title
         binding.edtName.setText(currentName)
         binding.isRename = isMyRename
-        binding.imgReward.visibility = if (basePrefers.reward_save_file && basePrefers.reward_inside) View.VISIBLE else View.GONE
+        binding.imgReward.visibility = if (basePrefers.reward_save_file && basePrefers.reward_inside && !isMyRename) View.VISIBLE else View.GONE
     }
 
     override fun setupListener() {
@@ -107,7 +108,8 @@ class FileNameBottomSheetDialog : BaseBottomSheetDialog<DialogFileNameBinding>()
                 }
                 btnClearText.invisible()
             }
-        }    }
+        }
+    }
 
     override fun afterTextChanged(s: Editable?) = Unit
 
