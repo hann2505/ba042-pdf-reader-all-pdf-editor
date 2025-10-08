@@ -107,7 +107,8 @@ class FileNameBottomSheetDialog : BaseBottomSheetDialog<DialogFileNameBinding>()
                 }
                 btnClearText.invisible()
             }
-        }    }
+        }
+    }
 
     override fun afterTextChanged(s: Editable?) = Unit
 

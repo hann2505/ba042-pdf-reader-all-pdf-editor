@@ -6,17 +6,21 @@ import android.content.Intent
 import android.net.Uri
 import android.content.pm.PackageManager
 import android.os.Build
+import android.os.Bundle
 import android.os.Environment
+import android.os.PersistableBundle
 import android.provider.Settings
 import android.util.Log
 import android.widget.Toast
 import androidx.activity.addCallback
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.PermissionChecker
+import androidx.core.net.toUri
 import androidx.core.os.bundleOf
-import androidx.documentfile.provider.DocumentFile
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.withResumed
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import androidx.navigation.fragment.NavHostFragment
@@ -24,7 +28,6 @@ import com.ads.bkplus_ads.core.callback.BkPlusAdmobInterstitialCallback
 import com.ads.bkplus_ads.core.callback.BkPlusAdmobInterstitialSplashCallback
 import com.ads.bkplus_ads.core.callback.BkPlusNativeAdCallback
 import com.ads.bkplus_ads.core.callback.BkPlusNativeAdHighFloorCallback
-import com.ads.bkplus_ads.core.callforward.BkPlusAppOpenAdManager
 import com.ads.bkplus_ads.core.callforward.BkPlusInterstitialAd
 import com.ads.bkplus_ads.core.callforward.BkPlusNativeAd
 import com.ads.bkplus_ads.core.model.BkNativeAd
@@ -36,6 +39,7 @@ import com.bkplus.android.common.activity.BaseActivityNotRequireVM
 import com.bkplus.android.data.local.dao.DbDao
 import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.bkplus.android.ui.widget.NoInternetDialogFragment
+import com.bkplus.android.ui.widget.PermissionDialog
 import com.bkplus.android.ui.widget.bottomdialog.BottomEnterPassword
 import com.bkplus.android.ultis.AppManager
 import com.bkplus.android.ultis.Constants
@@ -82,6 +86,7 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
     private var navController: NavController? = null
     override val layoutId: Int
         get() = R.layout.activity_main
+    private val permissionDialog by lazy { PermissionDialog() }
 
 
     var action = {}
@@ -108,15 +113,34 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
         }
     }
 
-    override fun onResume() {
-        super.onResume()
-        if (BasePrefers.getPrefsInstance().ad_resume) {
-            BkPlusAppOpenAdManager.enableAdResume()
-        } else {
-            BkPlusAppOpenAdManager.disableAdResume()
-        }
-    }
+    /*    override fun setupUI() {
+            super.setupUI()
+            if (intent.data.toString() == "open_from_uninstall") {
+                tracking("open_from_uninstall")
+            }
+            val navHostFragment =
+                supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as? NavHostFragment
+            navController = navHostFragment?.navController
+            Log.d(
+                "----openFileDirectly",
+                "Current graph=${navController?.graph?.id}, dest=${navController?.currentDestination?.label}"
+            )
 
+    //        checkNetworkState()
+            requestPermissionAndroid13()
+            //fixme: Ver1 No Ads
+    //        remoteConfig.initAdsComplete.observeTrue(this) {
+    //            loadAndShowCMP {
+    //                loadNativeSplash()
+    //                loadInterSplash()
+    //                preloadNativeAds()
+    //            }
+    //        }
+    //        navigateNextScreen()
+    //        navController?.navigate(R.id.homeFragment)
+
+            registerBackPress()
+        }*/
     private var skipInterAtFirstHome = false
     private val adAllowedDestinations =
         setOf(
@@ -160,10 +184,13 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
                 )
             }
         }
-        checkNetworkState()
+
+        Log.d("----OpenIntent", "onCreate: ${intent?.action}, data=${intent?.data}")
+
         if (intent?.action == Intent.ACTION_VIEW && intent?.type == "application/pdf") {
             handleIncomingFile(intent, isFirstLaunch = true)
         } else {
+            checkNetworkState()
             remoteConfig.initAdsComplete.observeTrue(this) {
                 loadAndShowCMP {
                     adsContainer.isShowShimmerAndTextAdsSplash.postValue(true)
@@ -182,17 +209,66 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
 
     override fun onNewIntent(intent: Intent, caller: ComponentCaller) {
         super.onNewIntent(intent, caller)
-        lifecycleScope.launchWhenResumed {
-            handleIncomingFile(intent, isFirstLaunch = false)
+        Log.d("---OpenIntent", "OpenIntent ComponentCaller")
+//        lifecycleScope.launch {
+//            withResumed {
+//                handleIncomingFile(intent, isFirstLaunch = false)
+//            }
+//        }
+    }
+
+    override fun onNewIntent(intent: Intent?) {
+        super.onNewIntent(intent)
+        Log.d("---OpenIntent", "OpenIntent")
+        lifecycleScope.launch {
+            withResumed {
+                handleIncomingFile(intent, isFirstLaunch = false)
+            }
         }
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?, persistentState: PersistableBundle?) {
+        super.onCreate(savedInstanceState, persistentState)
+        Log.d("---OpenIntent", "savedInstanceState")
     }
 
 
     private fun handleIncomingFile(intent: Intent?, isFirstLaunch: Boolean = false) {
+        Log.d("---OpenIntent", "open file")
         if (intent == null) return
 
         if (Intent.ACTION_VIEW == intent.action && intent.type == "application/pdf") {
             val uri: Uri? = intent.data
+            Log.d("---OpenIntent", "open file: $uri")
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                if (!Environment.isExternalStorageManager()) {
+                    navController?.navigate(
+                        R.id.homeFragment,
+                        null,
+                        NavOptions.Builder()
+                            .setPopUpTo(R.id.homeFragment, inclusive = true)
+                            .setLaunchSingleTop(true)
+                            .build()
+                    )
+                    return
+                }
+            } else {
+                if (ContextCompat.checkSelfPermission(
+                        this,
+                        Manifest.permission.READ_EXTERNAL_STORAGE
+                    ) != PackageManager.PERMISSION_GRANTED
+                ) {
+                    navController?.navigate(
+                        R.id.homeFragment,
+                        null,
+                        NavOptions.Builder()
+                            .setPopUpTo(R.id.homeFragment, inclusive = true)
+                            .setLaunchSingleTop(true)
+                            .build()
+                    )
+                    return
+                }
+            }
             val fileInfo = uri?.toFileInfo(this, dbDao)
             if (fileInfo != null) {
                 if (fileInfo.fileSize < 1024L) {
@@ -207,6 +283,8 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
                         .build()
                     navController?.navigate(action, options)
                 } else {
+                    Timber.tag("----openFileDirectly")
+                        .d("File is encrypted, showing password dialog for file=${fileInfo.storagePath}")
                     showBottomSheetPassword(fileInfo)
                 }
             } else {
@@ -230,6 +308,7 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
 
     fun showBottomSheetPassword(file: FileInfo) {
         val popupBottomSheet = BottomEnterPassword()
+        Log.d("---lockPdf", "${file.storagePath}")
         popupBottomSheet.clickBottomListener = object : BottomEnterPassword.ClickBottomListener {
             override fun onClickOk(password: String) {
                 popupBottomSheet.dismiss()
@@ -264,8 +343,8 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
                 R.id.splashFragment,
                 R.id.homeFragment,
                 R.id.firstLanguageFragment,
-                R.id.firstLanguage2Fragment,
                 R.id.onboardFragment,
+                R.id.welcomeFragment
                     -> {
                     if (appManager.isBackPressFinish) {
                         finishAffinity()
@@ -321,7 +400,7 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
         if (newUser) {
             navController?.navigate(R.id.firstLanguageFragment, null, navOption)
         } else {
-            if (!basePrefers.doneOnboard && basePrefers.enable_onboard_flow) {
+            if (!basePrefers.doneOnboard && false) {
                 navController?.navigate(R.id.onboardFragment, null, navOption)
             } else {
                 navController?.navigate(R.id.homeFragment, null, navOption)
@@ -367,12 +446,6 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
                 }
 
             )
-        } else {
-            adsContainer.nativeSplash.postValue(null)
-            lifecycleScope.launch {
-                delay(3000)
-                showInterSplash()
-            }
         }
     }
 
@@ -400,8 +473,6 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
                     }
                 }
             )
-        } else {
-            adsContainer.interSplash.postValue(null)
         }
     }
 
@@ -455,7 +526,7 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
             this,
             BuildConfig.native_language,
             BuildConfig.native_language_highfloor,
-            R.layout.native_large_2,
+            R.layout.native_medium,
             object : BkPlusNativeAdCallback() {
                 override fun onNativeAdLoaded(nativeAd: BkNativeAd) {
                     super.onNativeAdLoaded(nativeAd)
@@ -483,7 +554,7 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
             this,
             BuildConfig.native_language_2,
             BuildConfig.native_language_2_highfloor,
-            R.layout.native_large_2,
+            R.layout.native_medium,
             object : BkPlusNativeAdCallback() {
                 override fun onNativeAdLoaded(nativeAd: BkNativeAd) {
                     super.onNativeAdLoaded(nativeAd)
