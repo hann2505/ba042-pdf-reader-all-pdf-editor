@@ -1,19 +1,11 @@
 package com.bkplus.android.ui.splash.onboard
 
 import android.annotation.SuppressLint
-import android.util.Log
-import android.view.View
-import com.ads.bkplus_ads.core.callback.BkPlusNativeAdCallback
-import com.ads.bkplus_ads.core.callback.BkPlusNativeAdHighFloorCallback
-import com.ads.bkplus_ads.core.callforward.BkPlusNativeAd
-import com.ads.bkplus_ads.core.model.BkNativeAd
 import com.bkplus.android.ads.AdsContainer
-import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.common.fragment.BaseFragmentNotRequireVM
-import com.bkplus.android.ultis.Constants
-import com.bumptech.glide.Glide
 import com.bkplus.base.R
 import com.bkplus.base.databinding.FragmentNativeFullScreenBinding
+import com.bumptech.glide.Glide
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 

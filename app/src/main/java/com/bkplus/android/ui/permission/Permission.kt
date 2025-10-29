@@ -1,4 +1,4 @@
-package com.harison.core.app.ui.main.ui.permission
+package com.bkplus.android.ui.permission
 
 import android.app.Activity
 import android.content.Context
@@ -7,7 +7,6 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.provider.Settings
 import androidx.activity.result.ActivityResultLauncher
-import com.ads.bkplus_ads.core.callforward.BkPlusAppOpenAdManager
 
 /**
  * an object store data for permissions recycler view
@@ -62,7 +61,6 @@ data class Permission(
             !grantedPermission.contains(permission)
         }.forEach { permission ->
             if (activity.shouldShowRequestPermissionRationale(permission)) {
-                BkPlusAppOpenAdManager.disableAdResume()
                 val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
                 intent.addCategory(Intent.CATEGORY_DEFAULT)
                 intent.data = Uri.parse("package:${activity.packageName}")
@@ -77,7 +75,6 @@ data class Permission(
         try {
             val intent = Intent(permissions.firstOrNull())
             if (intent.resolveActivity(activity.packageManager) != null) {
-                BkPlusAppOpenAdManager.disableAdResume()
                 intent.data = Uri.parse("package:${activity.packageName}")
                 intentLauncher?.launch(intent)
             } else {

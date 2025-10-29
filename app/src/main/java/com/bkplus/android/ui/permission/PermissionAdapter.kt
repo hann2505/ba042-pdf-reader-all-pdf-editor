@@ -5,7 +5,6 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
-import com.harison.core.app.ui.main.ui.permission.Permission
 import com.bkplus.base.databinding.ItemPermissionBinding
 
 class PermissionAdapter : RecyclerView.Adapter<PermissionAdapter.PermissionViewHolder>() {

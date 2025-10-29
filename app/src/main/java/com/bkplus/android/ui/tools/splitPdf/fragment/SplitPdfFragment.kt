@@ -17,6 +17,7 @@ import com.bkplus.android.ultis.findNavControllerSafely
 import com.bkplus.android.ultis.saveBitmapsAsPdf
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.showSplitSuccessDialog
+import com.bkplus.android.ultis.toArrayList
 import com.bkplus.android.ultis.toastDebug
 import com.bkplus.base.R
 import com.bkplus.base.databinding.FragmentMergePdfBinding
@@ -69,7 +70,7 @@ class SplitPdfFragment : BaseFragment<FragmentMergePdfBinding, SplitPdfViewModel
     private fun setupAdapter() {
         binding?.apply {
             rcvFile.adapter = adapter
-            adapter.updateItems(sharedViewModel.listSplitFile)
+            adapter.updateItems(sharedViewModel.listSplitFile.toArrayList())
             setupSplitButton()
         }
     }
@@ -77,7 +78,7 @@ class SplitPdfFragment : BaseFragment<FragmentMergePdfBinding, SplitPdfViewModel
     private fun setupAdapterListener() {
         adapter.setItemRemoveListener {
             sharedViewModel.listSplitFile.remove(it)
-            adapter.updateItems(sharedViewModel.listSplitFile)
+            adapter.updateItems(sharedViewModel.listSplitFile.toArrayList())
             adapter.notifyDataSetChanged()
             setupSplitButton()
         }

@@ -1,15 +1,8 @@
 package com.bkplus.android.ui.splash.onboard
 
 import android.os.Bundle
-import android.view.View
-import com.ads.bkplus_ads.core.callback.BkPlusNativeAdCallback
-import com.ads.bkplus_ads.core.callforward.BkPlusNativeAd
-import com.ads.bkplus_ads.core.model.BkNativeAd
 import com.bkplus.android.ads.AdsContainer
 import com.bkplus.android.common.fragment.BaseFragmentNotRequireVM
-import com.bkplus.android.common.BasePrefers
-import com.google.android.gms.ads.LoadAdError
-import com.bkplus.base.BuildConfig
 import com.bkplus.base.R
 import com.bkplus.base.databinding.FragmentOnboardChildBinding
 import dagger.hilt.android.AndroidEntryPoint
@@ -46,7 +39,6 @@ class OnboardChildFragment : BaseFragmentNotRequireVM<FragmentOnboardChildBindin
 
     override fun setupUI() {
         super.setupUI()
-        setupNativeOnboard()
         binding?.apply {
             imageOnboard.setImageResource(arguments?.getInt(IMAGE_ONBOARD) ?: R.drawable.ob1)
             textTitle.text = getString(arguments?.getInt(TITLE_ONBOARD) ?: R.string.ob1_title)
@@ -55,86 +47,4 @@ class OnboardChildFragment : BaseFragmentNotRequireVM<FragmentOnboardChildBindin
         }
     }
 
-    private fun setupNativeOnboard() {
-        if (BasePrefers.getPrefsInstance().native_onboarding) {
-            showNativeOnboardFromContainerAds()
-        } else {
-            removeNativeAds()
-        }
-    }
-
-    override fun onPause() {
-        super.onPause()
-        isReloadAds = position == arguments?.get(POSITION)
-    }
-
-    override fun onResume() {
-        super.onResume()
-        position = arguments?.get(POSITION) as Int
-        if (isReloadAds && !isShowAdsResume) {
-            reloadNativeAds()
-        }
-        isShowAdsResume = false
-    }
-
-    private fun showNativeOnboardFromContainerAds() {
-        adsContainer.nativeOnboard.observe(viewLifecycleOwner) {
-            if (it.isNotEmpty()) {
-                val pair = it.pop()
-                if (pair.first) {
-                    addNativeAds(pair.second)
-                } else {
-                    removeNativeAds()
-                }
-            }
-        }
-    }
-
-    private fun addNativeAds(native: BkNativeAd?) {
-        binding?.apply {
-            shimmerContainerNative1.stopShimmer()
-            shimmerContainerNative1.visibility = View.GONE
-            flAdplaceholderActivity.visibility = View.VISIBLE
-            BkPlusNativeAd.populateNativeAd(this@OnboardChildFragment, native, flAdplaceholderActivity)
-        }
-    }
-
-    private fun removeNativeAds() {
-        binding?.apply {
-            shimmerContainerNative1.stopShimmer()
-            shimmerContainerNative1.visibility = View.INVISIBLE
-            flAdplaceholderActivity.visibility = View.GONE
-            frNativeAdsActivity.visibility = View.INVISIBLE
-        }
-    }
-
-    private fun reloadUI() {
-        binding?.apply {
-            shimmerContainerNative1.startShimmer()
-            shimmerContainerNative1.visibility = View.VISIBLE
-            flAdplaceholderActivity.visibility = View.GONE
-            frNativeAdsActivity.visibility = View.VISIBLE
-        }
-    }
-
-    private fun reloadNativeAds() {
-        if (BasePrefers.getPrefsInstance().native_onboarding) {
-            reloadUI()
-            BkPlusNativeAd.loadNativeAd(
-                this,
-                BuildConfig.native_onboarding,
-                R.layout.native_large_2,
-                object : BkPlusNativeAdCallback() {
-                    override fun onNativeAdLoaded(nativeAd: BkNativeAd) {
-                        super.onNativeAdLoaded(nativeAd)
-                        addNativeAds(nativeAd)
-                    }
-
-                    override fun onAdFailedToLoad(error: LoadAdError) {
-                        super.onAdFailedToLoad(error)
-                        removeNativeAds()
-                    }
-                })
-        }
-    }
 }

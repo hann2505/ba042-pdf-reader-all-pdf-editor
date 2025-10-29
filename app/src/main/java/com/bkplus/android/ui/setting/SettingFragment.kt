@@ -4,21 +4,16 @@ import android.annotation.SuppressLint
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import androidx.core.net.toUri
 import androidx.navigation.fragment.findNavController
-import com.ads.bkplus_ads.core.AdReportManager
-import com.ads.bkplus_ads.core.callforward.BkPlusAppOpenAdManager
 import com.bkplus.android.ads.EventTracking
 import com.bkplus.android.ads.tracking
 import com.bkplus.android.common.fragment.BaseFragmentNotRequireVM
 import com.bkplus.android.ultis.Constants
 import com.bkplus.android.ultis.findNavControllerSafely
-import com.bkplus.android.ultis.getAppVerInfo
-import com.bkplus.android.ultis.openShare
 import com.bkplus.android.ultis.setOnSingleClickListener
-import com.bkplus.android.ultis.showInAppReview
 import com.bkplus.android.ultis.visible
 import com.bkplus.base.BuildConfig
-import com.google.android.gms.ads.MobileAds
 import com.bkplus.base.R
 import com.bkplus.base.databinding.FragmentSettingBinding
 
@@ -54,37 +49,15 @@ class SettingFragment : BaseFragmentNotRequireVM<FragmentSettingBinding>() {
 //                BkPlusAppOpenAdManager.disableAdResume()
 //                activity.showInAppReview()
 //            }
-            btnPolicy.setOnSingleClickListener {
-                BkPlusAppOpenAdManager.disableAdResume()
+            btnPolicy.setOnClickListener {
                 openWebView(Constants.PRIVACY_POLICY_LINK)
             }
-            btnTerm.setOnSingleClickListener {
-                BkPlusAppOpenAdManager.disableAdResume()
+            btnTerm.setOnClickListener {
                 openWebView(Constants.PRIVACY_POLICY_LINK)
             }
-            var count = 0
-            textSetting.setOnSingleClickListener {
-                count++
-                if (count >= 5) {
-                    context?.let { ctx ->
-                        val adapterStatusMap = MobileAds.getInitializationStatus()?.adapterStatusMap
-                        var stringText = ""
-                        MobileAds.openAdInspector(ctx) {
-                            toast(it?.message.toString())
-                        }
-                        if (adapterStatusMap != null) {
-                            for ((adapterName, status) in adapterStatusMap) {
-                                stringText += "Adapter: $adapterName, Description: ${status.description}, Latency: ${status.latency} \n -------------- \n"
-                            }
-                        }
-                        textviewDebugAd.text = stringText
-                        btnMediation.visible()
-                        btnAdReport.visible()
-                    }
-                }
-            }
+
             btnAdReport.setOnSingleClickListener {
-                AdReportManager.shareAdReport(context)
+
             }
             btnMediation.setOnSingleClickListener {
                 textviewDebugAd.visible()
@@ -99,18 +72,11 @@ class SettingFragment : BaseFragmentNotRequireVM<FragmentSettingBinding>() {
 
     private fun openWebView(url: String) {
         try {
-            var webpage = Uri.parse(url)
-            if (!url.startsWith("http://") && !url.startsWith("https://")) {
-                webpage = Uri.parse("http://$url")
-            }
-            val intent = Intent(Intent.ACTION_VIEW, webpage)
+            val intent = Intent(Intent.ACTION_VIEW, url.toUri())
             activity?.let {
-                if (intent.resolveActivity(it.packageManager) != null) {
-                    startActivity(intent)
-                }
+                startActivity(intent)
             }
         } catch (e: Exception) {
-            //User does not have browser
             e.printStackTrace()
         }
     }

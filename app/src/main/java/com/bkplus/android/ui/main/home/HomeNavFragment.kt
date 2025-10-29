@@ -16,7 +16,6 @@ import com.bkplus.base.R
 import com.bkplus.base.databinding.FragmentHomeNavBinding
 import dagger.hilt.android.AndroidEntryPoint
 import timber.log.Timber
-import com.ads.bkplus_ads.core.callforward.BkPlusAppOpenAdManager
 import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.bkplus.android.ui.main.favorite.FavoriteViewModel
@@ -131,7 +130,6 @@ class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() 
     override fun setupListener() {
         super.setupListener()
         binding?.layoutNoFilePermission?.btnGoToSet?.setOnClickListener {
-            BkPlusAppOpenAdManager.disableAdResume()
             (parentFragment as? HomeFragment)?.requestStoragePermission {
                 fetchData()
             }

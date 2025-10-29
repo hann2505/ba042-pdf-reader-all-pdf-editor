@@ -1,29 +1,21 @@
 package com.bkplus.android.common.activity
 
-import android.app.Activity
 import android.content.Context
 import android.os.Bundle
-import android.view.View
-import android.view.inputmethod.InputMethodManager
 import androidx.annotation.LayoutRes
-import androidx.core.content.getSystemService
+import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.databinding.DataBindingUtil
 import androidx.databinding.ViewDataBinding
-import com.ads.bkplus_ads.core.BkPlusActivity
-import com.ads.bkplus_ads.core.callback.BkPlusAdConsentCallback
-import com.ads.bkplus_ads.core.callforward.BkPlusAdConsent
 import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.common.dialog.LoadingDialog
 import com.bkplus.android.ultis.Constants
 import com.bkplus.android.ultis.ContextUtils
-import com.google.android.ump.FormError
-import timber.log.Timber
 import java.util.Locale
 
-abstract class BaseActivityNotRequireVM<DB : ViewDataBinding> : BkPlusActivity() {
+abstract class BaseActivityNotRequireVM<DB : ViewDataBinding> : AppCompatActivity() {
     private var _binding: DB? = null
     protected val binding: DB get() = _binding!!
 
@@ -83,37 +75,6 @@ abstract class BaseActivityNotRequireVM<DB : ViewDataBinding> : BkPlusActivity()
         LoadingDialog.getInstance(this)?.destroyLoadingDialog()
     }
 
-    fun loadAndShowCMP(onComplete: () -> Unit) {
-        BkPlusAdConsent.setupConsent(object : BkPlusAdConsentCallback {
-            override fun activity(): Activity {
-                return this@BaseActivityNotRequireVM
-            }
-
-            override fun isDebug(): Boolean {
-                return false
-            }
-
-            override fun isUnderAgeAd(): Boolean {
-                return false
-            }
-
-            override fun onNotUsingAdConsent() {
-                Timber.tag("BkPlusConsent").d("onNotUsingAdConsent")
-                onComplete.invoke()
-            }
-
-            override fun onFormComplete() {
-                Timber.tag("BkPlusConsent")
-                    .d("onFormComplete: ${BkPlusAdConsent.isCMPConsented(this.activity())}")
-                onComplete.invoke()
-            }
-
-            override fun onFormError(formError: FormError) {
-                Timber.tag("BkPlusConsent").e(formError.message)
-                onComplete.invoke()
-            }
-        })
-    }
 
     fun showLoading() {
         LoadingDialog.getInstance(this)?.show()

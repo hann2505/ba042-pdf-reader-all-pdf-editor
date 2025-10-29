@@ -2,7 +2,7 @@ package com.bkplus.android.ui.tools.splitPdf.adapter
 
 import android.graphics.Bitmap
 import androidx.core.view.isVisible
-import com.ads.bkplus_ads.common.BaseRecyclerViewAdapter
+import com.bkplus.android.common.adapter.BaseRecyclerViewAdapter
 import com.bkplus.android.common.adapter.BaseListAdapterSingleType
 import com.bkplus.android.common.adapter.HasStableId
 import com.bkplus.android.common.adapter.createDiffCallback

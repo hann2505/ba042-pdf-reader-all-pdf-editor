@@ -2,11 +2,10 @@ package com.bkplus.android.ui.tools
 
 import android.net.Uri
 import android.util.Log
-import androidx.core.content.FileProvider
 import androidx.navigation.fragment.findNavController
 import com.bkplus.android.common.dialog.BaseFullScreenDialogFragment
-import com.bkplus.android.ui.tools.splitPdf.adapter.SuccessSplitFile
 import com.bkplus.android.ui.tools.splitPdf.adapter.SuccessSpitAdapter
+import com.bkplus.android.ui.tools.splitPdf.adapter.SuccessSplitFile
 import com.bkplus.android.ultis.deleteMlKitCacheFile
 import com.bkplus.android.ultis.getFileName
 import com.bkplus.android.ultis.getFilePathFromUri
@@ -14,6 +13,7 @@ import com.bkplus.android.ultis.gone
 import com.bkplus.android.ultis.openSavedFile
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.shareFile
+import com.bkplus.android.ultis.toArrayList
 import com.bkplus.base.R
 import com.bkplus.base.databinding.FragmentSuccessBinding
 import java.io.File
@@ -109,7 +109,7 @@ class SuccessFragment : BaseFullScreenDialogFragment<FragmentSuccessBinding>() {
         binding.apply {
             rcvSplitFiles.adapter = adapter
         }
-        adapter.updateItems(listFile)
+        adapter.updateItems(listFile.toArrayList())
     }
 
     private fun setupAdapterListener() {
@@ -122,7 +122,7 @@ class SuccessFragment : BaseFullScreenDialogFragment<FragmentSuccessBinding>() {
             val newList = listFile.map { item ->
                 item.copy(isSelected = item == clickedItem)
             }
-            adapter.updateItems(newList)
+            adapter.updateItems(newList.toArrayList())
             listFile = newList
             adapter.notifyDataSetChanged()
 

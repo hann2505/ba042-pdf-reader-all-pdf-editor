@@ -205,8 +205,8 @@ dependencies {
     implementation(libs.timber)
     //Ads
     implementation(libs.shimmer)
-    implementation(libs.play.services.ads.identifier)
-    implementation(libs.play.services.ads)
+//    implementation(libs.play.services.ads.identifier)
+//    implementation(libs.play.services.ads)
     //firebase
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.config.ktx)
@@ -230,7 +230,6 @@ dependencies {
     implementation(libs.dataStore.preferences)
 
     //BK Ads Lib
-    implementation(libs.library)
     implementation(project(":pdf-lib"))
 
 
@@ -241,6 +240,7 @@ dependencies {
     //implementation(libs.installreferrer)
     implementation(libs.homereferrer)
     implementation(libs.adrevenue)
+
 
     //Adjust
     implementation(libs.adjust.android)

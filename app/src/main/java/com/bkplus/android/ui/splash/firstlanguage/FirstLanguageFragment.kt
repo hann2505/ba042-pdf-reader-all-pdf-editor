@@ -2,16 +2,11 @@ package com.bkplus.android.ui.splash.firstlanguage
 
 import android.annotation.SuppressLint
 import android.util.Log
-import android.view.View
 import androidx.fragment.app.viewModels
 import androidx.navigation.NavOptions
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.ads.bkplus_ads.core.callback.BkPlusNativeAdCallback
-import com.ads.bkplus_ads.core.callback.BkPlusNativeAdHighFloorCallback
-import com.ads.bkplus_ads.core.callforward.BkPlusNativeAd
-import com.ads.bkplus_ads.core.model.BkNativeAd
 import com.bkplus.android.ads.AdsContainer
 import com.bkplus.android.ads.EventTracking
 import com.bkplus.android.ads.tracking
@@ -23,21 +18,12 @@ import com.bkplus.android.ui.setting.language.LanguageViewModel
 import com.bkplus.android.ultis.ContextUtils
 import com.bkplus.android.ultis.GroupLanguage
 import com.bkplus.android.ultis.Language
-import com.bkplus.android.ultis.findNavControllerSafely
-import com.bkplus.android.ultis.gone
-import com.bkplus.android.ultis.visible
-import com.google.android.gms.ads.LoadAdError
-import com.bkplus.base.BuildConfig
 import com.bkplus.base.R
 import com.bkplus.base.databinding.FragmentFirstLanguageBinding
 import com.xwray.groupie.GroupAdapter
 import com.xwray.groupie.GroupieViewHolder
 import dagger.hilt.android.AndroidEntryPoint
-import timber.log.Timber
 import javax.inject.Inject
-import kotlin.code
-import kotlin.collections.addAll
-import kotlin.text.clear
 
 @AndroidEntryPoint
 class FirstLanguageFragment : BaseFragment<FragmentFirstLanguageBinding, LanguageViewModel>(),

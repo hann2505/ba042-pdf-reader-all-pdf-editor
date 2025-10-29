@@ -2,7 +2,7 @@ package com.bkplus.android.ui.tools.splitPdf.adapter
 
 import android.net.Uri
 import android.util.Log
-import com.ads.bkplus_ads.common.BaseRecyclerViewAdapter
+import com.bkplus.android.common.adapter.BaseRecyclerViewAdapter
 import com.bkplus.android.ultis.getFilePathFromUri
 import com.bkplus.android.ultis.gone
 import com.bkplus.android.ultis.setOnSingleClickListener

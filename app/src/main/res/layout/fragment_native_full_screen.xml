@@ -7,37 +7,6 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <LinearLayout
-            android:id="@+id/fr_native_ads_activity"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_gravity="center_vertical"
-            android:background="@drawable/bg_radius_3"
-            android:orientation="vertical">
-
-            <FrameLayout
-                android:id="@+id/fl_adplaceholder_activity"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="vertical"
-                android:visibility="gone" />
-
-            <com.facebook.shimmer.ShimmerFrameLayout
-                android:id="@+id/shimmer_container_native_1"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                app:shimmer_auto_start="true"
-                app:shimmer_base_color="#333333">
-
-                <include
-                    android:id="@+id/nativeFullScreen"
-                    layout="@layout/native_full_screen" />
-
-            </com.facebook.shimmer.ShimmerFrameLayout>
-
-
-        </LinearLayout>
-
         <ImageView
             android:id="@+id/gif"
             android:layout_width="150dp"

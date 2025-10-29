@@ -1,6 +1,6 @@
 package com.bkplus.android.ui.tools.splitPdf.adapter
 
-import com.ads.bkplus_ads.common.BaseRecyclerViewAdapter
+import com.bkplus.android.common.adapter.BaseRecyclerViewAdapter
 import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.bkplus.android.ultis.getDateTime
 import com.bkplus.android.ultis.gone

@@ -359,6 +359,9 @@
     <style name="rounded_corner_4">
         <item name="cornerSize">4dp</item>
     </style>
+    <style name="rounded_corner_8">
+        <item name="cornerSize">8dp</item>
+    </style>
 
     <style name="rounded_corner_20">
         <item name="cornerSize">20dp</item>

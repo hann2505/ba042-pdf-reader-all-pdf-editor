@@ -4,22 +4,16 @@ import android.util.Log
 import android.view.View
 import androidx.core.content.FileProvider
 import androidx.core.os.bundleOf
-import androidx.fragment.app.Fragment
-import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
-import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.ads.bkplus_ads.core.callforward.BkPlusAppOpenAdManager
 import com.bkplus.android.common.fragment.BaseFragment
 import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.bkplus.android.ui.main.favorite.FavoriteViewModel
 import com.bkplus.android.ui.main.home.HomeFragment
-import com.bkplus.android.ui.main.home.ReaderAdapter
-
 import com.bkplus.android.ui.main.home.ReaderViewModel
 import com.bkplus.android.ui.widget.bottomdialog.BottomMore
 import com.bkplus.android.ui.widget.dialog.FavoriteDialog
@@ -55,7 +49,6 @@ class RecentNavFragment : BaseFragment<FragmentRecentNavBinding, ReaderViewModel
     override fun setupListener() {
         super.setupListener()
         binding?.layoutNoFilePermission?.btnGoToSet?.setOnClickListener {
-            BkPlusAppOpenAdManager.disableAdResume()
             (parentFragment as? HomeFragment)?.requestStoragePermission {
                 fetchData()
             }

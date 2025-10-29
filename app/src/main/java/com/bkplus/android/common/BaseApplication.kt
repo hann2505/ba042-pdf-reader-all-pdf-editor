@@ -1,8 +1,8 @@
 package com.bkplus.android.common
 
+import android.app.Application
 import android.content.Intent
 import android.os.Process
-import com.ads.bkplus_ads.core.BkPlusAdmobApplication
 import com.bkplus.android.MainActivity
 import com.bkplus.android.ultis.timber.MyDebugTree
 import com.bkplus.base.BuildConfig
@@ -13,7 +13,7 @@ import javax.inject.Inject
 import kotlin.system.exitProcess
 
 @HiltAndroidApp
-class BaseApplication : BkPlusAdmobApplication() {
+class BaseApplication : Application() {
 
     @Inject
     lateinit var firebaseRemoteConfig: FirebaseRemoteConfig
@@ -25,21 +25,6 @@ class BaseApplication : BkPlusAdmobApplication() {
         firebaseRemoteConfig.initRemoteConfig()
         setupTimber()
         if (BuildConfig.DEBUG.not()) handleException()
-        setupMediation()
-    }
-
-    private fun setupMediation() {
-//        PremiumAdSDK.setDebug(BuildConfig.DEBUG)
-//        PubscaleAdmobAdapter.enableDebugLogs = BuildConfig.DEBUG
-    }
-
-    override fun getAppOpenWhiteList(): List<Class<*>> {
-//        return listOf(MainActivity::class.java)
-        return emptyList()
-    }
-
-    override fun getAdOpenAppUnitId(): String {
-        return BuildConfig.appopen_resume
     }
 
     /** Setup Timber Log*/
