@@ -4,31 +4,30 @@ import android.util.Log
 import android.view.View
 import androidx.core.content.FileProvider
 import androidx.core.os.bundleOf
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.asLiveData
 import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.bkplus.android.common.fragment.BaseFragment
-import com.bkplus.base.R
-import com.bkplus.base.databinding.FragmentHomeNavBinding
-import dagger.hilt.android.AndroidEntryPoint
-import timber.log.Timber
 import com.bkplus.android.common.BasePrefers
+import com.bkplus.android.common.fragment.BaseFragment
 import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.bkplus.android.ui.main.favorite.FavoriteViewModel
 import com.bkplus.android.ui.widget.bottomdialog.BottomMore
 import com.bkplus.android.ui.widget.dialog.FavoriteDialog
 import com.bkplus.android.ultis.Constants
-import com.bkplus.android.ultis.Constants.it
 import com.bkplus.android.ultis.checkPermission
 import com.bkplus.android.ultis.gone
 import com.bkplus.android.ultis.shareFile
 import com.bkplus.android.ultis.visible
+import com.bkplus.base.R
+import com.bkplus.base.databinding.FragmentHomeNavBinding
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
+import timber.log.Timber
 import java.io.File
 
 @AndroidEntryPoint
@@ -37,14 +36,10 @@ class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() 
     override val layoutId: Int
         get() = R.layout.fragment_home_nav
 
-    override val viewModel: ReaderViewModel by viewModels()
+    override val viewModel: ReaderViewModel by activityViewModels()
     private val adapter by lazy { ReaderAdapter() }
     private val favouriteViewModel: FavoriteViewModel by viewModels()
     private var isFirstFetch: Boolean = true
-
-    private var observersRegistered = false
-    private var fileList: List<FileInfo> = emptyList()
-    private var favoriteIdSet: Set<Long> = emptySet()
 
     override fun setupUI() {
         super.setupUI()
@@ -152,7 +147,6 @@ class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() 
                     binding?.layoutNoFiles?.tvDescrip?.text = getString(R.string.no_file_yet)
                     binding?.layoutNoFilePermission?.root?.gone()
                     binding?.rcvItem?.gone()
-
                 } else {
                     binding?.layoutNoFiles?.root?.gone()
                     binding?.layoutNoFilePermission?.root?.gone()

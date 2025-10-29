@@ -5,6 +5,7 @@ import android.util.Log
 import android.view.View
 import androidx.core.content.FileProvider
 import androidx.core.os.bundleOf
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -31,7 +32,7 @@ class FavoriteNavFragment : BaseFragment<FragmentFavoriteNavBinding, FavoriteVie
         get() = R.layout.fragment_favorite_nav
 
     override val viewModel: FavoriteViewModel by viewModels()
-    private val readerViewModel: ReaderViewModel by viewModels()
+    private val readerViewModel: ReaderViewModel by activityViewModels()
     private val adapter by lazy { ReaderAdapter() }
     override fun onResume() {
         super.onResume()
@@ -122,26 +123,28 @@ class FavoriteNavFragment : BaseFragment<FragmentFavoriteNavBinding, FavoriteVie
     }
 
     private fun fetchData() {
-        if (!checkPermission(requireContext())) {
-            binding?.layoutNoFilePermission?.root?.visible()
-            binding?.layoutNoFiles?.root?.gone()
-            return
-        }
-        viewModel.getAllFavoriteFiles()
-        viewModel.favoriteFiles.observe(viewLifecycleOwner) { list ->
-            if (list.isNullOrEmpty()) {
-                binding?.layoutNoFiles?.root?.visible()
-                binding?.layoutNoFiles?.tvDescrip?.text = getString(R.string.no_file_yet)
-                binding?.layoutNoFiles?.imgNoFile?.setImageResource(R.drawable.ic_emty_favorite)
-                binding?.layoutNoFilePermission?.root?.gone()
-                binding?.rcvItem?.gone()
-            } else {
-                binding?.layoutNoFiles?.root?.gone()
-                binding?.layoutNoFilePermission?.root?.gone()
-                binding?.rcvItem?.visible()
-                Log.d("-----Fav", "fetchData: favorite list size=${list.size}")
-                val favoriteList = list.map { it.toModel() }.toMutableList()
-                adapter.submitList(favoriteList)
+        binding?.apply {
+            if (!checkPermission(requireContext())) {
+                layoutNoFilePermission.root.visible()
+                layoutNoFiles.root.gone()
+                return
+            }
+            viewModel.getAllFavoriteFiles()
+            viewModel.favoriteFiles.observe(viewLifecycleOwner) { list ->
+                if (list.isNullOrEmpty()) {
+                    layoutNoFiles.root.visible()
+                    layoutNoFiles.tvDescrip.text = getString(R.string.no_file_yet)
+                    layoutNoFiles.imgNoFile.setImageResource(R.drawable.ic_emty_favorite)
+                    layoutNoFilePermission.root.gone()
+                    rcvItem.gone()
+                } else {
+                    layoutNoFiles.root.gone()
+                    layoutNoFilePermission.root.gone()
+                    rcvItem.visible()
+                    Log.d("-----Fav", "fetchData: favorite list size=${list.size}")
+                    val favoriteList = list.map { it.toModel() }.toMutableList()
+                    adapter.submitList(favoriteList)
+                }
             }
         }
     }

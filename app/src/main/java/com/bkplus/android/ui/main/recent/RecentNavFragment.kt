@@ -4,6 +4,7 @@ import android.util.Log
 import android.view.View
 import androidx.core.content.FileProvider
 import androidx.core.os.bundleOf
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.flowWithLifecycle
@@ -34,7 +35,7 @@ class RecentNavFragment : BaseFragment<FragmentRecentNavBinding, ReaderViewModel
     override val layoutId: Int
         get() = R.layout.fragment_recent_nav
 
-    override val viewModel: ReaderViewModel by viewModels()
+    override val viewModel: ReaderViewModel by activityViewModels()
     private val adapter by lazy { RecentAdapter() }
     private val favouriteViewModel: FavoriteViewModel by viewModels()
     private var isFirstFetch: Boolean = true
