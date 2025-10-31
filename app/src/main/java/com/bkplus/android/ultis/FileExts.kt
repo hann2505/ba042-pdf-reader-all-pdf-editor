@@ -26,9 +26,9 @@ import androidx.annotation.RequiresApi
 import androidx.core.content.FileProvider
 import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.bkplus.android.ui.tools.reader.Folder
-import com.lowagie.text.Document
-import com.lowagie.text.pdf.PdfCopy
-import com.lowagie.text.pdf.PdfReader
+import org.openpdf.text.Document
+import org.openpdf.text.pdf.PdfCopy
+import org.openpdf.text.pdf.PdfReader
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow

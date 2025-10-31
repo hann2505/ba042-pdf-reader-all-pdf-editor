@@ -5,9 +5,9 @@ import android.net.Uri;
 
 import com.example.pdf_lib.utils.Exceptions.MagicalException;
 import com.example.pdf_lib.utils.PathUtil;
-import com.lowagie.text.Document;
-import com.lowagie.text.Image;
-import com.lowagie.text.pdf.PdfWriter;
+import org.openpdf.text.Document;
+import org.openpdf.text.Image;
+import org.openpdf.text.pdf.PdfWriter;
 
 import java.io.File;
 import java.io.FileOutputStream;

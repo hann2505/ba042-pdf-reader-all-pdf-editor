@@ -1,6 +1,6 @@
 package com.example.pdf_lib.utils.Core;
 
-import static com.lowagie.text.Image.ORIGINAL_PNG;
+import static org.openpdf.text.Image.ORIGINAL_PNG;
 
 import android.content.Context;
 import android.graphics.PointF;
@@ -10,17 +10,17 @@ import com.example.pdf_lib.model.MatrixPdf;
 import com.example.pdf_lib.utils.Exceptions.MagicalException;
 import com.example.pdf_lib.utils.OCGHelper.OCGRemover;
 import com.example.pdf_lib.utils.PublicValue;
-import com.lowagie.text.Annotation;
-import com.lowagie.text.Image;
-import com.lowagie.text.pdf.BaseFont;
-import com.lowagie.text.pdf.PdfContentByte;
-import com.lowagie.text.pdf.PdfGState;
-import com.lowagie.text.pdf.PdfImage;
-import com.lowagie.text.pdf.PdfIndirectObject;
-import com.lowagie.text.pdf.PdfLayer;
-import com.lowagie.text.pdf.PdfName;
-import com.lowagie.text.pdf.PdfReader;
-import com.lowagie.text.pdf.PdfStamper;
+import org.openpdf.text.Annotation;
+import org.openpdf.text.Image;
+import org.openpdf.text.pdf.BaseFont;
+import org.openpdf.text.pdf.PdfContentByte;
+import org.openpdf.text.pdf.PdfGState;
+import org.openpdf.text.pdf.PdfImage;
+import org.openpdf.text.pdf.PdfIndirectObject;
+import org.openpdf.text.pdf.PdfLayer;
+import org.openpdf.text.pdf.PdfName;
+import org.openpdf.text.pdf.PdfReader;
+import org.openpdf.text.pdf.PdfStamper;
 
 import java.awt.Color;
 import java.io.File;
