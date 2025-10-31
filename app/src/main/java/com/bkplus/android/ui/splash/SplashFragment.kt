@@ -1,26 +1,16 @@
 package com.bkplus.android.ui.splash
 
-import android.graphics.Color
-import android.text.Spannable
-import android.text.SpannableString
-import android.text.style.ForegroundColorSpan
 import com.ads.bkplus_ads.core.callforward.BkPlusNativeAd
 import com.ads.bkplus_ads.core.model.BkNativeAd
 import com.bkplus.android.ads.AdsContainer
-import com.bkplus.android.api.entity.ItemEntity
 import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.common.fragment.BaseFragmentNotRequireVM
-import com.bkplus.android.ui.widget.ProgressBarAnimation
-import com.bkplus.android.ultis.getAppVerInfo
 import com.bkplus.android.ultis.gone
-import com.bkplus.android.ultis.playAnimation
-import com.bkplus.android.ultis.randomAnimIn
 import com.bkplus.android.ultis.visible
 import com.pdf.reader.all.editor.R
 import com.pdf.reader.all.editor.databinding.FragmentSplashBinding
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
-import androidx.core.graphics.toColorInt
 
 @AndroidEntryPoint
 class SplashFragment : BaseFragmentNotRequireVM<FragmentSplashBinding>() {
@@ -43,26 +33,26 @@ class SplashFragment : BaseFragmentNotRequireVM<FragmentSplashBinding>() {
             }
             showNativeSplash()
         }
-        spanText()
+        //spanText()
     }
-    private fun spanText(){
-        val text = "PDF Reader"
-        val spannableString = SpannableString(text)
-        spannableString.setSpan(
-            ForegroundColorSpan("#16213E".toColorInt()),
-            0,
-            3,
-            Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
-        )
-
-        spannableString.setSpan(
-            ForegroundColorSpan("#FF5545".toColorInt()),
-            4,
-            text.length,
-            Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
-        )
-        binding?.appName?.text = spannableString
-    }
+//    private fun spanText(){
+//        val text = "PDF Reader"
+//        val spannableString = SpannableString(text)
+//        spannableString.setSpan(
+//            ForegroundColorSpan("#16213E".toColorInt()),
+//            0,
+//            3,
+//            Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
+//        )
+//
+//        spannableString.setSpan(
+//            ForegroundColorSpan("#FF5545".toColorInt()),
+//            4,
+//            text.length,
+//            Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
+//        )
+//        binding?.appName?.text = spannableString
+//    }
 
     private fun showNativeSplash() {
         if (BasePrefers.getPrefsInstance().native_splash) {
