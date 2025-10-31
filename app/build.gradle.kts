@@ -263,6 +263,8 @@ dependencies {
     implementation(libs.fresco)
     implementation(libs.pubscale.adapter)
     implementation(libs.premiumads.adapter)
+    implementation(libs.vungle)
+
 
     //ML Kit
     implementation(libs.play.services.mlkit.document.scanner)

@@ -23,11 +23,11 @@ import androidx.fragment.app.Fragment
 import com.bkplus.android.data.local.dao.DbDao
 import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.pdf.reader.all.editor.BuildConfig
-import com.lowagie.text.pdf.PdfReader
 import com.shockwave.pdfium.PdfPasswordException
 import com.shockwave.pdfium.PdfiumCore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.openpdf.text.pdf.PdfReader
 import java.io.File
 import java.io.FileOutputStream
 import java.text.SimpleDateFormat
