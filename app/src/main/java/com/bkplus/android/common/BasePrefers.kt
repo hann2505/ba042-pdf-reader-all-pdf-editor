@@ -7,7 +7,7 @@ import com.bkplus.android.domain.model.Item
 import com.bkplus.android.ultis.Constants
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
-import com.bkplus.base.BuildConfig
+import com.pdf.reader.all.editor.BuildConfig
 import timber.log.Timber
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -78,9 +78,13 @@ class BasePrefers @Inject constructor(private val context: Context) {
         set(value) = mPrefs.edit { putBoolean("is_notification_scheduled", value) }
 
     // Ad configuration preferences
-    var appopen_resume: Boolean
-        get() = mPrefs.getBoolean(getPrefName(Constants.appopen_resume), true)
-        set(value) = mPrefs.edit { putBoolean(getPrefName(Constants.appopen_resume), value) }
+    var enable_onboard_flow: Boolean
+        get() = mPrefs.getBoolean(Constants.enable_onboard_flow, true)
+        set(value) = mPrefs.edit { putBoolean(Constants.enable_onboard_flow, value) }
+
+    var enable_collapsilbe: Boolean
+        get() = mPrefs.getBoolean(Constants.enable_collapsilbe, true)
+        set(value) = mPrefs.edit { putBoolean(Constants.enable_collapsilbe, value) }
 
     var native_splash: Boolean
         get() = mPrefs.getBoolean(getPrefName(Constants.native_splash), true)
@@ -98,73 +102,54 @@ class BasePrefers @Inject constructor(private val context: Context) {
         get() = mPrefs.getBoolean(getPrefName(Constants.native_language_2), true)
         set(value) = mPrefs.edit { putBoolean(getPrefName(Constants.native_language_2), value) }
 
-    var native_onboarding: Boolean
-        get() = mPrefs.getBoolean(getPrefName(Constants.native_onboarding), true)
-        set(value) = mPrefs.edit { putBoolean(getPrefName(Constants.native_onboarding), value) }
+    var native_onboard: Boolean
+        get() = mPrefs.getBoolean(getPrefName(Constants.native_onboard), true)
+        set(value) = mPrefs.edit { putBoolean(getPrefName(Constants.native_onboard), value) }
 
-    var native_onboarding_fullscreen: Boolean
-        get() = mPrefs.getBoolean(getPrefName(Constants.native_onboarding_fullscreen), true)
-        set(value) = mPrefs.edit { putBoolean(getPrefName(Constants.native_onboarding_fullscreen), value) }
+    var native_onboard_fullscreen: Boolean
+        get() = mPrefs.getBoolean(getPrefName(Constants.native_onboard_full_screen), true)
+        set(value) = mPrefs.edit { putBoolean(getPrefName(Constants.native_onboard_full_screen), value) }
 
-    var native_welcome: Boolean
-        get() = mPrefs.getBoolean(getPrefName(Constants.native_welcome), true)
-        set(value) = mPrefs.edit { putBoolean(getPrefName(Constants.native_welcome), value) }
-
-    var Banner_all: Boolean
-        get() = mPrefs.getBoolean(getPrefName(Constants.Banner_all), true)
-        set(value) = mPrefs.edit { putBoolean(getPrefName(Constants.Banner_all), value) }
-
-    var Banner_home_collapsible: Boolean
-        get() = mPrefs.getBoolean(getPrefName(Constants.Banner_home_collapsible), true)
-        set(value) = mPrefs.edit { putBoolean(getPrefName(Constants.Banner_home_collapsible), value) }
-
-    var Native_home: Boolean
-        get() = mPrefs.getBoolean(getPrefName(Constants.Native_home), true)
-        set(value) = mPrefs.edit { putBoolean(getPrefName(Constants.Native_home), value) }
-
-    var Native_toptrending: Boolean
-        get() = mPrefs.getBoolean(getPrefName(Constants.Native_toptrending), true)
-        set(value) = mPrefs.edit { putBoolean(getPrefName(Constants.Native_toptrending), value) }
-
-    var native_categories: Boolean
-        get() = mPrefs.getBoolean(getPrefName(Constants.native_categories), true)
-        set(value) = mPrefs.edit { putBoolean(getPrefName(Constants.native_categories), value) }
-
-    var native_viewcategories: Boolean
-        get() = mPrefs.getBoolean(getPrefName(Constants.native_viewcategories), true)
-        set(value) = mPrefs.edit { putBoolean(getPrefName(Constants.native_viewcategories), value) }
-
-    var intersitial_backhome: Boolean
-        get() = mPrefs.getBoolean(getPrefName(Constants.intersitial_backhome), true)
-        set(value) = mPrefs.edit { putBoolean(getPrefName(Constants.intersitial_backhome), value) }
-
-    var intersitial_setwallpaper: Boolean
-        get() = mPrefs.getBoolean(getPrefName(Constants.intersitial_setwallpaper), true)
-        set(value) = mPrefs.edit { putBoolean(getPrefName(Constants.intersitial_setwallpaper), value) }
-
-    var native_viewwallpaper: Boolean
-        get() = mPrefs.getBoolean(getPrefName(Constants.native_viewwallpaper), true)
-        set(value) = mPrefs.edit { putBoolean(getPrefName(Constants.native_viewwallpaper), value) }
-
-    var reward_gif: Boolean
-        get() = mPrefs.getBoolean(getPrefName(Constants.reward_gif), true)
-        set(value) = mPrefs.edit { putBoolean(getPrefName(Constants.reward_gif), value) }
-
-    var intersitial_viewhistory: Boolean
-        get() = mPrefs.getBoolean(getPrefName(Constants.intersitial_viewhistory), true)
-        set(value) = mPrefs.edit { putBoolean(getPrefName(Constants.intersitial_viewhistory), value) }
-
-    var native_sucsess: Boolean
-        get() = mPrefs.getBoolean(getPrefName(Constants.native_sucsess), true)
-        set(value) = mPrefs.edit { putBoolean(getPrefName(Constants.native_sucsess), value) }
-
-    var native_exit: Boolean
-        get() = mPrefs.getBoolean(getPrefName(Constants.native_exit), true)
-        set(value) = mPrefs.edit { putBoolean(getPrefName(Constants.native_exit), value) }
+    var banner_home: Boolean
+        get() = mPrefs.getBoolean(getPrefName(Constants.banner_home), true)
+        set(value) = mPrefs.edit { putBoolean(getPrefName(Constants.banner_home), value) }
+    var reward_save_file: Boolean
+        get() = mPrefs.getBoolean(getPrefName(Constants.reward_save_file), true)
+        set(value) = mPrefs.edit { putBoolean(getPrefName(Constants.reward_save_file), value) }
+    var native_successfully: Boolean
+        get() = mPrefs.getBoolean(getPrefName(Constants.native_successfully), true)
+        set(value) = mPrefs.edit { putBoolean(getPrefName(Constants.native_successfully), value) }
+    var native_merge_pdf: Boolean
+        get() = mPrefs.getBoolean(getPrefName(Constants.native_merge_pdf), true)
+        set(value) = mPrefs.edit { putBoolean(getPrefName(Constants.native_merge_pdf), value) }
+    var native_split_pdf: Boolean
+        get() = mPrefs.getBoolean(getPrefName(Constants.native_split_pdf), true)
+        set(value) = mPrefs.edit { putBoolean(getPrefName(Constants.native_split_pdf), value) }
+    var native_image_to_pdf: Boolean
+        get() = mPrefs.getBoolean(getPrefName(Constants.native_image_to_pdf), true)
+        set(value) = mPrefs.edit { putBoolean(getPrefName(Constants.native_image_to_pdf), value) }
+    var inter_inside: Boolean
+        get() = mPrefs.getBoolean(getPrefName(Constants.inter_inside), true)
+        set(value) = mPrefs.edit { putBoolean(getPrefName(Constants.inter_inside), value) }
+    var native_inside: Boolean
+        get() = mPrefs.getBoolean(getPrefName(Constants.native_inside), true)
+        set(value) = mPrefs.edit { putBoolean(getPrefName(Constants.native_inside), value) }
+    var reward_inside: Boolean
+        get() = mPrefs.getBoolean(getPrefName(Constants.reward_inside), true)
+        set(value) = mPrefs.edit { putBoolean(getPrefName(Constants.reward_inside), value) }
+    var banner_inside: Boolean
+        get() = mPrefs.getBoolean(getPrefName(Constants.banner_inside), true)
+        set(value) = mPrefs.edit { putBoolean(getPrefName(Constants.banner_inside), value) }
 
     var restart_onboarding: Boolean
         get() = mPrefs.getBoolean(getPrefName(Constants.restart_onboarding), true)
         set(value) = mPrefs.edit { putBoolean(getPrefName(Constants.restart_onboarding), value) }
+    var ad_resume: Boolean
+        get() = mPrefs.getBoolean(getPrefName(Constants.ad_resume), true)
+        set(value) = mPrefs.edit { putBoolean(getPrefName(Constants.ad_resume), value) }
+    var off_ads_by_version: Boolean
+        get() = mPrefs.getBoolean(getPrefName(Constants.off_ads_by_version), true)
+        set(value) = mPrefs.edit { putBoolean(getPrefName(Constants.off_ads_by_version), value) }
     var isFirstRequestPermission
         get() = mPrefs.getBoolean(prefersIsFirstRequest, true)
         set(value) = mPrefs.edit { putBoolean(prefersIsFirstRequest, value) }

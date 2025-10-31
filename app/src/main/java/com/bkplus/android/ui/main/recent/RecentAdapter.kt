@@ -7,9 +7,9 @@ import com.bkplus.android.common.adapter.BaseListAdapterMultiType
 import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.bkplus.android.ui.main.home.ReaderAdapter.EventClickReader
 import com.bkplus.android.ultis.getDateTime
-import com.bkplus.base.R
-import com.bkplus.base.databinding.ItemPdfBinding
-import com.bkplus.base.databinding.ItemRecentHeaderBinding
+import com.pdf.reader.all.editor.R
+import com.pdf.reader.all.editor.databinding.ItemPdfBinding
+import com.pdf.reader.all.editor.databinding.ItemRecentHeaderBinding
 
 
 class RecentAdapter : BaseListAdapterMultiType<FileListItem>(FileListItemDiff) {

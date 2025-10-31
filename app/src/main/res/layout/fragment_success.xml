@@ -169,7 +169,7 @@
             android:layout_marginBottom="4dp"
             android:background="@drawable/bg_radius_12"
             android:orientation="vertical"
-            android:visibility="gone"
+
             app:layout_constraintBottom_toBottomOf="parent">
 
             <FrameLayout
@@ -186,7 +186,7 @@
                 app:shimmer_auto_start="true"
                 app:shimmer_base_color="#333333">
 
-                <include layout="@layout/native_large_1" />
+                <include layout="@layout/native_large_2" />
 
             </com.facebook.shimmer.ShimmerFrameLayout>
         </LinearLayout>

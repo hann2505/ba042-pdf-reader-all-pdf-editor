@@ -4,8 +4,8 @@ import android.os.Bundle
 import com.bkplus.android.ultis.openPickWifiSetting
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.common.dialog.BaseFullScreenDialogFragment
-import com.bkplus.base.R
-import com.bkplus.base.databinding.FragmentNoInternetBinding
+import com.pdf.reader.all.editor.R
+import com.pdf.reader.all.editor.databinding.FragmentNoInternetBinding
 
 class NoInternetDialogFragment : BaseFullScreenDialogFragment<FragmentNoInternetBinding>() {
     companion object {

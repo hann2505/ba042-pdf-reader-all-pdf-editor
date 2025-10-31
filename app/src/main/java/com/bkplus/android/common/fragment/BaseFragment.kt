@@ -8,7 +8,7 @@ import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.bkplus.android.ui.widget.bottomdialog.BottomEnterPassword
 import com.bkplus.android.ultis.Constants
 import com.bkplus.android.ultis.isPdfPasswordValid
-import com.bkplus.base.R
+import com.pdf.reader.all.editor.R
 import java.io.File
 
 abstract class BaseFragment<DB : ViewDataBinding, VM : BaseViewModel> :

@@ -59,13 +59,13 @@
 
 
     <string name="the_action_may_contain_advertising">कार्रवाई में विज्ञापन शामिल हो सकते हैं</string>
-    <string name="ob1_title">ट्रेंडी वॉलपेपर</string>
-    <string name="ob2_title">वॉलपेपर निर्माण को निजीकृत करें</string>
-    <string name="ob3_title">वॉलपेपर सेट करो</string>
+    <string name="ob1_title">पीडीएफ रीडर में आपका स्वागत है</string>
+    <string name="ob2_title">पढ़ें और व्यवस्थित करें</string>
+    <string name="ob3_title">शक्तिशाली PDF उपकरण</string>
     <string name="ob4_title">कई रोचक श्रेणियाँ</string>
-    <string name="ob1_description">हॉट ट्रेंड वॉलपेपर और रीयल-टाइम अपडेट देखें। अपनी पसंद की तस्वीरें चुनें और डाउनलोड करें।</string>
-    <string name="ob2_description">अनोखे निर्माण टूल का उपयोग करके अपने वॉलपेपर को अनुकूलित करें। अपनी पसंद के अनुसार वॉलपेपर डिज़ाइन करें।</string>
-    <string name="ob3_description">अपने फ़ोन पर आसानी से अपना पसंदीदा वॉलपेपर सेट करें। जब चाहें अपना वॉलपेपर बदलें।</string>
+    <string name="ob1_description">पीडीएफ को पढ़ने, प्रबंधित करने और संपादित करने के लिए आपका ऑल-इन-वन टूल।</string>
+    <string name="ob2_description">किसी भी PDF को तुरंत खोलें। हाल की फ़ाइलें और पसंदीदा फ़ाइलें अपनी उंगलियों पर रखें।</string>
+    <string name="ob3_description">केवल एक टैप से पीडीएफ को स्कैन करें, परिवर्तित करें, विभाजित करें और मर्ज करें।</string>
     <string name="ob4_description">आइए अब हमारे हॉट थीम के साथ 4k वॉलपेपर का अन्वेषण करें।</string>
     <string name="next">अगला</string>
     <string name="get_started_btn">शुरू हो जाओ</string>

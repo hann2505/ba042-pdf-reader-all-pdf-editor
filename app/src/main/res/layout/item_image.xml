@@ -51,7 +51,7 @@
             android:id="@+id/ctlContainer"
             android:layout_width="match_parent"
             android:layout_height="112dp"
-            android:background="@drawable/bg_radius_8_stroke"
+            android:background="@drawable/bg_radius_8_stroke_blue"
             app:layout_constraintTop_toTopOf="parent"
             android:visibility="gone"
             app:layout_constraintBottom_toBottomOf="parent"

@@ -1,8 +1,8 @@
 package com.bkplus.android.ui.widget
 
 import com.bkplus.android.common.dialog.BaseDialogFragment
-import com.bkplus.base.R
-import com.bkplus.base.databinding.DialogPermissionBinding
+import com.pdf.reader.all.editor.R
+import com.pdf.reader.all.editor.databinding.DialogPermissionBinding
 
 class PermissionDialog : BaseDialogFragment<DialogPermissionBinding>() {
     override val layoutId: Int

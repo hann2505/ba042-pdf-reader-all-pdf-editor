@@ -3,15 +3,16 @@ package com.bkplus.android.ui.splash.onboard
 import android.os.Bundle
 import android.view.View
 import com.ads.bkplus_ads.core.callback.BkPlusNativeAdCallback
+import com.ads.bkplus_ads.core.callback.BkPlusNativeAdHighFloorCallback
 import com.ads.bkplus_ads.core.callforward.BkPlusNativeAd
 import com.ads.bkplus_ads.core.model.BkNativeAd
 import com.bkplus.android.ads.AdsContainer
 import com.bkplus.android.common.fragment.BaseFragmentNotRequireVM
 import com.bkplus.android.common.BasePrefers
 import com.google.android.gms.ads.LoadAdError
-import com.bkplus.base.BuildConfig
-import com.bkplus.base.R
-import com.bkplus.base.databinding.FragmentOnboardChildBinding
+import com.pdf.reader.all.editor.BuildConfig
+import com.pdf.reader.all.editor.R
+import com.pdf.reader.all.editor.databinding.FragmentOnboardChildBinding
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -56,7 +57,7 @@ class OnboardChildFragment : BaseFragmentNotRequireVM<FragmentOnboardChildBindin
     }
 
     private fun setupNativeOnboard() {
-        if (BasePrefers.getPrefsInstance().native_onboarding) {
+        if (BasePrefers.getPrefsInstance().native_onboard) {
             showNativeOnboardFromContainerAds()
         } else {
             removeNativeAds()
@@ -95,7 +96,11 @@ class OnboardChildFragment : BaseFragmentNotRequireVM<FragmentOnboardChildBindin
             shimmerContainerNative1.stopShimmer()
             shimmerContainerNative1.visibility = View.GONE
             flAdplaceholderActivity.visibility = View.VISIBLE
-            BkPlusNativeAd.populateNativeAd(this@OnboardChildFragment, native, flAdplaceholderActivity)
+            BkPlusNativeAd.populateNativeAd(
+                this@OnboardChildFragment,
+                native,
+                flAdplaceholderActivity
+            )
         }
     }
 
@@ -118,11 +123,12 @@ class OnboardChildFragment : BaseFragmentNotRequireVM<FragmentOnboardChildBindin
     }
 
     private fun reloadNativeAds() {
-        if (BasePrefers.getPrefsInstance().native_onboarding) {
+        if (BasePrefers.getPrefsInstance().native_onboard) {
             reloadUI()
             BkPlusNativeAd.loadNativeAd(
                 this,
-                BuildConfig.native_onboarding,
+                BuildConfig.native_onboard,
+                BuildConfig.native_onboard_highfloor,
                 R.layout.native_large_2,
                 object : BkPlusNativeAdCallback() {
                     override fun onNativeAdLoaded(nativeAd: BkNativeAd) {
@@ -134,7 +140,14 @@ class OnboardChildFragment : BaseFragmentNotRequireVM<FragmentOnboardChildBindin
                         super.onAdFailedToLoad(error)
                         removeNativeAds()
                     }
-                })
+                },
+                object : BkPlusNativeAdHighFloorCallback() {
+                    override fun onNativeAdHighFloorLoaded(nativeAd: BkNativeAd) {
+                        super.onNativeAdHighFloorLoaded(nativeAd)
+                        addNativeAds(nativeAd)
+                    }
+                }
+            )
         }
     }
 }

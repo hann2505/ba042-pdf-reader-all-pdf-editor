@@ -1,6 +1,6 @@
 package com.example.pdf_lib.model;
 
-import com.lowagie.text.pdf.BaseFont;
+import org.openpdf.text.pdf.BaseFont;
 
 import java.io.IOException;
 

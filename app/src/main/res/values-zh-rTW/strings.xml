@@ -59,13 +59,13 @@
 
 
     <string name="the_action_may_contain_advertising">該操作可能包含廣告</string>
-    <string name="ob1_title">時尚壁紙</string>
-    <string name="ob2_title">個性化壁紙創作</string>
-    <string name="ob3_title">設定壁紙</string>
+    <string name="ob1_title">歡迎使用 PDF 閱讀器</string>
+    <string name="ob2_title">閱讀與整理</string>
+    <string name="ob3_title">強大的 PDF 工具</string>
     <string name="ob4_title">許多有趣的類別</string>
-    <string name="ob1_description">探索熱門潮流壁紙，即時更新。選擇並下載您喜歡的圖片。</string>
-    <string name="ob2_description">使用獨特的創作工具自訂您的桌布。依照自己的喜好設計壁紙。</string>
-    <string name="ob3_description">輕鬆在手機上設定您喜歡的桌布。隨時更換壁紙。</string>
+    <string name="ob1_description">用於閱讀、管理和編輯 PDF 的一體化工具。</string>
+    <string name="ob2_description">立即開啟任何 PDF。最近使用的文件和收藏夾觸手可及。</string>
+    <string name="ob3_description">只需輕輕一按即可掃描、轉換、分割和合併 PDF。</string>
     <string name="ob4_description">現在讓我們探索具有我們熱門主題的 4k 桌布。</string>
     <string name="next">下一個</string>
     <string name="get_started_btn">開始</string>

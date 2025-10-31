@@ -6,7 +6,7 @@ import android.content.res.Resources
 import android.os.Build
 import android.os.LocaleList
 import android.util.Log
-import com.bkplus.base.R
+import com.pdf.reader.all.editor.R
 import java.util.Locale
 
 class ContextUtils(base: Context) : ContextWrapper(base) {

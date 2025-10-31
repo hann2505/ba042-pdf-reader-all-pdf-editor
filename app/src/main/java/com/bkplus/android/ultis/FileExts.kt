@@ -26,9 +26,9 @@ import androidx.annotation.RequiresApi
 import androidx.core.content.FileProvider
 import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.bkplus.android.ui.tools.reader.Folder
-import com.lowagie.text.Document
-import com.lowagie.text.pdf.PdfCopy
-import com.lowagie.text.pdf.PdfReader
+import org.openpdf.text.Document
+import org.openpdf.text.pdf.PdfCopy
+import org.openpdf.text.pdf.PdfReader
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
@@ -214,14 +214,16 @@ fun openSavedFile(context: Context, fileUri: Uri) {
             setDataAndType(fileUri, "application/pdf")
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
+
         context.startActivity(Intent.createChooser(intent, "Open with"))
 
     } catch (e: ActivityNotFoundException) {
         e.printStackTrace()
         Log.e("OpenFile", "No activity found to open the file.")
+    } catch (e: Exception) {
+        Log.e("OpenFile", "Unexpected error opening file: ${e.message}")
     }
 }
-
 
 fun oldFilePath.renameFile(newName: String): String? {
     val newFilePath = this.substringBeforeLast('/') + "/" + newName + "." + this.substringAfterLast('.')

@@ -59,13 +59,13 @@
 
 
     <string name="the_action_may_contain_advertising">Eylem reklam içerebilir</string>
-    <string name="ob1_title">Trend Duvar Kağıtları</string>
-    <string name="ob2_title">Kişiselleştirilmiş Duvar Kağıdı Oluşturma</string>
-    <string name="ob3_title">Duvar Kağıdı Ayarla</string>
+    <string name="ob1_title">PDF Reader\'a Hoş Geldiniz</string>
+    <string name="ob2_title">Oku ve Düzenle</string>
+    <string name="ob3_title">Güçlü PDF Araçları</string>
     <string name="ob4_title">Birçok ilginç kategori</string>
-    <string name="ob1_description">En popüler duvar kağıtlarını ve gerçek zamanlı güncellemeleri keşfedin. Beğendiğiniz görselleri seçin ve indirin.</string>
-    <string name="ob2_description">Benzersiz tasarım araçlarını kullanarak duvar kağıdınızı özelleştirin. Duvar kağıtlarını zevkinize göre tasarlayın.</string>
-    <string name="ob3_description">Telefonunuza en sevdiğiniz duvar kağıdını kolayca ayarlayın. Duvar kağıdınızı istediğiniz zaman değiştirin.</string>
+    <string name="ob1_description">PDF\'leri okumak, yönetmek ve düzenlemek için hepsi bir arada aracınız.</string>
+    <string name="ob2_description">Herhangi bir PDF\'yi anında açın. Son kullanılan dosyaları ve favorileri parmaklarınızın ucunda tutun.</string>
+    <string name="ob3_description">PDF\'leri tek bir dokunuşla tarayın, dönüştürün, bölün ve birleştirin.</string>
     <string name="ob4_description">Şimdi sıcak temalarımızla 4k duvar kağıtlarını keşfedelim.</string>
     <string name="next">Sonraki</string>
     <string name="get_started_btn">Başlayın</string>

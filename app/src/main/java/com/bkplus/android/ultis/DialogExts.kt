@@ -18,9 +18,10 @@ fun showFileNameDialog(
     currentName: String,
     fragmentManager: FragmentManager,
     isCancelable: Boolean = true,
+    isRename: Boolean = false,
     listener: FileNameBottomSheetDialog.FileNameListener
 ) {
-    FileNameBottomSheetDialog.newInstance(title, currentName).apply {
+    FileNameBottomSheetDialog.newInstance(title, currentName, isRename).apply {
         setFileNameListener(listener)
         this.isCancelable = isCancelable
     }.show(fragmentManager, FileNameBottomSheetDialog::class.java.simpleName)

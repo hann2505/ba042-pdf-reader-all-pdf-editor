@@ -20,8 +20,8 @@ import com.bkplus.android.ui.widget.bottomdialog.BottomMoreViewPDF
 import com.bkplus.android.ultis.getRealPathFromUri
 import com.bkplus.android.ultis.shareFile
 
-import com.bkplus.base.R
-import com.bkplus.base.databinding.FragmentReaderViewPdfBinding
+import com.pdf.reader.all.editor.R
+import com.pdf.reader.all.editor.databinding.FragmentReaderViewPdfBinding
 import com.example.pdf_lib.viewModel.MagicalPECViewModel
 import com.view.pdf_view.PDFView
 import com.view.pdf_view.scroll.CustomScrollHandle

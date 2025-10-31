@@ -346,7 +346,7 @@
         <item name="android:layout_marginBottom">8dp</item>
         <item name="android:paddingVertical">10dp</item>
         <item name="android:background">@drawable/bg_radius_100</item>
-        <item name="android:backgroundTint">@color/primary100</item>
+        <item name="android:backgroundTint">@color/primary50</item>
         <item name="android:backgroundTintMode">add</item>
         <item name="android:gravity">center</item>
         <item name="android:textColor">@color/white</item>

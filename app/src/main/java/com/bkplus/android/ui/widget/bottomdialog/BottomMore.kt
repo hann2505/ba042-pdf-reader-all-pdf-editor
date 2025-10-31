@@ -13,8 +13,8 @@ import com.bkplus.android.ui.widget.dialog.FileNameBottomSheetDialog
 import com.bkplus.android.ultis.deleteFileIfExist
 import com.bkplus.android.ultis.renameFile
 import com.bkplus.android.ultis.setOnSingleClickListener
-import com.bkplus.base.R
-import com.bkplus.base.databinding.LayoutBottomMoreBinding
+import com.pdf.reader.all.editor.R
+import com.pdf.reader.all.editor.databinding.LayoutBottomMoreBinding
 import dagger.hilt.android.AndroidEntryPoint
 import timber.log.Timber
 import kotlin.getValue
@@ -111,7 +111,8 @@ class BottomMore : BaseBottomSheetDialog<LayoutBottomMoreBinding>() {
             btnRename.setOnSingleClickListener {
                 FileNameBottomSheetDialog.newInstance(
                     getString(R.string.rename_file),
-                    fileInfo?.name ?: ""
+                    fileInfo?.name ?: "",
+                    isRename = true
                 ).apply {
                     setFileNameListener(listener = object :
                         FileNameBottomSheetDialog.FileNameListener {

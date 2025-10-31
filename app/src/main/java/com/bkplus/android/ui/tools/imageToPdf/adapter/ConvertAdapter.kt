@@ -9,7 +9,7 @@ import com.bkplus.android.ultis.gone
 import com.bkplus.android.ultis.loadImage
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.visible
-import com.bkplus.base.databinding.ItemConvertImageToPdfBinding
+import com.pdf.reader.all.editor.databinding.ItemConvertImageToPdfBinding
 
 class ConvertAdapter(
     private val items: MutableList<Uri> = mutableListOf()
@@ -105,7 +105,8 @@ class ConvertAdapter(
     }
 
     fun onDragFinished() {
-        if (draggedFrom != 1 && draggedTo != -1) {
+        Log.d("---ReOrderAdapter", "$draggedFrom $draggedTo")
+        if (draggedFrom != -1 && draggedTo != -1) {
             clickItemConvertListener?.moveItem(draggedFrom, draggedTo)
             notifyDataSetChanged()
         }

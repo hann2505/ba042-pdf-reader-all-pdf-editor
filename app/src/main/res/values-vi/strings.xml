@@ -59,13 +59,13 @@
 
 
     <string name="the_action_may_contain_advertising">Hành động này có thể chứa quảng cáo</string>
-    <string name="ob1_title">Hình nền hợp thời trang</string>
-    <string name="ob2_title">Cá nhân hóa việc tạo hình nền</string>
-    <string name="ob3_title">Đặt hình nền</string>
+    <string name="ob1_title">Chào mừng đến với Trình đọc PDF</string>
+    <string name="ob2_title">Đọc &amp; Sắp xếp</string>
+    <string name="ob3_title">Công cụ PDF mạnh mẽ</string>
     <string name="ob4_title">Nhiều danh mục thú vị</string>
-    <string name="ob1_description">Khám phá hình nền xu hướng và cập nhật theo thời gian thực. Chọn và tải xuống hình ảnh bạn yêu thích.</string>
-    <string name="ob2_description">Tùy chỉnh hình nền của bạn bằng các công cụ sáng tạo độc đáo. Thiết kế hình nền theo sở thích của bạn.</string>
-    <string name="ob3_description">Dễ dàng cài đặt hình nền yêu thích trên điện thoại. Thay đổi hình nền bất cứ lúc nào bạn muốn.</string>
+    <string name="ob1_description">Công cụ toàn diện để đọc, quản lý và chỉnh sửa tệp PDF.</string>
+    <string name="ob2_description">Mở bất kỳ tệp PDF nào ngay lập tức. Lưu trữ các tệp gần đây và mục yêu thích trong tầm tay.</string>
+    <string name="ob3_description">Quét, chuyển đổi, tách và ghép các tệp PDF chỉ bằng một cú chạm.</string>
     <string name="ob4_description">Hãy cùng khám phá hình nền 4k với chủ đề hấp dẫn ngay bây giờ.</string>
     <string name="next">Kế tiếp</string>
     <string name="get_started_btn">Bắt đầu</string>
@@ -128,9 +128,9 @@
     <string name="delete">Xóa bỏ</string>
     <string name="permission_required">Có cần xin phép không?</string>
     <string name="please_grant_permission_to_read_all_files">Vui lòng cấp quyền đọc tất cả các tệp.</string>
-    <string name="go_to_set">Đi đến bộ</string>
+    <string name="go_to_set">Đi đến cài đặt</string>
     <string name="file_name">Tên tệp</string>
-    <string name="save">Cứu</string>
+    <string name="save">Lưu</string>
     <string name="no_files_yet">Chưa có tập tin nào</string>
     <string name="grant_permission_to_read_all_files">Cấp quyền đọc tất cả các tệp.</string>
     <string name="no_recent_files">Không có tập tin gần đây</string>

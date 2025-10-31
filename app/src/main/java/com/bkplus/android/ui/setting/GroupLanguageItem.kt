@@ -3,8 +3,8 @@ package com.bkplus.android.ui.setting
 import android.util.Log
 import android.view.View
 import com.bkplus.android.ultis.setOnSingleClickListener
-import com.bkplus.base.R
-import com.bkplus.base.databinding.ItemGroupLanguageBinding
+import com.pdf.reader.all.editor.R
+import com.pdf.reader.all.editor.databinding.ItemGroupLanguageBinding
 import com.bkplus.android.ultis.GroupLanguage
 import com.bkplus.android.ultis.Language
 import com.xwray.groupie.viewbinding.BindableItem

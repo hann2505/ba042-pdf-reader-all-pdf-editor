@@ -8,8 +8,8 @@ import com.bkplus.android.ultis.getDateTime
 import com.bkplus.android.ultis.gone
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.visible
-import com.bkplus.base.R
-import com.bkplus.base.databinding.ItemPdf2Binding
+import com.pdf.reader.all.editor.R
+import com.pdf.reader.all.editor.databinding.ItemPdf2Binding
 
 class MergePdfAdapter : BaseRecyclerViewAdapter<FileInfo, ItemPdf2Binding>(), ItemTouchHelperAdapter  {
     override fun getLayoutId(viewType: Int) = R.layout.item_pdf_2

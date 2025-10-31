@@ -7,8 +7,8 @@ import com.bkplus.android.ultis.gone
 import com.bkplus.android.ultis.invisible
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.visible
-import com.bkplus.base.R
-import com.bkplus.base.databinding.ItemPdf2Binding
+import com.pdf.reader.all.editor.R
+import com.pdf.reader.all.editor.databinding.ItemPdf2Binding
 
 class SelectPdfAdapter : BaseRecyclerViewAdapter<FileInfo, ItemPdf2Binding>() {
     private var onItemClickListener: (String) -> Unit = {}

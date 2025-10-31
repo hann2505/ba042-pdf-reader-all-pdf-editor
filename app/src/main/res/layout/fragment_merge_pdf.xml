@@ -22,10 +22,10 @@
             android:id="@+id/layout_header"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@color/white"
             android:orientation="horizontal"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            android:background="@color/white">
+            app:layout_constraintTop_toTopOf="parent">
 
             <ImageView
                 android:id="@+id/img_back"
@@ -36,13 +36,13 @@
                 app:tint="@color/neutral100" />
 
             <TextView
-                android:text="@string/merge_pdf"
                 android:id="@+id/tv_folder_name"
                 style="@style/headingH4Medium"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_centerVertical="true"
                 android:layout_toEndOf="@id/img_back"
+                android:text="@string/merge_pdf"
                 android:textColor="@color/neutral100"
                 tools:text="@string/merge_pdf" />
 
@@ -51,15 +51,14 @@
                 style="@style/NormalTextButton1Medium"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="16dp"
-                android:layout_alignParentEnd="true"
                 android:layout_alignParentTop="true"
-                android:text="@string/add"
-                android:drawablePadding="4dp"
-                android:drawableEnd="@drawable/ic_add"
-                android:textColor="@color/secondaryInforC"
+                android:layout_alignParentEnd="true"
                 android:layout_centerInParent="true"
-                />
+                android:layout_marginEnd="16dp"
+                android:drawableEnd="@drawable/ic_add"
+                android:drawablePadding="4dp"
+                android:text="@string/add"
+                android:textColor="@color/secondaryInforC" />
 
         </RelativeLayout>
 
@@ -79,11 +78,10 @@
             android:id="@+id/mergeContainer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:layout_constraintBottom_toBottomOf="parent"
-            android:padding="16dp"
             android:background="@drawable/bg_radius_16_tlr"
             android:backgroundTint="@color/white"
-            >
+            android:padding="16dp"
+            app:layout_constraintBottom_toTopOf="@id/fr_native_ads_activity">
 
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnMerge"
@@ -101,58 +99,66 @@
             android:id="@+id/emptyFolder"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
             android:gravity="center"
+            android:orientation="vertical"
             android:visibility="@{isEmpty ? View.VISIBLE : View.GONE}"
-            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintBottom_toBottomOf="@id/mergeContainer"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/layout_header" >
+            app:layout_constraintTop_toBottomOf="@id/layout_header">
 
             <ImageView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:src="@drawable/ic_empty_folder"
-                />
+                android:src="@drawable/ic_empty_folder" />
 
             <TextView
+                style="@style/NormalTextButton1Medium"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/no_file_yet"
-                style="@style/NormalTextButton1Medium"
-                android:textColor="@color/neutral100"/>
+                android:textColor="@color/neutral100" />
 
         </LinearLayout>
 
-        <!--        <FrameLayout-->
-        <!--            android:id="@+id/fr_native_ads_activity"-->
-        <!--            android:layout_width="match_parent"-->
-        <!--            android:layout_height="wrap_content"-->
-        <!--            android:layout_marginHorizontal="8dp"-->
-        <!--            android:orientation="vertical"-->
-        <!--            android:visibility="gone"-->
-        <!--            app:layout_constraintBottom_toBottomOf="parent"-->
-        <!--            app:layout_constraintEnd_toEndOf="parent"-->
-        <!--            app:layout_constraintStart_toStartOf="parent">-->
+        <LinearLayout
+            android:id="@+id/fr_native_ads_activity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="8dp"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
 
-        <!--            <FrameLayout-->
-        <!--                android:id="@+id/fl_adplaceholder_activity"-->
-        <!--                android:layout_width="match_parent"-->
-        <!--                android:layout_height="wrap_content"-->
-        <!--                android:orientation="vertical"-->
-        <!--                android:visibility="gone"/>-->
+            <FrameLayout
+                android:id="@+id/fl_adplaceholder_activity"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone" />
 
-        <!--            <com.facebook.shimmer.ShimmerFrameLayout-->
-        <!--                android:id="@+id/shimmer_container_native_1"-->
-        <!--                android:layout_width="match_parent"-->
-        <!--                android:layout_height="wrap_content"-->
-        <!--                app:shimmer_auto_start="true"-->
-        <!--                app:shimmer_base_color="#333333">-->
-        <!--                <include layout="@layout/native_medium"/>-->
+            <com.facebook.shimmer.ShimmerFrameLayout
+                android:id="@+id/shimmer_container_native_1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:shimmer_auto_start="true"
+                app:shimmer_base_color="#333333">
 
-        <!--            </com.facebook.shimmer.ShimmerFrameLayout>-->
+                <include layout="@layout/native_medium" />
 
-        <!--        </FrameLayout>-->
+            </com.facebook.shimmer.ShimmerFrameLayout>
+
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/imgReward"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="24dp"
+            android:src="@drawable/ic_reward"
+            app:layout_constraintEnd_toEndOf="@id/mergeContainer"
+            app:layout_constraintTop_toTopOf="@id/mergeContainer" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

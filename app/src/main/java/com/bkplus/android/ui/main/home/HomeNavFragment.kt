@@ -12,8 +12,8 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bkplus.android.common.fragment.BaseFragment
-import com.bkplus.base.R
-import com.bkplus.base.databinding.FragmentHomeNavBinding
+import com.pdf.reader.all.editor.R
+import com.pdf.reader.all.editor.databinding.FragmentHomeNavBinding
 import dagger.hilt.android.AndroidEntryPoint
 import timber.log.Timber
 import com.ads.bkplus_ads.core.callforward.BkPlusAppOpenAdManager
@@ -125,7 +125,7 @@ class HomeNavFragment : BaseFragment<FragmentHomeNavBinding, ReaderViewModel>() 
             })
             rcvItem.adapter = adapter
         }
-        fetchData()
+//        fetchData()
     }
 
     override fun setupListener() {

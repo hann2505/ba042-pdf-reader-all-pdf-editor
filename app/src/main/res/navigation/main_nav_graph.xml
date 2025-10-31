@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main_nav_graph"
-    app:startDestination="@id/homeFragment">
+    app:startDestination="@id/splashFragment">
 
     <fragment
         android:id="@+id/splashFragment"
@@ -75,8 +75,8 @@
         android:label="OnboardFragment"
         tools:layout="@layout/fragment_onboard">
         <action
-            android:id="@+id/action_onboardFragment_to_welcomeFragment"
-            app:destination="@id/welcomeFragment"
+            android:id="@+id/action_onboardFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
             app:popUpTo="@id/onboardFragment"
             app:popUpToInclusive="true" />
     </fragment>
@@ -93,7 +93,7 @@
         tools:layout="@layout/fragment_language" />
 
     <fragment
-        android:id="@+id/toolsFragment"
+        android:id="@+id/toolsNavFragment"
         android:name="com.bkplus.android.ui.tools.ToolsNavFragment"
         android:label="ToolsFragment"
         tools:layout="@layout/fragment_tools" />
@@ -114,12 +114,17 @@
 
     </fragment>
     <fragment
-        android:id="@+id/recentFragment"
+        android:id="@+id/homeNavFragment"
+        android:name="com.bkplus.android.ui.main.home.HomeNavFragment"
+        android:label="HomeFragment"
+        tools:layout="@layout/fragment_home_nav" />
+    <fragment
+        android:id="@+id/recentNavFragment"
         android:name="com.bkplus.android.ui.main.recent.RecentNavFragment"
         android:label="RecentFragment"
         tools:layout="@layout/fragment_recent_nav" />
     <fragment
-        android:id="@+id/favoriteFragment"
+        android:id="@+id/favoriteNavFragment"
         android:name="com.bkplus.android.ui.main.favorite.FavoriteNavFragment"
         android:label="FavoriteFragment"
         tools:layout="@layout/fragment_favorite_nav" />
@@ -139,7 +144,7 @@
     <fragment
         android:id="@+id/selectPdfFragment"
         android:name="com.bkplus.android.ui.tools.mergePdf.fragment.SelectPdfFragment"
-        android:label="MergeToPdfFragment"
+        android:label="selectPdfFragment"
         tools:layout="@layout/fragment_select_pdf"/>
 
     <fragment

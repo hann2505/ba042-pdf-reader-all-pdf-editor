@@ -7,8 +7,8 @@ import com.bkplus.android.ads.tracking
 import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.common.fragment.BaseFragment
 import com.bkplus.android.ultis.setOnSingleClickListener
-import com.bkplus.base.R
-import com.bkplus.base.databinding.FragmentWelcomeBinding
+import com.pdf.reader.all.editor.R
+import com.pdf.reader.all.editor.databinding.FragmentWelcomeBinding
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 import kotlin.random.Random

@@ -12,8 +12,9 @@ import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.common.fragment.BaseFragmentNotRequireVM
 import com.bkplus.android.ultis.Constants
 import com.bumptech.glide.Glide
-import com.bkplus.base.R
-import com.bkplus.base.databinding.FragmentNativeFullScreenBinding
+import com.pdf.reader.all.editor.BuildConfig
+import com.pdf.reader.all.editor.R
+import com.pdf.reader.all.editor.databinding.FragmentNativeFullScreenBinding
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -33,22 +34,22 @@ class NativeFullScreenFragment : BaseFragmentNotRequireVM<FragmentNativeFullScre
         binding?.apply {
             Glide.with(gif.context).load(R.drawable.ic_swipe).into(gif)
         }
-//        showNativeOnboardFromContainerAds()
+        showNativeOnboardFromContainerAds()
     }
 
-//    private fun showNativeOnboardFromContainerAds() {
-//        adsContainer.nativeOnboardFullScreen.observe(viewLifecycleOwner) {
-//            if (it != null) {
-//                populateNativeAd(it)
-//            }
-//        }
-//    }
+    private fun showNativeOnboardFromContainerAds() {
+        adsContainer.nativeOnboardFullScreen.observe(viewLifecycleOwner) {
+            if (it != null) {
+                populateNativeAd(it)
+            }
+        }
+    }
 
     override fun onResume() {
         super.onResume()
-//        if (isPause) {
-//            reloadNativeFullScreen()
-//        }
+        if (isPause) {
+            reloadNativeFullScreen()
+        }
     }
 
     override fun onPause() {
@@ -56,35 +57,35 @@ class NativeFullScreenFragment : BaseFragmentNotRequireVM<FragmentNativeFullScre
         isPause = true
     }
 
-//    private fun reloadNativeFullScreen() {
-//        if (BasePrefers.getPrefsInstance().native_onboarding_fullscreen) {
-//            BkPlusNativeAd.loadNativeFullScreen(this,
-//                BuildConfig.native_onboarding_fullscreen,
-//                R.layout.native_full_screen,
-//                object : BkPlusNativeAdCallback() {
-//                    override fun onNativeAdLoaded(nativeAd: BkNativeAd) {
-//                        super.onNativeAdLoaded(nativeAd)
-//                        populateNativeAd(nativeAd)
-//                    }
-//
-//                })
-//        }
-//
-//    }
-//
-//    private fun populateNativeAd(native: BkNativeAd) {
-//        binding?.apply {
-//            shimmerContainerNative1.stopShimmer()
-//            shimmerContainerNative1.visibility = View.GONE
-//            flAdplaceholderActivity.visibility = View.VISIBLE
-//            frNativeAdsActivity.visibility = View.VISIBLE
-//            BkPlusNativeAd.populateNativeAd(
-//                this@NativeFullScreenFragment,
-//                native,
-//                flAdplaceholderActivity
-//            )
-//        }
-//
-//    }
+    private fun reloadNativeFullScreen() {
+        if (BasePrefers.getPrefsInstance().native_onboard_fullscreen) {
+            BkPlusNativeAd.loadNativeFullScreen(this,
+                BuildConfig.native_onboard_full_screen,
+                R.layout.native_full_screen,
+                object : BkPlusNativeAdCallback() {
+                    override fun onNativeAdLoaded(nativeAd: BkNativeAd) {
+                        super.onNativeAdLoaded(nativeAd)
+                        populateNativeAd(nativeAd)
+                    }
+
+                })
+        }
+
+    }
+
+    private fun populateNativeAd(native: BkNativeAd) {
+        binding?.apply {
+            shimmerContainerNative1.stopShimmer()
+            shimmerContainerNative1.visibility = View.GONE
+            flAdplaceholderActivity.visibility = View.VISIBLE
+            frNativeAdsActivity.visibility = View.VISIBLE
+            BkPlusNativeAd.populateNativeAd(
+                this@NativeFullScreenFragment,
+                native,
+                flAdplaceholderActivity
+            )
+        }
+
+    }
 
 }

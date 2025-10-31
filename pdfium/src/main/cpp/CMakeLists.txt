@@ -23,20 +23,6 @@ add_library( # Sets the name of the library.
         # Provides a relative path to your source file(s).
         mainJNILib.cpp)
 
-# Ensure linker page size is compatible (suppress 16KB page-size warnings)
-if(ANDROID AND (ANDROID_ABI STREQUAL "arm64-v8a"))
-    target_link_options(pdfiumandroid PRIVATE
-            -Wl,-z,common-page-size=4096
-            -Wl,-z,max-page-size=16384
-    )
-endif()
-if (ANDROID AND (ANDROID_ABI STREQUAL "x86_64"))
-    target_link_options(pdfiumandroid PRIVATE
-            -Wl,-z,common-page-size=4096
-            -Wl,-z,common-page-size=4096
-    )
-endif()
-
 # Searches for a specified prebuilt library and stores the path as a
 # variable. Because CMake includes system libraries in the search path by
 # default, you only need to specify the name of the public NDK library

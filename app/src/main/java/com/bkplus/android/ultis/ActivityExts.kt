@@ -22,11 +22,11 @@ import androidx.fragment.app.FragmentManager
 import com.bkplus.android.MainActivity
 import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.ui.widget.PermissionDialog
-import com.bkplus.base.BuildConfig
+import com.pdf.reader.all.editor.BuildConfig
 import com.google.android.play.core.review.ReviewException
 import com.google.android.play.core.review.ReviewManagerFactory
 import com.google.android.play.core.review.model.ReviewErrorCode
-import com.bkplus.base.R
+import com.pdf.reader.all.editor.R
 
 fun Activity?.openPickWifiSetting() {
     if (this == null) return

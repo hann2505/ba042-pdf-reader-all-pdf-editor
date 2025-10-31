@@ -11,7 +11,7 @@ import androidx.databinding.DataBindingUtil
 import androidx.databinding.ViewDataBinding
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.FragmentManager
-import com.bkplus.base.R
+import com.pdf.reader.all.editor.R
 import timber.log.Timber
 
 abstract class BaseFullScreenDialogFragment<T : ViewDataBinding> : DialogFragment() {

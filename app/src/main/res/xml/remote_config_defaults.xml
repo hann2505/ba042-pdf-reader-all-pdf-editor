@@ -1,11 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <defaults>
     <entry>
-        <key>appopen_resume</key>
+        <key>inter_splash</key>
         <value>true</value>
     </entry>
     <entry>
-        <key>inter_splash</key>
+        <key>inter_splash_highfloor</key>
+        <value>true</value>
+    </entry>
+    <entry>
+        <key>native_splash</key>
+        <value>true</value>
+    </entry>
+    <entry>
+        <key>native_splash_highfloor</key>
         <value>true</value>
     </entry>
     <entry>
@@ -13,63 +21,104 @@
         <value>true</value>
     </entry>
     <entry>
-        <key>native_onboarding</key>
+        <key>native_language_highfloor</key>
         <value>true</value>
     </entry>
     <entry>
-        <key>native_welcome</key>
+        <key>native_language_2</key>
         <value>true</value>
     </entry>
     <entry>
-        <key>Banner_all</key>
+        <key>native_language_2_highfloor</key>
         <value>true</value>
     </entry>
     <entry>
-        <key>Native_home</key>
+        <key>native_onboard</key>
         <value>true</value>
     </entry>
     <entry>
-        <key>Native_toptrending</key>
+        <key>native_onboard_highfloor</key>
         <value>true</value>
     </entry>
     <entry>
-        <key>native_categories</key>
+        <key>native_onboard_full_screen</key>
         <value>true</value>
     </entry>
     <entry>
-        <key>native_viewcategories</key>
+        <key>native_onboard_full_screen_highfloor</key>
         <value>true</value>
     </entry>
     <entry>
-        <key>intersitial_backhome</key>
+        <key>ad_resume</key>
         <value>true</value>
     </entry>
     <entry>
-        <key>intersitial_setwallpaper</key>
+        <key>ad_resume_highfloor</key>
         <value>true</value>
     </entry>
     <entry>
-        <key>native_viewwallpaper</key>
+        <key>banner_home</key>
         <value>true</value>
     </entry>
     <entry>
-        <key>reward_gif</key>
+        <key>reward_save_file</key>
         <value>true</value>
     </entry>
     <entry>
-        <key>intersitial_viewhistory</key>
+        <key>native_successfully</key>
         <value>true</value>
     </entry>
     <entry>
-        <key>native_sucsess</key>
+        <key>native_merge_pdf</key>
         <value>true</value>
     </entry>
     <entry>
-        <key>native_exit</key>
+        <key>native_split_pdf</key>
         <value>true</value>
     </entry>
     <entry>
-        <key>native_onboarding_fullscreen</key>
+        <key>native_image_to_pdf</key>
+        <value>true</value>
+    </entry>
+    <entry>
+        <key>inter_inside</key>
+        <value>true</value>
+    </entry>
+    <entry>
+        <key>inter_inside_highfloor</key>
+        <value>true</value>
+    </entry>
+    <entry>
+        <key>native_inside</key>
+        <value>true</value>
+    </entry>
+    <entry>
+        <key>native_inside_highfloor</key>
+        <value>true</value>
+    </entry>
+    <entry>
+        <key>reward_inside</key>
+        <value>true</value>
+    </entry>
+    <entry>
+        <key>reward_inside_highfloor</key>
+        <value>true</value>
+    </entry>
+    <entry>
+        <key>banner_inside</key>
+        <value>true</value>
+    </entry>
+    <entry>
+        <key>banner_inside_highfloor</key>
+        <value>true</value>
+    </entry>
+    <entry>
+        <key>enable_onboard_flow</key>
+        <value>true</value>
+    </entry>
+
+    <entry>
+        <key>enable_collapsilbe</key>
         <value>true</value>
     </entry>
 </defaults>

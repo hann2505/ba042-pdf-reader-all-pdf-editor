@@ -8,8 +8,8 @@ import android.view.MotionEvent
 
 import com.bkplus.android.common.dialog.BaseBottomSheetDialog
 import com.bkplus.android.ultis.setOnSingleClickListener
-import com.bkplus.base.R
-import com.bkplus.base.databinding.LayoutBottomEnterPasswordBinding
+import com.pdf.reader.all.editor.R
+import com.pdf.reader.all.editor.databinding.LayoutBottomEnterPasswordBinding
 
 
 class BottomEnterPassword : BaseBottomSheetDialog<LayoutBottomEnterPasswordBinding>() {

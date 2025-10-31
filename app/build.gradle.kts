@@ -30,7 +30,7 @@ plugins {
 }
 
 android {
-    namespace = "com.bkplus.base"
+    namespace = "com.pdf.reader.all.editor"
     compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {
@@ -38,7 +38,7 @@ android {
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = 2
-        versionName = "1.0.0"
+        versionName = "1.0.1"
 
         vectorDrawables {
             useSupportLibrary = true
@@ -257,15 +257,14 @@ dependencies {
     implementation(libs.play.services.appset)*/
 
     //Mediation Ads
-//    releaseImplementation(libs.applovin)
-//    releaseImplementation(libs.inmobi)
-//    releaseImplementation(libs.vungle)
-//    implementation(libs.facebook)
-//    releaseImplementation(libs.mintegral)
-//    releaseImplementation(libs.pangle)
-//    implementation(libs.fresco)
-//    implementation(libs.pubscale.adapter)
-//    implementation(libs.premiumads.adapter)
+    implementation(libs.facebook)
+    releaseImplementation(libs.mintegral)
+    releaseImplementation(libs.pangle)
+    implementation(libs.fresco)
+    implementation(libs.pubscale.adapter)
+    implementation(libs.premiumads.adapter)
+    implementation(libs.vungle)
+
 
     //ML Kit
     implementation(libs.play.services.mlkit.document.scanner)

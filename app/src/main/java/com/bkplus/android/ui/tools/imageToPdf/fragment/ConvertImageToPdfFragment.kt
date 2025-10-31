@@ -8,6 +8,8 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.ItemTouchHelper
 import com.bkplus.android.SharedViewModel
+import com.bkplus.android.ads.AdsContainer
+import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.common.fragment.BaseFragment
 import com.bkplus.android.ui.tools.SuccessFragment
 import com.bkplus.android.ui.tools.imageToPdf.adapter.ConvertAdapter
@@ -25,19 +27,25 @@ import com.bkplus.android.ultis.showFileNameDialog
 import com.bkplus.android.ultis.showSuccessDialog
 import com.bkplus.android.ultis.toastDebug
 import com.bkplus.android.ultis.uriToBitmap
-import com.bkplus.base.R
-import com.bkplus.base.databinding.FragmentConvertBinding
+import com.pdf.reader.all.editor.BuildConfig
+import com.pdf.reader.all.editor.R
+import com.pdf.reader.all.editor.databinding.FragmentConvertBinding
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
+import javax.inject.Inject
 import kotlin.collections.plus
 
 @AndroidEntryPoint
 class ConvertImageToPdfFragment : BaseFragment<FragmentConvertBinding, ConvertViewModel>() {
     override val viewModel: ConvertViewModel by viewModels()
     override val layoutId = R.layout.fragment_convert
+    @Inject
+    lateinit var basePrefers: BasePrefers
+    @Inject
+    lateinit var adsContainer: AdsContainer
 
     private val sharedViewModel: SharedViewModel by activityViewModels()
 
@@ -53,6 +61,11 @@ class ConvertImageToPdfFragment : BaseFragment<FragmentConvertBinding, ConvertVi
         super.setupUI()
         setupAdapter()
 //        setupButtonConvert()
+    }
+
+    override fun onStart() {
+        super.onStart()
+        showNativeAd()
     }
 
     private fun setupAdapter() {
@@ -77,6 +90,7 @@ class ConvertImageToPdfFragment : BaseFragment<FragmentConvertBinding, ConvertVi
                     currentName = "PDF reader_${System.currentTimeMillis()}.pdf",
                     childFragmentManager,
                     true,
+                    isRename = false,
                     object : FileNameBottomSheetDialog.FileNameListener {
                         override fun onSaved(fileName: String) {
                             convertImageToPdf(fileName)
@@ -183,6 +197,20 @@ class ConvertImageToPdfFragment : BaseFragment<FragmentConvertBinding, ConvertVi
             covertContainer.isVisible = uriList.isNotEmpty()
             val count = uriList.size
             btnCovert.text = getString(R.string.convert_page, count)
+        }
+    }
+    private fun showNativeAd(){
+        binding?.apply {
+            adsContainer.loadAndShowNative(
+                this@ConvertImageToPdfFragment,
+                basePrefers.native_image_to_pdf && basePrefers.native_inside,
+                BuildConfig.native_inside,
+                BuildConfig.native_inside_highfloor,
+                frNativeAdsActivity,
+                shimmerContainerNative1,
+                flAdplaceholderActivity,
+                R.layout.native_medium,
+            )
         }
     }
 

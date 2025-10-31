@@ -6,8 +6,11 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.lifecycleScope
+import com.ads.bkplus_ads.core.callforward.BkPlusAppOpenAdManager
 import com.bkplus.android.MainActivity
 import com.bkplus.android.SharedViewModel
+import com.bkplus.android.ads.AdsContainer
+import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.common.fragment.BaseFragment
 import com.bkplus.android.ui.tools.mergePdf.adapter.MergeToPdfAdapter
 import com.bkplus.android.ui.tools.mergePdf.viewmodel.LatestNewsFileState
@@ -19,13 +22,15 @@ import com.bkplus.android.ultis.requestStoragePermission
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.toArrayList
 import com.bkplus.android.ultis.visible
-import com.bkplus.base.R
-import com.bkplus.base.databinding.FragmentSelectPdfBinding
+import com.pdf.reader.all.editor.BuildConfig
+import com.pdf.reader.all.editor.R
+import com.pdf.reader.all.editor.databinding.FragmentSelectPdfBinding
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import java.util.ArrayList
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class SelectPdfFragment : BaseFragment<FragmentSelectPdfBinding, SelectFileViewModel>() {
@@ -33,7 +38,10 @@ class SelectPdfFragment : BaseFragment<FragmentSelectPdfBinding, SelectFileViewM
     private val sharedViewModel: SharedViewModel by activityViewModels()
 
     override val layoutId = R.layout.fragment_select_pdf
-
+    @Inject
+    lateinit var adsContainer: AdsContainer
+    @Inject
+    lateinit var basePrefers: BasePrefers
     private val adapter by lazy {
         MergeToPdfAdapter()
     }
@@ -64,6 +72,7 @@ class SelectPdfFragment : BaseFragment<FragmentSelectPdfBinding, SelectFileViewM
                 findNavControllerSafely()?.navigate(R.id.mergeFragment)
             }
             layoutNoFiles.btnGoToSet.setOnSingleClickListener {
+                BkPlusAppOpenAdManager.disableAdResume()
                 activity.requestStoragePermission(
                     childFragmentManager,
                     context,
@@ -79,6 +88,11 @@ class SelectPdfFragment : BaseFragment<FragmentSelectPdfBinding, SelectFileViewM
     override fun onResume() {
         super.onResume()
         fetchData()
+    }
+
+    override fun onStart() {
+        super.onStart()
+        showNativeAd()
     }
 
     private fun observeData() {
@@ -147,6 +161,20 @@ class SelectPdfFragment : BaseFragment<FragmentSelectPdfBinding, SelectFileViewM
                     rcvFile.gone()
                 }
             }
+        }
+    }
+    private fun showNativeAd(){
+        binding?.apply {
+            adsContainer.loadAndShowNative(
+                this@SelectPdfFragment,
+                basePrefers.native_merge_pdf && basePrefers.native_inside,
+                BuildConfig.native_inside,
+                BuildConfig.native_inside_highfloor,
+                frNativeAdsActivity,
+                shimmerContainerNative1,
+                flAdplaceholderActivity,
+                R.layout.native_medium,
+            )
         }
     }
 }

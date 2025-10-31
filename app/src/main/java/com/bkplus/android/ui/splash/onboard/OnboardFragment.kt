@@ -1,5 +1,6 @@
 package com.bkplus.android.ui.splash.onboard
 
+import android.view.View
 import androidx.databinding.ViewDataBinding
 import androidx.viewpager2.widget.ViewPager2
 import com.bkplus.android.ads.EventTracking
@@ -10,8 +11,8 @@ import com.bkplus.android.common.fragment.BaseFragmentNotRequireVM
 import com.bkplus.android.ultis.orZero
 import com.bkplus.android.ultis.safeNavigate
 import com.bkplus.android.ultis.setOnSingleClickListener
-import com.bkplus.base.R
-import com.bkplus.base.databinding.FragmentOnboardBinding
+import com.pdf.reader.all.editor.R
+import com.pdf.reader.all.editor.databinding.FragmentOnboardBinding
 import timber.log.Timber
 import javax.inject.Inject
 import dagger.hilt.android.AndroidEntryPoint
@@ -31,7 +32,7 @@ class OnboardFragment : BaseFragmentNotRequireVM<FragmentOnboardBinding>() {
 
     override fun setupUI() {
         super.setupUI()
-        val fragmentList: ArrayList<BaseFragmentNotRequireVM<out ViewDataBinding>> = arrayListOf(
+        val fragmentList: ArrayList<BaseFragmentNotRequireVM<out ViewDataBinding>> = if(!BasePrefers.getPrefsInstance().native_onboard_fullscreen) arrayListOf(
             OnboardChildFragment.newInstance(
                 0,
                 R.drawable.ob1,
@@ -49,13 +50,27 @@ class OnboardFragment : BaseFragmentNotRequireVM<FragmentOnboardBinding>() {
                 R.drawable.ob3,
                 R.string.ob3_title,
                 R.string.ob3_description
+            )
+        ) else arrayListOf(
+            OnboardChildFragment.newInstance(
+                0,
+                R.drawable.ob1,
+                R.string.ob1_title,
+                R.string.ob1_description
+            ),
+            NativeFullScreenFragment(),
+            OnboardChildFragment.newInstance(
+                1,
+                R.drawable.ob2,
+                R.string.ob2_title,
+                R.string.ob2_description
             ),
             OnboardChildFragment.newInstance(
-                3,
-                R.drawable.ob4,
-                R.string.ob4_title,
-                R.string.ob4_description
-            ),
+                2,
+                R.drawable.ob3,
+                R.string.ob3_title,
+                R.string.ob3_description
+            )
         )
         adapter = BaseViewPagerAdapter(childFragmentManager, lifecycle)
         adapter?.init(fragmentList)
@@ -69,6 +84,13 @@ class OnboardFragment : BaseFragmentNotRequireVM<FragmentOnboardBinding>() {
                     1 -> tracking(EventTracking.onboarding_2_view)
                     2 -> tracking(EventTracking.onboarding_3_view)
                     3 -> tracking(EventTracking.onboarding_4_view)
+                }
+                val isFullScreen = BasePrefers.getPrefsInstance().native_onboard_fullscreen
+                val shouldHide = isFullScreen && position == 1
+
+                binding?.apply {
+                    indicatorView.visibility = if (shouldHide) View.INVISIBLE else View.VISIBLE
+                    continueButton.visibility = if (shouldHide) View.INVISIBLE else View.VISIBLE
                 }
                 if (position == fragmentList.size - 1) {
                     binding?.continueButton?.setText(R.string.get_started_btn)
@@ -107,7 +129,7 @@ class OnboardFragment : BaseFragmentNotRequireVM<FragmentOnboardBinding>() {
 
     override fun onStart() {
         super.onStart()
-        if (basePrefers.restart_onboarding) {
+        if (BasePrefers.getPrefsInstance().restart_onboarding) {
             binding?.apply {
                 viewpagerOnboard.setCurrentItem(0, false)
                 indicatorView.attachTo(viewpagerOnboard)
@@ -135,7 +157,7 @@ class OnboardFragment : BaseFragmentNotRequireVM<FragmentOnboardBinding>() {
     }
 
     private fun gotoWelcome() {
-        basePrefers.doneOnboard = true
-        safeNavigate(OnboardFragmentDirections.actionOnboardFragmentToWelcomeFragment())
+        BasePrefers.getPrefsInstance().doneOnboard = true
+        safeNavigate(OnboardFragmentDirections.actionOnboardFragmentToHomeFragment())
     }
 }

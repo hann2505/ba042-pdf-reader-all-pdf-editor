@@ -7,8 +7,8 @@ import com.bkplus.android.common.adapter.createDiffCallback
 import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.bkplus.android.ui.widget.dialog.FavoriteDialog
 import com.bkplus.android.ultis.getDateTime
-import com.bkplus.base.R
-import com.bkplus.base.databinding.ItemPdfBinding
+import com.pdf.reader.all.editor.R
+import com.pdf.reader.all.editor.databinding.ItemPdfBinding
 
 class ReaderAdapter : BaseListAdapterSingleType<FileInfo, ItemPdfBinding>(
     createDiffCallback(
@@ -22,6 +22,7 @@ class ReaderAdapter : BaseListAdapterSingleType<FileInfo, ItemPdfBinding>(
     fun setonClickListener(eventClickReaderPDF: EventClickReader) {
         this.eventClickReaderPDF = eventClickReaderPDF
     }
+
     fun updateFavorite(fileInfo: FileInfo, isFavorite: Boolean) {
         val index = currentList.indexOfFirst { it.id == fileInfo.id }
         if (index != -1) {

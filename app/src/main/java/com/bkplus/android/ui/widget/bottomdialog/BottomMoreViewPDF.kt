@@ -8,8 +8,8 @@ import com.bkplus.android.ui.main.favorite.FavoriteViewModel
 import com.bkplus.android.ui.widget.dialog.FavoriteDialog
 import com.bkplus.android.ultis.getRealPathFromUri
 import com.bkplus.android.ultis.setOnSingleClickListener
-import com.bkplus.base.R
-import com.bkplus.base.databinding.BottomMoreViewPdfBinding
+import com.pdf.reader.all.editor.R
+import com.pdf.reader.all.editor.databinding.BottomMoreViewPdfBinding
 import dagger.hilt.android.AndroidEntryPoint
 import kotlin.getValue
 

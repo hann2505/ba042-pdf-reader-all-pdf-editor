@@ -10,9 +10,9 @@ import com.bkplus.android.ultis.gone
 import com.bkplus.android.ultis.loadImage
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.visible
-import com.bkplus.base.R
-import com.bkplus.base.databinding.ItemConvertImageToPdfBinding
-import com.bkplus.base.databinding.ItemImageBinding
+import com.pdf.reader.all.editor.R
+import com.pdf.reader.all.editor.databinding.ItemConvertImageToPdfBinding
+import com.pdf.reader.all.editor.databinding.ItemImageBinding
 import kotlinx.parcelize.Parcelize
 
 class SplitPageAdapter : BaseListAdapterSingleType<SelectPageItem, ItemConvertImageToPdfBinding>(
