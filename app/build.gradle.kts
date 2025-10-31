@@ -68,7 +68,7 @@ android {
             if (ksFile.exists()) {
                 ksProps.load(FileInputStream(ksFile))
             }
-            storeFile = file(ksProps["storeFile"] ?: "")
+            storeFile = file(ksProps["storeFile"] ?: "D:\\Key\\ba042")
             storePassword = ksProps["storePassword"]?.toString()
             keyAlias = ksProps["keyAlias"]?.toString()
             keyPassword = ksProps["keyPassword"]?.toString()
