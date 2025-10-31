@@ -162,7 +162,7 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
                 adsContainer.showInterstitialIfReady(
                     this,
                     basePrefers.inter_inside,
-                    BuildConfig.inter_splash,
+                    BuildConfig.inter_inside,
                     BuildConfig.inter_inside_highfloor
                 )
             }
