@@ -37,7 +37,7 @@ android {
         applicationId = "com.pdf.reader.all.editor"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = 1
+        versionCode = 2
         versionName = "1.0.0"
 
         vectorDrawables {
@@ -63,11 +63,16 @@ android {
 
     signingConfigs {
         create("release") {
-            //Keystore for testing
-            storeFile = file("D:\\Key\\keystore_bokho_studio.jks")
-            storePassword = "bokhostudio"
-            keyAlias = "testing"
-            keyPassword = "bokhostudio"
+            val ksFile = file("D:\\Key\\ba042.store")
+            val ksProps = Properties()
+            if (ksFile.exists()) {
+                ksProps.load(FileInputStream(ksFile))
+            }
+            storeFile = file(ksProps["storeFile"] ?: "")
+            storePassword = ksProps["storePassword"]?.toString()
+            keyAlias = ksProps["keyAlias"]?.toString()
+            keyPassword = ksProps["keyPassword"]?.toString()
+            println("----------Alias: $keyAlias----------")
         }
     }
 
@@ -139,7 +144,9 @@ android {
                 if (flavorName.equals("production", ignoreCase = true) && value in testAdIds) {
                     throw GradleException("Found test ad ID ($key : $value) in flavor 'production'. Please use a valid ad ID.")
                 }
-                println("Found property $key = $value for flavor $flavorName")
+                if (flavorName.equals("dev", ignoreCase = true).not()) {
+                    println("$value = $key - $flavorName")
+                }
                 when (key) {
                     "ad_app_id" -> flavor.manifestPlaceholders["ad_app_id"] = "$value"
                     "APP_NAME" -> {
