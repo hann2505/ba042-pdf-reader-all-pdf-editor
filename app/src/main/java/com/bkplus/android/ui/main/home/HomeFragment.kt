@@ -110,7 +110,7 @@ class HomeFragment : BaseFragmentNotRequireVM<FragmentHomeBinding>() {
                 == PermissionChecker.PERMISSION_DENIED &&
                 !shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS)
             ) {
-                requestPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
+                requestPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
             }
         }
     }
