@@ -37,7 +37,7 @@ android {
         applicationId = "com.pdf.reader.all.editor"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = 1
+        versionCode = 2
         versionName = "1.0.0"
 
         vectorDrawables {
@@ -64,10 +64,10 @@ android {
     signingConfigs {
         create("release") {
             //Keystore for testing
-            storeFile = file("D:\\Key\\keystore_bokho_studio.jks")
-            storePassword = "bokhostudio"
-            keyAlias = "testing"
-            keyPassword = "bokhostudio"
+            storeFile = file("D:\\Key\\bayastore.jks")
+            storePassword = "bayastore"
+            keyAlias = "ba042-pdf"
+            keyPassword = "bayastore"
         }
     }
 
