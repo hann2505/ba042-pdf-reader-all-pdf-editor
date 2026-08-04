@@ -85,7 +85,7 @@ class HomeFragment : BaseFragmentNotRequireVM<FragmentHomeBinding>() {
     private val storagePermissionResultLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             if (Environment.isExternalStorageManager()) {
                 action.invoke()
             }

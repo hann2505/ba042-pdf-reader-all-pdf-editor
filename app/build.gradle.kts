@@ -1,4 +1,5 @@
 import com.android.build.gradle.internal.api.BaseVariantOutputImpl
+import java.io.File
 import java.io.FileInputStream
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -37,8 +38,8 @@ android {
         applicationId = "com.pdf.reader.all.editor"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = 2
-        versionName = "1.0.1"
+        versionCode = 3
+        versionName = "1.0.2"
 
         vectorDrawables {
             useSupportLibrary = true
@@ -63,16 +64,28 @@ android {
 
     signingConfigs {
         create("release") {
-            val ksFile = file("D:\\Key\\ba042.store")
-            val ksProps = Properties()
-            if (ksFile.exists()) {
-                ksProps.load(FileInputStream(ksFile))
+            val ksFile = listOf(
+                File("D:\\Key\\ba042.store"),
+                File("D:/Key/ba042.store"),
+                rootProject.file("key.properties"),
+                rootProject.file("keystore.properties")
+            ).firstOrNull { it.exists() }
+
+            if (ksFile != null && ksFile.exists()) {
+                val ksProps = Properties()
+                ksFile.inputStream().use { ksProps.load(it) }
+                val storePath = ksProps["storeFile"]?.toString()
+                if (!storePath.isNullOrEmpty()) {
+                    val storePathFile = File(storePath)
+                    if (storePathFile.exists()) {
+                        storeFile = storePathFile
+                    }
+                }
+                storePassword = ksProps["storePassword"]?.toString()
+                keyAlias = ksProps["keyAlias"]?.toString()
+                keyPassword = ksProps["keyPassword"]?.toString()
+                println("----------Alias: $keyAlias----------")
             }
-            storeFile = file(ksProps["storeFile"] ?: "D:\\Key\\ba042")
-            storePassword = ksProps["storePassword"]?.toString()
-            keyAlias = ksProps["keyAlias"]?.toString()
-            keyPassword = ksProps["keyPassword"]?.toString()
-            println("----------Alias: $keyAlias----------")
         }
     }
 
@@ -83,7 +96,10 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            signingConfig = signingConfigs.getByName("release")
+            val releaseSigning = signingConfigs.getByName("release")
+            if (releaseSigning.storeFile?.exists() == true) {
+                signingConfig = releaseSigning
+            }
         }
         debug {
             isDebuggable = true
