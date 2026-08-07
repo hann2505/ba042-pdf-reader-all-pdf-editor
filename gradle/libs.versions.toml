@@ -7,16 +7,18 @@ agp = "8.6.1"
 gradle = "4.0.2"
 kotlin = "2.1.20"
 kspDevtools = "2.1.20-1.0.32"
-
+admob = "1.1.8"
+core = "1.1.4"
+adsMobileSdk = "1.2.1"
 adjustAndroid = "5.4.0"
 adrevenue = "6.9.0"
 afAndroidSdk = "6.17.0"
-applovin = "13.4.0.0"
+applovin = "13.6.3.0"
 converterGson = "2.9.0"
 recyclerview = "1.4.0"
 dotsindicator = "5.0"
 animation = "2.4"
-facebook = "6.20.0.1"
+facebook = "6.21.0.4"
 firebaseAppdistribution = "5.1.1"
 firebaseCrashlyticPlugin = "3.0.2"
 firebaseBom = "33.15.0"
@@ -42,13 +44,14 @@ kotlinxCoroutinesAndroid = "1.9.0"
 loggingInterceptor = "4.11.0"
 lottie = "6.5.2"
 material = "1.12.0"
-mintegral = "16.9.91.1"
+mintegral = "17.1.61.1"
+admobAdapterNextgen = "1.0.0"
 premiumads = "2.2.6"
 pubscale = "1.0.2"
 mobileFfmpegFullGpl = "4.4.LTS"
 navigationFragmentKtx = "2.8.6"
 okhttp = "4.11.0"
-pangle = "7.6.0.3.0"
+pangle = "8.1.0.4.0"
 playServicesAds = "24.4.0"
 playServicesAdsIdentifier = "18.2.0"
 playServicesAppset = "16.1.0"
@@ -82,7 +85,10 @@ firebaseAppdistribution = { id = "com.google.firebase.appdistribution", version.
 
 [libraries]
 #BkLib
-library = { module = "com.bkplus.ads:library", version.ref = "library" }
+admob = { module = "bkplus.ads.mediation:admob", version.ref = "admob" }
+core = { module = "bkplus.ads:core", version.ref = "core" }
+ads-mobile-sdk = { module = "com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk", version.ref = "adsMobileSdk" }
+
 #Gradle
 firebase-appdistribution-gradle = { module = "com.google.firebase:firebase-appdistribution-gradle", version.ref = "firebaseAppdistribution" }
 androidx-navigation-safe-args-gradle-plugin = { module = "androidx.navigation:navigation-safe-args-gradle-plugin", version.ref = "navigationFragmentKtx" }
@@ -112,6 +118,7 @@ applovin = { module = "com.google.ads.mediation:applovin", version.ref = "applov
 facebook = { module = "com.google.ads.mediation:facebook", version.ref = "facebook" }
 pubscale-adapter = { module = "com.pubscale.ads:admob-adapter", version.ref = "pubscale" }
 premiumads-adapter = { module = "net.premiumads.sdk:admob-adapter", version.ref = "premiumads" }
+admob-adapter-nextgen = { module = "net.premiumads.sdk:admob-adapter-nextgen", version.ref = "admobAdapterNextgen" }
 shimmer = { module = "com.facebook.shimmer:shimmer", version.ref = "shimmer" }
 #Android
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }

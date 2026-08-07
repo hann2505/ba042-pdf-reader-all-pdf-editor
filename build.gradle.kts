@@ -12,6 +12,16 @@ plugins {
     alias(libs.plugins.navigationSafeargs) apply false
     alias(libs.plugins.firebaseAppdistribution) apply false
 }
+
+allprojects {
+    configurations.configureEach {
+        resolutionStrategy.eachDependency {
+            if (requested.group == "org.jetbrains.kotlin") {
+                useVersion(libs.versions.kotlin.get())
+            }
+        }
+    }
+}
 buildscript {
     repositories {
         google()

@@ -1,7 +1,8 @@
 package com.bkplus.android.ui.splash
 
-import com.ads.bkplus_ads.core.callforward.BkPlusNativeAd
-import com.ads.bkplus_ads.core.model.BkNativeAd
+import com.admob.bkp.library.adnative.AdmobNativeLoader
+import com.admob.bkp.library.adnative.BKNativeAdmob
+import com.admob.bkp.library.adnative.NativeAdType
 import com.bkplus.android.ads.AdsContainer
 import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.common.fragment.BaseFragmentNotRequireVM
@@ -66,12 +67,18 @@ class SplashFragment : BaseFragmentNotRequireVM<FragmentSplashBinding>() {
         }
     }
 
-    private fun populateNativeAd(nativeAd: BkNativeAd?) {
+    private fun populateNativeAd(nativeAd: BKNativeAdmob?) {
         binding?.apply {
             shimmerContainerNative1.gone()
             shimmerContainerNative1.stopShimmer()
             flAdplaceholderActivity.visible()
-            BkPlusNativeAd.populateNativeAd(this@SplashFragment, nativeAd, flAdplaceholderActivity)
+            nativeAd?.let {
+                AdmobNativeLoader.populateNativeAd(
+                    nativeAd,
+                    flAdplaceholderActivity,
+                    NativeAdType.MEDIUM_2
+                )
+            }
         }
     }
 

@@ -1,4 +1,4 @@
-<com.google.android.gms.ads.nativead.NativeAdView
+<com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -99,4 +99,4 @@
             tools:text="CTA" />
 
     </LinearLayout>
-</com.google.android.gms.ads.nativead.NativeAdView>
+</com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdView>

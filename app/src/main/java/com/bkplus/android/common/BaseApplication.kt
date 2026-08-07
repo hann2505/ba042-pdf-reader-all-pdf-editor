@@ -1,18 +1,26 @@
 package com.bkplus.android.common
 
+import android.app.Application
 import android.content.Intent
+import android.graphics.Color
+import android.graphics.Typeface
 import android.os.Process
-import com.ads.bkplus_ads.core.BkPlusAdmobApplication
-import com.ads.bkplus_ads.core.callback_all_app.InterstitialCallBack
-import com.ads.bkplus_ads.core.callback_all_app.RewardCallBack
-import com.ads.bkplus_ads.core.callforward.BkPlusAdmob
-import com.ads.bkplus_ads.core.callforward.BkPlusAppOpenAdManager
+import com.admob.bkp.library.adnative.NativeAdStyle
+import com.admob.bkp.library.adnative.NativeAdStyleConfig
+import com.admob.bkp.library.adnative.NativeAdTextStyle
+import com.admob.bkp.library.adresume.AdmobAdResumeManager
+
 import com.bkplus.android.MainActivity
 import com.bkplus.android.ads.AdsContainer
 import com.bkplus.android.ultis.timber.MyDebugTree
+import com.core.hungnv.ad.adloading.loading.XmlLayoutLoadingProvider
+import com.core.hungnv.ad.tracking.GlobalTrackingInterAd
+import com.core.hungnv.ad.tracking.GlobalTrackingRewardAd
+import com.core.hungnv.ad.utils.BKPlusConfig
 import com.pdf.reader.all.editor.BuildConfig
 import com.facebook.drawee.backends.pipeline.Fresco
 import com.google.firebase.crashlytics.FirebaseCrashlytics
+import com.pdf.reader.all.editor.R
 import com.pubscale.admob_adapter.PubscaleAdmobAdapter
 import dagger.hilt.android.HiltAndroidApp
 import net.premiumads.sdk.PremiumAdSDK
@@ -21,10 +29,11 @@ import javax.inject.Inject
 import kotlin.system.exitProcess
 
 @HiltAndroidApp
-class BaseApplication : BkPlusAdmobApplication() {
+class BaseApplication : Application() {
 
     @Inject
     lateinit var firebaseRemoteConfig: FirebaseRemoteConfig
+
     @Inject
     lateinit var adsContainer: AdsContainer
     override fun onCreate() {
@@ -33,11 +42,49 @@ class BaseApplication : BkPlusAdmobApplication() {
         BasePrefers.initPrefs(applicationContext)
         firebaseRemoteConfig.initRemoteConfig()
         setupTimber()
-        setLastTimeShowInterAd()
-        setUpRewardAdCallBackAllApp()
+
+        BKPlusConfig.setLoadingProvider(XmlLayoutLoadingProvider(R.layout.layout_loading_ad))
+        initBkPlusAd()
+        setupGlobalTrackingCallbacks()
         setupMediation()
-        BkPlusAppOpenAdManager.appOpenAdType = BkPlusAppOpenAdManager.TYPE_RESUME
         if (BuildConfig.DEBUG.not()) handleException()
+    }
+
+    private fun initBkPlusAd() {
+        BKPlusConfig.config(
+            isDebug = BuildConfig.DEBUG,
+            modeNoAds = false,
+            isShowLog = BuildConfig.DEBUG
+        )
+
+        AdmobAdResumeManager.init(this)
+
+        NativeAdStyle.init(
+            NativeAdStyleConfig(
+                backgroundColor = Color.WHITE,
+                backgroundCornerRadiusDp = 12f,
+                strokeColor = Color.parseColor("#E0E0E0"),
+                strokeWidthDp = 1f,
+                headlineStyle = NativeAdTextStyle(
+                    color = Color.BLACK,
+                    sizeSp = 16f,
+                    typefaceStyle = Typeface.BOLD
+                ),
+                bodyStyle = NativeAdTextStyle(
+                    color = Color.DKGRAY,
+                    sizeSp = 14f
+                ),
+                advertiserStyle = NativeAdTextStyle(
+                    color = Color.GRAY,
+                    sizeSp = 12f
+                ),
+                priceStyle = NativeAdTextStyle(color = Color.GRAY, sizeSp = 12f),
+                storeStyle = NativeAdTextStyle(color = Color.GRAY, sizeSp = 12f),
+                ctaBackgroundColor = Color.parseColor("#2196F3"),
+                ctaCornerRadiusDp = 8f,
+                ctaTextStyle = NativeAdTextStyle(color = Color.WHITE, sizeSp = 14f)
+            )
+        )
     }
 
     private fun setupMediation() {
@@ -45,44 +92,18 @@ class BaseApplication : BkPlusAdmobApplication() {
         PubscaleAdmobAdapter.enableDebugLogs = BuildConfig.DEBUG
     }
 
-    override fun getAppOpenWhiteList(): List<Class<*>> {
-        return listOf(MainActivity::class.java)
-    }
-
-    override fun getAdOpenAppUnitId(): String {
-        return BuildConfig.ad_resume
-    }
-
-    override fun getAdOpenAppUnitIdHighFloor(): String {
-        return BuildConfig.ad_resume_highfloor
-    }
-    private fun setLastTimeShowInterAd() {
-        BkPlusAdmob.setCallBackAllAppInter(object : InterstitialCallBack() {
-            override fun onDisplayAds() {
-                super.onDisplayAds()
-
-            }
-            override fun onDisplayedAds() {
-                super.onDisplayedAds()
-
-            }
-
-            override fun onAdDismissed(isSplash: Boolean) {
+    private fun setupGlobalTrackingCallbacks() {
+        GlobalTrackingInterAd.apply {
+            onShowed = { AdmobAdResumeManager.getInstance().enabled = false }
+            onDismissed = {
                 adsContainer.setLastTimeShownInterAd()
+                AdmobAdResumeManager.getInstance().enabled = true
             }
-        })
-    }
-    private fun setUpRewardAdCallBackAllApp() {
-        BkPlusAdmob.setCallBackAllAppReward(object : RewardCallBack() {
-            override fun onDisplayAds() {
-                super.onDisplayAds()
-            }
-
-            override fun onDisplayedAds() {
-                super.onDisplayedAds()
-
-            }
-        })
+        }
+        GlobalTrackingRewardAd.apply {
+            onShowed = { AdmobAdResumeManager.getInstance().enabled = false }
+            onDismissed = { AdmobAdResumeManager.getInstance().enabled = true }
+        }
     }
 
     /** Setup Timber Log*/

@@ -8,7 +8,7 @@ import androidx.core.os.bundleOf
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.ads.bkplus_ads.core.callforward.BkPlusAppOpenAdManager
+import com.admob.bkp.library.adresume.AdmobAdResumeManager
 import com.bkplus.android.common.fragment.BaseFragment
 import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.bkplus.android.ui.main.home.HomeFragment
@@ -116,7 +116,7 @@ class FavoriteNavFragment : BaseFragment<FragmentFavoriteNavBinding, FavoriteVie
     override fun setupListener() {
         super.setupListener()
         binding?.layoutNoFilePermission?.btnGoToSet?.setOnClickListener {
-            BkPlusAppOpenAdManager.disableAdResume()
+            AdmobAdResumeManager.getInstance().disableForNextResume()
             (parentFragment as? HomeFragment)?.requestStoragePermission {
                 fetchData()
             }

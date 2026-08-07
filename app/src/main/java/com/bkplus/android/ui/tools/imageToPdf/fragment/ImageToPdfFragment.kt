@@ -5,9 +5,11 @@ import android.util.Log
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
-import com.ads.bkplus_ads.core.callforward.BkPlusAppOpenAdManager
+import com.admob.bkp.library.adnative.NativeAdType
+import com.admob.bkp.library.adresume.AdmobAdResumeManager
 import com.bkplus.android.MainActivity
 import com.bkplus.android.SharedViewModel
+import com.bkplus.android.ads.AdUnit
 import com.bkplus.android.ads.AdsContainer
 import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.common.fragment.BaseFragment
@@ -77,7 +79,7 @@ class ImageToPdfFragment : BaseFragment<FragmentImageToPdfBinding, ImageToPdfVie
                 tvSelectedItem.text = getString(R.string.image_selected, 0)
             }
             layoutNoFiles.btnGoToSet.setOnSingleClickListener {
-                BkPlusAppOpenAdManager.disableAdResume()
+                AdmobAdResumeManager.getInstance().disableForNextResume()
                 activity.requestStoragePermission(
                     childFragmentManager,
                     context,
@@ -223,12 +225,13 @@ class ImageToPdfFragment : BaseFragment<FragmentImageToPdfBinding, ImageToPdfVie
             adsContainer.loadAndShowNative(
                 this@ImageToPdfFragment,
                 basePrefers.native_image_to_pdf && basePrefers.native_inside,
-                BuildConfig.native_inside,
-                BuildConfig.native_inside_highfloor,
+                AdUnit.NATIVE_INSIDE,
+                AdUnit.NATIVE_INSIDE_2F,
                 frNativeAdsActivity,
                 shimmerContainerNative1,
                 flAdplaceholderActivity,
                 R.layout.native_medium,
+                NativeAdType.MEDIUM_1
             )
         }
     }

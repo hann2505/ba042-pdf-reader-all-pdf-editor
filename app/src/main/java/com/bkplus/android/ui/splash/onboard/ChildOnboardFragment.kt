@@ -2,15 +2,14 @@ package com.bkplus.android.ui.splash.onboard
 
 import android.os.Bundle
 import android.view.View
-import com.ads.bkplus_ads.core.callback.BkPlusNativeAdCallback
-import com.ads.bkplus_ads.core.callback.BkPlusNativeAdHighFloorCallback
-import com.ads.bkplus_ads.core.callforward.BkPlusNativeAd
-import com.ads.bkplus_ads.core.model.BkNativeAd
+import com.admob.bkp.library.adnative.AdmobNativeLoader
+import com.admob.bkp.library.adnative.BKNativeAdmob
+import com.admob.bkp.library.adnative.NativeAdType
+import com.bkplus.android.ads.AdUnit
 import com.bkplus.android.ads.AdsContainer
 import com.bkplus.android.common.fragment.BaseFragmentNotRequireVM
 import com.bkplus.android.common.BasePrefers
-import com.google.android.gms.ads.LoadAdError
-import com.pdf.reader.all.editor.BuildConfig
+import com.core.hungnv.ad.adnative.NativeCallbacks
 import com.pdf.reader.all.editor.R
 import com.pdf.reader.all.editor.databinding.FragmentOnboardChildBinding
 import dagger.hilt.android.AndroidEntryPoint
@@ -91,16 +90,18 @@ class OnboardChildFragment : BaseFragmentNotRequireVM<FragmentOnboardChildBindin
         }
     }
 
-    private fun addNativeAds(native: BkNativeAd?) {
+    private fun addNativeAds(native: BKNativeAdmob?) {
         binding?.apply {
             shimmerContainerNative1.stopShimmer()
             shimmerContainerNative1.visibility = View.GONE
             flAdplaceholderActivity.visibility = View.VISIBLE
-            BkPlusNativeAd.populateNativeAd(
-                this@OnboardChildFragment,
-                native,
-                flAdplaceholderActivity
-            )
+            native?.let {
+                AdmobNativeLoader.populateNativeAd(
+                    native,
+                    flAdplaceholderActivity,
+                    NativeAdType.MEDIUM_3
+                )
+            }
         }
     }
 
@@ -125,28 +126,34 @@ class OnboardChildFragment : BaseFragmentNotRequireVM<FragmentOnboardChildBindin
     private fun reloadNativeAds() {
         if (BasePrefers.getPrefsInstance().native_onboard) {
             reloadUI()
-            BkPlusNativeAd.loadNativeAd(
-                this,
-                BuildConfig.native_onboard,
-                BuildConfig.native_onboard_highfloor,
-                R.layout.native_large_2,
-                object : BkPlusNativeAdCallback() {
-                    override fun onNativeAdLoaded(nativeAd: BkNativeAd) {
-                        super.onNativeAdLoaded(nativeAd)
-                        addNativeAds(nativeAd)
+            AdmobNativeLoader.loadAd(
+                adPlacement = AdUnit.NATIVE_ONBOARD,
+                adPlacement2F = AdUnit.NATIVE_ONBOARD_2F,
+                callback = NativeCallbacks(
+                    onLoaded = { nativeAd ->
+                        activity?.runOnUiThread {
+                            if (isAdded) {
+                                addNativeAds(nativeAd)
+                            }
+                        }
+                    },
+                    onFailedToLoad = {
+                        activity?.runOnUiThread {
+                            if (isAdded) {
+                                removeNativeAds()
+                            }
+                        }
                     }
-
-                    override fun onAdFailedToLoad(error: LoadAdError) {
-                        super.onAdFailedToLoad(error)
-                        removeNativeAds()
+                ),
+                callback2F = NativeCallbacks(
+                    onLoaded = { nativeAd ->
+                        activity?.runOnUiThread {
+                            if (isAdded) {
+                                addNativeAds(nativeAd)
+                            }
+                        }
                     }
-                },
-                object : BkPlusNativeAdHighFloorCallback() {
-                    override fun onNativeAdHighFloorLoaded(nativeAd: BkNativeAd) {
-                        super.onNativeAdHighFloorLoaded(nativeAd)
-                        addNativeAds(nativeAd)
-                    }
-                }
+                )
             )
         }
     }

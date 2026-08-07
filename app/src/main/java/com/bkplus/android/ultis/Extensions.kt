@@ -35,59 +35,97 @@ import java.util.Date
 import java.util.Locale
 
 fun Uri.toFileInfo(context: Context, dbDao: DbDao): FileInfo? {
-    val projection = arrayOf(
-        MediaStore.Files.FileColumns._ID,
-        MediaStore.Files.FileColumns.DISPLAY_NAME,
-        MediaStore.Files.FileColumns.SIZE,
-        MediaStore.Files.FileColumns.DATE_MODIFIED,
-        MediaStore.Files.FileColumns.DATE_ADDED,
-        MediaStore.Files.FileColumns.MIME_TYPE,
-        MediaStore.Files.FileColumns.DATA
-    )
+    var id: Long = this.hashCode().toLong()
+    var name: String = this.lastPathSegment ?: "document.pdf"
+    var sizeBytes: Long = 0L
+    var lastModified: Long = System.currentTimeMillis() / 1000
+    var timeCreated: Long = lastModified
+    var mimeType: String = context.contentResolver.getType(this) ?: "application/pdf"
 
-    context.contentResolver.query(this, projection, null, null, null)?.use { cursor ->
-        if (cursor.moveToFirst()) {
-            val id = cursor.getLong(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns._ID))
-            val name = cursor.getString(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.DISPLAY_NAME))
-            val sizeBytes = cursor.getLong(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.SIZE))
-            val lastModified = cursor.getLong(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.DATE_MODIFIED))
-            val timeCreated = cursor.getLong(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.DATE_ADDED))
-            val mimeType = cursor.getString(cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.MIME_TYPE))
-                ?: "application/pdf"
+    try {
+        context.contentResolver.query(this, null, null, null, null)?.use { cursor ->
+            if (cursor.moveToFirst()) {
+                val idIdx = cursor.getColumnIndex(MediaStore.Files.FileColumns._ID)
+                if (idIdx != -1 && !cursor.isNull(idIdx)) {
+                    id = cursor.getLong(idIdx)
+                }
 
-            val realPath = getRealPathFromUri(context, this)
-            val storagePath = realPath ?: (getFileFromUri(context, this)?.absolutePath ?: this.toString())
+                val nameIdx = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+                if (nameIdx != -1) {
+                    val displayName = cursor.getString(nameIdx)
+                    if (!displayName.isNullOrEmpty()) {
+                        name = displayName
+                    }
+                }
 
+                val sizeIdx = cursor.getColumnIndex(OpenableColumns.SIZE)
+                if (sizeIdx != -1 && !cursor.isNull(sizeIdx)) {
+                    sizeBytes = cursor.getLong(sizeIdx)
+                }
 
-            val isFavorite = dbDao.getAllFavouriteList().any { it.id == id }
-            val lastOpen = dbDao.getLastOpened(id) ?: 0L
-            return FileInfo(
-                id = id,
-                storagePath = storagePath,
-                name = name,
-                size = Formatter.formatFileSize(context, sizeBytes),
-                lastModified = lastModified,
-                fileSize = sizeBytes,
-                timeCreated = timeCreated,
-                isFavorite = isFavorite,
-                isEncrypted = if (mimeType == "application/pdf") checkEncryptedPdf(storagePath, context) else false,
-                lastOpen = lastOpen
-            )
+                val modIdx = cursor.getColumnIndex(MediaStore.Files.FileColumns.DATE_MODIFIED)
+                if (modIdx != -1 && !cursor.isNull(modIdx)) {
+                    lastModified = cursor.getLong(modIdx)
+                }
+
+                val addIdx = cursor.getColumnIndex(MediaStore.Files.FileColumns.DATE_ADDED)
+                if (addIdx != -1 && !cursor.isNull(addIdx)) {
+                    timeCreated = cursor.getLong(addIdx)
+                }
+
+                val mimeIdx = cursor.getColumnIndex(MediaStore.Files.FileColumns.MIME_TYPE)
+                if (mimeIdx != -1) {
+                    val mime = cursor.getString(mimeIdx)
+                    if (!mime.isNullOrEmpty()) {
+                        mimeType = mime
+                    }
+                }
+            }
         }
+    } catch (e: Exception) {
+        e.printStackTrace()
     }
-    return null
+
+    val realPath = getRealPathFromUri(context, this)
+    val fileFromUri = getFileFromUri(context, this)
+    val storagePath = realPath ?: (fileFromUri?.absolutePath ?: this.toString())
+
+    if (sizeBytes == 0L && fileFromUri != null && fileFromUri.exists()) {
+        sizeBytes = fileFromUri.length()
+    }
+
+    val isFavorite = dbDao.getAllFavouriteList().any { it.id == id }
+    val lastOpen = dbDao.getLastOpened(id) ?: 0L
+    return FileInfo(
+        id = id,
+        storagePath = storagePath,
+        name = name,
+        size = Formatter.formatFileSize(context, sizeBytes),
+        lastModified = lastModified,
+        fileSize = sizeBytes,
+        timeCreated = timeCreated,
+        isFavorite = isFavorite,
+        isEncrypted = if (mimeType == "application/pdf") checkEncryptedPdf(storagePath, context) else false,
+        lastOpen = lastOpen
+    )
 }
 
 
 fun getRealPathFromUri(context: Context, uri: Uri): String? {
     var filePath: String? = null
     if (uri.scheme == "content") {
-        val projection = arrayOf(MediaStore.Files.FileColumns.DATA)
-        context.contentResolver.query(uri, projection, null, null, null)?.use { cursor ->
-            if (cursor.moveToFirst()) {
-                val columnIndex = cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.DATA)
-                filePath = cursor.getString(columnIndex)
+        try {
+            val projection = arrayOf(MediaStore.Files.FileColumns.DATA)
+            context.contentResolver.query(uri, projection, null, null, null)?.use { cursor ->
+                if (cursor.moveToFirst()) {
+                    val columnIndex = cursor.getColumnIndex(MediaStore.Files.FileColumns.DATA)
+                    if (columnIndex != -1) {
+                        filePath = cursor.getString(columnIndex)
+                    }
+                }
             }
+        } catch (e: Exception) {
+            e.printStackTrace()
         }
     } else if (uri.scheme == "file") {
         filePath = uri.path
@@ -111,11 +149,16 @@ fun getFileFromUri(context: Context, uri: Uri): File? {
 }
 
 private fun queryName(context: Context, uri: Uri): String? {
-    val returnCursor = context.contentResolver.query(uri, null, null, null, null)
-    returnCursor?.use { cursor ->
-        val nameIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
-        cursor.moveToFirst()
-        return cursor.getString(nameIndex)
+    try {
+        val returnCursor = context.contentResolver.query(uri, null, null, null, null)
+        returnCursor?.use { cursor ->
+            val nameIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+            if (nameIndex != -1 && cursor.moveToFirst()) {
+                return cursor.getString(nameIndex)
+            }
+        }
+    } catch (e: Exception) {
+        e.printStackTrace()
     }
     return null
 }

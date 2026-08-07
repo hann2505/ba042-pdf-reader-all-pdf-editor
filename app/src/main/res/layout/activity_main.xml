@@ -18,7 +18,7 @@
             app:layout_constraintTop_toTopOf="parent"
             app:navGraph="@navigation/main_nav_graph" />
 
-        <com.ads.bkplus_ads.core.custom.BkPlusBannerView
+        <FrameLayout
             android:id="@+id/banner"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

@@ -5,7 +5,7 @@ import android.text.Editable
 import android.text.TextWatcher
 import android.view.View
 import android.view.inputmethod.InputMethodManager
-import com.ads.bkplus_ads.core.callforward.BkPlusAppOpenAdManager
+import com.bkplus.android.ads.AdUnit
 import com.bkplus.android.ads.AdsContainer
 import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.common.dialog.BaseBottomSheetDialog
@@ -61,8 +61,8 @@ class FileNameBottomSheetDialog : BaseBottomSheetDialog<DialogFileNameBinding>()
                     adsContainer.loadAndShowReward(
                         requireActivity(),
                         basePrefers.reward_save_file && basePrefers.reward_inside,
-                        BuildConfig.reward_inside,
-                        BuildConfig.reward_inside_highfloor,
+                        AdUnit.REWARD_INSIDE,
+                        AdUnit.REWARD_INSIDE_2F
                     ){
                         listener?.onSaved(edtName.text.toString())
                     }

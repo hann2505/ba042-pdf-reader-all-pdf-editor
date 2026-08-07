@@ -17,6 +17,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.withStarted
 import com.bkplus.android.SharedViewModel
+import com.bkplus.android.ads.AdUnit
 import com.bkplus.android.ads.AdsContainer
 import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.common.fragment.BaseFragmentNotRequireVM
@@ -85,8 +86,8 @@ private val scannerLauncher =
                 adsContainer.loadAndShowInterWithIntent(
                     requireActivity(),
                     basePrefers.inter_inside,
-                    BuildConfig.inter_inside,
-                    BuildConfig.inter_inside_highfloor
+                    AdUnit.INTER_INSIDE,
+                    AdUnit.INTER_INSIDE_2F
                 ){
                     openScanner()
                 }

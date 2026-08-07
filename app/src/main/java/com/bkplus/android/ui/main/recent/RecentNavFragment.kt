@@ -13,7 +13,7 @@ import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.ads.bkplus_ads.core.callforward.BkPlusAppOpenAdManager
+import com.admob.bkp.library.adresume.AdmobAdResumeManager
 import com.bkplus.android.common.fragment.BaseFragment
 import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.bkplus.android.ui.main.favorite.FavoriteViewModel
@@ -57,7 +57,7 @@ class RecentNavFragment : BaseFragment<FragmentRecentNavBinding, ReaderViewModel
     override fun setupListener() {
         super.setupListener()
         binding?.layoutNoFilePermission?.btnGoToSet?.setOnClickListener {
-            BkPlusAppOpenAdManager.disableAdResume()
+            AdmobAdResumeManager.getInstance().disableForNextResume()
             (parentFragment as? HomeFragment)?.requestStoragePermission {
                 fetchData()
             }

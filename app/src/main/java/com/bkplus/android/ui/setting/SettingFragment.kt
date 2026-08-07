@@ -5,8 +5,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import androidx.navigation.fragment.findNavController
-import com.ads.bkplus_ads.core.AdReportManager
-import com.ads.bkplus_ads.core.callforward.BkPlusAppOpenAdManager
+import com.admob.bkp.library.adresume.AdmobAdResumeManager
 import com.bkplus.android.ads.EventTracking
 import com.bkplus.android.ads.tracking
 import com.bkplus.android.common.fragment.BaseFragmentNotRequireVM
@@ -55,36 +54,12 @@ class SettingFragment : BaseFragmentNotRequireVM<FragmentSettingBinding>() {
 //                activity.showInAppReview()
 //            }
             btnPolicy.setOnSingleClickListener {
-                BkPlusAppOpenAdManager.disableAdResume()
+                AdmobAdResumeManager.getInstance().disableForNextResume()
                 openWebView(Constants.PRIVACY_POLICY_LINK)
             }
             btnTerm.setOnSingleClickListener {
-                BkPlusAppOpenAdManager.disableAdResume()
+                AdmobAdResumeManager.getInstance().disableForNextResume()
                 openWebView(Constants.PRIVACY_POLICY_LINK)
-            }
-            var count = 0
-            textSetting.setOnSingleClickListener {
-                count++
-                if (count >= 5) {
-                    context?.let { ctx ->
-                        val adapterStatusMap = MobileAds.getInitializationStatus()?.adapterStatusMap
-                        var stringText = ""
-                        MobileAds.openAdInspector(ctx) {
-                            toast(it?.message.toString())
-                        }
-                        if (adapterStatusMap != null) {
-                            for ((adapterName, status) in adapterStatusMap) {
-                                stringText += "Adapter: $adapterName, Description: ${status.description}, Latency: ${status.latency} \n -------------- \n"
-                            }
-                        }
-                        textviewDebugAd.text = stringText
-                        btnMediation.visible()
-                        btnAdReport.visible()
-                    }
-                }
-            }
-            btnAdReport.setOnSingleClickListener {
-                AdReportManager.shareAdReport(context)
             }
             btnMediation.setOnSingleClickListener {
                 textviewDebugAd.visible()

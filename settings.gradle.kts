@@ -12,7 +12,7 @@ dependencyResolutionManagement {
         mavenCentral()
         maven { url = uri("https://maven.aliyun.com/repository/jcenter") }
         maven {
-            url = uri("https://maven.pkg.github.com/BKPlusResearch/BKPlus-Ads")
+            url = uri("https://maven.pkg.github.com/hungbkp/BKPlusAdsV2")
             credentials {
                 username = "bkplus.firebase.apero@gmail.com"
                 password = providers.gradleProperty("gpr.token").orNull ?: System.getenv("GPR_TOKEN")

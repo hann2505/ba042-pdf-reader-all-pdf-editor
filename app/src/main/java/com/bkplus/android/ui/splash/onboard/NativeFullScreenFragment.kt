@@ -3,15 +3,16 @@ package com.bkplus.android.ui.splash.onboard
 import android.annotation.SuppressLint
 import android.util.Log
 import android.view.View
-import com.ads.bkplus_ads.core.callback.BkPlusNativeAdCallback
-import com.ads.bkplus_ads.core.callback.BkPlusNativeAdHighFloorCallback
-import com.ads.bkplus_ads.core.callforward.BkPlusNativeAd
-import com.ads.bkplus_ads.core.model.BkNativeAd
+import com.admob.bkp.library.adnative.AdmobNativeLoader
+import com.admob.bkp.library.adnative.BKNativeAdmob
+import com.admob.bkp.library.adnative.NativeAdType
+import com.bkplus.android.ads.AdUnit
 import com.bkplus.android.ads.AdsContainer
 import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.common.fragment.BaseFragmentNotRequireVM
 import com.bkplus.android.ultis.Constants
 import com.bumptech.glide.Glide
+import com.core.hungnv.ad.adnative.NativeCallbacks
 import com.pdf.reader.all.editor.BuildConfig
 import com.pdf.reader.all.editor.R
 import com.pdf.reader.all.editor.databinding.FragmentNativeFullScreenBinding
@@ -59,30 +60,43 @@ class NativeFullScreenFragment : BaseFragmentNotRequireVM<FragmentNativeFullScre
 
     private fun reloadNativeFullScreen() {
         if (BasePrefers.getPrefsInstance().native_onboard_fullscreen) {
-            BkPlusNativeAd.loadNativeFullScreen(this,
-                BuildConfig.native_onboard_full_screen,
-                R.layout.native_full_screen,
-                object : BkPlusNativeAdCallback() {
-                    override fun onNativeAdLoaded(nativeAd: BkNativeAd) {
-                        super.onNativeAdLoaded(nativeAd)
-                        populateNativeAd(nativeAd)
-                    }
-
-                })
+            AdmobNativeLoader.loadAd(
+                AdUnit.NATIVE_ONBOARD_FULL_SCREEN,
+                AdUnit.NATIVE_ONBOARD_FULL_SCREEN_2F,
+                callback = NativeCallbacks(
+                    onLoaded = { admobNative ->
+                        activity?.runOnUiThread {
+                            if (isAdded) {
+                                populateNativeAd(admobNative)
+                            }
+                        }
+                    },
+                ),
+                callback2F = NativeCallbacks(
+                    onLoaded = { admobNative ->
+                        activity?.runOnUiThread {
+                            if (isAdded) {
+                                populateNativeAd(admobNative)
+                            }
+                        }
+                    },
+                )
+            )
         }
 
     }
 
-    private fun populateNativeAd(native: BkNativeAd) {
+    private fun populateNativeAd(native: BKNativeAdmob) {
         binding?.apply {
             shimmerContainerNative1.stopShimmer()
             shimmerContainerNative1.visibility = View.GONE
             flAdplaceholderActivity.visibility = View.VISIBLE
             frNativeAdsActivity.visibility = View.VISIBLE
-            BkPlusNativeAd.populateNativeAd(
-                this@NativeFullScreenFragment,
+            AdmobNativeLoader.populateNativeAd(
+
                 native,
-                flAdplaceholderActivity
+                flAdplaceholderActivity,
+                NativeAdType.FULL_SCREEN
             )
         }
 

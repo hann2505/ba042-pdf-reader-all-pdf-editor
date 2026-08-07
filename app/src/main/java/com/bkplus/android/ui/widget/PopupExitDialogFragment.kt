@@ -1,14 +1,15 @@
 package com.bkplus.android.ui.widget
 
-import com.ads.bkplus_ads.core.callback.BkPlusNativeAdCallback
-import com.ads.bkplus_ads.core.callforward.BkPlusNativeAd
-import com.ads.bkplus_ads.core.model.BkNativeAd
+import com.admob.bkp.library.adnative.AdmobNativeLoader
+import com.admob.bkp.library.adnative.BKNativeAdmob
+import com.admob.bkp.library.adnative.NativeAdType
+import com.bkplus.android.ads.AdUnit
 import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.ultis.gone
 import com.bkplus.android.ultis.setOnSingleClickListener
 import com.bkplus.android.ultis.visible
-import com.google.android.gms.ads.LoadAdError
 import com.bkplus.android.common.dialog.BaseDialogFragment
+import com.core.hungnv.ad.adnative.NativeCallbacks
 import com.pdf.reader.all.editor.BuildConfig
 import com.pdf.reader.all.editor.R
 import com.pdf.reader.all.editor.databinding.LayoutDialogExitBinding
@@ -45,34 +46,50 @@ class PopupExitDialogFragment : BaseDialogFragment<LayoutDialogExitBinding>() {
 
     private fun loadNativeAd() {
         if (BasePrefers.getPrefsInstance().native_inside) {
-            BuildConfig.native_inside.let {
-                BkPlusNativeAd.loadNativeAd(
-                    this,
-                    it,
-                    R.layout.native_large_4,
-                    object : BkPlusNativeAdCallback() {
-                        override fun onNativeAdLoaded(nativeAd: BkNativeAd) {
-                            super.onNativeAdLoaded(nativeAd)
-                            populateNativeAd(nativeAd)
+            AdmobNativeLoader.loadAd(
+                adPlacement = AdUnit.NATIVE_INSIDE,
+                adPlacement2F = AdUnit.NATIVE_INSIDE_2F,
+                callback = NativeCallbacks(
+                    onLoaded = { nativeAd ->
+                        activity?.runOnUiThread {
+                            if (isAdded) {
+                                populateNativeAd(nativeAd)
+                            }
                         }
-
-                        override fun onAdFailedToLoad(error: LoadAdError) {
-                            super.onAdFailedToLoad(error)
-                            removeNativeAd()
+                    },
+                    onFailedToLoad = {
+                        activity?.runOnUiThread {
+                            if (isAdded) {
+                                removeNativeAd()
+                            }
                         }
-                    })
-            }
+                    }
+                ),
+                callback2F = NativeCallbacks(
+                    onLoaded = {
+                        activity?.runOnUiThread {
+                            if (isAdded) {
+                                populateNativeAd(it)
+                            }
+                        }
+                    }
+                )
+            )
         } else {
             removeNativeAd()
         }
 
     }
 
-    private fun populateNativeAd(nativeAd: BkNativeAd) {
+    private fun populateNativeAd(nativeAd: BKNativeAdmob) {
         binding.shimmerContainerNativeExit.gone()
         binding.shimmerContainerNativeExit.stopShimmer()
         binding.flAdplaceholderExit.visible()
-        BkPlusNativeAd.populateNativeAd(this, nativeAd, binding.flAdplaceholderExit)
+        AdmobNativeLoader.populateNativeAd(
+            nativeAd,
+            binding.flAdplaceholderExit,
+            NativeAdType.LARGE_4
+        )
     }
 
     private fun removeNativeAd() {

@@ -4,6 +4,8 @@ import android.net.Uri
 import android.util.Log
 import androidx.core.content.FileProvider
 import androidx.navigation.fragment.findNavController
+import com.admob.bkp.library.adnative.NativeAdType
+import com.bkplus.android.ads.AdUnit
 import com.bkplus.android.ads.AdsContainer
 import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.common.dialog.BaseFullScreenDialogFragment
@@ -151,12 +153,13 @@ class SuccessFragment : BaseFullScreenDialogFragment<FragmentSuccessBinding>() {
             adsContainer.loadAndShowNative(
                 this@SuccessFragment,
                 sharedPrefers.native_successfully && sharedPrefers.native_inside,
-                BuildConfig.native_inside,
-                BuildConfig.native_inside_highfloor,
+                AdUnit.NATIVE_INSIDE,
+                AdUnit.NATIVE_INSIDE_2F,
                 frNativeAds,
                 shimmerContainerNative1,
                 flAdplaceholderActivity,
                 R.layout.native_large_2,
+                NativeAdType.LARGE_2
             )
         }
     }

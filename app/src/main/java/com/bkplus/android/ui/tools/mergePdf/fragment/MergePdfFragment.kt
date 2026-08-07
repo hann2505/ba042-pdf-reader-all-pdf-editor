@@ -6,7 +6,9 @@ import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.ItemTouchHelper
+import com.admob.bkp.library.adnative.NativeAdType
 import com.bkplus.android.SharedViewModel
+import com.bkplus.android.ads.AdUnit
 import com.bkplus.android.ads.AdsContainer
 import com.bkplus.android.common.BasePrefers
 import com.bkplus.android.common.fragment.BaseFragment
@@ -30,6 +32,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.lang.annotation.Native
 import javax.inject.Inject
 @AndroidEntryPoint
 
@@ -179,12 +182,13 @@ class MergePdfFragment : BaseFragment<FragmentMergePdfBinding, MergePdfViewModel
             adsContainer.loadAndShowNative(
                 this@MergePdfFragment,
                 basePrefers.native_merge_pdf && basePrefers.native_inside,
-                BuildConfig.native_inside,
-                BuildConfig.native_inside_highfloor,
+                AdUnit.NATIVE_INSIDE,
+                AdUnit.NATIVE_INSIDE_2F,
                 frNativeAdsActivity,
                 shimmerContainerNative1,
                 flAdplaceholderActivity,
                 R.layout.native_medium,
+                NativeAdType.MEDIUM_2
             )
         }
     }

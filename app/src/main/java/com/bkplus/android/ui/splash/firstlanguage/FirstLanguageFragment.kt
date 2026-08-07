@@ -8,10 +8,10 @@ import androidx.navigation.NavOptions
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.ads.bkplus_ads.core.callback.BkPlusNativeAdCallback
-import com.ads.bkplus_ads.core.callback.BkPlusNativeAdHighFloorCallback
-import com.ads.bkplus_ads.core.callforward.BkPlusNativeAd
-import com.ads.bkplus_ads.core.model.BkNativeAd
+import com.admob.bkp.library.adnative.AdmobNativeLoader
+import com.admob.bkp.library.adnative.BKNativeAdmob
+import com.admob.bkp.library.adnative.NativeAdType
+import com.bkplus.android.ads.AdUnit
 import com.bkplus.android.ads.AdsContainer
 import com.bkplus.android.ads.EventTracking
 import com.bkplus.android.ads.tracking
@@ -26,7 +26,7 @@ import com.bkplus.android.ultis.Language
 import com.bkplus.android.ultis.findNavControllerSafely
 import com.bkplus.android.ultis.gone
 import com.bkplus.android.ultis.visible
-import com.google.android.gms.ads.LoadAdError
+import com.core.hungnv.ad.adnative.NativeCallbacks
 import com.pdf.reader.all.editor.BuildConfig
 import com.pdf.reader.all.editor.R
 import com.pdf.reader.all.editor.databinding.FragmentFirstLanguageBinding
@@ -160,38 +160,24 @@ class FirstLanguageFragment : BaseFragment<FragmentFirstLanguageBinding, Languag
             binding?.flAdplaceholderActivity?.removeAllViews()
             binding?.shimmerContainerNative1?.startShimmer()
             binding?.shimmerContainerNative1?.visibility = View.VISIBLE
-            BkPlusNativeAd.loadNativeAd(
-                activity,
-                BuildConfig.native_language,
-                BuildConfig.native_language_highfloor,
-                R.layout.native_large_2,
-                object : BkPlusNativeAdCallback() {
-                    override fun onNativeAdLoaded(nativeAd: BkNativeAd) {
-                        super.onNativeAdLoaded(nativeAd)
+            AdmobNativeLoader.loadAd(
+                adPlacement = AdUnit.NATIVE_LANGUAGE,
+                adPlacement2F = AdUnit.NATIVE_LANGUAGE_2F,
+                callback = NativeCallbacks(
+                    onLoaded = { nativeAd ->
                         adsContainer.nativeFirstLanguage.postValue(Pair(true, nativeAd))
-                    }
+                    },
+                    onFailedToLoad = { error ->
+                        Timber.e("Load native language failed: ${error.message}")
 
-                    override fun onAdFailedToLoad(error: LoadAdError) {
-                        super.onAdFailedToLoad(error)
                         adsContainer.nativeFirstLanguage.postValue(Pair(false, null))
                     }
-
-                    override fun onAdClicked() {
-                        super.onAdClicked()
-                        tracking(EventTracking.click_ads_native_language)
-                    }
-                },
-                object : BkPlusNativeAdHighFloorCallback() {
-                    override fun onNativeAdHighFloorLoaded(nativeAd: BkNativeAd) {
-                        super.onNativeAdHighFloorLoaded(nativeAd)
+                ),
+                callback2F = NativeCallbacks(
+                    onLoaded = {nativeAd ->
                         adsContainer.nativeFirstLanguage.postValue(Pair(true, nativeAd))
                     }
-
-                    override fun onAdHighFloorClicked() {
-                        super.onAdHighFloorClicked()
-                        tracking(EventTracking.click_ads_native_language)
-                    }
-                }
+                )
             )
         }
     }
@@ -210,12 +196,18 @@ class FirstLanguageFragment : BaseFragment<FragmentFirstLanguageBinding, Languag
         }
     }
 
-    private fun populateNativeAd(nativeAd: BkNativeAd?) {
+    private fun populateNativeAd(nativeAd: BKNativeAdmob?) {
         binding?.apply {
             shimmerContainerNative1.gone()
             shimmerContainerNative1.stopShimmer()
             flAdplaceholderActivity.visible()
-            BkPlusNativeAd.populateNativeAd(this@FirstLanguageFragment, nativeAd, flAdplaceholderActivity)
+            nativeAd?.let {
+                AdmobNativeLoader.populateNativeAd(
+                    nativeAd,
+                    flAdplaceholderActivity,
+                    NativeAdType.LARGE_2
+                )
+            }
         }
     }
 

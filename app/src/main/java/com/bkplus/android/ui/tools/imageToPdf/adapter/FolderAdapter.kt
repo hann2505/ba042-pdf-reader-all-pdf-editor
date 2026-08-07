@@ -1,38 +1,42 @@
 package com.bkplus.android.ui.tools.imageToPdf.adapter
 
-import com.ads.bkplus_ads.common.BaseRecyclerViewAdapter
+import com.bkplus.android.common.adapter.BaseListAdapterSingleType
+import com.bkplus.android.common.adapter.createDiffCallback
 import com.bkplus.android.ui.tools.reader.Folder
 import com.bkplus.android.ultis.invisible
 import com.pdf.reader.all.editor.R
 import com.pdf.reader.all.editor.databinding.ItemFolderBinding
 
-class FolderAdapter : BaseRecyclerViewAdapter<Folder, ItemFolderBinding>() {
+class FolderAdapter : BaseListAdapterSingleType<Folder, ItemFolderBinding>(
+    createDiffCallback(
+        areItemsTheSame = { old, new -> old.stableId == new.stableId },
+        areContentsTheSame = { old, new -> old == new }
+    )
+) {
+    override val layoutResId: Int
+        get() = R.layout.item_folder
 
     var clickFolderNameListener: ClickFolderNameListener? = null
 
-    override fun getLayoutId(viewType: Int): Int {
-        return R.layout.item_folder
+    fun updateItems(newItems: List<Folder>?) {
+        submitList(newItems)
     }
 
-    override fun onBindViewHolder(
-        holder: BaseViewHolder<ItemFolderBinding, Folder>,
-        position: Int
-    ) {
-        val item = items.getOrNull(position)
-        holder.binding.apply {
-            tvFolderName.text = item?.name ?: "default"
+    override fun onBind(binding: ItemFolderBinding, item: Folder, position: Int) {
+        binding.apply {
+            tvFolderName.text = item.name
 
-            if (position == items.lastIndex) {
+            if (position == itemCount - 1) {
                 divider.invisible()
             }
-        }
-        holder.itemView.setOnClickListener {
-            item?.let { it1 -> clickFolderNameListener?.onClickFolderName(it1) }
-        }
 
+            root.setOnClickListener {
+                clickFolderNameListener?.onClickFolderName(item)
+            }
+        }
     }
 
-    interface ClickFolderNameListener{
+    interface ClickFolderNameListener {
         fun onClickFolderName(item: Folder)
     }
 }

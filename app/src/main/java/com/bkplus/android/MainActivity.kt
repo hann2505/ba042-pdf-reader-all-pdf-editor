@@ -24,14 +24,12 @@ import androidx.lifecycle.withResumed
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import androidx.navigation.fragment.NavHostFragment
-import com.ads.bkplus_ads.core.callback.BkPlusAdmobInterstitialCallback
-import com.ads.bkplus_ads.core.callback.BkPlusAdmobInterstitialSplashCallback
-import com.ads.bkplus_ads.core.callback.BkPlusNativeAdCallback
-import com.ads.bkplus_ads.core.callback.BkPlusNativeAdHighFloorCallback
-import com.ads.bkplus_ads.core.callforward.BkPlusAppOpenAdManager
-import com.ads.bkplus_ads.core.callforward.BkPlusInterstitialAd
-import com.ads.bkplus_ads.core.callforward.BkPlusNativeAd
-import com.ads.bkplus_ads.core.model.BkNativeAd
+import com.admob.bkp.library.adnative.AdmobNativeLoader
+import com.admob.bkp.library.adnative.BKNativeAdmob
+import com.admob.bkp.library.adresume.AdmobAdResumeManager
+import com.admob.bkp.library.inter.AdmobInterLoader
+import com.admob.bkp.library.utils.initAdMob
+import com.bkplus.android.ads.AdUnit
 import com.bkplus.android.ads.AdsContainer
 import com.bkplus.android.ads.tracking
 import com.bkplus.android.common.BasePrefers
@@ -49,8 +47,9 @@ import com.bkplus.android.ultis.isPdfPasswordValid
 import com.bkplus.android.ultis.observeOnce
 import com.bkplus.android.ultis.observeTrue
 import com.bkplus.android.ultis.toFileInfo
-import com.google.android.gms.ads.LoadAdError
-import com.google.android.gms.ads.interstitial.InterstitialAd
+import com.core.hungnv.ad.adnative.NativeCallbacks
+import com.core.hungnv.ad.inter.LoadCallbacks
+import com.core.hungnv.ad.inter.ShowCallbacks
 import com.pdf.reader.all.editor.BuildConfig
 import com.pdf.reader.all.editor.MainNavGraphDirections
 import com.pdf.reader.all.editor.R
@@ -60,6 +59,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import java.io.File
+import java.lang.annotation.Native
 import javax.inject.Inject
 import kotlin.system.exitProcess
 
@@ -128,11 +128,7 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
         )
     override fun onResume() {
         super.onResume()
-        if (BasePrefers.getPrefsInstance().ad_resume) {
-            BkPlusAppOpenAdManager.enableAdResume()
-        } else {
-            BkPlusAppOpenAdManager.disableAdResume()
-        }
+        AdmobAdResumeManager.getInstance().enabled = BasePrefers.getPrefsInstance().ad_resume
     }
 
     override fun setupUI() {
@@ -159,8 +155,8 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
                 adsContainer.showInterstitialIfReady(
                     this,
                     basePrefers.inter_inside,
-                    BuildConfig.inter_inside,
-                    BuildConfig.inter_inside_highfloor
+                    AdUnit.INTER_INSIDE,
+                    AdUnit.INTER_INSIDE_2F
                 )
             }
         }
@@ -173,9 +169,16 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
             remoteConfig.initAdsComplete.observeTrue(this) {
                 loadAndShowCMP {
                     adsContainer.isShowShimmerAndTextAdsSplash.postValue(true)
-                    loadNativeSplash()
-                    loadInterSplash()
-                    preloadNativeAds()
+                    application.initAdMob(
+                        adAppId = BuildConfig.ad_app_id,
+                        onCompleteListener = {
+                            adsContainer.setupAdResumeIfEnabled()
+                            loadNativeSplash()
+                            loadInterSplash()
+                            preloadNativeAds()
+                        }
+                    )
+
                 }
             }
             registerBackPress()
@@ -219,16 +222,20 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
         if (Intent.ACTION_VIEW == intent.action && intent.type == "application/pdf") {
             val uri: Uri? = intent.data
             Log.d("---OpenIntent", "open file: $uri")
+
+            if (isFirstLaunch) {
+                navController?.navigate(
+                    R.id.homeFragment,
+                    null,
+                    NavOptions.Builder()
+                        .setPopUpTo(R.id.splashFragment, inclusive = true)
+                        .setLaunchSingleTop(true)
+                        .build()
+                )
+            }
+
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                 if (!Environment.isExternalStorageManager()) {
-                    navController?.navigate(
-                        R.id.homeFragment,
-                        null,
-                        NavOptions.Builder()
-                            .setPopUpTo(R.id.homeFragment, inclusive = true)
-                            .setLaunchSingleTop(true)
-                            .build()
-                    )
                     return
                 }
             } else {
@@ -237,14 +244,6 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
                         Manifest.permission.READ_EXTERNAL_STORAGE
                     ) != PackageManager.PERMISSION_GRANTED
                 ) {
-                    navController?.navigate(
-                        R.id.homeFragment,
-                        null,
-                        NavOptions.Builder()
-                            .setPopUpTo(R.id.homeFragment, inclusive = true)
-                            .setLaunchSingleTop(true)
-                            .build()
-                    )
                     return
                 }
             }
@@ -391,41 +390,34 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
 
     private fun loadNativeSplash() {
         if (basePrefers.native_splash) {
-            BkPlusNativeAd.loadNativeAd(
-                this,
-                BuildConfig.native_splash,
-                BuildConfig.native_splash_highfloor,
-                R.layout.native_medium,
-                object : BkPlusNativeAdCallback() {
-                    override fun onNativeAdLoaded(nativeAd: BkNativeAd) {
-                        super.onNativeAdLoaded(nativeAd)
+            AdmobNativeLoader.loadAd(
+                adPlacement = AdUnit.NATIVE_SPLASH,
+                adPlacement2F = AdUnit.NATIVE_SPLASH_2F,
+                callback = NativeCallbacks(
+                    onLoaded = { nativeAd ->
                         adsContainer.nativeSplash.postValue(nativeAd)
                         lifecycleScope.launch {
                             delay(3000)
                             showInterSplash()
                         }
-                    }
-
-                    override fun onAdFailedToLoad(error: LoadAdError) {
-                        super.onAdFailedToLoad(error)
+                    },
+                    onFailedToLoad = { error ->
                         adsContainer.nativeSplash.postValue(null)
                         Timber.tag("---Ads Log").e("Load native splash failed: ${error.message}")
                         showInterSplash()
                     }
-                },
-                object : BkPlusNativeAdHighFloorCallback() {
-                    override fun onNativeAdHighFloorLoaded(nativeAd: BkNativeAd) {
-                        super.onNativeAdHighFloorLoaded(nativeAd)
+                ),
+                callback2F = NativeCallbacks(
+                    onLoaded = { nativeAd ->
                         adsContainer.nativeSplash.postValue(nativeAd)
                         lifecycleScope.launch {
                             delay(3000)
                             showInterSplash()
                         }
                     }
-                }
-
+                )
             )
-        }else {
+        } else {
             adsContainer.nativeSplash.postValue(null)
             showInterSplash()
         }
@@ -433,27 +425,23 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
 
     private fun loadInterSplash() {
         if (basePrefers.inter_splash) {
-            BkPlusInterstitialAd.loadAdInterstitial(
-                this,
-                BuildConfig.inter_splash,
-                BuildConfig.inter_splash_highfloor,
-                object : BkPlusAdmobInterstitialCallback() {
-                    override fun onAdFailed(tag: String, errorMessage: String) {
-                        super.onAdFailed(tag, errorMessage)
+            AdmobInterLoader.loadAd(
+                adPlacement = AdUnit.INTER_SPLASH,
+                adPlacement2F = AdUnit.INTER_SPLASH_2F,
+                loadCallback = LoadCallbacks(
+                    onLoaded = { interAd ->
+                        adsContainer.interSplash.postValue(interAd)
+                    },
+                    onFailedToLoad = {
                         adsContainer.interSplash.postValue(null)
                     }
-                },
-                object : BkPlusAdmobInterstitialCallback() {
-                    override fun onAdLoaded(interstitialAd: InterstitialAd) {
-                        super.onAdLoaded(interstitialAd)
-                        adsContainer.interSplash.postValue(interstitialAd)
-                    }
+                ),
+                load2FCallback = LoadCallbacks(
+                    onLoaded = { interAd ->
+                        adsContainer.interSplash.postValue(interAd)
 
-                    override fun onAdFailed(tag: String, errorMessage: String) {
-                        super.onAdFailed(tag, errorMessage)
-                        adsContainer.interSplash.postValue(null)
                     }
-                }
+                )
             )
         }
     }
@@ -461,28 +449,19 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
     private fun showInterSplash() {
         if (basePrefers.inter_splash) {
             adsContainer.interSplash.observeOnce(this) { interSplash ->
-                BkPlusInterstitialAd.showAdInterstitialSplash(
-                    this,
-                    interSplash,
-                    object : BkPlusAdmobInterstitialSplashCallback() {
-                        override fun onNextAction(tag: String, message: String) {
-                            super.onNextAction(tag, message)
-                            skipInterAtFirstHome = true
-                            navigateNextScreen()
-                        }
+                interSplash?.let {
+                    AdmobInterLoader.showAd(
+                        this,
+                        interSplash,
+                        showCallback = ShowCallbacks(
+                            onDismissed = {
+                                skipInterAtFirstHome = true
+                                navigateNextScreen()
+                            }
+                        ),
+                    )
+                }
 
-                        override fun onInterstitialSplashLoaded(tag: String, message: String) {
-                            super.onInterstitialSplashLoaded(tag, message)
-                            skipInterAtFirstHome = true
-                            navigateNextScreen()
-                        }
-
-                        override fun onInterstitialSplashShowed(tag: String, message: String) {
-                            super.onInterstitialSplashShowed(tag, message)
-                            skipInterAtFirstHome = true
-                            navigateNextScreen()
-                        }
-                    })
             }
         } else {
             navigateNextScreen()
@@ -504,118 +483,98 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
     }
 
     private fun preloadNativeLanguage() {
-        BkPlusNativeAd.loadNativeAd(
-            this,
-            BuildConfig.native_language,
-            BuildConfig.native_language_highfloor,
-            R.layout.native_medium,
-            object : BkPlusNativeAdCallback() {
-                override fun onNativeAdLoaded(nativeAd: BkNativeAd) {
-                    super.onNativeAdLoaded(nativeAd)
+        AdmobNativeLoader.loadAd(
+            adPlacement = AdUnit.NATIVE_LANGUAGE,
+            adPlacement2F = AdUnit.NATIVE_LANGUAGE_2F,
+            callback = NativeCallbacks(
+                onLoaded = { nativeAd ->
                     adsContainer.nativeFirstLanguage.postValue(Pair(true, nativeAd))
-                }
-
-                override fun onAdFailedToLoad(error: LoadAdError) {
-                    super.onAdFailedToLoad(error)
+                },
+                onFailedToLoad = { error ->
                     Timber.e("Load native language failed: ${error.message}")
 
                     adsContainer.nativeFirstLanguage.postValue(Pair(false, null))
                 }
-            },
-            object : BkPlusNativeAdHighFloorCallback() {
-                override fun onNativeAdHighFloorLoaded(nativeAd: BkNativeAd) {
-                    super.onNativeAdHighFloorLoaded(nativeAd)
+            ),
+            callback2F = NativeCallbacks(
+                onLoaded = {nativeAd ->
                     adsContainer.nativeFirstLanguage.postValue(Pair(true, nativeAd))
                 }
-            }
+            )
         )
     }
 
     private fun preloadNativeLanguage2() {
-        BkPlusNativeAd.loadNativeAd(
-            this,
-            BuildConfig.native_language_2,
-            BuildConfig.native_language_2_highfloor,
-            R.layout.native_medium,
-            object : BkPlusNativeAdCallback() {
-                override fun onNativeAdLoaded(nativeAd: BkNativeAd) {
-                    super.onNativeAdLoaded(nativeAd)
+        AdmobNativeLoader.loadAd(
+            adPlacement = AdUnit.NATIVE_LANGUAGE_2,
+            adPlacement2F = AdUnit.NATIVE_LANGUAGE_2_2F,
+            callback = NativeCallbacks(
+                onLoaded = { nativeAd ->
                     adsContainer.nativeFirstLanguage2.postValue(Pair(true, nativeAd))
-                }
+                },
+                onFailedToLoad = { error ->
+                    Timber.e("Load native language failed: ${error.message}")
 
-                override fun onAdFailedToLoad(error: LoadAdError) {
-                    super.onAdFailedToLoad(error)
-                    Timber.tag("---Ads Log").e("Load native language 2 failed: ${error.message}")
                     adsContainer.nativeFirstLanguage2.postValue(Pair(false, null))
                 }
-            },
-            object : BkPlusNativeAdHighFloorCallback() {
-                override fun onNativeAdHighFloorLoaded(nativeAd: BkNativeAd) {
-                    super.onNativeAdHighFloorLoaded(nativeAd)
+            ),
+            callback2F = NativeCallbacks(
+                onLoaded = {nativeAd ->
                     adsContainer.nativeFirstLanguage2.postValue(Pair(true, nativeAd))
                 }
-            }
+            )
         )
     }
 
     private fun preloadNativeOnboarding() {
         for (i in 0 until AdsContainer.PRELOAD_NATIVE_ONBOARD) {
-            BkPlusNativeAd.loadNativeAd(
-                this,
-                BuildConfig.native_onboard,
-                BuildConfig.native_onboard_highfloor,
-                R.layout.native_large_2,
-                object : BkPlusNativeAdCallback() {
-                    override fun onNativeAdLoaded(nativeAd: BkNativeAd) {
-                        super.onNativeAdLoaded(nativeAd)
+            AdmobNativeLoader.loadAd(
+                adPlacement = AdUnit.NATIVE_ONBOARD,
+                adPlacement2F = AdUnit.NATIVE_ONBOARD_2F,
+                callback = NativeCallbacks(
+                    onLoaded = { nativeAd ->
                         val pair = Pair(true, nativeAd)
                         adsContainer.pushStack(pair)
-                    }
-
-                    override fun onAdFailedToLoad(error: LoadAdError) {
-                        super.onAdFailedToLoad(error)
+                    },
+                    onFailedToLoad = { error ->
                         val pair = Pair(false, null)
                         adsContainer.pushStack(pair)
                         Timber.tag("---Ads Log")
                             .e("Load native onboard $i failed: ${error.message}")
                     }
-                },
-                object : BkPlusNativeAdHighFloorCallback() {
-                    override fun onNativeAdHighFloorLoaded(nativeAd: BkNativeAd) {
-                        super.onNativeAdHighFloorLoaded(nativeAd)
+                ),
+                callback2F = NativeCallbacks(
+                    onLoaded = {nativeAd ->
                         val pair = Pair(true, nativeAd)
                         adsContainer.pushStack(pair)
                     }
-                }
+                )
             )
         }
     }
 
     private fun preloadNativeOnboardFullScreen() {
-        BkPlusNativeAd.loadNativeAd(
-            this,
-            BuildConfig.native_onboard_full_screen,
-            BuildConfig.native_onboard_full_screen_highfloor,
-            R.layout.native_full_screen,
-            object : BkPlusNativeAdCallback() {
-                override fun onNativeAdLoaded(nativeAd: BkNativeAd) {
-                    super.onNativeAdLoaded(nativeAd)
-                    adsContainer.nativeOnboardFullScreen.postValue(nativeAd)
-                }
 
-                override fun onAdFailedToLoad(error: LoadAdError) {
-                    super.onAdFailedToLoad(error)
+        AdmobNativeLoader.loadAd(
+            adPlacement = AdUnit.NATIVE_ONBOARD_FULL_SCREEN,
+            adPlacement2F = AdUnit.NATIVE_ONBOARD_FULL_SCREEN_2F,
+            callback = NativeCallbacks(
+                onLoaded = { nativeAd ->
+                    adsContainer.nativeOnboardFullScreen.postValue(nativeAd)
+                },
+                onFailedToLoad = { error ->
                     adsContainer.nativeOnboardFullScreen.postValue(null)
                     Timber.tag("---Ads Log")
                         .e("Load native onboard full screen failed: ${error.message}")
 
                 }
-            }, object : BkPlusNativeAdHighFloorCallback() {
-                override fun onNativeAdHighFloorLoaded(nativeAd: BkNativeAd) {
-                    super.onNativeAdHighFloorLoaded(nativeAd)
+            ),
+            callback2F = NativeCallbacks(
+                onLoaded = {nativeAd ->
                     adsContainer.nativeOnboardFullScreen.postValue(nativeAd)
 
                 }
-            })
+            )
+        )
     }
 }

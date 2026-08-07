@@ -1,7 +1,8 @@
 package com.bkplus.android.ui.tools.mergePdf.adapter
 
 import android.util.Log
-import com.ads.bkplus_ads.common.BaseRecyclerViewAdapter
+import com.bkplus.android.common.adapter.BaseListAdapterSingleType
+import com.bkplus.android.common.adapter.createDiffCallback
 import com.bkplus.android.data.local.favorite_database.FileInfo
 import com.bkplus.android.ui.tools.imageToPdf.adapter.ItemTouchHelperAdapter
 import com.bkplus.android.ultis.getDateTime
@@ -11,31 +12,38 @@ import com.bkplus.android.ultis.visible
 import com.pdf.reader.all.editor.R
 import com.pdf.reader.all.editor.databinding.ItemPdf2Binding
 
-class MergePdfAdapter : BaseRecyclerViewAdapter<FileInfo, ItemPdf2Binding>(), ItemTouchHelperAdapter  {
-    override fun getLayoutId(viewType: Int) = R.layout.item_pdf_2
+class MergePdfAdapter : BaseListAdapterSingleType<FileInfo, ItemPdf2Binding>(
+    createDiffCallback(
+        areItemsTheSame = { old, new -> old.stableId == new.stableId },
+        areContentsTheSame = { old, new -> old == new }
+    )
+), ItemTouchHelperAdapter {
+    override val layoutResId: Int
+        get() = R.layout.item_pdf_2
+
     private var draggedFrom = -1
     private var draggedTo = -1
     private var itemClickListener: ItemClickListener? = null
 
-    override fun onBindViewHolder(
-        holder: BaseViewHolder<ItemPdf2Binding, FileInfo>,
-        position: Int
-    ) {
-        holder.binding.apply {
-            val currentItem = items[position]
+    fun updateItems(newItems: List<FileInfo>?) {
+        submitList(newItems?.let { ArrayList(it) })
+    }
+
+    override fun onBind(binding: ItemPdf2Binding, item: FileInfo, position: Int) {
+        binding.apply {
             imgDragHandle.visible()
             imgCheck.gone()
             imgClose.visible()
-            tvFileName.text = currentItem.name
-            tvTimeAndSize.text = "${currentItem.timeCreated.getDateTime()} ${currentItem.size}"
+            tvFileName.text = item.name
+            tvTimeAndSize.text = "${item.timeCreated.getDateTime()} ${item.size}"
 
             imgClose.setOnSingleClickListener {
-                Log.d("---MergePdfAdapter", "onBindViewHolder: $position")
-                itemClickListener?.onRemove(currentItem)
+                Log.d("---MergePdfAdapter", "onBind: $position")
+                itemClickListener?.onRemove(item)
             }
 
             imgDragHandle.setOnSingleClickListener {
-                itemClickListener?.onMove(items)
+                itemClickListener?.onMove(ArrayList(currentList))
             }
         }
     }
@@ -45,25 +53,21 @@ class MergePdfAdapter : BaseRecyclerViewAdapter<FileInfo, ItemPdf2Binding>(), It
     }
 
     override fun onItemMove(fromPosition: Int, toPosition: Int): Boolean {
-        if (fromPosition !in items.indices ||
-            toPosition !in items.indices
-        ) return false
+        val list = currentList.toMutableList()
+        if (fromPosition !in list.indices || toPosition !in list.indices) return false
 
         if (draggedFrom == -1) draggedFrom = fromPosition
         draggedTo = toPosition
 
-        Log.e("---ConvertAdapter", "onItemMove: $fromPosition -> $toPosition")
-
-        val item = items.removeAt(fromPosition)
-        items.add(toPosition, item)
-        notifyItemMoved(fromPosition, toPosition)
+        val item = list.removeAt(fromPosition)
+        list.add(toPosition, item)
+        submitList(list)
         return true
     }
 
     fun onDragFinished() {
-        if (draggedFrom != 1 && draggedTo != -1) {
-            itemClickListener?.onMove(items)
-            notifyDataSetChanged()
+        if (draggedFrom != -1 && draggedTo != -1) {
+            itemClickListener?.onMove(ArrayList(currentList))
         }
         draggedFrom = -1
         draggedTo = -1

@@ -164,7 +164,10 @@ android {
                     println("$value = $key - $flavorName")
                 }
                 when (key) {
-                    "ad_app_id" -> flavor.manifestPlaceholders["ad_app_id"] = "$value"
+                    "ad_app_id" -> {
+                        flavor.manifestPlaceholders["ad_app_id"] = "$value"
+                        flavor.buildConfigField("String", key.toString(), "\"$value\"")
+                    }
                     "APP_NAME" -> {
                         flavor.buildConfigField("String", key.toString(), "\"$value\"")
                         flavor.resValue("string", "app_name", "\"$value\"")
@@ -253,7 +256,9 @@ dependencies {
     implementation(libs.dataStore.preferences)
 
     //BK Ads Lib
-    implementation(libs.library)
+    implementation(libs.core)
+    implementation(libs.admob)
+    implementation(libs.ads.mobile.sdk)
     implementation(project(":pdf-lib"))
 
 
@@ -285,6 +290,11 @@ dependencies {
     //ML Kit
     implementation(libs.play.services.mlkit.document.scanner)
 
+}
+configurations.configureEach {
+    exclude(group = "com.google.android.gms", module = "play-services-ads")
+    exclude(group = "com.google.android.gms", module = "play-services-ads-lite")
+    exclude(group = "com.pangle.global", module = "tiktok-business-android-sdk-comp")
 }
 tasks.register<GradleBuild>("distributionDev") {
     println("Task Distribution for Dev env")

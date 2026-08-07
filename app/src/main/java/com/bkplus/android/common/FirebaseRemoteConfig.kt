@@ -2,7 +2,7 @@ package com.bkplus.android.common
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import com.ads.bkplus_ads.core.callforward.BkPlusAppOpenAdManager
+import com.admob.bkp.library.adresume.AdmobAdResumeManager
 import com.bkplus.android.ads.AdsContainer
 import com.bkplus.android.ultis.Constants
 import com.google.firebase.ktx.Firebase
@@ -48,11 +48,7 @@ class FirebaseRemoteConfig @Inject constructor() {
 
                 BasePrefers.getPrefsInstance().app_version_force_update = app_version_force_update
                 BasePrefers.getPrefsInstance().app_version_latest = app_version_latest
-                if (BasePrefers.getPrefsInstance().ad_resume) {
-                    BkPlusAppOpenAdManager.enableAdResume()
-                } else {
-                    BkPlusAppOpenAdManager.disableAdResume()
-                }
+                AdmobAdResumeManager.getInstance().enabled = BasePrefers.getPrefsInstance().ad_resume
             }
             _initAdsComplete.postValue(true)
         }
