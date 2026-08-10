@@ -171,6 +171,7 @@ class SplitPdfFragment : BaseFragment<FragmentMergePdfBinding, SplitPdfViewModel
                     if (processDialog.isAdded || processDialog.isVisible) {
                         processDialog.dismiss()
                     }
+
                 } else {
                     if (processDialog.isAdded || processDialog.isVisible) {
                         toastDebug("Something went wrong")

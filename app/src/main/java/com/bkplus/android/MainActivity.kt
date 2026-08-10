@@ -166,6 +166,13 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
         if (intent?.action == Intent.ACTION_VIEW && intent?.type == "application/pdf") {
             handleIncomingFile(intent, isFirstLaunch = true)
         } else {
+            lifecycleScope.launch {
+                delay(12000)
+                if (!isNavigatedFromSplash) {
+                    Timber.w("Global splash safety timeout reached")
+                    safeNavigateNextScreen()
+                }
+            }
             remoteConfig.initAdsComplete.observeTrue(this) {
                 loadAndShowCMP {
                     adsContainer.isShowShimmerAndTextAdsSplash.postValue(true)
@@ -368,6 +375,22 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
         networkState.postNetworkCallback()
     }
 
+    private var isNavigatedFromSplash = false
+    private var isShowInterSplashCalled = false
+
+    private fun safeNavigateNextScreen() {
+        if (isNavigatedFromSplash) return
+        isNavigatedFromSplash = true
+        Timber.d("Navigating from SplashFragment to next screen")
+        navigateNextScreen()
+    }
+
+    private fun safeShowInterSplash() {
+        if (isShowInterSplashCalled) return
+        isShowInterSplashCalled = true
+        showInterSplash()
+    }
+
     private fun navigateNextScreen() {
         val navOption = NavOptions.Builder().setPopUpTo(
             destinationId = R.id.splashFragment,
@@ -398,13 +421,13 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
                         adsContainer.nativeSplash.postValue(nativeAd)
                         lifecycleScope.launch {
                             delay(3000)
-                            showInterSplash()
+                            safeShowInterSplash()
                         }
                     },
                     onFailedToLoad = { error ->
                         adsContainer.nativeSplash.postValue(null)
-                        Timber.tag("---Ads Log").e("Load native splash failed: ${error.message}")
-                        showInterSplash()
+                        Timber.tag("---Ads Log").e("Load native splash 1F failed: ${error.message}")
+                        safeShowInterSplash()
                     }
                 ),
                 callback2F = NativeCallbacks(
@@ -412,14 +435,19 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
                         adsContainer.nativeSplash.postValue(nativeAd)
                         lifecycleScope.launch {
                             delay(3000)
-                            showInterSplash()
+                            safeShowInterSplash()
                         }
+                    },
+                    onFailedToLoad = { error ->
+                        adsContainer.nativeSplash.postValue(null)
+                        Timber.tag("---Ads Log").e("Load native splash 2F failed: ${error.message}")
+                        safeShowInterSplash()
                     }
                 )
             )
         } else {
             adsContainer.nativeSplash.postValue(null)
-            showInterSplash()
+            safeShowInterSplash()
         }
     }
 
@@ -439,32 +467,52 @@ class MainActivity : BaseActivityNotRequireVM<ActivityMainBinding>() {
                 load2FCallback = LoadCallbacks(
                     onLoaded = { interAd ->
                         adsContainer.interSplash.postValue(interAd)
-
                     }
                 )
             )
+        } else {
+            adsContainer.interSplash.postValue(null)
         }
     }
 
     private fun showInterSplash() {
-        if (basePrefers.inter_splash) {
-            adsContainer.interSplash.observeOnce(this) { interSplash ->
-                interSplash?.let {
+        if (!basePrefers.inter_splash) {
+            safeNavigateNextScreen()
+            return
+        }
+
+        lifecycleScope.launch {
+            var interAd = adsContainer.interSplash.value
+            val startTime = System.currentTimeMillis()
+            val maxWaitMs = 4000L
+
+            while (interAd == null && (System.currentTimeMillis() - startTime) < maxWaitMs) {
+                delay(200)
+                interAd = adsContainer.interSplash.value
+            }
+
+            if (interAd != null) {
+                try {
                     AdmobInterLoader.showAd(
-                        this,
-                        interSplash,
+                        this@MainActivity,
+                        interAd,
                         showCallback = ShowCallbacks(
                             onDismissed = {
                                 skipInterAtFirstHome = true
-                                navigateNextScreen()
+                                safeNavigateNextScreen()
                             }
                         ),
                     )
+                    delay(8000)
+                    safeNavigateNextScreen()
+                } catch (e: Exception) {
+                    Timber.e(e, "Error showing inter splash ad")
+                    safeNavigateNextScreen()
                 }
-
+            } else {
+                Timber.d("No inter splash ad available or timeout reached")
+                safeNavigateNextScreen()
             }
-        } else {
-            navigateNextScreen()
         }
     }
 
