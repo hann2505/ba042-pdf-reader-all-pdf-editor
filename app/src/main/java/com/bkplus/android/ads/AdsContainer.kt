@@ -224,7 +224,7 @@ class AdsContainer @Inject constructor() {
         action: () -> Unit
     ) {
         if (isShowReward) {
-
+            AdmobAdResumeManager.getInstance().disableForNextResume()
             AdmobRewardLoader.loadAndShow(
                 fragmentActivity,
                 adPlacement = idReward,

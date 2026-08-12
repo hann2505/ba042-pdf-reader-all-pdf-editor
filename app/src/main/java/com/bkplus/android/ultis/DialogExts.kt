@@ -61,10 +61,15 @@ fun showSplitSuccessDialog(
     listFileUri: ArrayList<SuccessSplitFile>,
     listener: SuccessFragment.EventClickListener? = null
 ) {
-    SuccessFragment().apply {
-        this.listFile = listFileUri
-        setEventClickListener(listener)
-    }.show(fragmentManager, SuccessFragment::class.java.simpleName)
+    if (fragmentManager.isStateSaved) return
+    try {
+        SuccessFragment().apply {
+            this.listFile = listFileUri
+            setEventClickListener(listener)
+        }.show(fragmentManager, SuccessFragment::class.java.simpleName)
+    } catch (e: Exception) {
+        e.printStackTrace()
+    }
 }
 
 fun showPermissionDialog(

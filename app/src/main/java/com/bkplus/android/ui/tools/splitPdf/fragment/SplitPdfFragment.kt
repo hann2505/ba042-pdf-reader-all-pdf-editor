@@ -34,6 +34,9 @@ import javax.inject.Inject
 import kotlin.getValue
 import kotlin.io.path.Path
 
+import androidx.lifecycle.withResumed
+import com.admob.bkp.library.adresume.AdmobAdResumeManager
+
 @AndroidEntryPoint
 class SplitPdfFragment : BaseFragment<FragmentMergePdfBinding, SplitPdfViewModel>() {
     override val viewModel: SplitPdfViewModel by viewModels()
@@ -87,6 +90,7 @@ class SplitPdfFragment : BaseFragment<FragmentMergePdfBinding, SplitPdfViewModel
                 findNavControllerSafely()?.popBackStack()
             }
             btnMerge.setOnSingleClickListener {
+                AdmobAdResumeManager.getInstance().disableForNextResume()
                 adsContainer.loadAndShowReward(
                     requireActivity(),
                     basePrefers.reward_inside,
@@ -131,51 +135,56 @@ class SplitPdfFragment : BaseFragment<FragmentMergePdfBinding, SplitPdfViewModel
 
     private fun splitPdf() {
         val ctx = context ?: return
-        showProcessing()
-        var listUri: ArrayList<SuccessSplitFile> = arrayListOf()
-        lifecycleScope.launch(Dispatchers.IO) {
-            for (item in sharedViewModel.listSplitFile) {
-                val listBitmap = item.listSplitPage.map { it.bitmap }
-                Log.d("---SplitPdfFragment", "splitPdf: $listBitmap")
-                val targetUri = saveBitmapsAsPdf(ctx, listBitmap, item.name)
-                targetUri?.let {
-                    listUri.add(
-                        SuccessSplitFile(
-                            name = item.name,
-                            uri = it,
-                            isSelected = if (sharedViewModel.listSplitFile.indexOf(item) == 0) {
-                                true
-                            } else
-                                false
-                        )
-                    )
-                }
-                Log.d("---SplitPdfFragment", "splitPdf: $targetUri")
-            }
-            withContext(Dispatchers.Main) {
-                if (listUri.isNotEmpty()) {
-                    sharedViewModel.clearListUriSelected()
-                    showSplitSuccessDialog(
-                        childFragmentManager,
-                        listUri,
-                        object : SuccessFragment.EventClickListener {
-                            override fun onBackClick() {}
+        lifecycleScope.launch {
+            lifecycle.withResumed {
+                showProcessing()
+                var listUri: ArrayList<SuccessSplitFile> = arrayListOf()
+                lifecycleScope.launch(Dispatchers.IO) {
+                    for (item in sharedViewModel.listSplitFile) {
+                        val listBitmap = item.listSplitPage.map { it.bitmap }
+                        Log.d("---SplitPdfFragment", "splitPdf: $listBitmap")
+                        val targetUri = saveBitmapsAsPdf(ctx, listBitmap, item.name)
+                        targetUri?.let {
+                            listUri.add(
+                                SuccessSplitFile(
+                                    name = item.name,
+                                    uri = it,
+                                    isSelected = if (sharedViewModel.listSplitFile.indexOf(item) == 0) {
+                                        true
+                                    } else
+                                        false
+                                )
+                            )
+                        }
+                        Log.d("---SplitPdfFragment", "splitPdf: $targetUri")
+                    }
+                    withContext(Dispatchers.Main) {
+                        if (!isAdded || isStateSaved) return@withContext
+                        if (listUri.isNotEmpty()) {
+                            sharedViewModel.clearListUriSelected()
+                            showSplitSuccessDialog(
+                                childFragmentManager,
+                                listUri,
+                                object : SuccessFragment.EventClickListener {
+                                    override fun onBackClick() {}
 
-                            override fun onHomeClick() {
-                                sharedViewModel.listSplitFile.clear()
-                                sharedViewModel.listItemPageSelect.clear()
+                                    override fun onHomeClick() {
+                                        sharedViewModel.listSplitFile.clear()
+                                        sharedViewModel.listItemPageSelect.clear()
+                                    }
+
+                                }
+                            )
+                            if (processDialog.isAdded || processDialog.isVisible) {
+                                try { processDialog.dismiss() } catch (_: Exception) {}
                             }
 
+                        } else {
+                            if (processDialog.isAdded || processDialog.isVisible) {
+                                toastDebug("Something went wrong")
+                                try { processDialog.dismiss() } catch (_: Exception) {}
+                            }
                         }
-                    )
-                    if (processDialog.isAdded || processDialog.isVisible) {
-                        processDialog.dismiss()
-                    }
-
-                } else {
-                    if (processDialog.isAdded || processDialog.isVisible) {
-                        toastDebug("Something went wrong")
-                        processDialog.dismiss()
                     }
                 }
             }
@@ -183,9 +192,15 @@ class SplitPdfFragment : BaseFragment<FragmentMergePdfBinding, SplitPdfViewModel
     }
 
     private fun showProcessing() {
-        processDialog.apply {
-            isCancelable = false
-        }.show(childFragmentManager, ProcessDialog::class.java.simpleName)
+        if (isAdded && !isStateSaved && !processDialog.isAdded) {
+            try {
+                processDialog.apply {
+                    isCancelable = false
+                }.show(childFragmentManager, ProcessDialog::class.java.simpleName)
+            } catch (e: Exception) {
+                Log.e("---SplitPdfFragment", "showProcessing error: ${e.message}")
+            }
+        }
     }
     private fun showNativeAd(){
         binding?.apply {
